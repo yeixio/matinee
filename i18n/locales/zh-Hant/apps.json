@@ -606,7 +606,7 @@
   },
   "tvUnlock": {
     "title": "解鎖 Matinee",
-    "body": "只需付款一次 {{price}}，即可在使用此伺服器的所有 Samsung 和 LG 電視上永久解鎖 Matinee。",
+    "body": "只需付款一次 {{price}}，即可在使用此伺服器的所有電視上永久解鎖 Matinee。",
     "scan": "用手機掃描條碼，或前往 {{url}}",
     "trialUntil": "免費試用至 {{date}}。",
     "trialOver": "免費試用已結束。解鎖 Matinee 即可繼續觀看和收聽。",

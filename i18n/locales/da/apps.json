@@ -613,7 +613,7 @@
   },
   "tvUnlock": {
     "title": "Lås Matinee op",
-    "body": "Én betaling på {{price}} låser Matinee op for altid på alle Samsung- og LG-tv'er, der bruger denne server.",
+    "body": "Én betaling på {{price}} låser Matinee op for altid på alle tv'er, der bruger denne server.",
     "scan": "Scan koden med din telefon, eller gå til {{url}}",
     "trialUntil": "Gratis prøveperiode indtil {{date}}.",
     "trialOver": "Den gratis prøveperiode er slut. Lås Matinee op for at blive ved med at se og lytte.",

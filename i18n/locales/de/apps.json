@@ -613,7 +613,7 @@
   },
   "tvUnlock": {
     "title": "Matinee freischalten",
-    "body": "Eine Zahlung von {{price}} schaltet Matinee dauerhaft auf allen Samsung- und LG-Fernsehern frei, die diesen Server nutzen.",
+    "body": "Eine Zahlung von {{price}} schaltet Matinee dauerhaft auf allen Fernsehern frei, die diesen Server nutzen.",
     "scan": "Scanne den Code mit deinem Handy oder öffne {{url}}",
     "trialUntil": "Kostenlos testen bis {{date}}.",
     "trialOver": "Der kostenlose Test ist vorbei. Schalte Matinee frei, um weiter zu schauen und zu hören.",

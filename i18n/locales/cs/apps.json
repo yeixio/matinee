@@ -627,7 +627,7 @@
   },
   "tvUnlock": {
     "title": "Odemknout Matinee",
-    "body": "Jedna platba {{price}} natrvalo odemkne Matinee na všech televizorech Samsung a LG, které používají tento server.",
+    "body": "Jedna platba {{price}} natrvalo odemkne Matinee na všech televizorech, které používají tento server.",
     "scan": "Naskenujte kód telefonem nebo přejděte na {{url}}",
     "trialUntil": "Zkušební verze zdarma do {{date}}.",
     "trialOver": "Zkušební verze zdarma skončila. Odemkněte Matinee, abyste mohli dál sledovat a poslouchat.",
