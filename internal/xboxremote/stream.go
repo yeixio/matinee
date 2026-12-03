@@ -58,6 +58,7 @@ type Stream struct {
 	padOn      bool // the console has been told the controller is there
 	sendErr    bool // a failed input send has been logged
 	backedUp   bool // input queuing up has been logged
+	behind     int  // times the picture's backlog was dropped
 	seen       map[byte]bool
 	videoSSRC  uint32
 	lastKeyReq time.Time
@@ -484,7 +485,35 @@ func (s *Stream) readAudio(tr *webrtc.TrackRemote) {
 	}
 }
 
+// backlog is how many packets may wait for the players before the
+// waiting ones are thrown away. The Xbox sends on whether or not they
+// keep up, and Wi-Fi to a TV can fall behind: then the queue grew to a
+// thousand packets, a smooth picture seconds behind every press. Throwing
+// the backlog away (and asking for a keyframe, so the picture mends at
+// once) keeps it to a moment.
+const backlog = 256
+
 func (s *Stream) push(kind byte, p *rtp.Packet) bool {
+	if len(s.out) >= backlog {
+		dropped := 0
+	drain:
+		for {
+			select {
+			case <-s.out:
+				dropped++
+			default:
+				break drain
+			}
+		}
+		s.mu.Lock()
+		s.behind++
+		n := s.behind
+		s.mu.Unlock()
+		if n == 1 || n%20 == 0 {
+			s.log.Warn("Xbox picture backed up: players aren't keeping up, dropped what was waiting", "packets", dropped, "times", n)
+		}
+		s.Keyframe()
+	}
 	select {
 	case s.out <- kindPacket{kind, p}:
 		return true

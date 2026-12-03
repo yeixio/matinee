@@ -5,6 +5,7 @@ import (
 	"encoding/binary"
 	"encoding/json"
 	"io"
+	"log/slog"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -12,6 +13,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/pion/rtp"
 	"github.com/pion/webrtc/v4"
 	"github.com/pion/webrtc/v4/pkg/media"
 )
@@ -486,5 +488,21 @@ func TestPad(t *testing.T) {
 	r := report(7, time.Second, []frameTimes{{key: 1, arrived: 2}}, g)
 	if len(r) != 14+1+28+1+23 || binary.LittleEndian.Uint16(r) != reportMetadata|reportGamepad || binary.LittleEndian.Uint32(r[2:]) != 7 {
 		t.Errorf("report = % x", r)
+	}
+}
+
+// When players fall behind, what's waiting is dropped rather than kept
+// to show seconds late.
+func TestPushDropsBacklog(t *testing.T) {
+	s := &Stream{out: make(chan kindPacket, 1024), done: make(chan struct{}), log: slog.New(slog.DiscardHandler)}
+	for i := 0; i < backlog; i++ {
+		s.push(KindVideo, &rtp.Packet{})
+	}
+	if len(s.out) != backlog {
+		t.Fatalf("queued %d, want %d", len(s.out), backlog)
+	}
+	s.push(KindVideo, &rtp.Packet{})
+	if len(s.out) != 1 || s.behind != 1 {
+		t.Fatalf("after the backlog: queued %d, behind %d; want 1, 1", len(s.out), s.behind)
 	}
 }
