@@ -84,6 +84,19 @@
               }
             },
             {
+              "name": "Tablet layout: sidebar, and details beside the library",
+              "doc": "/docs/apps/phone-and-tv/#on-a-tablet",
+              "since": "v0.2.13",
+              "apps": {
+                "web": {"na": "The web player lays itself out for big screens."},
+                "ios": true,
+                "android": true,
+                "appletv": {"na": "TVs have a layout of their own."},
+                "androidtv": {"na": "TVs have a layout of their own."},
+                "tvweb": {"na": "TVs have a layout of their own."}
+              }
+            },
+            {
               "name": "Collections",
               "doc": "/docs/watching/collections/",
               "apps": {
