@@ -38,6 +38,9 @@ done
 
 port="$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1])')"
 url="http://127.0.0.1:$port"
+# A free port for the installed server too: the containers share the host's
+# network, and 7199 can already be taken on the runner.
+app="$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1])')"
 python3 -m http.server "$port" --bind 127.0.0.1 --directory "$repo" >/dev/null 2>&1 &
 server=$!
 sleep 1
@@ -51,14 +54,15 @@ check='
   test -d /var/lib/matinee/update
   /usr/lib/matinee/update.sh
   grep -q "result: unchanged" /var/log/matinee-update.log || { cat /var/log/matinee-update.log; exit 1; }
-  runuser -u matinee -- env MATINEE_DATA_DIR=/var/lib/matinee MATINEE_ADDR=127.0.0.1:7199 /usr/bin/matinee >/tmp/matinee.log 2>&1 &
+  runuser -u matinee -- env MATINEE_DATA_DIR=/var/lib/matinee MATINEE_ADDR=127.0.0.1:$app /usr/bin/matinee >/tmp/matinee.log 2>&1 &
   for i in $(seq 1 30); do
-    if curl -fsS http://127.0.0.1:7199/healthz >/dev/null 2>&1; then echo "matinee is up"; exit 0; fi
+    if curl -fsS http://127.0.0.1:$app/healthz >/dev/null 2>&1; then echo "matinee is up"; exit 0; fi
     sleep 1
   done
   cat /tmp/matinee.log
   exit 1
 '
+check="${check//\$app/$app}"
 
 for image in ${APT_TEST_IMAGES:-debian:12 ubuntu:24.04}; do
   echo "== apt on $image"
