@@ -1845,6 +1845,10 @@ func (s *Server) startHLS(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusInternalServerError, "couldn't start playback for this file")
 		return
 	}
+	// Which device and app asked, so a stream that stops partway can be
+	// traced to the player that was watching it.
+	s.Log.Info("stream for player", "session", id, "item", it.ID, "user", currentUser(r).Username,
+		"device", currentDevice(r), "userAgent", r.UserAgent())
 	// audio says the server chose the track, so apps know it can.
 	// quality is what the server made, which a cap or adaptive quality
 	// being off can make different from what the player asked for.

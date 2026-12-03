@@ -58,6 +58,10 @@ type Transcoder struct {
 	// claim), so a start that lost a race with a newer seek stops itself.
 	claims map[sessionKey]claimed
 	seq    uint64
+	// refusals is when a refused request (see refused) was last logged for
+	// each stream and answer, under mu, so a player retrying doesn't flood
+	// the log.
+	refusals map[string]time.Time
 
 	// For admin alerts and metrics: transcodes started since the server
 	// started, and those that failed to start or broke off partway.
@@ -104,6 +108,13 @@ func (t *Transcoder) claim(k sessionKey) uint64 {
 		if s.key() == k {
 			s.superseded = true
 			t.superseded.Add(1)
+			// Said, so a stream that stops because the same person started
+			// the title again (another device, or the player starting over)
+			// shows in the log.
+			if s.ready {
+				t.Log.Info("transcode replaced by a newer start", "session", id, "item", s.itemID,
+					"ranFor", time.Since(s.started).Round(time.Second).String(), "lastSegment", s.lastSeg)
+			}
 			t.killLocked(id)
 		}
 	}
@@ -644,6 +655,7 @@ func (t *Transcoder) ServeFile(w http.ResponseWriter, r *http.Request, userID in
 	}
 	t.mu.Unlock()
 	if !ok || s.userID != userID {
+		t.refused(sessionID, name, http.StatusNotFound, "no such stream (stopped, replaced or from before a restart)")
 		http.NotFound(w, r)
 		return
 	}
@@ -658,6 +670,7 @@ func (t *Transcoder) ServeFile(w http.ResponseWriter, r *http.Request, userID in
 			if gone {
 				// Cleared to save space (see space.go): the player starts
 				// a new transcode from here.
+				t.refused(sessionID, name, http.StatusGone, "piece cleared to save space")
 				http.Error(w, "this part of the video was cleared to make room", http.StatusGone)
 				return
 			}
@@ -674,8 +687,12 @@ func (t *Transcoder) ServeFile(w http.ResponseWriter, r *http.Request, userID in
 			full := s.noSpace
 			t.mu.Unlock()
 			if full {
+				t.refused(sessionID, name, http.StatusInsufficientStorage, "out of room")
 				http.Error(w, "the server is out of room to convert this video", http.StatusInsufficientStorage)
 				return
+			}
+			if r.Context().Err() == nil {
+				t.refused(sessionID, name, http.StatusServiceUnavailable, "piece not ready in time")
 			}
 			http.Error(w, "segment not ready", http.StatusServiceUnavailable)
 			return
@@ -820,6 +837,29 @@ func (t *Transcoder) killLocked(id string) {
 	}()
 }
 
+// refusalLogEvery is how often a refused piece is logged for one stream
+// and answer.
+const refusalLogEvery = time.Minute
+
+// refused logs that a player was turned away from a stream's playlist or
+// piece, at most once a minute for each stream and answer. A player that
+// stops partway through a video was often turned away just before.
+func (t *Transcoder) refused(sessionID, name string, status int, why string) {
+	key := sessionID + " " + strconv.Itoa(status)
+	t.mu.Lock()
+	last, seen := t.refusals[key]
+	if seen && time.Since(last) < refusalLogEvery {
+		t.mu.Unlock()
+		return
+	}
+	if t.refusals == nil {
+		t.refusals = map[string]time.Time{}
+	}
+	t.refusals[key] = time.Now()
+	t.mu.Unlock()
+	t.Log.Warn("stream request refused", "session", sessionID, "file", name, "status", status, "why", why)
+}
+
 func (t *Transcoder) reap() {
 	tick := time.NewTicker(30 * time.Second)
 	defer tick.Stop()
@@ -831,7 +871,9 @@ func (t *Transcoder) reap() {
 			t.mu.Lock()
 			for id, s := range t.sessions {
 				if time.Since(s.lastSeen) > idleTimeout {
-					t.Log.Info("transcode idle, stopping", "session", id)
+					t.Log.Info("transcode idle, stopping", "session", id, "item", s.itemID,
+						"ranFor", time.Since(s.started).Round(time.Second).String(), "lastSegment", s.lastSeg,
+						"lastAsked", s.lastSeen.UTC().Format(time.RFC3339))
 					t.killLocked(id)
 				}
 			}
@@ -840,6 +882,11 @@ func (t *Transcoder) reap() {
 			for k, c := range t.claims {
 				if time.Since(c.at) > idleTimeout {
 					delete(t.claims, k)
+				}
+			}
+			for k, at := range t.refusals {
+				if time.Since(at) > refusalLogEvery {
+					delete(t.refusals, k)
 				}
 			}
 			t.mu.Unlock()
