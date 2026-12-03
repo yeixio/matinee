@@ -23,6 +23,10 @@ three ways, the first that knows winning:
 1. **Chapters** (`source: chapters`). The media analysis reads a chapter
    titled like *Credits*, *End Credits*, *Outro*, *End Titles* or
    *ED*/*Ending* in the second half of the file (`mediaInfo.creditsMs`).
+   Chapters for a scene during or after the credits (*Mid-Credits Scene*,
+   *Post-Credits Scene*, *After the Credits*, anything with *scene* or
+   *stinger*) don't count: they start after the credits do. The detector
+   reads the stored `chapterList` again, so this applies without probing.
 2. **Audio** (`source: audio`, internal/credits). Episodes of a season
    usually end on the same music. The detector fingerprints the last 30%
    of each episode (3 to 10 minutes) with the intro detector's fingerprint
@@ -30,12 +34,21 @@ three ways, the first that knows winning:
    takes the longest stretch of at least 15 seconds they share as the
    credits in both. It must reach close enough to the end: what follows it
    is at most two minutes, or as long as the shared stretch. Each episode is
-   compared with its nearest episodes, up to four.
+   compared with its nearest episodes, up to four. The picture is checked
+   too (below): what a season shares can be only the end of the credits,
+   such as a studio's logo music after a song of the episode's own, so
+   dark credits that start earlier and run into the shared stretch (within
+   8 seconds) move the start back to where they begin.
 3. **Video** (`source: video`). Movies, and episodes that share nothing,
    are looked at instead. FFmpeg's `blackframe` filter says, for the key
    frames of the last 20% of a movie (4 to 15 minutes) or 30% of an
-   episode, what share of pixels is darker than 32 of 255; a picture with
-   90% or more is dark. Files whose key frames are more than 12 seconds
+   episode, what share of pixels is darker than 32 of 255, at up to 960
+   pixels wide; a picture with 85% or more is dark. Measuring smaller
+   blurs thin writing into grey: at 160 pixels wide a dense roll of names
+   was only 72% black, so only the sparse cards at its end counted and
+   Skip credits came up as the credits ended (fixed in `credits.Version`
+   2). A dense three-column roll is about 88% black at 960 pixels; a night
+   scene's share barely changes with size. Files whose key frames are more than 12 seconds
    apart are decoded in full at one picture a second instead. Dark
    pictures make dark stretches, bridging lighter gaps of up to 8 seconds
    (a logo). The last stretch of 30 seconds or more is the credits, if what

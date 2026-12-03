@@ -464,20 +464,30 @@ func chapterList(chapters []chapter) []Chapter {
 // goes by the chapter's title and only looks in the second half of the
 // file, so opening credits and intros don't count.
 func creditsStart(chapters []chapter, durationMs int64) int64 {
-	if durationMs <= 0 {
-		return 0
-	}
+	list := make([]Chapter, 0, len(chapters))
 	for _, c := range chapters {
 		start, err := strconv.ParseFloat(c.StartTime, 64)
 		if err != nil {
 			continue
 		}
-		ms := int64(start * 1000)
-		if ms < durationMs/2 || ms >= durationMs {
+		list = append(list, Chapter{Title: c.Tags["title"], StartMs: int64(start * 1000)})
+	}
+	return CreditsStart(list, durationMs)
+}
+
+// CreditsStart is creditsStart for a file's stored chapter list
+// (MediaInfo.ChapterList), so the credits detector can read chapters again
+// without probing the file again.
+func CreditsStart(chapters []Chapter, durationMs int64) int64 {
+	if durationMs <= 0 {
+		return 0
+	}
+	for _, c := range chapters {
+		if c.StartMs < durationMs/2 || c.StartMs >= durationMs {
 			continue
 		}
-		if isCreditsTitle(c.Tags["title"]) {
-			return ms
+		if isCreditsTitle(c.Title) {
+			return c.StartMs
 		}
 	}
 	return 0
@@ -487,6 +497,13 @@ func isCreditsTitle(title string) bool {
 	t := strings.ToLower(strings.TrimSpace(title))
 	if strings.Contains(t, "opening") || strings.Contains(t, "intro") {
 		return false
+	}
+	// A scene during or after the credits (Mid-Credits Scene, Post-Credits
+	// Scene, After the Credits) comes after they start, often well after.
+	for _, w := range []string{"mid-credit", "mid credit", "midcredit", "post-credit", "post credit", "postcredit", "after the credit", "after credit", "scene", "stinger"} {
+		if strings.Contains(t, w) {
+			return false
+		}
 	}
 	for _, w := range []string{"credit", "outro", "end titles"} {
 		if strings.Contains(t, w) {

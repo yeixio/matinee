@@ -155,6 +155,9 @@ func TestCreditsStart(t *testing.T) {
 		{"anime ED", []chapter{ch("0", "OP"), ch("120", "Part A"), ch("1290", "ED"), ch("1380", "Preview")}, 1290000},
 		{"too early", []chapter{ch("300", "Credits")}, 0},
 		{"alternate ending", []chapter{ch("1500", "Alternate Ending")}, 0},
+		{"mid-credits scene first", []chapter{ch("1500", "Mid-Credits Scene"), ch("1560", "End Credits"), ch("1750", "Post-Credits Scene")}, 1560000},
+		{"only a post-credits scene", []chapter{ch("0", "Chapter 1"), ch("1750", "Post Credits Scene")}, 0},
+		{"after the credits", []chapter{ch("1600", "Credits"), ch("1780", "After the Credits")}, 1600000},
 	}
 	for _, c := range cases {
 		if got := creditsStart(c.chapters, 1800000); got != c.want {

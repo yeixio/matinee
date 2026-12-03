@@ -27,8 +27,10 @@ import (
 )
 
 // Version goes up when the detector changes enough that videos it looked at
-// should be looked at again.
-const Version = 1
+// should be looked at again. 2: pictures measured sharper, credits scenes'
+// chapters skipped, and the picture checked behind shared end music (Skip
+// credits came up as the credits finished).
+const Version = 2
 
 // Where a result came from, as the API says.
 const (
@@ -183,9 +185,8 @@ func (d *Detector) Group(ctx context.Context, group []store.CreditsVideo) int {
 	}
 	// Chapters first: they need no listening or looking.
 	for _, v := range group {
-		var mi struct{ CreditsMs int64 }
-		if v.MediaInfo != "" && json.Unmarshal([]byte(v.MediaInfo), &mi) == nil && mi.CreditsMs > 0 {
-			got[v.ID] = found{start: time.Duration(mi.CreditsMs) * time.Millisecond, source: FromChapters}
+		if ms := chaptersStart(v); ms > 0 {
+			got[v.ID] = found{start: time.Duration(ms) * time.Millisecond, source: FromChapters}
 		}
 	}
 	var todo []store.CreditsVideo
@@ -266,20 +267,32 @@ func (d *Detector) Group(ctx context.Context, group []store.CreditsVideo) int {
 	}
 
 	// Movies, and episodes that share nothing: the picture going dark.
+	// Episodes that share music at their end are looked at too: what they
+	// share can be only the last of the credits (a studio's logo music
+	// after a song of the episode's own), and credits on black that start
+	// earlier and run into it start the credits there.
 	for _, v := range todo {
-		if _, ok := got[v.ID]; ok || v.DurationMs <= 0 || ctx.Err() != nil {
+		f, ok := got[v.ID]
+		if ok && f.source != FromAudio || v.DurationMs <= 0 || ctx.Err() != nil {
 			continue
 		}
 		fctx, cancel := context.WithTimeout(ctx, fileTimeout)
 		frames, err := Darkness(fctx, d.FFmpeg, v.Path, tailStart(v), tail(v), d.LowPriority)
 		cancel()
 		if err != nil {
-			fail(v, "video", err)
+			if !ok {
+				fail(v, "video", err)
+			}
 			continue
 		}
 		dur := time.Duration(v.DurationMs) * time.Millisecond
-		if start, end, ok := FindDark(frames, dur); ok {
+		start, end, dark := FindDark(frames, dur)
+		switch {
+		case !dark:
+		case !ok:
 			got[v.ID] = found{start, end, FromVideo}
+		default:
+			got[v.ID] = earlier(f, start, end, dur)
 		}
 	}
 	if ctx.Err() != nil {
@@ -311,6 +324,37 @@ func (d *Detector) Group(ctx context.Context, group []store.CreditsVideo) int {
 		}
 	}
 	return n
+}
+
+// earlier moves credits found in shared music back to where credits on
+// black start, when those run on into the music (within a light gap);
+// otherwise it leaves them be.
+func earlier(f found, darkStart, darkEnd, dur time.Duration) found {
+	if darkEnd == 0 {
+		darkEnd = dur
+	}
+	if darkStart < f.start && darkEnd >= f.start-gap {
+		f.start = darkStart
+	}
+	return f
+}
+
+// chaptersStart is where a chapter says a video's credits start, in ms, or
+// 0. It reads the stored chapter list again, so a change in which titles
+// count applies without probing the file again; files analyzed before the
+// list was kept have only the start that was found then.
+func chaptersStart(v store.CreditsVideo) int64 {
+	if v.MediaInfo == "" {
+		return 0
+	}
+	var mi probe.MediaInfo
+	if json.Unmarshal([]byte(v.MediaInfo), &mi) != nil {
+		return 0
+	}
+	if len(mi.ChapterList) > 0 {
+		return probe.CreditsStart(mi.ChapterList, mi.DurationMs)
+	}
+	return mi.CreditsMs
 }
 
 func abs(n int) int {
