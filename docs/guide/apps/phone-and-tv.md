@@ -74,6 +74,21 @@ On a TV, sign-in starts with a code instead of a password: see [Signing in a dev
 <!-- /since -->
 - **Coming soon**, with [Radarr or Sonarr](/docs/server/radarr-and-sonarr/#coming-soon) connected: a row at the end of Home, and the next two months day by day. On a phone, the calendar along the top jumps to a day; on a TV, each day is a row.
 
+<!-- since: v0.2.13 -->
+## On a tablet
+
+From app version 1.0.54, a tablet held sideways gets a layout of its own: an iPad, or an Android tablet of about 10 inches or more. A 13-inch iPad gets it held either way.
+
+![A library with a movie's details beside it on a tablet](../images/app-tablet-library.webp)
+
+- **A sidebar in place of the tabs.** Home, Libraries with each of your libraries under it, Discover, Search, Downloads and Settings run down the left, and stay there as you open titles, people and collections. What's playing sits at the foot of the sidebar; tap it for the full player.
+- **Details beside the library.** Tap a movie or show in a library and its page opens next to the grid, with Play, the trailer, your watch list and the rest, so you can look through several titles without going back and forth. The arrows button opens the title's full page; the × closes the details.
+- **A title's page fits the screen.** The picture at the top takes no more than half the screen, so the title and **Play** show without scrolling, and the text keeps to a width that's easy to read.
+
+Turn the tablet upright (or use a phone) and the app goes back to the tabs along the bottom.
+
+<!-- /since -->
+
 ## On a TV
 
 The TV app has a layout made for the couch and a remote: tabs along the top, big type, and a coral outline on whatever's selected.
