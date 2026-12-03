@@ -82,14 +82,19 @@ type Stream struct {
 type Packer struct {
 	video, audio rtp.Packetizer
 	start        time.Time
+	now          func() time.Time
 	audioTS      uint32
 	keyframes    keyframer
 }
 
+// audioCatchUp is how far, in 48 kHz samples (100 ms), the sound's time
+// may fall behind the clock before it jumps to the clock: see Audio.
+const audioCatchUp = 4800
+
 // NewPacker starts a stream's packets.
 func NewPacker() *Packer {
 	ssrc := rand.Uint32()
-	return &Packer{start: time.Now(),
+	return &Packer{start: time.Now(), now: time.Now,
 		video: rtp.NewPacketizer(1200, 96, ssrc, &codecs.H264Payloader{DisableStapA: true}, rtp.NewRandomSequencer(), 90000),
 		audio: rtp.NewPacketizer(1200, 111, ssrc+1, &codecs.OpusPayloader{}, rtp.NewRandomSequencer(), 48000)}
 }
@@ -97,7 +102,7 @@ func NewPacker() *Packer {
 // Video packs one Annex B access unit, stamped with the time it came.
 func (k *Packer) Video(au []byte) []*rtp.Packet {
 	au = k.keyframes.fix(au)
-	ts := uint32(time.Since(k.start).Seconds() * 90000)
+	ts := uint32(k.now().Sub(k.start).Seconds() * 90000)
 	ps := k.video.Packetize(au, 0)
 	for _, p := range ps {
 		p.Timestamp = ts
@@ -105,8 +110,16 @@ func (k *Packer) Video(au []byte) []*rtp.Packet {
 	return ps
 }
 
-// Audio packs one 48 kHz Opus packet.
+// Audio packs one 48 kHz Opus packet. Each packet's time follows on from
+// the one before's, so the sound plays smoothly through Wi-Fi's bursts.
+// But a console sends no sound at all while it's quiet, in a menu say:
+// counting on from before such a gap would put the sound further behind
+// the clock (and the picture, which is stamped as it comes) with every
+// quiet moment, and a player's sound buffer grows to make up for it. So once the count falls behind the clock, it jumps to the clock.
 func (k *Packer) Audio(b []byte) []*rtp.Packet {
+	if now := uint32(k.now().Sub(k.start).Seconds() * 48000); int32(now-k.audioTS) > audioCatchUp {
+		k.audioTS = now
+	}
 	ps := k.audio.Packetize(b, 0)
 	for _, p := range ps {
 		p.Timestamp = k.audioTS

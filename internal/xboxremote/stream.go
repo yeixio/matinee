@@ -388,13 +388,20 @@ func le32(b []byte) uint32 {
 	return uint32(b[0]) | uint32(b[1])<<8 | uint32(b[2])<<16 | uint32(b[3])<<24
 }
 
+// maxWait is how long a picture waits for a missing packet.
+const maxWait = 100 * time.Millisecond
+
 // readVideo reads the console's picture, a whole access unit at a time,
 // and packs it again for the players.
 func (s *Stream) readVideo(tr *webrtc.TrackRemote) {
 	s.mu.Lock()
 	s.videoSSRC = uint32(tr.SSRC())
 	s.mu.Unlock()
-	sb := samplebuilder.New(256, &codecs.H264Packet{}, 90000)
+	// A packet that never comes holds back every picture after it until
+	// it's given up on. In a menu, where little moves, a few hundred
+	// packets could take seconds to come, so it's given up on once later
+	// pictures span maxWait too.
+	sb := samplebuilder.New(256, &codecs.H264Packet{}, 90000, samplebuilder.WithMaxTimeDelay(maxWait))
 	gotKey := false
 	for {
 		p, _, err := tr.ReadRTP()
@@ -403,8 +410,10 @@ func (s *Stream) readVideo(tr *webrtc.TrackRemote) {
 		}
 		sb.Push(p)
 		for sample := sb.Pop(); sample != nil; sample = sb.Pop() {
+			// After a loss the picture goes on, a little smeared until the
+			// keyframe asked for comes: holding it until then froze it for
+			// as long as the console took.
 			if sample.PrevDroppedPackets > 0 {
-				gotKey = false
 				s.Keyframe()
 			}
 			if !gotKey {
