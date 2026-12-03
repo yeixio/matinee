@@ -606,7 +606,7 @@
   },
   "tvUnlock": {
     "title": "解锁 Matinee",
-    "body": "只需支付一次 {{price}}，即可在使用此服务器的所有三星和 LG 电视上永久解锁 Matinee。",
+    "body": "只需支付一次 {{price}}，即可在使用此服务器的所有电视上永久解锁 Matinee。",
     "scan": "用手机扫描二维码，或访问 {{url}}",
     "trialUntil": "免费试用至 {{date}}。",
     "trialOver": "免费试用已结束。解锁 Matinee 即可继续观看和收听。",

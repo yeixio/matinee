@@ -620,7 +620,7 @@
   },
   "tvUnlock": {
     "title": "Deblochează Matinee",
-    "body": "O singură plată de {{price}} deblochează Matinee pentru totdeauna pe toate televizoarele Samsung și LG care folosesc acest server.",
+    "body": "O singură plată de {{price}} deblochează Matinee pentru totdeauna pe toate televizoarele care folosesc acest server.",
     "scan": "Scanează codul cu telefonul sau mergi la {{url}}",
     "trialUntil": "Probă gratuită până la {{date}}.",
     "trialOver": "Proba gratuită s-a încheiat. Deblochează Matinee ca să poți viziona și asculta în continuare.",

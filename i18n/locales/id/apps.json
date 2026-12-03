@@ -606,7 +606,7 @@
   },
   "tvUnlock": {
     "title": "Buka Matinee",
-    "body": "Satu kali pembayaran {{price}} membuka Matinee selamanya di semua TV Samsung dan LG yang menggunakan server ini.",
+    "body": "Satu kali pembayaran {{price}} membuka Matinee selamanya di semua TV yang menggunakan server ini.",
     "scan": "Pindai kode dengan ponsel Anda, atau buka {{url}}",
     "trialUntil": "Uji coba gratis hingga {{date}}.",
     "trialOver": "Uji coba gratis telah berakhir. Buka Matinee untuk terus menonton dan mendengarkan.",

@@ -627,7 +627,7 @@
   },
   "tvUnlock": {
     "title": "Odblokuj Matinee",
-    "body": "Jedna płatność w wysokości {{price}} odblokowuje Matinee na zawsze na każdym telewizorze Samsung i LG, który korzysta z tego serwera.",
+    "body": "Jedna płatność w wysokości {{price}} odblokowuje Matinee na zawsze na każdym telewizorze, który korzysta z tego serwera.",
     "scan": "Zeskanuj kod telefonem lub wejdź na {{url}}",
     "trialUntil": "Bezpłatny okres próbny do {{date}}.",
     "trialOver": "Bezpłatny okres próbny dobiegł końca. Odblokuj Matinee, aby dalej oglądać i słuchać.",

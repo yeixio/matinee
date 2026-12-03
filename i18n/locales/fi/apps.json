@@ -613,7 +613,7 @@
   },
   "tvUnlock": {
     "title": "Avaa Matinee",
-    "body": "Yksi {{price}} maksu avaa Matineen pysyvästi kaikkiin tätä palvelinta käyttäviin Samsung- ja LG-televisioihin.",
+    "body": "Yksi {{price}} maksu avaa Matineen pysyvästi kaikkiin tätä palvelinta käyttäviin televisioihin.",
     "scan": "Skannaa koodi puhelimella tai mene osoitteeseen {{url}}",
     "trialUntil": "Ilmainen kokeilu {{date}} asti.",
     "trialOver": "Ilmainen kokeilu on päättynyt. Avaa Matinee, niin voit jatkaa katselua ja kuuntelua.",

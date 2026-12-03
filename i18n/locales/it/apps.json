@@ -620,7 +620,7 @@
   },
   "tvUnlock": {
     "title": "Sblocca Matinee",
-    "body": "Un unico pagamento di {{price}} sblocca Matinee per sempre su tutti i televisori Samsung e LG che usano questo server.",
+    "body": "Un unico pagamento di {{price}} sblocca Matinee per sempre su tutti i televisori che usano questo server.",
     "scan": "Inquadra il codice con il telefono o vai su {{url}}",
     "trialUntil": "Prova gratuita fino al {{date}}.",
     "trialOver": "La prova gratuita è terminata. Sblocca Matinee per continuare a guardare e ascoltare.",

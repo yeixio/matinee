@@ -606,7 +606,7 @@
   },
   "tvUnlock": {
     "title": "Buka kunci Matinee",
-    "body": "Satu bayaran sebanyak {{price}} membuka kunci Matinee untuk selamanya pada setiap TV Samsung dan LG yang menggunakan pelayan ini.",
+    "body": "Satu bayaran sebanyak {{price}} membuka kunci Matinee untuk selamanya pada setiap TV yang menggunakan pelayan ini.",
     "scan": "Imbas kod dengan telefon anda, atau pergi ke {{url}}",
     "trialUntil": "Percubaan percuma hingga {{date}}.",
     "trialOver": "Percubaan percuma telah tamat. Buka kunci Matinee untuk terus menonton dan mendengar.",

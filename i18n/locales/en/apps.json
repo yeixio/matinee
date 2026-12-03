@@ -613,7 +613,7 @@
   },
   "tvUnlock": {
     "title": "Unlock Matinee",
-    "body": "One payment of {{price}} unlocks Matinee for good on every Samsung and LG TV that uses this server.",
+    "body": "One payment of {{price}} unlocks Matinee for good on every TV that uses this server.",
     "scan": "Scan the code with your phone, or go to {{url}}",
     "trialUntil": "Free trial until {{date}}.",
     "trialOver": "The free trial is over. Unlock Matinee to keep watching and listening.",
