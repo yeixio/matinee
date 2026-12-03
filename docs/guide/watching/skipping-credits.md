@@ -26,9 +26,13 @@ In the [phone and TV apps](/docs/apps/phone-and-tv/), Up next and **Skip credits
 
 You don't need to mark anything. Matinee finds where the credits start in one of three ways:
 
-- **Chapters.** When a file has a chapter called *Credits*, *End Credits*, *Outro* or *End Titles* in its second half, that's where they start.
+- **Chapters.** When a file has a chapter called *Credits*, *End Credits*, *Outro* or *End Titles* in its second half, that's where they start. A chapter for a scene during or after the credits, such as *Post-Credits Scene*, doesn't count.
 - **Listening.** Episodes of a season usually end on the same music. Matinee listens to the last part of each episode and looks for the stretch of sound that two episodes have in common, the way it finds [intros](/docs/watching/skipping-intros/).
-- **Looking.** End credits are mostly writing on black. For movies, and for episodes that share no music, Matinee looks at the last part of the video for where the picture goes dark and stays dark.
+- **Looking.** End credits are mostly writing on black. For movies, and for episodes that share no music, Matinee looks at the last part of the video for where the picture goes dark and stays dark. For episodes that do share music, it also checks whether credits on black start before the shared music, so Up next doesn't wait for the last logos.
+
+<!-- since: v0.2.12 -->
+Matinee now finds where a dense roll of names starts, instead of only its last few cards, so **Skip credits** shows as the credits begin rather than as they end. Videos looked at before are looked at again in the background after updating.
+<!-- /since -->
 
 Credits written over the film itself, or a season whose episodes all end differently, may not be found. Then Up next shows 30 seconds before the end, as it always did.
 

@@ -24,7 +24,15 @@ type Frame struct {
 // scene with letterbox bars rarely gets that dark.
 const (
 	// darkBlack: a picture with at least this share of black pixels is dark.
-	darkBlack = 90
+	// A dense roll of names in three columns, measured at darkWidth, is
+	// about 88% black; a night scene's share hardly changes with size.
+	darkBlack = 85
+	// darkWidth: pictures are measured this wide (or their own width, when
+	// narrower). Much smaller blurs thin writing into grey that isn't
+	// black: at 160 pixels a dense credits roll was only 72% black, so just
+	// the sparse cards at its very end counted and Skip credits came up as
+	// the credits finished.
+	darkWidth = 960
 	// blackLuma: a pixel with less brightness than this (of 255) is black.
 	blackLuma = 32
 	// gap: light pictures between dark ones this short don't break a dark
@@ -115,7 +123,7 @@ func darkness(ctx context.Context, ffmpeg, file string, start, limit time.Durati
 	if keyOnly {
 		args = append(args, "-skip_frame", "nokey")
 	}
-	filter := "scale=160:-2,blackframe=amount=0:threshold=" + strconv.Itoa(blackLuma)
+	filter := "scale=w='min(" + strconv.Itoa(darkWidth) + ",iw)':h=-2,blackframe=amount=0:threshold=" + strconv.Itoa(blackLuma)
 	if !keyOnly {
 		filter = "fps=1," + filter
 	}
