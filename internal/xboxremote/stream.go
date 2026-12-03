@@ -57,6 +57,7 @@ type Stream struct {
 	inputOn    bool
 	padOn      bool // the console has been told the controller is there
 	sendErr    bool // a failed input send has been logged
+	backedUp   bool // input queuing up has been logged
 	seen       map[byte]bool
 	videoSSRC  uint32
 	lastKeyReq time.Time
@@ -135,6 +136,14 @@ func newAPI() (*webrtc.API, error) {
 	}
 	var se webrtc.SettingEngine
 	se.SetICEMulticastDNSMode(ice.MulticastDNSModeDisabled)
+	// The controller goes on a data channel that's ordered and sure to
+	// arrive, so one lost packet holds back every press after it until
+	// it's sent again. SCTP waits at least a second for that, doubling
+	// each time it's lost again, up to a minute: on a home network a
+	// press then took seconds to reach the Xbox. Capping the wait keeps
+	// a loss to a moment; the console is on the same network, so a reply
+	// takes far less.
+	se.SetSCTPRTOMax(inputRetry)
 	return webrtc.NewAPI(webrtc.WithMediaEngine(me), webrtc.WithInterceptorRegistry(ir), webrtc.WithSettingEngine(se)), nil
 }
 
@@ -388,13 +397,24 @@ func le32(b []byte) uint32 {
 	return uint32(b[0]) | uint32(b[1])<<8 | uint32(b[2])<<16 | uint32(b[3])<<24
 }
 
+// inputRetry is the longest the controller's channel waits before
+// sending a lost packet again.
+const inputRetry = 150 * time.Millisecond
+
+// maxWait is how long a picture waits for a missing packet.
+const maxWait = 100 * time.Millisecond
+
 // readVideo reads the console's picture, a whole access unit at a time,
 // and packs it again for the players.
 func (s *Stream) readVideo(tr *webrtc.TrackRemote) {
 	s.mu.Lock()
 	s.videoSSRC = uint32(tr.SSRC())
 	s.mu.Unlock()
-	sb := samplebuilder.New(256, &codecs.H264Packet{}, 90000)
+	// A packet that never comes holds back every picture after it until
+	// it's given up on. In a menu, where little moves, a few hundred
+	// packets could take seconds to come, so it's given up on once later
+	// pictures span maxWait too.
+	sb := samplebuilder.New(256, &codecs.H264Packet{}, 90000, samplebuilder.WithMaxTimeDelay(maxWait))
 	gotKey := false
 	for {
 		p, _, err := tr.ReadRTP()
@@ -403,8 +423,10 @@ func (s *Stream) readVideo(tr *webrtc.TrackRemote) {
 		}
 		sb.Push(p)
 		for sample := sb.Pop(); sample != nil; sample = sb.Pop() {
+			// After a loss the picture goes on, a little smeared until the
+			// keyframe asked for comes: holding it until then froze it for
+			// as long as the console took.
 			if sample.PrevDroppedPackets > 0 {
-				gotKey = false
 				s.Keyframe()
 			}
 			if !gotKey {
@@ -514,6 +536,12 @@ func (s *Stream) sendReport() {
 	}
 	b := report(s.seq, time.Since(s.start), s.frames, gamepad)
 	s.frames = s.frames[:0]
+	// Reports queued and not yet taken by the console mean presses reach
+	// it late: say so once, for anyone looking into lag.
+	if n := s.input.BufferedAmount(); n > 4096 && !s.backedUp {
+		s.backedUp = true
+		s.log.Warn("Xbox controller input is backed up", "bytes", n)
+	}
 	if err := s.input.Send(b); err != nil && !s.sendErr {
 		s.sendErr = true
 		s.log.Warn("Xbox input not sent", "err", err, "state", s.input.ReadyState().String())
