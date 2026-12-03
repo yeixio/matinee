@@ -34,6 +34,7 @@ type Cache struct {
 	mu       sync.Mutex
 	inflight map[string]*sync.Mutex
 	failed   map[string]time.Time // images that couldn't be had, until when they're tried again
+	asIs     map[string]bool      // pictures a width was asked for that are served as they are
 }
 
 func NewCache(dir, ffmpeg string) *Cache {
@@ -45,11 +46,31 @@ func NewCache(dir, ffmpeg string) *Cache {
 // (downloaded once, then served from the cache), "embedded:<audio file>",
 // or "chosen:…" for a cover an admin picked.
 // Further sources are tried in turn when one can't be had.
+//
+// A request that asks for a width (?w=, see Width) gets the picture no
+// wider than that: TMDB's nearest size, made smaller here when it's still
+// too big. Small screens and older TVs then don't download and decode a
+// picture many times the size they show.
 func (c *Cache) Serve(w http.ResponseWriter, r *http.Request, src string, fallbacks ...string) {
-	for _, s := range append([]string{src}, fallbacks...) {
+	width := Width(r)
+	srcs := append([]string{src}, fallbacks...)
+	if width > 0 {
+		var sized []string
+		for _, s := range srcs {
+			if t := TMDBWidth(s, width); t != s {
+				sized = append(sized, t)
+			}
+			sized = append(sized, s)
+		}
+		srcs = sized
+	}
+	for _, s := range srcs {
 		path, err := c.resolve(r.Context(), s)
 		if err != nil {
 			continue
+		}
+		if width > 0 {
+			path = c.sized(path, width)
 		}
 		w.Header().Set("Cache-Control", "private, max-age=86400")
 		http.ServeFile(w, r, path)
@@ -195,7 +216,7 @@ func (c *Cache) cached(key, ext string, fill func(dst string) error) (string, er
 		// A share that isn't answering, a site known to be down or a page
 		// that went away says nothing about the image; it's tried again
 		// next time.
-		if !errors.Is(err, slowfs.ErrNotAnswering) && !errors.Is(err, netstate.ErrDown) && !errors.Is(err, context.Canceled) {
+		if !errors.Is(err, slowfs.ErrNotAnswering) && !errors.Is(err, netstate.ErrDown) && !errors.Is(err, context.Canceled) && !errors.Is(err, errAsIs) {
 			c.mu.Lock()
 			if c.failed == nil {
 				c.failed = map[string]time.Time{}
