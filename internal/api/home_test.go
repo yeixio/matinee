@@ -233,7 +233,8 @@ func TestLibraryWatchSetting(t *testing.T) {
 
 // A page from another origin, like a website open at home, gets neither the
 // guest account nor home's sign-in leniency, but can read the API with a token
-// (the Samsung and LG TV apps run from file:// pages).
+// (the Samsung and LG TV apps run from file:// pages). The Windows, Xbox and
+// Mac apps' own origins get the guest account.
 func TestCrossOriginFromHome(t *testing.T) {
 	c, _ := newTestServer(t)
 	var login struct{ Token string }
@@ -283,6 +284,21 @@ func TestCrossOriginFromHome(t *testing.T) {
 	// The server's own pages are no other origin.
 	if res := send("GET", "/api/v1/home", c.base, ""); res.StatusCode != http.StatusOK || res.Header.Get("Access-Control-Allow-Origin") != "" {
 		t.Errorf("same origin: %d %v", res.StatusCode, res.Header)
+	}
+
+	// The Windows, Xbox and Mac apps are at home like the Apple TV, from
+	// origins no website can have; they still read answers through CORS.
+	for _, origin := range []string{"https://app.matinee.example", "matinee-app://app"} {
+		res := send("GET", "/api/v1/home", origin, "")
+		if res.StatusCode != http.StatusOK || res.Header.Get("Access-Control-Allow-Origin") != "*" {
+			t.Errorf("%s: guest got %d %v", origin, res.StatusCode, res.Header)
+		}
+	}
+	// A look-alike isn't one of them.
+	for _, origin := range []string{"https://app.matinee.example.com", "http://app.matinee.example", "matinee-app://app.evil"} {
+		if res := send("GET", "/api/v1/home", origin, ""); res.StatusCode != http.StatusUnauthorized {
+			t.Errorf("%s: guest got %d", origin, res.StatusCode)
+		}
 	}
 }
 

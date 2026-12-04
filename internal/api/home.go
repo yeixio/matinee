@@ -98,8 +98,9 @@ func directFromPrivateNetwork(r *http.Request) bool {
 
 // homeAccess reports whether a request may use the guest account.
 func (s *Server) homeAccess(r *http.Request) (bool, error) {
-	// Not for a page from somewhere else, such as a website open at home (cors.go).
-	if !s.fromHome(r) || crossOrigin(r) {
+	// Not for a page from somewhere else, such as a website open at home,
+	// unless it's one of the Matinee apps (cors.go).
+	if !s.fromHome(r) || fromWebsite(r) {
 		return false, nil
 	}
 	required, err := s.homeSignInRequired(r.Context())
