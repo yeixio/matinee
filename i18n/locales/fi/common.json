@@ -483,7 +483,9 @@
     "original": "Alkuperäinen",
     "mbps": "{{n}} Mbit/s",
     "hint": "Auto laskee kuvanlaatua, kun yhteys ei pysy perässä, ja nostaa sen taas, kun yhteys paranee.",
-    "fellBack": "Vaihdettiin automaattiseen laatuun, jotta toisto jatkuu sujuvasti"
+    "fellBack": "Vaihdettiin automaattiseen laatuun, jotta toisto jatkuu sujuvasti",
+    "limitPhone": "Puhelimessa Auto menee enintään {{quality}}. Valitse laatu ylittääksesi sen.",
+    "limitMobileData": "Mobiilidatalla Auto menee enintään {{quality}}. Valitse laatu ylittääksesi sen."
   },
   "podcasts": {
     "podcast": "Podcast",
@@ -676,11 +678,12 @@
   },
   "why": {
     "title": "Miksi toisto puskuroi",
-    "slowDisk": "Palvelin lukee tiedostoa hitaasti: pala kesti {{seconds}} sekuntia, kuin kiireiseltä verkkolevyltä.",
-    "slowConvert": "Palvelin muuntaa videota {{speed}}× nopeudella, hitaammin kuin se toistuu.",
-    "slowConnection": "Yhteys saa {{have}} Mbit/s, ja video tarvitsee {{need}} Mbit/s.",
-    "unknown": "Palvelin ja yhteys näyttivät hyviltä. Verkko saattoi katketa hetkeksi.",
-    "noSpace": "Palvelimelta loppui tila tämän videon muuntamiseen.",
+    "slowDisk": "Palvelimesi lukee tätä tiedostoa nyt hitaasti (yksi pala kesti {{seconds}} sekuntia), kuten kiireisellä verkkolevyllä. Yleensä se ottaa kiinni itse.",
+    "slowConvert": "Palvelimesi ei ehdi muuntaa videota tarpeeksi nopeasti sujuvaan toistoon (se yltää {{speed}}× nopeuteen). Pysäytä hetkeksi, jotta se pääsee edelle, tai valitse pienempi laatu. Ensi kerralla Matinee aloittaa kevyemmin.",
+    "slowConnection": "Yhteytesi palvelimeen on nyt liian hidas tälle videolle ({{have}} Mbps, tarvitaan {{need}} Mbps). Valitse pienempi laatu tai siirry lähemmäs Wi-Fiä.",
+    "unknown": "Palvelin ja yhteys näyttivät olevan kunnossa, joten verkko luultavasti katkesi hetkeksi. Toiston pitäisi jatkua itsestään.",
+    "noSpace": "Palvelimeltasi loppui tila tämän videon muuntamiseen. Pyydä ylläpitäjää vapauttamaan levytilaa.",
+    "cantPlay": "Tätä videota ei voitu toistaa. Tiedosto voi olla vioittunut, tai palvelimesi ei osaa muuntaa sen muotoa. Yritä uudelleen tai valitse toinen versio, jos sellainen on.",
     "converted": {
       "codec": "Se muunnetaan, koska tämä laite ei toista sen videomuotoa.",
       "hdr": "Se muunnetaan, koska tämä näyttö ei näytä sen HDR:ää.",

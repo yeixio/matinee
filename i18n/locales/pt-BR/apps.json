@@ -215,6 +215,11 @@
       "pinLabel": "{{name}} na barra superior",
       "openOn": "Abrir em",
       "openOnHint": "Onde o app começa"
+    },
+    "reset": {
+      "title": "Restaurar padrões",
+      "detail": "Volta suas configurações ao início: reprodução, legendas, tema e idioma, e o que este aparelho lembra, como qualidade dos downloads, atraso de áudio e a barra superior da TV. Sua conta, servidores e downloads continuam.",
+      "confirm": "Restaurar suas configurações para o padrão? Isso não pode ser desfeito."
     }
   },
   "language": {

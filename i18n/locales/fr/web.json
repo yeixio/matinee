@@ -27,7 +27,6 @@
     "pause": "Pause",
     "next": "Suivant",
     "closePlayer": "Fermer le lecteur",
-    "failedDetail": "La lecture a échoué. Le fichier est peut-être endommagé ou dans un format que le serveur ne sait pas convertir.",
     "failed": "La lecture a échoué",
     "back10": "Reculer de 10 secondes",
     "forward10": "Avancer de 10 secondes",
@@ -870,7 +869,12 @@
         "videotoolbox": "VideoToolbox (Mac)",
         "amf": "AMD AMF (Windows)",
         "v4l2m2m": "V4L2 (Raspberry Pi)"
-      }
+      },
+      "whyNoGPU": "Pourquoi le GPU n’est pas utilisé",
+      "smartDetail": "Auto n’envoie pas plus que ce qu’un appareil peut exploiter : les téléphones reçoivent au plus la première, les données mobiles hors du domicile au plus la seconde. Choisir une qualité dans le lecteur passe outre.",
+      "phoneCap": "Auto sur téléphone, au plus",
+      "mobileDataCap": "Auto en données mobiles, au plus",
+      "recommended": "recommandé"
     },
     "lyrics": {
       "title": "Paroles",
@@ -1103,6 +1107,14 @@
       "builtIn": "Intégré",
       "remove": "Retirer",
       "bios": "Certains émulateurs ont besoin d'un fichier BIOS de la console : placez-le dans games/system du dossier de données de Matinee."
+    },
+    "reset": {
+      "title": "Rétablir les valeurs par défaut",
+      "detail": "Remet vos propres réglages comme au départ : lecture, sous-titres, thème et langue, et ce que ce navigateur retient, comme le volume et le décalage audio.",
+      "detailAdmin": "Remet les réglages de ce serveur comme sur un serveur neuf (streaming et transcodage, contenu, vérification des bibliothèques, analyse des médias, règles d’alerte, thème par défaut), ainsi que les vôtres. Bibliothèques, personnes, clés, connexions, accès à distance, connexion à la maison, sauvegardes, mises à jour et fuseau horaire restent tels quels.",
+      "button": "Rétablir les valeurs par défaut",
+      "confirm": "Rétablir vos réglages par défaut ? C’est irréversible.",
+      "confirmAdmin": "Rétablir les réglages du serveur et les vôtres par défaut ? Bibliothèques, personnes, clés et connexions restent. C’est irréversible."
     }
   },
   "language": {

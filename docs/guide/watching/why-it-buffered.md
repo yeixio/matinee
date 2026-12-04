@@ -10,7 +10,7 @@ When a video stops to load for more than a moment, the player asks your server w
 
 ## What you see
 
-If the cause is clear, a short note shows at the top of the picture for a few seconds, such as *The connection gets 3.2 Mbps, and this video needs 8.0 Mbps.* A gauge button also appears in the player's controls. Open it any time in the next few minutes to read the cause again, why the server converts this video (if it does), and to test your connection.
+If the cause is clear, a short note in plain words, with what you can do about it, shows at the top of the picture for a few seconds, such as *Your connection to the server is too slow for this video right now (3.2 Mbps, and it needs 8.0 Mbps). Pick a lower quality, or move closer to the Wi-Fi.* A gauge button also appears in the player's controls. Open it any time in the next few minutes to read the cause again, why the server converts this video (if it does), and to test your connection.
 
 When nothing looked slow, no note pops up. The gauge says that the server and the connection looked fine, which usually means Wi-Fi or the network dropped for a moment.
 

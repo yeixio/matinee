@@ -483,7 +483,9 @@
     "original": "Orijinal",
     "mbps": "{{n}} Mbps",
     "hint": "Otomatik, bağlantı yetişemediğinde görüntü kalitesini düşürür, toparlandığında yeniden yükseltir.",
-    "fellBack": "Kesintisiz oynatmak için otomatik kaliteye geçildi"
+    "fellBack": "Kesintisiz oynatmak için otomatik kaliteye geçildi",
+    "limitPhone": "Telefonda Otomatik en fazla {{quality}} olur. Aşmak için bir kalite seçin.",
+    "limitMobileData": "Mobil veride Otomatik en fazla {{quality}} olur. Aşmak için bir kalite seçin."
   },
   "podcasts": {
     "podcast": "Podcast",
@@ -676,11 +678,12 @@
   },
   "why": {
     "title": "Neden arabelleğe aldı",
-    "slowDisk": "Sunucu bu dosyayı yavaş okuyor: bir parça {{seconds}} saniye sürdü, yoğun bir ağ sürücüsünden okur gibi.",
-    "slowConvert": "Sunucu bu videoyu {{speed}}× hızda dönüştürüyor, oynatıldığından yavaş.",
-    "slowConnection": "Bağlantı {{have}} Mbps alıyor, bu video {{need}} Mbps istiyor.",
-    "unknown": "Sunucu ve bağlantı iyi görünüyordu. Ağ bir an kopmuş olabilir.",
-    "noSpace": "Sunucunun bu videoyu dönüştürecek yeri kalmadı.",
+    "slowDisk": "Sunucunuz bu dosyayı şu an yavaş okuyor (bir parça {{seconds}} saniye sürdü), meşgul bir ağ sürücüsünde olduğu gibi. Genellikle kendisi yetişir.",
+    "slowConvert": "Sunucunuz bu videoyu akıcı oynatacak kadar hızlı dönüştüremiyor ({{speed}}× hızda kalıyor). Öne geçmesi için bir dakika duraklatın ya da daha düşük bir kalite seçin. Matinee bir dahaki sefere daha hafif başlar.",
+    "slowConnection": "Sunucuya bağlantınız şu an bu video için çok yavaş ({{have}} Mbps, gereken {{need}} Mbps). Daha düşük bir kalite seçin ya da Wi-Fi’ye yaklaşın.",
+    "unknown": "Sunucu ve bağlantı iyi görünüyordu, ağ muhtemelen bir anlığına koptu. Kendiliğinden devam etmeli.",
+    "noSpace": "Sunucunuzda bu videoyu dönüştürecek yer kalmadı. Sunucuyu yöneten kişiden disk alanı açmasını isteyin.",
+    "cantPlay": "Bu video oynatılamadı. Dosya bozuk olabilir ya da sunucunuz biçimini dönüştüremiyor. Tekrar deneyin veya varsa başka bir sürüm seçin.",
     "converted": {
       "codec": "Bu cihaz video biçimini oynatamadığı için dönüştürülüyor.",
       "hdr": "Bu ekran HDR'ını gösteremediği için dönüştürülüyor.",

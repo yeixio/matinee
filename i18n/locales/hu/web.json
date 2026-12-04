@@ -27,7 +27,6 @@
     "pause": "Szünet",
     "next": "Következő",
     "closePlayer": "Lejátszó bezárása",
-    "failedDetail": "A lejátszás nem sikerült. Lehet, hogy a fájl sérült, vagy olyan formátumú, amit a szerver nem tud átalakítani.",
     "failed": "A lejátszás nem sikerült",
     "back10": "Vissza 10 másodpercet",
     "forward10": "Előre 10 másodpercet",
@@ -864,7 +863,12 @@
         "videotoolbox": "VideoToolbox (Mac)",
         "amf": "AMD AMF (Windows)",
         "v4l2m2m": "V4L2 (Raspberry Pi)"
-      }
+      },
+      "whyNoGPU": "Miért nem használja a GPU-t",
+      "smartDetail": "Az Automatikus nem küld többet, mint amennyit egy eszköz kihasznál: a telefonok legfeljebb az elsőt, a mobiladat otthonon kívül legfeljebb a másodikat kapja. A lejátszóban választott minőség túllép rajtuk.",
+      "phoneCap": "Automatikus telefonon, legfeljebb",
+      "mobileDataCap": "Automatikus mobiladaton, legfeljebb",
+      "recommended": "ajánlott"
     },
     "lyrics": {
       "title": "Dalszövegek",
@@ -1097,6 +1101,14 @@
       "builtIn": "Beépített",
       "remove": "Eltávolítás",
       "bios": "Néhány emulátornak szüksége van a konzol BIOS-fájljára: tedd a Matinee adatmappájában a games/system mappába."
+    },
+    "reset": {
+      "title": "Alapértelmezések visszaállítása",
+      "detail": "Visszaállítja a saját beállításaidat: lejátszás, feliratok, téma és nyelv, valamint amit ez a böngésző megjegyez, például hangerő és hangkésleltetés.",
+      "detailAdmin": "Visszaállítja a szerver beállításait egy új szerver állapotára (streamelés és átkódolás, tartalom, könyvtárellenőrzés, médiaelemzés, riasztási szabályok, alapértelmezett téma), és a tiéidet is. Könyvtárak, személyek, kulcsok, kapcsolatok, távoli elérés, otthoni bejelentkezés, mentések, frissítések és időzóna változatlanok maradnak.",
+      "button": "Alapértelmezések visszaállítása",
+      "confirm": "Visszaállítod a beállításaidat alapértelmezettre? Ez nem vonható vissza.",
+      "confirmAdmin": "Visszaállítod a szerver és a saját beállításaidat alapértelmezettre? Könyvtárak, személyek, kulcsok és kapcsolatok maradnak. Ez nem vonható vissza."
     }
   },
   "language": {

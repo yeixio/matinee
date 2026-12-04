@@ -213,6 +213,11 @@
       "pinLabel": "{{name}} i övre fältet",
       "openOn": "Öppna på",
       "openOnHint": "Där appen börjar"
+    },
+    "reset": {
+      "title": "Återställ standard",
+      "detail": "Återställer dina inställningar: uppspelning, undertexter, tema och språk, och det den här enheten minns, som nedladdningskvalitet, ljudfördröjning och TV:ns toppfält. Konto, servrar och nedladdningar finns kvar.",
+      "confirm": "Återställa dina inställningar till standard? Det går inte att ångra."
     }
   },
   "language": {

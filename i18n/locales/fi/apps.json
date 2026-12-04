@@ -213,6 +213,11 @@
       "pinLabel": "{{name}} yläpalkissa",
       "openOn": "Avaa",
       "openOnHint": "Mistä sovellus alkaa"
+    },
+    "reset": {
+      "title": "Palauta oletukset",
+      "detail": "Palauttaa asetuksesi alkutilaan: toisto, tekstitykset, teema ja kieli sekä se, mitä tämä laite muistaa, kuten latausten laatu, äänen viive ja television yläpalkki. Tili, palvelimet ja lataukset säilyvät.",
+      "confirm": "Palautetaanko asetuksesi oletuksiin? Tätä ei voi perua."
     }
   },
   "language": {

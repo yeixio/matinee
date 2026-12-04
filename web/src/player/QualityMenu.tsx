@@ -11,6 +11,7 @@ export function QualityMenu({
   steps,
   selected,
   playing,
+  limit,
   onSelect,
   onOpenChange,
 }: {
@@ -18,6 +19,9 @@ export function QualityMenu({
   selected: Quality
   // What Auto is playing right now, when known: a step's name, or Original.
   playing?: string
+  // Why Auto stays at or under a quality on this device (a phone, or
+  // mobile data), and which: it says so under the menu.
+  limit?: { step: QualityStep; why: 'phone' | 'mobileData' }
   onSelect: (q: Quality) => void
   onOpenChange: (open: boolean) => void
 }) {
@@ -85,6 +89,11 @@ export function QualityMenu({
             {entry('original', tr('common:quality.original'))}
           </ul>
           <p className="px-3 pt-1 pb-2 text-xs text-white/50">{tr('common:quality.hint')}</p>
+          {limit && (
+            <p className="px-3 pb-2 text-xs text-white/50">
+              {tr(limit.why === 'phone' ? 'common:quality.limitPhone' : 'common:quality.limitMobileData', { quality: limit.step.label })}
+            </p>
+          )}
         </div>
       )}
     </div>

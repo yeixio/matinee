@@ -213,6 +213,11 @@
       "pinLabel": "Üst çubukta {{name}}",
       "openOn": "Açılış",
       "openOnHint": "Uygulamanın başladığı yer"
+    },
+    "reset": {
+      "title": "Varsayılana sıfırla",
+      "detail": "Ayarlarınızı başlangıç hâline getirir: oynatma, altyazılar, tema ve dil ile bu cihazın hatırladıkları, örneğin indirme kalitesi, ses gecikmesi ve TV’nin üst çubuğu. Hesabınız, sunucular ve indirmeler kalır.",
+      "confirm": "Ayarlarınız varsayılana sıfırlansın mı? Bu geri alınamaz."
     }
   },
   "language": {

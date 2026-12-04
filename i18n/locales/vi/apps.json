@@ -211,6 +211,11 @@
       "pinLabel": "{{name}} trên thanh trên cùng",
       "openOn": "Mở ở",
       "openOnHint": "Nơi ứng dụng bắt đầu"
+    },
+    "reset": {
+      "title": "Khôi phục mặc định",
+      "detail": "Đưa cài đặt của bạn về ban đầu: phát lại, phụ đề, giao diện và ngôn ngữ, cùng những gì thiết bị này ghi nhớ như chất lượng tải xuống, độ trễ âm thanh và thanh trên cùng của TV. Tài khoản, máy chủ và nội dung đã tải được giữ nguyên.",
+      "confirm": "Khôi phục cài đặt của bạn về mặc định? Không thể hoàn tác."
     }
   },
   "language": {

@@ -428,11 +428,18 @@ paths:
     get:
       summary: The streaming qualities this device may offer
       description: |
-        With adaptive quality on (an admin's choice, off by default), players
-        offer Auto, the quality steps listed here and Original, and pass the
-        choice to `POST /items/{id}/hls` as `quality`. Away from home a cap
-        can apply whether adaptive quality is on or off: a file bigger than
-        `cap` should play through a transcode rather than directly.
+        With adaptive quality on (the default; an admin can turn it off),
+        players offer Auto, the quality steps listed here and Original, and
+        pass the choice to `POST /items/{id}/hls` as `quality`. Away from
+        home a cap can apply whether adaptive quality is on or off: a file
+        bigger than `cap` should play through a transcode rather than
+        directly. A player that says it's a phone, or on mobile data, may
+        get an `autoCap` too: the best quality Auto plays at there (since
+        v0.2.14). Players pass the same `device` and `network` to
+        `POST /items/{id}/hls`.
+      parameters:
+        - { $ref: "#/components/parameters/DeviceHint" }
+        - { $ref: "#/components/parameters/NetworkHint" }
       responses:
         "200":
           description: What to offer.
@@ -451,6 +458,15 @@ paths:
                     oneOf:
                       - { $ref: "#/components/schemas/QualityStep" }
                       - { type: "null" }
+                  autoCap:
+                    description: |
+                      The best quality Auto plays at on this device now (a phone, or mobile data away from
+                      home; admins set both in Settings), or null. A file bigger than it plays through an
+                      adaptive stream under Auto. A step or Original picked in the player goes past it, up to `cap`.
+                    oneOf:
+                      - { $ref: "#/components/schemas/QualityStep" }
+                      - { type: "null" }
+                  autoCapFor: { type: string, enum: [phone, mobileData], description: "Which limit autoCap is. Absent without one." }
   /themes:
     get:
       summary: The themes people can pick, and the server's default
@@ -654,6 +670,28 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Settings" }
+  /settings/reset:
+    post:
+      summary: Put the server's settings back to their defaults (admins only)
+      description: |
+        Resets how Matinee behaves: streaming and transcoding, content
+        options, Box Office options, the default theme, library watching
+        and rescans, media analysis and alert rules. Keeps libraries,
+        accounts, keys, connections, alert email and webhooks, remote
+        access, sign-in at home, who may ask for titles, backups, updates
+        and the time zone. Since v0.2.14.
+      responses:
+        "200":
+          description: The settings now.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Settings" }
+  /me/settings/reset:
+    post:
+      summary: Put your own settings back to their defaults
+      description: Playback, theme and language for the signed-in person (or profile). What a device keeps itself, it resets itself. Since v0.2.14.
+      responses:
+        "204": { description: Reset. }
 
   /settings/connect/plans:
     get:
@@ -3608,6 +3646,8 @@ paths:
             `original` (the default) for the file's own picture where it can.
             With adaptive quality off every request gets `original`; away from
             home a cap brings anything better down to it. See `GET /streaming`.
+        - { $ref: "#/components/parameters/DeviceHint" }
+        - { $ref: "#/components/parameters/NetworkHint" }
         - name: video
           in: query
           schema: { type: string, example: "h264,hevc,av1" }
@@ -5503,6 +5543,16 @@ components:
       type: http
       scheme: bearer
   parameters:
+    DeviceHint:
+      name: device
+      in: query
+      schema: { type: string, enum: [phone] }
+      description: "`phone` when the player is a phone, so Auto sends no more than its screen shows (the phone limit, 1080p unless an admin changes it)."
+    NetworkHint:
+      name: network
+      in: query
+      schema: { type: string, enum: [cellular] }
+      description: "`cellular` when the device is on mobile data, so Auto away from home stays within the mobile data limit (720p unless an admin changes it)."
     ID:
       { name: id, in: path, required: true, schema: { type: integer } }
     DownloadID:
@@ -6052,7 +6102,7 @@ components:
           description: Line subtitle files (next to a video, or found online) up with the audio the first time a video plays with them. On by default.
         adaptiveQuality:
           type: boolean
-          description: Transcodes become adaptive streams of qualitySteps, and people can pick a quality in the player. Off by default.
+          description: Transcodes become adaptive streams of qualitySteps, and people can pick a quality in the player. On unless an admin turns it off (off by default before v0.2.14).
         qualitySteps:
           type: array
           items: { type: string, enum: ["1080p", "720p", "480p", "360p"] }
@@ -6061,6 +6111,14 @@ components:
           type: string
           enum: ["", "1080p", "720p", "480p", "360p"]
           description: The best quality step a stream away from home may use, adaptive quality on or off. Empty for no cap (the default).
+        phoneQualityCap:
+          type: string
+          enum: ["none", "1080p", "720p", "480p", "360p"]
+          description: The best quality step Auto picks on a phone (players send device=phone), or none. 1080p by default. Since v0.2.14.
+        mobileDataQualityCap:
+          type: string
+          enum: ["none", "1080p", "720p", "480p", "360p"]
+          description: The best quality step Auto picks on mobile data away from home (players send network=cellular), or none. 720p by default. Since v0.2.14.
         theme:
           type: string
           description: The theme everyone sees until they pick their own. `matinee` by default.

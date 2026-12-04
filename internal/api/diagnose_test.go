@@ -32,6 +32,10 @@ func TestPlaybackReport(t *testing.T) {
 	if code := user.do("POST", "/api/v1/items/"+itoa(id)+"/playback-report", map[string]any{"kind": "nap"}, nil); code != http.StatusBadRequest {
 		t.Fatalf("bad kind: %d", code)
 	}
+	// With adaptive quality off (it's on by default), admins are told to turn it on.
+	if err := db.SetSetting(ctx, settingAdaptiveQuality, "false"); err != nil {
+		t.Fatal(err)
+	}
 	report := map[string]any{"kind": "stall", "positionMs": 30_000, "downloadBps": 1_000_000, "neededBps": 8_000_000}
 	var out struct{ Cause diagnose.Cause }
 	if code := admin.do("POST", "/api/v1/items/"+itoa(id)+"/playback-report", report, &out); code != http.StatusOK {

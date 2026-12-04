@@ -27,7 +27,6 @@
     "pause": "Pozastavit",
     "next": "Další",
     "closePlayer": "Zavřít přehrávač",
-    "failedDetail": "Přehrávání selhalo. Soubor může být poškozený nebo ve formátu, který server neumí převést.",
     "failed": "Přehrávání selhalo",
     "back10": "Zpět o 10 sekund",
     "forward10": "Vpřed o 10 sekund",
@@ -876,7 +875,12 @@
         "videotoolbox": "VideoToolbox (Mac)",
         "amf": "AMD AMF (Windows)",
         "v4l2m2m": "V4L2 (Raspberry Pi)"
-      }
+      },
+      "whyNoGPU": "Proč se nepoužívá GPU",
+      "smartDetail": "Auto neposílá víc, než zařízení využije: telefony dostanou nejvýš první, mobilní data mimo domov nejvýš druhou. Volba kvality v přehrávači je překročí.",
+      "phoneCap": "Auto na telefonech, nejvýš",
+      "mobileDataCap": "Auto na mobilních datech, nejvýš",
+      "recommended": "doporučeno"
     },
     "lyrics": {
       "title": "Texty písní",
@@ -1109,6 +1113,14 @@
       "builtIn": "Vestavěný",
       "remove": "Odebrat",
       "bios": "Některé emulátory potřebují soubor BIOS z konzole: vložte ho do games/system v datové složce Matinee."
+    },
+    "reset": {
+      "title": "Obnovit výchozí",
+      "detail": "Vrátí vaše vlastní nastavení na začátek: přehrávání, titulky, motiv a jazyk a to, co si pamatuje tento prohlížeč, například hlasitost a zpoždění zvuku.",
+      "detailAdmin": "Vrátí nastavení tohoto serveru do stavu nového serveru (streamování a převod, obsah, kontrola knihoven, analýza médií, pravidla upozornění, výchozí motiv) a také vaše. Knihovny, lidé, klíče, propojení, vzdálený přístup, přihlášení doma, zálohy, aktualizace a časové pásmo zůstávají beze změny.",
+      "button": "Obnovit výchozí",
+      "confirm": "Obnovit vaše nastavení na výchozí? Nelze to vrátit zpět.",
+      "confirmAdmin": "Obnovit nastavení serveru i vaše na výchozí? Knihovny, lidé, klíče a propojení zůstanou. Nelze to vrátit zpět."
     }
   },
   "language": {

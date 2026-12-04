@@ -511,7 +511,9 @@
     "original": "Original",
     "mbps": "{{n}} Mbps",
     "hint": "Auto baja la calidad de imagen cuando la conexión no da abasto y la vuelve a subir cuando se recupera.",
-    "fellBack": "Se cambió a calidad automática para seguir reproduciendo sin cortes"
+    "fellBack": "Se cambió a calidad automática para seguir reproduciendo sin cortes",
+    "limitPhone": "En un teléfono, Auto llega hasta {{quality}}. Elige una calidad para superarla.",
+    "limitMobileData": "Con datos móviles, Auto llega hasta {{quality}}. Elige una calidad para superarla."
   },
   "podcasts": {
     "podcast": "Pódcast",
@@ -708,11 +710,12 @@
   },
   "why": {
     "title": "Por qué se almacenó en búfer",
-    "slowDisk": "El servidor lee este archivo despacio: un fragmento tardó {{seconds}} segundos, como desde una unidad de red ocupada.",
-    "slowConvert": "El servidor convierte este vídeo a {{speed}}× de velocidad, más lento de lo que se reproduce.",
-    "slowConnection": "La conexión llega a {{have}} Mbps y este vídeo necesita {{need}} Mbps.",
-    "unknown": "El servidor y la conexión parecían bien. Puede que la red se cortara un momento.",
-    "noSpace": "El servidor se quedó sin espacio para convertir este video.",
+    "slowDisk": "Tu servidor está leyendo este archivo despacio ahora mismo (una parte tardó {{seconds}} segundos), como pasa con una unidad de red ocupada. Normalmente se pone al día solo.",
+    "slowConvert": "Tu servidor no puede convertir este vídeo lo bastante rápido para que se reproduzca fluido (llega a {{speed}}× de velocidad). Pausa un minuto para que tome ventaja o elige una calidad más baja. La próxima vez Matinee empezará más ligero.",
+    "slowConnection": "Tu conexión con el servidor es demasiado lenta para este vídeo ahora mismo ({{have}} Mbps, y necesita {{need}} Mbps). Elige una calidad más baja o acércate al Wi-Fi.",
+    "unknown": "El servidor y la conexión parecían bien, así que la red probablemente se cortó un momento. Debería seguir solo.",
+    "noSpace": "Tu servidor se quedó sin espacio para convertir este vídeo. Pide a quien lo gestiona que libere espacio en disco.",
+    "cantPlay": "Este vídeo no se pudo reproducir. El archivo puede estar dañado o tu servidor no puede convertir su formato. Inténtalo de nuevo o elige otra versión si la hay.",
     "converted": {
       "codec": "Se convierte porque este dispositivo no reproduce su formato de vídeo.",
       "hdr": "Se convierte porque esta pantalla no muestra su HDR.",

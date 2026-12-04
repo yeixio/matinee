@@ -279,6 +279,7 @@ func (t *Transcoder) watchSpace() {
 			return
 		case <-tick.C:
 			t.checkSpace()
+			t.judgeSpeeds(time.Now())
 		}
 	}
 }

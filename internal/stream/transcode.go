@@ -15,6 +15,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"regexp"
+	"runtime"
 	"slices"
 	"strconv"
 	"strings"
@@ -53,7 +54,11 @@ type Transcoder struct {
 	// failed remembers items whose transcodes failed on the GPU, so their
 	// next ones go straight to a mode that works.
 	failed map[int64]failure
-	stop   chan struct{}
+	// cpuTops is the widest step CPU conversions of files of each
+	// heaviness start with, learned from how fast earlier ones ran (see
+	// budget.go); missing means no limit.
+	cpuTops map[heaviness]int
+	stop    chan struct{}
 	// claims holds the newest start asked for each viewer's stream (see
 	// claim), so a start that lost a race with a newer seek stops itself.
 	claims map[sessionKey]claimed
@@ -224,6 +229,12 @@ type session struct {
 	// live is a live TV channel (see StartLive): players start near its
 	// newest piece, and old pieces are gone.
 	live bool
+	// heavy and topWidth say what kind of file a CPU conversion is of and
+	// the widest step it makes; judged once its speed has been looked at
+	// (see budget.go).
+	heavy    heaviness
+	topWidth int
+	judged   bool
 
 	// Room (see space.go), under Transcoder.mu. rate is about how many
 	// bytes a second FFmpeg writes (0 for streams not checked); saving says
@@ -247,7 +258,7 @@ func NewTranscoder(ffmpeg, dir string, hw Accelerator, log *slog.Logger) *Transc
 	// Leftovers from a previous run are never valid.
 	os.RemoveAll(dir)
 	os.MkdirAll(dir, 0o755)
-	t := &Transcoder{FFmpeg: ffmpeg, Dir: dir, Log: log, HW: hw, sessions: map[string]*session{}, failed: map[int64]failure{},
+	t := &Transcoder{FFmpeg: ffmpeg, Dir: dir, Log: log, HW: hw, sessions: map[string]*session{}, failed: map[int64]failure{}, cpuTops: map[heaviness]int{},
 		claims: map[sessionKey]claimed{}, stop: make(chan struct{}),
 		StartTimes: NewHistogram(0.25, 0.5, 1, 2, 4, 8, 15, 30), SegmentWaits: NewHistogram(0.05, 0.25, 1, 2, 5, 10, 15)}
 	go t.reap()
@@ -449,6 +460,12 @@ func (t *Transcoder) start(ctx context.Context, claim uint64, userID int64, it s
 	}
 	adaptive := len(steps) > 1 && it.VideoCodec != ""
 	if adaptive {
+		if mode == hwaccel.CPU && !copyVideo {
+			if video.ToneMap != "" {
+				steps = cpuToneMapSteps(it, steps, runtime.NumCPU())
+			}
+			steps = t.withinCPUTop(heavinessOf(it, video.ToneMap != ""), steps)
+		}
 		steps = Ladder(it, steps, mode == hwaccel.CPU)
 		video.Renditions = renditions(steps)
 	} else if len(steps) == 1 {
@@ -586,7 +603,10 @@ func (t *Transcoder) start(ctx context.Context, claim uint64, userID int64, it s
 	}
 	s := &session{id: id, userID: userID, itemID: it.ID, dir: dir, cmd: cmd, done: make(chan struct{}), lastSeen: time.Now(),
 		started: time.Now(), startSec: startSec, mode: mode, quality: quality, copyVideo: copyVideo, why: why, toneMapped: video.ToneMap != "", audioOnly: it.VideoCodec == "", burnSub: video.BurnSub >= 0 || video.Styled != "",
-		rate: rate, saving: saving, segFmt: segFmt}
+		rate: rate, saving: saving, segFmt: segFmt, heavy: heavinessOf(it, video.ToneMap != "")}
+	if adaptive && mode == hwaccel.CPU && !copyVideo && len(steps) > 0 {
+		s.topWidth = steps[0].Width
+	}
 	if saving {
 		t.mu.Lock()
 		t.shortLocked()
@@ -633,6 +653,30 @@ func (t *Transcoder) start(ctx context.Context, claim uint64, userID int64, it s
 				return "", ErrSuperseded
 			}
 			return "", err
+		}
+	}
+	// A CPU that's only just fast enough for files like this one gets a
+	// head start: the player waits a few seconds more at the start rather
+	// than stopping to buffer every so often (see budget.go).
+	if mode == hwaccel.CPU && !copyVideo && it.VideoCodec != "" && t.needsHeadStart(s.heavy) {
+		first := firstSegments[0]
+		head := filepath.Join(filepath.Dir(first), strings.Replace(filepath.Base(first), "00000", fmt.Sprintf("%05d", headStartPieces-1), 1))
+		if err := waitFor(ctx, s, head, headStartWait); err != nil {
+			// Out of time, or a short video that ended: play what there is,
+			// unless the player moved on.
+			t.mu.Lock()
+			superseded := s.superseded
+			gone := superseded || ctx.Err() != nil
+			if gone {
+				t.killLocked(id)
+			}
+			t.mu.Unlock()
+			if superseded {
+				return "", ErrSuperseded
+			}
+			if gone {
+				return "", ctx.Err()
+			}
 		}
 	}
 	t.mu.Lock()
@@ -936,6 +980,30 @@ type logWriter struct {
 	// full, if set, is called once when FFmpeg says the disk is full.
 	full     func()
 	fullOnce sync.Once
+	// quirks counts harmless decoder complaints already noted.
+	quirks atomic.Int64
+}
+
+// harmless are FFmpeg complaints about how a file was encoded that it
+// works around without a visible problem. They come many times a file, so
+// each conversion notes them once, in plain words, instead of as warnings.
+var harmless = []string{
+	"PPS changed between slices",
+	"Could not find ref with POC",
+	"Error constructing the frame RPS",
+	"Skipping invalid undecodable NALU",
+	"Two slices reporting being the first in the same frame",
+	"deprecated pixel format used",
+	"Last message repeated",
+}
+
+func isHarmless(msg string) bool {
+	for _, h := range harmless {
+		if strings.Contains(msg, h) {
+			return true
+		}
+	}
+	return false
 }
 
 func (l *logWriter) Write(p []byte) (int, error) {
@@ -946,6 +1014,12 @@ func (l *logWriter) Write(p []byte) (int, error) {
 	// Some errors list every pixel format FFmpeg knows, kilobytes of them.
 	if len(msg) > maxLogLine {
 		msg = strings.ToValidUTF8(msg[:maxLogLine], "") + "…"
+	}
+	if isHarmless(msg) {
+		if l.quirks.Add(1) == 1 {
+			l.log.Info("ffmpeg works around small encoding glitches in this file; playback isn't affected", "session", l.session, "first", strings.TrimSpace(msg))
+		}
+		return len(p), nil
 	}
 	l.log.Warn("ffmpeg", "session", l.session, "msg", msg)
 	return len(p), nil

@@ -189,6 +189,11 @@ type serverSettings struct {
 	// RemoteQualityCap is the best quality step a stream away from home
 	// may use, or "" for no cap. It applies with adaptive quality off too.
 	RemoteQualityCap string `json:"remoteQualityCap"`
+	// PhoneQualityCap and MobileDataQualityCap are the best quality step
+	// Auto picks on a phone and on mobile data, or "none" (see autoCap).
+	// 1080p and 720p unless an admin changes them.
+	PhoneQualityCap      string `json:"phoneQualityCap"`
+	MobileDataQualityCap string `json:"mobileDataQualityCap"`
 	// Theme is what everyone sees until they pick their own (see themes.go).
 	Theme string `json:"theme"`
 	// ThemeProblems lists theme files in the themes folder that couldn't be
@@ -289,7 +294,7 @@ func (s *Server) settings(ctx context.Context) (serverSettings, error) {
 	}
 	themes, problems := s.themes()
 	def, err := s.defaultTheme(ctx, themes)
-	set := serverSettings{AdaptiveQuality: quality.Adaptive, QualitySteps: stepIDs(quality.Steps), RemoteQualityCap: quality.Cap, RequireSignInAtHome: required, Requests: mode, RemoteTrailers: trailers, HolidayRows: holidaysOn, OnlineLyrics: lyricsOn, SubtitleSync: s.autoSyncs(ctx), Theme: def,
+	set := serverSettings{AdaptiveQuality: quality.Adaptive, QualitySteps: stepIDs(quality.Steps), RemoteQualityCap: quality.Cap, PhoneQualityCap: capSetting(quality.PhoneCap), MobileDataQualityCap: capSetting(quality.MobileDataCap), RequireSignInAtHome: required, Requests: mode, RemoteTrailers: trailers, HolidayRows: holidaysOn, OnlineLyrics: lyricsOn, SubtitleSync: s.autoSyncs(ctx), Theme: def,
 		RemoteAccess: remoteOn, RemoteForwardedPort: forwarded, Remote: s.remoteStatus(), PublicURL: s.PublicURL, PublicURLHomeOnly: s.PublicURL != "" && !s.publicURLIsPublic(ctx), TMDB: tmdb,
 		ThemeProblems: []string{}, HardwareAcceleration: hwaccel.Auto, Hardware: &hwaccel.Status{Available: []hwaccel.Accel{}}, ToneMapping: toneMap,
 		BoxOfficeAsksNeedApproval: asksNeed == "true", BoxOfficeReplaceDamaged: replaceDamaged == "true"}
@@ -361,6 +366,8 @@ func (s *Server) putSettings(w http.ResponseWriter, r *http.Request) {
 		AdaptiveQuality      *bool     `json:"adaptiveQuality"`
 		QualitySteps         *[]string `json:"qualitySteps"`
 		RemoteQualityCap     *string   `json:"remoteQualityCap"`
+		PhoneQualityCap      *string   `json:"phoneQualityCap"`
+		MobileDataQualityCap *string   `json:"mobileDataQualityCap"`
 		Theme                *string   `json:"theme"`
 		RemoteAccess         *bool     `json:"remoteAccess"`
 		RemoteForwardedPort  *int      `json:"remoteForwardedPort"`
@@ -532,6 +539,23 @@ func (s *Server) putSettings(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		if err := s.Store.SetSetting(ctx, settingRemoteQualityCap, *c); err != nil {
+			s.serverError(w, err)
+			return
+		}
+	}
+	for _, c := range []struct {
+		v    *string
+		key  string
+		name string
+	}{{in.PhoneQualityCap, settingPhoneQualityCap, "phoneQualityCap"}, {in.MobileDataQualityCap, settingMobileDataQualityCap, "mobileDataQualityCap"}} {
+		if c.v == nil || *c.v == "" {
+			continue
+		}
+		if _, ok := stream.StepByID(*c.v); !ok && *c.v != noCap {
+			writeError(w, http.StatusBadRequest, c.name+" must be a quality step or none")
+			return
+		}
+		if err := s.Store.SetSetting(ctx, c.key, *c.v); err != nil {
 			s.serverError(w, err)
 			return
 		}

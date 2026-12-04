@@ -53,6 +53,29 @@ func TestLadder(t *testing.T) {
 	}
 }
 
+func TestCPUToneMapSteps(t *testing.T) {
+	tests := []struct {
+		name   string
+		width  *int
+		cpus   int
+		offers []Step
+		want   string
+	}{
+		{"4K on an ordinary CPU starts at 720p", intp(3840), 8, Steps, "720p,480p,360p"},
+		{"4K on a big CPU keeps 1080p", intp(3840), 16, Steps, "1080p,720p,480p,360p"},
+		{"1080p file keeps 1080p", intp(1920), 4, Steps, "1080p,720p,480p,360p"},
+		{"unknown size keeps everything", nil, 4, Steps, "1080p,720p,480p,360p"},
+		{"only 1080p offered stays", intp(3840), 4, Steps[:1], "1080p"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := ids(cpuToneMapSteps(store.Item{Width: tt.width}, tt.offers, tt.cpus)); got != tt.want {
+				t.Errorf("got %s, want %s", got, tt.want)
+			}
+		})
+	}
+}
+
 func TestMasterPlaylist(t *testing.T) {
 	it := store.Item{Width: intp(1920), Height: intp(800)}
 	got := string(masterPlaylist(it, Steps[:2], true))

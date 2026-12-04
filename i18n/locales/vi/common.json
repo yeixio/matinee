@@ -455,7 +455,9 @@
     "original": "Gốc",
     "mbps": "{{n}} Mbps",
     "hint": "Tự động giảm chất lượng hình khi kết nối không theo kịp và tăng lại khi kết nối phục hồi.",
-    "fellBack": "Đã chuyển sang chất lượng tự động để phát mượt mà"
+    "fellBack": "Đã chuyển sang chất lượng tự động để phát mượt mà",
+    "limitPhone": "Trên điện thoại, Tự động lên tới {{quality}}. Chọn chất lượng để vượt qua.",
+    "limitMobileData": "Khi dùng dữ liệu di động, Tự động lên tới {{quality}}. Chọn chất lượng để vượt qua."
   },
   "podcasts": {
     "podcast": "Podcast",
@@ -644,11 +646,12 @@
   },
   "why": {
     "title": "Vì sao bị tải chậm",
-    "slowDisk": "Máy chủ đọc tệp này chậm: một đoạn mất {{seconds}} giây, như từ ổ mạng đang bận.",
-    "slowConvert": "Máy chủ chuyển đổi video này ở tốc độ {{speed}}×, chậm hơn tốc độ phát.",
-    "slowConnection": "Kết nối đạt {{have}} Mbps, còn video này cần {{need}} Mbps.",
-    "unknown": "Máy chủ và kết nối đều ổn. Có thể mạng bị rớt trong chốc lát.",
-    "noSpace": "Máy chủ đã hết chỗ để chuyển đổi video này.",
+    "slowDisk": "Máy chủ của bạn đang đọc tệp này chậm (một phần mất {{seconds}} giây), như khi ổ mạng đang bận. Thường nó sẽ tự bắt kịp.",
+    "slowConvert": "Máy chủ của bạn không chuyển đổi video này đủ nhanh để phát mượt (chỉ đạt {{speed}}× tốc độ). Tạm dừng một phút để nó chạy trước, hoặc chọn chất lượng thấp hơn. Lần sau Matinee sẽ bắt đầu nhẹ hơn.",
+    "slowConnection": "Kết nối của bạn tới máy chủ hiện quá chậm cho video này ({{have}} Mbps, cần {{need}} Mbps). Chọn chất lượng thấp hơn hoặc lại gần Wi-Fi.",
+    "unknown": "Máy chủ và kết nối có vẻ ổn, nên mạng có lẽ bị ngắt trong giây lát. Video sẽ tự phát tiếp.",
+    "noSpace": "Máy chủ của bạn hết chỗ để chuyển đổi video này. Hãy nhờ người quản lý giải phóng dung lượng ổ đĩa.",
+    "cantPlay": "Không phát được video này. Tệp có thể bị hỏng, hoặc máy chủ không chuyển đổi được định dạng của nó. Hãy thử lại hoặc chọn phiên bản khác nếu có.",
     "converted": {
       "codec": "Video được chuyển đổi vì thiết bị này không phát được định dạng video.",
       "hdr": "Video được chuyển đổi vì màn hình này không hiển thị được HDR.",

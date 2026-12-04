@@ -213,6 +213,11 @@
       "pinLabel": "{{name}} in de bovenbalk",
       "openOn": "Openen op",
       "openOnHint": "Waar de app begint"
+    },
+    "reset": {
+      "title": "Standaardinstellingen herstellen",
+      "detail": "Zet je instellingen terug naar het begin: afspelen, ondertitels, thema en taal, en wat dit apparaat onthoudt, zoals downloadkwaliteit, audiovertraging en de bovenbalk op de tv. Je account, servers en downloads blijven.",
+      "confirm": "Je instellingen terugzetten naar de standaard? Dit kan niet ongedaan worden gemaakt."
     }
   },
   "language": {

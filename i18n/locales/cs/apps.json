@@ -217,6 +217,11 @@
       "pinLabel": "{{name}} v horní liště",
       "openOn": "Otevřít na",
       "openOnHint": "Kde aplikace začne"
+    },
+    "reset": {
+      "title": "Obnovit výchozí",
+      "detail": "Vrátí vaše nastavení na začátek: přehrávání, titulky, motiv a jazyk a to, co si pamatuje toto zařízení, například kvalitu stahování, zpoždění zvuku a horní lištu na TV. Účet, servery a stažené položky zůstanou.",
+      "confirm": "Obnovit vaše nastavení na výchozí? Nelze to vrátit zpět."
     }
   },
   "language": {

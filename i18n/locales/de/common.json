@@ -483,7 +483,9 @@
     "original": "Original",
     "mbps": "{{n}} Mbit/s",
     "hint": "Auto senkt die Bildqualität, wenn die Verbindung nicht mithält, und hebt sie wieder an, sobald sie sich erholt.",
-    "fellBack": "Auf automatische Qualität umgestellt, damit es flüssig weiterläuft"
+    "fellBack": "Auf automatische Qualität umgestellt, damit es flüssig weiterläuft",
+    "limitPhone": "Auf einem Handy geht Auto bis {{quality}}. Wähle eine Qualität, um darüber zu gehen.",
+    "limitMobileData": "Bei mobilen Daten geht Auto bis {{quality}}. Wähle eine Qualität, um darüber zu gehen."
   },
   "podcasts": {
     "podcast": "Podcast",
@@ -676,11 +678,12 @@
   },
   "why": {
     "title": "Warum gepuffert wurde",
-    "slowDisk": "Der Server liest diese Datei langsam: Ein Stück dauerte {{seconds}} Sekunden, wie bei einem ausgelasteten Netzlaufwerk.",
-    "slowConvert": "Der Server wandelt dieses Video mit {{speed}}-facher Geschwindigkeit um, langsamer als es abspielt.",
-    "slowConnection": "Die Verbindung schafft {{have}} Mbit/s, dieses Video braucht {{need}} Mbit/s.",
-    "unknown": "Server und Verbindung sahen gut aus. Vielleicht war das Netzwerk kurz weg.",
-    "noSpace": "Dem Server ist der Platz zum Umwandeln dieses Videos ausgegangen.",
+    "slowDisk": "Dein Server liest diese Datei gerade langsam (ein Stück dauerte {{seconds}} Sekunden), wie bei einem ausgelasteten Netzlaufwerk. Meist holt er von selbst auf.",
+    "slowConvert": "Dein Server kann dieses Video nicht schnell genug umwandeln, um flüssig zu spielen (er schafft {{speed}}× Tempo). Pausiere eine Minute, damit er Vorsprung bekommt, oder wähle eine niedrigere Qualität. Beim nächsten Mal startet Matinee leichter.",
+    "slowConnection": "Deine Verbindung zum Server ist gerade zu langsam für dieses Video ({{have}} Mbit/s, es braucht {{need}} Mbit/s). Wähle eine niedrigere Qualität oder geh näher ans WLAN.",
+    "unknown": "Server und Verbindung sahen gut aus, das Netz ist wohl kurz ausgefallen. Es sollte von selbst weitergehen.",
+    "noSpace": "Deinem Server ist der Platz zum Umwandeln dieses Videos ausgegangen. Bitte die Person, die ihn betreibt, Speicherplatz freizugeben.",
+    "cantPlay": "Dieses Video ließ sich nicht abspielen. Die Datei ist vielleicht beschädigt, oder dein Server kann ihr Format nicht umwandeln. Versuch es noch einmal oder wähle eine andere Fassung, falls es eine gibt.",
     "converted": {
       "codec": "Es wird umgewandelt, weil dieses Gerät das Videoformat nicht abspielt.",
       "hdr": "Es wird umgewandelt, weil dieser Bildschirm sein HDR nicht zeigt.",

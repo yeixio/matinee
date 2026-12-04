@@ -28,6 +28,13 @@ The same section turns on [adaptive quality](/docs/server/streaming-quality/), w
 <!-- /since -->
 If the GPU can't handle a file (an old codec, a profile it doesn't decode), that playback starts again on the CPU, and the file keeps using the CPU from then on, so nobody sees an error.
 
+<!-- since: v0.2.14 -->
+A server without a GPU that works converts on the CPU, and that's fine: Matinee keeps its streams to what the CPU can make ahead of the player (see [What it costs the server](/docs/server/streaming-quality/#what-it-costs-the-server)). When a GPU is there but its test failed, **Why the GPU isn't used** under **Converting with** shows FFmpeg's message, for when you want to look into it.
+
+On a Mac, [Matinee Server](/docs/getting-started/mac/) uses the Mac's own video engine (VideoToolbox). Linux on a Mac, such as Asahi Linux on an M1, can't reach that engine yet, so Matinee converts on the CPU there.
+
+<!-- /since -->
+
 <!-- since: v0.2.0 -->
 ## Repackaging instead of converting
 
@@ -61,6 +68,10 @@ Converted video is always SDR, so when Matinee converts an HDR film (HDR10, HDR1
 <!-- /since -->
 <!-- since: v0.2.0 -->
 - With a GPU, the picture is still decoded and resized on the GPU, and tone mapped on the CPU at the smaller size, which is light work.
+<!-- since: v0.2.14 -->
+- Without a GPU, an adaptive stream is tone mapped once, at its best size, before the smaller steps are made from it, rather than once for every step: about a fifth faster.
+- The converted SDR picture no longer carries the film's HDR brightness information, which some players (Chromium's, in the Windows and Xbox apps) couldn't read.
+<!-- /since -->
 
 **Settings → Server health** marks a stream **HDR made SDR** while it's tone mapped.
 

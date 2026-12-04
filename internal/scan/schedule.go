@@ -84,6 +84,27 @@ func (s *Schedule) SetInterval(ctx context.Context, d time.Duration) error {
 	return nil
 }
 
+// Reload starts the wait for the next rescan over with the interval now
+// set, such as the default once the admin's own is cleared.
+func (s *Schedule) Reload(ctx context.Context) error {
+	d, err := s.Interval(ctx)
+	if err != nil {
+		return err
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.init()
+	s.next = time.Time{}
+	if d > 0 {
+		s.next = time.Now().Add(d)
+	}
+	select {
+	case s.change <- struct{}{}:
+	default:
+	}
+	return nil
+}
+
 // Next says when the next full rescan starts; zero when they're off.
 func (s *Schedule) Next() time.Time {
 	s.mu.Lock()

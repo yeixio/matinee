@@ -27,7 +27,6 @@
     "pause": "Duraklat",
     "next": "Sonraki",
     "closePlayer": "Oynatıcıyı kapat",
-    "failedDetail": "Oynatma başarısız oldu. Dosya bozuk olabilir veya sunucunun dönüştüremediği bir biçimde olabilir.",
     "failed": "Oynatma başarısız oldu",
     "back10": "10 saniye geri",
     "forward10": "10 saniye ileri",
@@ -864,7 +863,12 @@
         "videotoolbox": "VideoToolbox (Mac)",
         "amf": "AMD AMF (Windows)",
         "v4l2m2m": "V4L2 (Raspberry Pi)"
-      }
+      },
+      "whyNoGPU": "GPU neden kullanılmıyor",
+      "smartDetail": "Otomatik, bir cihazın yararlanabileceğinden fazlasını göndermez: telefonlar en fazla ilkini, evden uzakta mobil veri en fazla ikincisini alır. Oynatıcıda bir kalite seçmek bunları aşar.",
+      "phoneCap": "Telefonlarda Otomatik, en fazla",
+      "mobileDataCap": "Mobil veride Otomatik, en fazla",
+      "recommended": "önerilen"
     },
     "lyrics": {
       "title": "Şarkı sözleri",
@@ -1097,6 +1101,14 @@
       "builtIn": "Yerleşik",
       "remove": "Kaldır",
       "bios": "Bazı emülatörler konsoldan bir BIOS dosyasına ihtiyaç duyar: onu Matinee veri klasöründeki games/system içine koyun."
+    },
+    "reset": {
+      "title": "Varsayılana sıfırla",
+      "detail": "Kendi ayarlarınızı başlangıç hâline getirir: oynatma, altyazılar, tema ve dil ile bu tarayıcının hatırladıkları, örneğin ses düzeyi ve ses gecikmesi.",
+      "detailAdmin": "Bu sunucunun ayarlarını yeni bir sunucunun başladığı hâle getirir (akış ve dönüştürme, içerik, kitaplık denetimi, medya analizi, uyarı kuralları, varsayılan tema) ve sizinkileri de. Kitaplıklar, kişiler, anahtarlar, bağlantılar, uzaktan erişim, evde oturum açma, yedekler, güncellemeler ve saat dilimi olduğu gibi kalır.",
+      "button": "Varsayılana sıfırla",
+      "confirm": "Ayarlarınız varsayılana sıfırlansın mı? Bu geri alınamaz.",
+      "confirmAdmin": "Sunucunun ve sizin ayarlarınız varsayılana sıfırlansın mı? Kitaplıklar, kişiler, anahtarlar ve bağlantılar kalır. Bu geri alınamaz."
     }
   },
   "language": {

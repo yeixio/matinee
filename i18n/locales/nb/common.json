@@ -483,7 +483,9 @@
     "original": "Original",
     "mbps": "{{n}} Mbit/s",
     "hint": "Auto senker bildekvaliteten når tilkoblingen ikke henger med, og øker den igjen når den tar seg opp.",
-    "fellBack": "Byttet til automatisk kvalitet for å spille jevnt"
+    "fellBack": "Byttet til automatisk kvalitet for å spille jevnt",
+    "limitPhone": "På en telefon går Auto opp til {{quality}}. Velg en kvalitet for å gå forbi.",
+    "limitMobileData": "På mobildata går Auto opp til {{quality}}. Velg en kvalitet for å gå forbi."
   },
   "podcasts": {
     "podcast": "Podkast",
@@ -676,11 +678,12 @@
   },
   "why": {
     "title": "Hvorfor det bufret",
-    "slowDisk": "Serveren leser filen sakte: en bit tok {{seconds}} sekunder, som fra en travel nettverksstasjon.",
-    "slowConvert": "Serveren konverterer videoen i {{speed}}× hastighet, saktere enn den spilles.",
-    "slowConnection": "Tilkoblingen får {{have}} Mbps, og videoen trenger {{need}} Mbps.",
-    "unknown": "Serveren og tilkoblingen så bra ut. Nettverket kan ha falt ut et øyeblikk.",
-    "noSpace": "Serveren gikk tom for plass til å omkode denne videoen.",
+    "slowDisk": "Serveren din leser filen tregt akkurat nå (én bit tok {{seconds}} sekunder), som med en travel nettverksdisk. Den tar som regel igjen selv.",
+    "slowConvert": "Serveren din klarer ikke å konvertere videoen raskt nok til jevn avspilling (den klarer {{speed}}× fart). Sett på pause et minutt så den kommer foran, eller velg lavere kvalitet. Neste gang starter Matinee lettere.",
+    "slowConnection": "Tilkoblingen til serveren er for treg for denne videoen nå ({{have}} Mbps, og den trenger {{need}} Mbps). Velg lavere kvalitet, eller gå nærmere Wi-Fi-en.",
+    "unknown": "Server og tilkobling så fine ut, så nettverket falt nok ut et øyeblikk. Det bør fortsette av seg selv.",
+    "noSpace": "Serveren din gikk tom for plass til å konvertere videoen. Be den som drifter den om å frigjøre diskplass.",
+    "cantPlay": "Videoen kunne ikke spilles. Filen kan være skadet, eller serveren kan ikke konvertere formatet. Prøv igjen, eller velg en annen versjon hvis det finnes.",
     "converted": {
       "codec": "Den konverteres fordi enheten ikke spiller videoformatet.",
       "hdr": "Den konverteres fordi skjermen ikke viser HDR-en.",

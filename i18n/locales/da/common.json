@@ -483,7 +483,9 @@
     "original": "Original",
     "mbps": "{{n}} Mbit/s",
     "hint": "Auto sænker billedkvaliteten, når forbindelsen ikke kan følge med, og hæver den igen, når den kommer sig.",
-    "fellBack": "Skiftede til automatisk kvalitet for at afspille uden afbrydelser"
+    "fellBack": "Skiftede til automatisk kvalitet for at afspille uden afbrydelser",
+    "limitPhone": "På en telefon går Auto op til {{quality}}. Vælg en kvalitet for at gå forbi.",
+    "limitMobileData": "På mobildata går Auto op til {{quality}}. Vælg en kvalitet for at gå forbi."
   },
   "podcasts": {
     "podcast": "Podcast",
@@ -676,11 +678,12 @@
   },
   "why": {
     "title": "Hvorfor den bufferede",
-    "slowDisk": "Serveren læser filen langsomt: et stykke tog {{seconds}} sekunder, som fra et travlt netværksdrev.",
-    "slowConvert": "Serveren konverterer videoen med {{speed}}× hastighed, langsommere end den afspilles.",
-    "slowConnection": "Forbindelsen får {{have}} Mbit/s, og videoen kræver {{need}} Mbit/s.",
-    "unknown": "Serveren og forbindelsen så fine ud. Netværket kan have været væk et øjeblik.",
-    "noSpace": "Serveren løb tør for plads til at omkode denne video.",
+    "slowDisk": "Din server læser filen langsomt lige nu (et stykke tog {{seconds}} sekunder), som med et travlt netværksdrev. Den indhenter som regel selv.",
+    "slowConvert": "Din server kan ikke konvertere videoen hurtigt nok til jævn afspilning (den klarer {{speed}}× hastighed). Sæt på pause et minut, så den kommer foran, eller vælg en lavere kvalitet. Næste gang starter Matinee lettere.",
+    "slowConnection": "Din forbindelse til serveren er for langsom til videoen lige nu ({{have}} Mbps, og den kræver {{need}} Mbps). Vælg en lavere kvalitet, eller gå tættere på wi-fi’en.",
+    "unknown": "Server og forbindelse så fine ud, så netværket faldt nok ud et øjeblik. Det burde fortsætte af sig selv.",
+    "noSpace": "Din server løb tør for plads til at konvertere videoen. Bed den, der driver den, om at frigøre diskplads.",
+    "cantPlay": "Videoen kunne ikke afspilles. Filen kan være beskadiget, eller din server kan ikke konvertere formatet. Prøv igen, eller vælg en anden version, hvis der er en.",
     "converted": {
       "codec": "Den konverteres, fordi enheden ikke afspiller videoformatet.",
       "hdr": "Den konverteres, fordi skærmen ikke viser dens HDR.",

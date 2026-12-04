@@ -539,7 +539,9 @@
     "original": "Původní",
     "mbps": "{{n}} Mb/s",
     "hint": "Auto sníží kvalitu obrazu, když připojení nestíhá, a zase ji zvýší, když se zlepší.",
-    "fellBack": "Přepnuto na automatickou kvalitu, aby přehrávání bylo plynulé"
+    "fellBack": "Přepnuto na automatickou kvalitu, aby přehrávání bylo plynulé",
+    "limitPhone": "Na telefonu jde Auto až do {{quality}}. Zvolte kvalitu, chcete-li jít výš.",
+    "limitMobileData": "Na mobilních datech jde Auto až do {{quality}}. Zvolte kvalitu, chcete-li jít výš."
   },
   "podcasts": {
     "podcast": "Podcast",
@@ -740,11 +742,12 @@
   },
   "why": {
     "title": "Proč se načítalo",
-    "slowDisk": "Server čte tento soubor pomalu: kus trval {{seconds}} s, jako z vytíženého síťového disku.",
-    "slowConvert": "Server převádí toto video rychlostí {{speed}}×, pomaleji, než se přehrává.",
-    "slowConnection": "Připojení zvládá {{have}} Mb/s a toto video potřebuje {{need}} Mb/s.",
-    "unknown": "Server i připojení vypadaly dobře. Síť možná na chvíli vypadla.",
-    "noSpace": "Serveru došlo místo pro převod tohoto videa.",
+    "slowDisk": "Váš server teď čte tento soubor pomalu (jeden kousek trval {{seconds}} s), jako u vytíženého síťového disku. Obvykle to dožene sám.",
+    "slowConvert": "Váš server nestíhá převádět toto video dost rychle na plynulé přehrávání (zvládá {{speed}}× rychlost). Pozastavte na minutu, ať získá náskok, nebo zvolte nižší kvalitu. Příště Matinee začne s lehčí verzí.",
+    "slowConnection": "Vaše připojení k serveru je teď na toto video příliš pomalé ({{have}} Mb/s, potřeba je {{need}} Mb/s). Zvolte nižší kvalitu nebo se přesuňte blíž k Wi-Fi.",
+    "unknown": "Server i připojení vypadaly v pořádku, síť asi na chvíli vypadla. Přehrávání by mělo pokračovat samo.",
+    "noSpace": "Vašemu serveru došlo místo na převod tohoto videa. Požádejte toho, kdo ho spravuje, o uvolnění místa na disku.",
+    "cantPlay": "Toto video nešlo přehrát. Soubor může být poškozený, nebo váš server neumí převést jeho formát. Zkuste to znovu, případně zvolte jinou verzi.",
     "converted": {
       "codec": "Převádí se, protože toto zařízení nepřehraje jeho formát videa.",
       "hdr": "Převádí se, protože tato obrazovka neukáže jeho HDR.",

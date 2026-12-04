@@ -27,7 +27,6 @@
     "pause": "Pause",
     "next": "Weiter",
     "closePlayer": "Player schließen",
-    "failedDetail": "Wiedergabe fehlgeschlagen. Die Datei ist vielleicht beschädigt oder in einem Format, das der Server nicht umwandeln kann.",
     "failed": "Wiedergabe fehlgeschlagen",
     "back10": "10 Sekunden zurück",
     "forward10": "10 Sekunden vor",
@@ -864,7 +863,12 @@
         "videotoolbox": "VideoToolbox (Mac)",
         "amf": "AMD AMF (Windows)",
         "v4l2m2m": "V4L2 (Raspberry Pi)"
-      }
+      },
+      "whyNoGPU": "Warum die GPU nicht genutzt wird",
+      "smartDetail": "Auto sendet nicht mehr, als ein Gerät nutzen kann: Handys bekommen höchstens die erste, mobile Daten unterwegs höchstens die zweite. Eine im Player gewählte Qualität geht darüber hinaus.",
+      "phoneCap": "Auto auf Handys, höchstens",
+      "mobileDataCap": "Auto bei mobilen Daten, höchstens",
+      "recommended": "empfohlen"
     },
     "lyrics": {
       "title": "Songtexte",
@@ -1097,6 +1101,14 @@
       "builtIn": "Eingebaut",
       "remove": "Entfernen",
       "bios": "Manche Emulatoren brauchen eine BIOS-Datei von der Konsole: Lege sie in games/system im Datenordner von Matinee."
+    },
+    "reset": {
+      "title": "Auf Standard zurücksetzen",
+      "detail": "Setzt deine eigenen Einstellungen auf den Anfang zurück: Wiedergabe, Untertitel, Design und Sprache sowie was dieser Browser sich merkt, etwa Lautstärke und Tonverzögerung.",
+      "detailAdmin": "Setzt die Einstellungen dieses Servers auf den Stand eines neuen Servers zurück (Streaming und Transkodierung, Inhalte, Bibliotheksprüfung, Medienanalyse, Warnregeln, Standarddesign) und deine eigenen ebenso. Bibliotheken, Personen, Schlüssel, Verbindungen, Fernzugriff, Anmeldung zu Hause, Backups, Updates und Zeitzone bleiben, wie sie sind.",
+      "button": "Auf Standard zurücksetzen",
+      "confirm": "Deine Einstellungen auf Standard zurücksetzen? Das lässt sich nicht rückgängig machen.",
+      "confirmAdmin": "Die Einstellungen des Servers und deine eigenen auf Standard zurücksetzen? Bibliotheken, Personen, Schlüssel und Verbindungen bleiben. Das lässt sich nicht rückgängig machen."
     }
   },
   "language": {

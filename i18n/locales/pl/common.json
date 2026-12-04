@@ -539,7 +539,9 @@
     "original": "Oryginalna",
     "mbps": "{{n}} Mb/s",
     "hint": "Auto obniża jakość obrazu, gdy połączenie nie nadąża, i podnosi ją, gdy się poprawi.",
-    "fellBack": "Przełączono na jakość automatyczną, aby odtwarzanie było płynne"
+    "fellBack": "Przełączono na jakość automatyczną, aby odtwarzanie było płynne",
+    "limitPhone": "Na telefonie Auto sięga do {{quality}}. Wybierz jakość, aby przekroczyć ten limit.",
+    "limitMobileData": "Na danych komórkowych Auto sięga do {{quality}}. Wybierz jakość, aby przekroczyć ten limit."
   },
   "podcasts": {
     "podcast": "Podcast",
@@ -740,11 +742,12 @@
   },
   "why": {
     "title": "Dlaczego było buforowanie",
-    "slowDisk": "Serwer wolno czyta ten plik: fragment trwał {{seconds}} s, jak z zajętego dysku sieciowego.",
-    "slowConvert": "Serwer konwertuje to wideo z szybkością {{speed}}×, wolniej niż się odtwarza.",
-    "slowConnection": "Połączenie daje {{have}} Mb/s, a to wideo potrzebuje {{need}} Mb/s.",
-    "unknown": "Serwer i połączenie wyglądały dobrze. Sieć mogła na chwilę zniknąć.",
-    "noSpace": "Serwerowi zabrakło miejsca na przekodowanie tego wideo.",
+    "slowDisk": "Twój serwer wolno czyta teraz ten plik (jeden fragment trwał {{seconds}} s), jak przy zajętym dysku sieciowym. Zwykle sam nadrabia.",
+    "slowConvert": "Twój serwer nie nadąża z konwersją tego filmu, by grał płynnie (osiąga {{speed}}× prędkości). Wstrzymaj na minutę, by zyskał przewagę, albo wybierz niższą jakość. Następnym razem Matinee zacznie lżej.",
+    "slowConnection": "Połączenie z serwerem jest teraz za wolne dla tego filmu ({{have}} Mb/s, a potrzeba {{need}} Mb/s). Wybierz niższą jakość albo podejdź bliżej Wi-Fi.",
+    "unknown": "Serwer i połączenie wyglądały dobrze, więc sieć pewnie na chwilę zanikła. Odtwarzanie powinno ruszyć samo.",
+    "noSpace": "Twojemu serwerowi zabrakło miejsca na konwersję tego filmu. Poproś osobę, która nim zarządza, o zwolnienie miejsca na dysku.",
+    "cantPlay": "Nie udało się odtworzyć tego filmu. Plik może być uszkodzony albo serwer nie umie przekonwertować jego formatu. Spróbuj ponownie lub wybierz inną wersję, jeśli jest.",
     "converted": {
       "codec": "Jest konwertowane, bo to urządzenie nie odtwarza tego formatu wideo.",
       "hdr": "Jest konwertowane, bo ten ekran nie pokazuje tego HDR.",

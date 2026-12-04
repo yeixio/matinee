@@ -27,7 +27,6 @@
     "pause": "Jeda",
     "next": "Seterusnya",
     "closePlayer": "Tutup pemain",
-    "failedDetail": "Main balik gagal. Fail mungkin rosak atau dalam format yang tidak dapat ditukar oleh pelayan.",
     "failed": "Main balik gagal",
     "back10": "Undur 10 saat",
     "forward10": "Maju 10 saat",
@@ -858,7 +857,12 @@
         "videotoolbox": "VideoToolbox (Mac)",
         "amf": "AMD AMF (Windows)",
         "v4l2m2m": "V4L2 (Raspberry Pi)"
-      }
+      },
+      "whyNoGPU": "Mengapa GPU tidak digunakan",
+      "smartDetail": "Auto tidak menghantar lebih daripada yang berguna kepada peranti: telefon mendapat paling tinggi yang pertama, dan data mudah alih di luar rumah paling tinggi yang kedua. Memilih kualiti dalam pemain melepasi had ini.",
+      "phoneCap": "Auto pada telefon, paling tinggi",
+      "mobileDataCap": "Auto pada data mudah alih, paling tinggi",
+      "recommended": "disyorkan"
     },
     "lyrics": {
       "title": "Lirik",
@@ -1091,6 +1095,14 @@
       "builtIn": "Terbina dalam",
       "remove": "Buang",
       "bios": "Sesetengah emulator memerlukan fail BIOS daripada konsol: letakkannya dalam games/system di folder data Matinee."
+    },
+    "reset": {
+      "title": "Set semula ke lalai",
+      "detail": "Mengembalikan tetapan anda sendiri ke asal: main balik, sari kata, tema dan bahasa, serta apa yang diingati pelayar ini, seperti kelantangan dan lengah audio.",
+      "detailAdmin": "Mengembalikan tetapan pelayan ini seperti pelayan baharu (penstriman dan transkod, kandungan, semakan pustaka, analisis media, peraturan amaran, tema lalai), dan tetapan anda juga. Pustaka, orang, kunci, sambungan, akses jauh, log masuk di rumah, sandaran, kemas kini dan zon waktu kekal seperti sedia ada.",
+      "button": "Set semula ke lalai",
+      "confirm": "Set semula tetapan anda ke lalai? Ini tidak boleh dibuat asal.",
+      "confirmAdmin": "Set semula tetapan pelayan dan tetapan anda ke lalai? Pustaka, orang, kunci dan sambungan kekal. Ini tidak boleh dibuat asal."
     }
   },
   "language": {

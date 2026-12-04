@@ -8,6 +8,7 @@ import { LanguagePicker } from '../components/LanguagePicker'
 import { LiveTVSettings } from '../components/LiveTVSettings'
 import { NewFiles, watchSummary } from '../components/LibraryWatch'
 import { MediaAnalysis } from '../components/MediaAnalysis'
+import { ResetSettings } from '../components/ResetSettings'
 import { ServerHealth } from '../components/ServerHealth'
 import { AlertSettings } from '../components/AlertSettings'
 import { BackupSettings } from '../components/BackupSettings'
@@ -94,7 +95,9 @@ export default function Settings() {
   const index = !groupId && !single
 
   const footer = (
-    <div className="space-y-3">
+    <div className="space-y-6">
+      {me.kidsLevel === undefined && <ResetSettings admin={admin} />}
+      <div className="space-y-3">
       {/* TMDB's API terms ask apps that use it for this notice. */}
       <p className="text-xs text-faint">
         <Trans
@@ -103,6 +106,7 @@ export default function Settings() {
         />
       </p>
       <ServerVersion />
+      </div>
     </div>
   )
   return (
@@ -1548,7 +1552,14 @@ function Transcoding() {
         <div>
           <span className="block text-sm font-medium">{t('settings.transcoding.convertingWith')}</span>
           <span className="mt-1 block text-sm text-muted">{status}</span>
-          {!active && hw?.problem && <span className="mt-2 block text-sm text-danger">{hw.problem}</span>}
+          {/* Converting on the CPU still works: why the GPU isn't used is
+              information, kept out of the way, not an error. */}
+          {!active && hw?.problem && (
+            <details className="mt-2 text-sm text-muted">
+              <summary className="cursor-pointer">{t('settings.transcoding.whyNoGPU')}</summary>
+              <span className="mt-1 block font-mono text-xs break-words text-faint">{hw.problem}</span>
+            </details>
+          )}
         </div>
         <Field label={t('settings.transcoding.hardware')}>
           <select
@@ -1611,7 +1622,7 @@ function StreamingQuality() {
       qc.invalidateQueries({ queryKey: ['streaming'] })
     },
   })
-  const on = data?.adaptiveQuality ?? false
+  const on = data?.adaptiveQuality ?? true
   const steps = data?.qualitySteps ?? qualitySteps.map((s) => s.id)
   const label = (s: (typeof qualitySteps)[number]) =>
     `${s.id} · ${t('common:quality.mbps', { n: new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 1 }).format(s.mbps) })}`
@@ -1654,6 +1665,31 @@ function StreamingQuality() {
             ))}
           </div>
         </fieldset>
+      )}
+      {on && data?.phoneQualityCap !== undefined && (
+        <>
+          <p className="text-sm text-muted">{t('settings.transcoding.smartDetail')}</p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {(['phoneQualityCap', 'mobileDataQualityCap'] as const).map((key) => (
+              <Field key={key} label={t(key === 'phoneQualityCap' ? 'settings.transcoding.phoneCap' : 'settings.transcoding.mobileDataCap')}>
+                <select
+                  className={inputClass}
+                  value={data?.[key] ?? 'none'}
+                  disabled={!data || save.isPending}
+                  onChange={(e) => save.mutate({ [key]: e.target.value })}
+                >
+                  <option value="none">{t('settings.transcoding.noCap')}</option>
+                  {qualitySteps.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {label(s)}
+                      {s.id === (key === 'phoneQualityCap' ? '1080p' : '720p') ? ` (${t('settings.transcoding.recommended')})` : ''}
+                    </option>
+                  ))}
+                </select>
+              </Field>
+            ))}
+          </div>
+        </>
       )}
       <Field label={t('settings.transcoding.cap')}>
         <select

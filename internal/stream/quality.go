@@ -67,6 +67,31 @@ func Ladder(it store.Item, offered []Step, onCPU bool) []Step {
 	return out
 }
 
+// bigCPU is how many CPU threads it takes to tone map a 4K picture down to
+// 1080p well ahead of real time.
+const bigCPU = 16
+
+// cpuToneMapSteps leaves out the steps above 720p when the CPU has to
+// decode a picture wider than 1080p and tone map it, unless it's a big
+// CPU. Decoding 4K HDR and tone mapping it to 1080p runs at little more
+// than real time on an ordinary CPU, so the player stalls; at 720p it runs
+// nearly twice as fast. A step picked in the player still gets its size.
+func cpuToneMapSteps(it store.Item, offered []Step, cpus int) []Step {
+	if cpus >= bigCPU || it.Width == nil || *it.Width <= 1920 {
+		return offered
+	}
+	var out []Step
+	for _, s := range offered {
+		if s.Width <= 1280 {
+			out = append(out, s)
+		}
+	}
+	if len(out) == 0 {
+		return offered
+	}
+	return out
+}
+
 // Playlist is the playlist a transcode of steps starts from: a master
 // playlist naming one playlist per step for an adaptive stream, or the
 // single stream's own.

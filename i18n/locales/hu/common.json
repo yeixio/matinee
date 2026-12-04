@@ -483,7 +483,9 @@
     "original": "Eredeti",
     "mbps": "{{n}} Mb/s",
     "hint": "Az Auto csökkenti a képminőséget, ha a kapcsolat nem bírja, és visszaemeli, amikor helyreáll.",
-    "fellBack": "Átváltottunk automatikus minőségre, hogy akadás nélkül menjen tovább"
+    "fellBack": "Átváltottunk automatikus minőségre, hogy akadás nélkül menjen tovább",
+    "limitPhone": "Telefonon az Automatikus legfeljebb {{quality}}. Válassz minőséget, ha többet szeretnél.",
+    "limitMobileData": "Mobiladaton az Automatikus legfeljebb {{quality}}. Válassz minőséget, ha többet szeretnél."
   },
   "podcasts": {
     "podcast": "Podcast",
@@ -676,11 +678,12 @@
   },
   "why": {
     "title": "Miért töltött",
-    "slowDisk": "A szerver lassan olvassa ezt a fájlt: egy darab {{seconds}} másodpercig tartott, mint egy leterhelt hálózati meghajtóról.",
-    "slowConvert": "A szerver {{speed}}× sebességgel alakítja át a videót, lassabban, mint ahogy lejátszódik.",
-    "slowConnection": "A kapcsolat {{have}} Mbps-t ér el, a videónak {{need}} Mbps kell.",
-    "unknown": "A szerver és a kapcsolat rendben volt. Lehet, hogy a hálózat egy pillanatra kiesett.",
-    "noSpace": "A szervernek elfogyott a helye a videó átkódolásához.",
+    "slowDisk": "A szervered most lassan olvassa ezt a fájlt (egy darab {{seconds}} másodpercig tartott), mint egy foglalt hálózati meghajtónál. Általában magától utoléri magát.",
+    "slowConvert": "A szervered nem tudja elég gyorsan átalakítani ezt a videót a folyamatos lejátszáshoz ({{speed}}× sebességgel bírja). Szüneteltesd egy percre, hogy előnyre tegyen szert, vagy válassz kisebb minőséget. Legközelebb a Matinee könnyebben indul.",
+    "slowConnection": "A kapcsolatod a szerverrel most túl lassú ehhez a videóhoz ({{have}} Mbps, de {{need}} Mbps kell). Válassz kisebb minőséget, vagy menj közelebb a Wi-Fi-hez.",
+    "unknown": "A szerver és a kapcsolat rendben volt, így a hálózat valószínűleg egy pillanatra kiesett. Magától folytatódnia kell.",
+    "noSpace": "A szerverednek elfogyott a helye a videó átalakításához. Kérd meg azt, aki üzemelteti, hogy szabadítson fel lemezterületet.",
+    "cantPlay": "Ezt a videót nem sikerült lejátszani. A fájl sérült lehet, vagy a szervered nem tudja átalakítani a formátumát. Próbáld újra, vagy válassz másik változatot, ha van.",
     "converted": {
       "codec": "Át van alakítva, mert ez az eszköz nem játssza le a videóformátumát.",
       "hdr": "Át van alakítva, mert ez a képernyő nem mutatja a HDR-jét.",
