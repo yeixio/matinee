@@ -710,11 +710,12 @@
   },
   "why": {
     "title": "De ce s-a încărcat",
-    "slowDisk": "Serverul citește încet acest fișier: o bucată a durat {{seconds}} secunde, ca de pe o unitate de rețea ocupată.",
-    "slowConvert": "Serverul convertește acest videoclip la viteză {{speed}}×, mai încet decât rulează.",
-    "slowConnection": "Conexiunea are {{have}} Mbps, iar acest videoclip are nevoie de {{need}} Mbps.",
-    "unknown": "Serverul și conexiunea păreau în regulă. Poate rețeaua a căzut o clipă.",
-    "noSpace": "Serverul a rămas fără spațiu pentru a converti acest videoclip.",
+    "slowDisk": "Serverul tău citește lent acest fișier acum (o bucată a durat {{seconds}} secunde), ca la o unitate de rețea ocupată. De obicei recuperează singur.",
+    "slowConvert": "Serverul tău nu poate converti acest video destul de repede pentru o redare fluentă (ajunge la {{speed}}× viteză). Pune pauză un minut ca să ia avans sau alege o calitate mai mică. Data viitoare Matinee pornește mai ușor.",
+    "slowConnection": "Conexiunea ta la server e prea lentă pentru acest video acum ({{have}} Mbps, iar el are nevoie de {{need}} Mbps). Alege o calitate mai mică sau apropie-te de Wi-Fi.",
+    "unknown": "Serverul și conexiunea păreau în regulă, deci rețeaua probabil a căzut o clipă. Ar trebui să continue singur.",
+    "noSpace": "Serverul tău a rămas fără spațiu pentru a converti acest video. Roagă-l pe cel care îl administrează să elibereze spațiu pe disc.",
+    "cantPlay": "Acest video nu a putut fi redat. Fișierul poate fi deteriorat sau serverul nu poate converti formatul. Încearcă din nou sau alege altă versiune, dacă există.",
     "converted": {
       "codec": "Este convertit pentru că acest dispozitiv nu redă formatul video.",
       "hdr": "Este convertit pentru că acest ecran nu afișează HDR-ul lui.",

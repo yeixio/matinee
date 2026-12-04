@@ -41,6 +41,7 @@ import { Arrivals, bufferedAheadMs, causeText, ReportGate, STALL_MS, worthSaying
 import { clientId } from '../remote'
 import { defaultVersion } from '../components/Versions'
 import type { TogetherState } from '../api'
+import { playbackProblem } from '../player/problem'
 
 const displayTitle = (item: ItemDetail) => {
   const show = item.parents.find((p) => p.kind === 'show')
@@ -328,7 +329,7 @@ function Player({ id }: { id: number }) {
       } catch (e) {
         // A newer seek replaced this transcode, which isn't a failure.
         if (seq !== hlsSeq.current) return
-        setError(e instanceof Error ? e.message : i18n.t('player.failed'))
+        setError(playbackProblem(e))
       }
     },
     [item, position, streaming],
@@ -661,7 +662,7 @@ function Player({ id }: { id: number }) {
         else if (cause === 'transcode' && !recovered.current) {
           recovered.current = true
           startHls(at)
-        } else if (cause === 'transcode') setError(i18n.t('player.failedDetail'))
+        } else if (cause === 'transcode') setError(i18n.t('common:why.cantPlay'))
         return
       }
       hls.current?.destroy()
@@ -1500,3 +1501,4 @@ function Player({ id }: { id: number }) {
 function fileAudio(item: { mediaInfo?: { audio: { index: number; default?: boolean }[] } }): number {
   return item.mediaInfo?.audio.find((a) => a.default)?.index ?? 0
 }
+

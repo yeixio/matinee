@@ -655,6 +655,30 @@ func (t *Transcoder) start(ctx context.Context, claim uint64, userID int64, it s
 			return "", err
 		}
 	}
+	// A CPU that's only just fast enough for files like this one gets a
+	// head start: the player waits a few seconds more at the start rather
+	// than stopping to buffer every so often (see budget.go).
+	if mode == hwaccel.CPU && !copyVideo && it.VideoCodec != "" && t.needsHeadStart(s.heavy) {
+		first := firstSegments[0]
+		head := filepath.Join(filepath.Dir(first), strings.Replace(filepath.Base(first), "00000", fmt.Sprintf("%05d", headStartPieces-1), 1))
+		if err := waitFor(ctx, s, head, headStartWait); err != nil {
+			// Out of time, or a short video that ended: play what there is,
+			// unless the player moved on.
+			t.mu.Lock()
+			superseded := s.superseded
+			gone := superseded || ctx.Err() != nil
+			if gone {
+				t.killLocked(id)
+			}
+			t.mu.Unlock()
+			if superseded {
+				return "", ErrSuperseded
+			}
+			if gone {
+				return "", ctx.Err()
+			}
+		}
+	}
 	t.mu.Lock()
 	s.ready = true
 	t.mu.Unlock()

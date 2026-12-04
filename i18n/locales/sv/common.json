@@ -678,11 +678,12 @@
   },
   "why": {
     "title": "Varför det buffrade",
-    "slowDisk": "Servern läser filen långsamt: en bit tog {{seconds}} sekunder, som från en upptagen nätverksenhet.",
-    "slowConvert": "Servern konverterar videon i {{speed}}× hastighet, långsammare än den spelas.",
-    "slowConnection": "Anslutningen klarar {{have}} Mbit/s och videon behöver {{need}} Mbit/s.",
-    "unknown": "Servern och anslutningen såg bra ut. Nätverket kan ha försvunnit en stund.",
-    "noSpace": "Servern fick slut på plats för att koda om den här videon.",
+    "slowDisk": "Din server läser filen långsamt just nu (en bit tog {{seconds}} sekunder), som med en upptagen nätverksdisk. Den brukar komma ikapp själv.",
+    "slowConvert": "Din server hinner inte konvertera videon tillräckligt snabbt för jämn uppspelning (den klarar {{speed}}× hastighet). Pausa en minut så den hinner före, eller välj en lägre kvalitet. Nästa gång börjar Matinee lättare.",
+    "slowConnection": "Din anslutning till servern är för långsam för videon just nu ({{have}} Mbit/s, den behöver {{need}} Mbit/s). Välj en lägre kvalitet eller gå närmare wifi.",
+    "unknown": "Server och anslutning såg bra ut, så nätverket föll nog bort en stund. Det borde fortsätta av sig självt.",
+    "noSpace": "Din server fick slut på plats för att konvertera videon. Be den som sköter den att frigöra diskutrymme.",
+    "cantPlay": "Videon gick inte att spela. Filen kan vara skadad, eller så kan din server inte konvertera formatet. Försök igen, eller välj en annan version om det finns.",
     "converted": {
       "codec": "Den konverteras eftersom enheten inte spelar dess videoformat.",
       "hdr": "Den konverteras eftersom skärmen inte visar dess HDR.",

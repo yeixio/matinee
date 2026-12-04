@@ -710,11 +710,12 @@
   },
   "why": {
     "title": "Perché si è fermato a caricare",
-    "slowDisk": "Il server legge questo file lentamente: un pezzo ha richiesto {{seconds}} secondi, come da un'unità di rete occupata.",
-    "slowConvert": "Il server converte questo video a {{speed}}× di velocità, più lentamente di quanto si riproduce.",
-    "slowConnection": "La connessione arriva a {{have}} Mbps e questo video ne richiede {{need}}.",
-    "unknown": "Server e connessione sembravano a posto. Forse la rete è caduta per un momento.",
-    "noSpace": "Il server ha esaurito lo spazio per convertire questo video.",
+    "slowDisk": "Il tuo server sta leggendo questo file lentamente (un pezzo ha richiesto {{seconds}} secondi), come succede con un disco di rete occupato. Di solito si rimette in pari da solo.",
+    "slowConvert": "Il tuo server non riesce a convertire questo video abbastanza in fretta per una riproduzione fluida (arriva a {{speed}}× la velocità). Metti in pausa un minuto per dargli vantaggio, o scegli una qualità più bassa. La prossima volta Matinee partirà più leggero.",
+    "slowConnection": "La connessione al server è troppo lenta per questo video ora ({{have}} Mbps, ne servono {{need}}). Scegli una qualità più bassa o avvicinati al Wi-Fi.",
+    "unknown": "Server e connessione sembravano a posto, quindi la rete è probabilmente caduta un attimo. Dovrebbe riprendere da sola.",
+    "noSpace": "Il tuo server ha finito lo spazio per convertire questo video. Chiedi a chi lo gestisce di liberare spazio su disco.",
+    "cantPlay": "Questo video non è stato riprodotto. Il file potrebbe essere danneggiato, o il server non sa convertirne il formato. Riprova, o scegli un’altra versione se c’è.",
     "converted": {
       "codec": "Viene convertito perché questo dispositivo non riproduce il suo formato video.",
       "hdr": "Viene convertito perché questo schermo non mostra il suo HDR.",

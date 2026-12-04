@@ -27,7 +27,6 @@
     "pause": "Tauko",
     "next": "Seuraava",
     "closePlayer": "Sulje soitin",
-    "failedDetail": "Toisto epäonnistui. Tiedosto voi olla vioittunut tai muodossa, jota palvelin ei osaa muuntaa.",
     "failed": "Toisto epäonnistui",
     "back10": "Taaksepäin 10 sekuntia",
     "forward10": "Eteenpäin 10 sekuntia",

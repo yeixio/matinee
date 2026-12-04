@@ -27,7 +27,6 @@
     "pause": "Pausa",
     "next": "Successivo",
     "closePlayer": "Chiudi il lettore",
-    "failedDetail": "Riproduzione non riuscita. Il file potrebbe essere danneggiato o in un formato che il server non sa convertire.",
     "failed": "Riproduzione non riuscita",
     "back10": "Indietro di 10 secondi",
     "forward10": "Avanti di 10 secondi",

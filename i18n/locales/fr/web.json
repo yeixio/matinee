@@ -27,7 +27,6 @@
     "pause": "Pause",
     "next": "Suivant",
     "closePlayer": "Fermer le lecteur",
-    "failedDetail": "La lecture a échoué. Le fichier est peut-être endommagé ou dans un format que le serveur ne sait pas convertir.",
     "failed": "La lecture a échoué",
     "back10": "Reculer de 10 secondes",
     "forward10": "Avancer de 10 secondes",

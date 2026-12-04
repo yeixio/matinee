@@ -27,7 +27,6 @@
     "pause": "Pausar",
     "next": "Próximo",
     "closePlayer": "Fechar player",
-    "failedDetail": "A reprodução falhou. O arquivo pode estar danificado ou em um formato que o servidor não consegue converter.",
     "failed": "A reprodução falhou",
     "back10": "Voltar 10 segundos",
     "forward10": "Avançar 10 segundos",

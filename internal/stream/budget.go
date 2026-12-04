@@ -41,6 +41,21 @@ const (
 	minCPUTop = 640
 )
 
+// A head start: on a CPU that has been too slow for files like this, or
+// for 4K HDR (the heaviest there is), playback starts once this many pieces
+// (12 s) are made, waiting at most headStartWait. Past that it starts
+// anyway.
+const (
+	headStartPieces = 3
+	headStartWait   = 20 * time.Second
+)
+
+// needsHeadStart says whether a CPU conversion of a file of h waits for a
+// head start.
+func (t *Transcoder) needsHeadStart(h heaviness) bool {
+	return (h.big && h.toneMapped) || t.cpuTop(h) != 0
+}
+
 // cpuTop is the widest step a CPU conversion of files of h may start
 // with; 0 for no limit yet.
 func (t *Transcoder) cpuTop(h heaviness) int {

@@ -71,6 +71,7 @@ An adaptive stream converts the picture into every step at once, so each one cou
 <!-- since: v0.2.14 -->
 - **Without a GPU, 4K HDR films start at 720p.** Decoding a 4K picture and making it SDR is the heaviest thing a server does: an ordinary CPU, like an older Mac mini's, only manages it at about real time for 1080p, so the player keeps catching up and stalling. At 720p it runs nearly twice as fast. Servers with 16 or more CPU threads keep 1080p.
 - **Matinee learns what your CPU can do.** About 45 seconds into each conversion on the CPU it checks how far ahead of the player it is. Too close, and the next conversions of files like it (as big, and as HDR) start a step lower (two when it was slower than real time); with lots to spare, a step comes back. A player that keeps buffering on Auto starts its stream again on its own, so it gets the lighter one. Picking a quality in the player still gets that quality.
+- **Slow servers get a head start.** For 4K HDR on the CPU, or a kind of file your CPU has struggled with before, playback starts once about 12 seconds are ready (waiting at most 20 seconds), so the player starts a little later but doesn't keep stopping to buffer.
 <!-- /since -->
 - Steps bigger than the file are left out: a 720p episode is never made in 1080p.
 - Files that play as they are cost nothing extra. Auto only converts when the connection, the limit or the device needs it.

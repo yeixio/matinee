@@ -27,7 +27,6 @@
     "pause": "Pausa",
     "next": "Nästa",
     "closePlayer": "Stäng spelaren",
-    "failedDetail": "Uppspelningen misslyckades. Filen kan vara skadad eller i ett format servern inte kan konvertera.",
     "failed": "Uppspelningen misslyckades",
     "back10": "Bakåt 10 sekunder",
     "forward10": "Framåt 10 sekunder",

@@ -27,7 +27,6 @@
     "pause": "Szünet",
     "next": "Következő",
     "closePlayer": "Lejátszó bezárása",
-    "failedDetail": "A lejátszás nem sikerült. Lehet, hogy a fájl sérült, vagy olyan formátumú, amit a szerver nem tud átalakítani.",
     "failed": "A lejátszás nem sikerült",
     "back10": "Vissza 10 másodpercet",
     "forward10": "Előre 10 másodpercet",

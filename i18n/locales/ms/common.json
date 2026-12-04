@@ -646,11 +646,12 @@
   },
   "why": {
     "title": "Mengapa ia menimbal",
-    "slowDisk": "Pelayan membaca fail ini dengan perlahan: satu bahagian mengambil {{seconds}} saat, seperti dari pemacu rangkaian yang sibuk.",
-    "slowConvert": "Pelayan menukar video ini pada kelajuan {{speed}}×, lebih perlahan daripada ia dimainkan.",
-    "slowConnection": "Sambungan mendapat {{have}} Mbps, dan video ini memerlukan {{need}} Mbps.",
-    "unknown": "Pelayan dan sambungan kelihatan baik. Rangkaian mungkin terputus seketika.",
-    "noSpace": "Pelayan kehabisan ruang untuk menukar video ini.",
+    "slowDisk": "Pelayan anda lambat membaca fail ini sekarang (satu bahagian mengambil {{seconds}} saat), seperti pemacu rangkaian yang sibuk. Biasanya ia mengejar sendiri.",
+    "slowConvert": "Pelayan anda tidak dapat menukar video ini cukup pantas untuk main dengan lancar (hanya {{speed}}× kelajuan). Jeda seminit supaya ia mendahului, atau pilih kualiti lebih rendah. Lain kali Matinee bermula lebih ringan.",
+    "slowConnection": "Sambungan anda ke pelayan terlalu perlahan untuk video ini sekarang ({{have}} Mbps, perlu {{need}} Mbps). Pilih kualiti lebih rendah, atau dekati Wi-Fi.",
+    "unknown": "Pelayan dan sambungan kelihatan baik, jadi rangkaian mungkin terputus seketika. Ia patut bersambung sendiri.",
+    "noSpace": "Pelayan anda kehabisan ruang untuk menukar video ini. Minta pengurusnya mengosongkan ruang cakera.",
+    "cantPlay": "Video ini tidak dapat dimainkan. Fail mungkin rosak, atau pelayan anda tidak dapat menukar formatnya. Cuba lagi, atau pilih versi lain jika ada.",
     "converted": {
       "codec": "Ia ditukar kerana peranti ini tidak dapat memainkan format videonya.",
       "hdr": "Ia ditukar kerana skrin ini tidak dapat menunjukkan HDR-nya.",

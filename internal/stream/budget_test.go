@@ -76,3 +76,22 @@ func TestCPUBudgetLearns(t *testing.T) {
 		t.Fatalf("lowest: %s", got)
 	}
 }
+
+// 4K HDR on the CPU, and files the CPU has been too slow for, wait for a
+// head start; everything else starts as soon as the first piece is ready.
+func TestHeadStart(t *testing.T) {
+	tr := &Transcoder{cpuTops: map[heaviness]int{}}
+	heavy4K := heavinessOf(store.Item{Width: intp(3840)}, true)
+	plain4K := heavinessOf(store.Item{Width: intp(3840)}, false)
+	hd := heavinessOf(store.Item{Width: intp(1920)}, false)
+	if !tr.needsHeadStart(heavy4K) {
+		t.Error("4K HDR gets no head start")
+	}
+	if tr.needsHeadStart(plain4K) || tr.needsHeadStart(hd) {
+		t.Error("head start for a file the CPU has kept up with")
+	}
+	tr.cpuTops[hd] = 1280
+	if !tr.needsHeadStart(hd) {
+		t.Error("no head start once the CPU was too slow")
+	}
+}

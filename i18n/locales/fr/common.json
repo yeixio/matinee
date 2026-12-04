@@ -710,11 +710,12 @@
   },
   "why": {
     "title": "Pourquoi la lecture a chargé",
-    "slowDisk": "Le serveur lit ce fichier lentement : un morceau a pris {{seconds}} secondes, comme depuis un lecteur réseau chargé.",
-    "slowConvert": "Le serveur convertit cette vidéo à {{speed}}× la vitesse, plus lentement qu'elle ne se lit.",
-    "slowConnection": "La connexion atteint {{have}} Mb/s, et cette vidéo demande {{need}} Mb/s.",
-    "unknown": "Le serveur et la connexion semblaient bons. Le réseau a peut-être coupé un instant.",
-    "noSpace": "Le serveur n'a plus de place pour convertir cette vidéo.",
+    "slowDisk": "Votre serveur lit ce fichier lentement en ce moment (un morceau a pris {{seconds}} secondes), comme avec un disque réseau occupé. Il rattrape généralement son retard tout seul.",
+    "slowConvert": "Votre serveur ne convertit pas cette vidéo assez vite pour une lecture fluide (il atteint {{speed}}× la vitesse). Mettez en pause une minute pour qu’il prenne de l’avance, ou choisissez une qualité plus basse. La prochaine fois, Matinee démarrera plus léger.",
+    "slowConnection": "Votre connexion au serveur est trop lente pour cette vidéo en ce moment ({{have}} Mbit/s, il en faut {{need}}). Choisissez une qualité plus basse ou rapprochez-vous du Wi-Fi.",
+    "unknown": "Le serveur et la connexion semblaient bien, le réseau a sans doute coupé un instant. La lecture devrait reprendre d’elle-même.",
+    "noSpace": "Votre serveur n’a plus de place pour convertir cette vidéo. Demandez à la personne qui le gère de libérer de l’espace disque.",
+    "cantPlay": "Cette vidéo n’a pas pu être lue. Le fichier est peut-être endommagé, ou votre serveur ne sait pas convertir son format. Réessayez, ou choisissez une autre version s’il y en a une.",
     "converted": {
       "codec": "Elle est convertie car cet appareil ne lit pas son format vidéo.",
       "hdr": "Elle est convertie car cet écran n'affiche pas son HDR.",

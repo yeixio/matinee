@@ -27,7 +27,6 @@
     "pause": "暂停",
     "next": "下一个",
     "closePlayer": "关闭播放器",
-    "failedDetail": "播放失败。文件可能已损坏，或者格式是服务器无法转换的。",
     "failed": "播放失败",
     "back10": "后退 10 秒",
     "forward10": "前进 10 秒",

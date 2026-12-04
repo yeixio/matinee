@@ -678,11 +678,12 @@
   },
   "why": {
     "title": "Why it buffered",
-    "slowDisk": "The server is slow to read this file: a piece took {{seconds}} seconds, as from a busy network drive.",
-    "slowConvert": "The server converts this video at {{speed}}× speed, slower than it plays.",
-    "slowConnection": "The connection gets {{have}} Mbps, and this video needs {{need}} Mbps.",
-    "unknown": "The server and the connection looked fine. The network may have dropped for a moment.",
-    "noSpace": "The server ran out of room to convert this video.",
+    "slowDisk": "Your server is slow to read this file right now (one piece took {{seconds}} seconds), as happens with a busy network drive. It usually catches up by itself.",
+    "slowConvert": "Your server can’t convert this video fast enough to play smoothly (it manages {{speed}}× speed). Pause for a minute to let it get ahead, or pick a lower quality. Next time Matinee starts it lighter.",
+    "slowConnection": "Your connection to the server is too slow for this video right now ({{have}} Mbps, and it needs {{need}} Mbps). Pick a lower quality, or move closer to the Wi-Fi.",
+    "unknown": "Your server and connection looked fine, so the network probably dropped for a moment. It should carry on by itself.",
+    "noSpace": "Your server ran out of room to convert this video. Ask whoever runs it to free up some disk space.",
+    "cantPlay": "This video couldn’t play. The file may be damaged, or your server can’t convert its format. Try again, or pick another version if there is one.",
     "converted": {
       "codec": "It's converted because this device can't play its video format.",
       "hdr": "It's converted because this screen can't show its HDR.",

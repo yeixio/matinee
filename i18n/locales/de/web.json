@@ -27,7 +27,6 @@
     "pause": "Pause",
     "next": "Weiter",
     "closePlayer": "Player schließen",
-    "failedDetail": "Wiedergabe fehlgeschlagen. Die Datei ist vielleicht beschädigt oder in einem Format, das der Server nicht umwandeln kann.",
     "failed": "Wiedergabe fehlgeschlagen",
     "back10": "10 Sekunden zurück",
     "forward10": "10 Sekunden vor",

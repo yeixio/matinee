@@ -646,11 +646,12 @@
   },
   "why": {
     "title": "Mengapa terjadi buffering",
-    "slowDisk": "Server membaca file ini dengan lambat: satu bagian butuh {{seconds}} detik, seperti dari drive jaringan yang sibuk.",
-    "slowConvert": "Server mengonversi video ini dengan kecepatan {{speed}}×, lebih lambat daripada pemutarannya.",
-    "slowConnection": "Koneksi mendapat {{have}} Mbps, dan video ini butuh {{need}} Mbps.",
-    "unknown": "Server dan koneksi tampak baik. Jaringan mungkin terputus sesaat.",
-    "noSpace": "Server kehabisan ruang untuk mengonversi video ini.",
+    "slowDisk": "Server Anda sedang lambat membaca file ini (satu bagian butuh {{seconds}} detik), seperti pada drive jaringan yang sibuk. Biasanya ia mengejar sendiri.",
+    "slowConvert": "Server Anda tidak bisa mengonversi video ini cukup cepat agar lancar (hanya {{speed}}× kecepatan). Jeda semenit agar ia unggul, atau pilih kualitas lebih rendah. Lain kali Matinee mulai lebih ringan.",
+    "slowConnection": "Koneksi Anda ke server terlalu lambat untuk video ini sekarang ({{have}} Mbps, butuh {{need}} Mbps). Pilih kualitas lebih rendah, atau mendekatlah ke Wi-Fi.",
+    "unknown": "Server dan koneksi tampak baik, jadi jaringan mungkin putus sesaat. Pemutaran akan lanjut sendiri.",
+    "noSpace": "Server Anda kehabisan ruang untuk mengonversi video ini. Minta pengelolanya mengosongkan ruang disk.",
+    "cantPlay": "Video ini tidak bisa diputar. File mungkin rusak, atau server Anda tidak bisa mengonversi formatnya. Coba lagi, atau pilih versi lain jika ada.",
     "converted": {
       "codec": "Video dikonversi karena perangkat ini tidak bisa memutar format videonya.",
       "hdr": "Video dikonversi karena layar ini tidak bisa menampilkan HDR-nya.",

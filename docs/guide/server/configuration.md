@@ -39,6 +39,8 @@ Admins also have **Server health**, a dashboard of the server's load, what's pla
 
 **Reset to default**, at the bottom of every settings group, puts settings back to how they start. It asks first, and can't be undone.
 
+![Reset to default at the bottom of a settings group, with what it resets and what stays](../images/settings-reset.webp)
+
 - **Everyone** gets their own settings back: playback, subtitles, theme and language, and what that browser remembers, such as volume, audio delay and Clear voice. A film's own lip-sync fix and what's playing stay.
 - **An admin** resets the server's settings too: streaming and transcoding, content options, Box Office options, the default theme, how library folders are checked, media analysis and alert rules.
 

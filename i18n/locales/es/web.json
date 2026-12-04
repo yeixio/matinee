@@ -27,7 +27,6 @@
     "pause": "Pausa",
     "next": "Siguiente",
     "closePlayer": "Cerrar reproductor",
-    "failedDetail": "La reproducción ha fallado. Puede que el archivo esté dañado o en un formato que el servidor no puede convertir.",
     "failed": "La reproducción ha fallado",
     "back10": "Retroceder 10 segundos",
     "forward10": "Avanzar 10 segundos",

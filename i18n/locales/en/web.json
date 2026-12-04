@@ -27,7 +27,6 @@
     "pause": "Pause",
     "next": "Next",
     "closePlayer": "Close player",
-    "failedDetail": "Playback failed. The file may be damaged or in a format the server can't convert.",
     "failed": "Playback failed",
     "back10": "Back 10 seconds",
     "forward10": "Forward 10 seconds",

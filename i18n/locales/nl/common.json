@@ -678,11 +678,12 @@
   },
   "why": {
     "title": "Waarom het bufferde",
-    "slowDisk": "De server leest dit bestand traag: een stuk duurde {{seconds}} seconden, zoals van een drukke netwerkschijf.",
-    "slowConvert": "De server zet deze video om op {{speed}}× snelheid, trager dan hij afspeelt.",
-    "slowConnection": "De verbinding haalt {{have}} Mbps en deze video heeft {{need}} Mbps nodig.",
-    "unknown": "De server en de verbinding zagen er goed uit. Misschien viel het netwerk even weg.",
-    "noSpace": "De server heeft geen ruimte meer om deze video om te zetten.",
+    "slowDisk": "Je server leest dit bestand nu traag (een stuk duurde {{seconds}} seconden), zoals bij een drukke netwerkschijf. Meestal haalt hij het vanzelf in.",
+    "slowConvert": "Je server kan deze video niet snel genoeg omzetten om soepel af te spelen (hij haalt {{speed}}× snelheid). Pauzeer een minuut zodat hij voorsprong krijgt, of kies een lagere kwaliteit. De volgende keer begint Matinee lichter.",
+    "slowConnection": "Je verbinding met de server is nu te traag voor deze video ({{have}} Mbps, en hij heeft {{need}} Mbps nodig). Kies een lagere kwaliteit of ga dichter bij de wifi zitten.",
+    "unknown": "Server en verbinding zagen er goed uit, dus het netwerk viel waarschijnlijk even weg. Het gaat vanzelf verder.",
+    "noSpace": "Je server heeft geen ruimte meer om deze video om te zetten. Vraag wie hem beheert om schijfruimte vrij te maken.",
+    "cantPlay": "Deze video kon niet worden afgespeeld. Het bestand is misschien beschadigd, of je server kan het formaat niet omzetten. Probeer het opnieuw, of kies een andere versie als die er is.",
     "converted": {
       "codec": "Hij wordt omgezet omdat dit apparaat het videoformaat niet afspeelt.",
       "hdr": "Hij wordt omgezet omdat dit scherm zijn HDR niet toont.",

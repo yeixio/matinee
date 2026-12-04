@@ -27,7 +27,6 @@
     "pause": "Pause",
     "next": "Næste",
     "closePlayer": "Luk afspilleren",
-    "failedDetail": "Afspilningen mislykkedes. Filen kan være beskadiget eller i et format, serveren ikke kan konvertere.",
     "failed": "Afspilningen mislykkedes",
     "back10": "10 sekunder tilbage",
     "forward10": "10 sekunder frem",
