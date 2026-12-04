@@ -455,7 +455,9 @@
     "original": "Asli",
     "mbps": "{{n}} Mbps",
     "hint": "Otomatis menurunkan kualitas gambar saat koneksi tidak mampu mengikuti, lalu menaikkannya lagi saat koneksi pulih.",
-    "fellBack": "Beralih ke kualitas otomatis agar tetap diputar lancar"
+    "fellBack": "Beralih ke kualitas otomatis agar tetap diputar lancar",
+    "limitPhone": "Di ponsel, Otomatis sampai {{quality}}. Pilih kualitas untuk melewatinya.",
+    "limitMobileData": "Di data seluler, Otomatis sampai {{quality}}. Pilih kualitas untuk melewatinya."
   },
   "podcasts": {
     "podcast": "Podcast",

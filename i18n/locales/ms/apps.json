@@ -211,6 +211,11 @@
       "pinLabel": "{{name}} di bar atas",
       "openOn": "Buka pada",
       "openOnHint": "Tempat apl bermula"
+    },
+    "reset": {
+      "title": "Set semula ke lalai",
+      "detail": "Mengembalikan tetapan anda ke asal: main balik, sari kata, tema dan bahasa, serta apa yang diingati peranti ini, seperti kualiti muat turun, lengah audio dan bar atas TV. Akaun, pelayan dan muat turun kekal.",
+      "confirm": "Set semula tetapan anda ke lalai? Ini tidak boleh dibuat asal."
     }
   },
   "language": {

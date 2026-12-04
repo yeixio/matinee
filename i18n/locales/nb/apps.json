@@ -213,6 +213,11 @@
       "pinLabel": "{{name}} i øverste linje",
       "openOn": "Åpne på",
       "openOnHint": "Hvor appen starter"
+    },
+    "reset": {
+      "title": "Tilbakestill til standard",
+      "detail": "Setter innstillingene dine tilbake: avspilling, undertekster, tema og språk, og det denne enheten husker, som nedlastingskvalitet, lydforsinkelse og toppfeltet på TV-en. Konto, servere og nedlastinger blir værende.",
+      "confirm": "Tilbakestille innstillingene dine til standard? Dette kan ikke angres."
     }
   },
   "language": {

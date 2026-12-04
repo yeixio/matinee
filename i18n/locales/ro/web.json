@@ -870,7 +870,12 @@
         "videotoolbox": "VideoToolbox (Mac)",
         "amf": "AMD AMF (Windows)",
         "v4l2m2m": "V4L2 (Raspberry Pi)"
-      }
+      },
+      "whyNoGPU": "De ce nu se folosește GPU-ul",
+      "smartDetail": "Auto nu trimite mai mult decât folosește un dispozitiv: telefoanele primesc cel mult prima, iar datele mobile în afara casei cel mult a doua. Alegerea unei calități în player le depășește.",
+      "phoneCap": "Auto pe telefoane, cel mult",
+      "mobileDataCap": "Auto pe date mobile, cel mult",
+      "recommended": "recomandat"
     },
     "lyrics": {
       "title": "Versuri",
@@ -1103,6 +1108,14 @@
       "builtIn": "Inclus",
       "remove": "Elimină",
       "bios": "Unele emulatoare au nevoie de un fișier BIOS de pe consolă: pune-l în games/system din folderul de date Matinee."
+    },
+    "reset": {
+      "title": "Revino la valorile implicite",
+      "detail": "Readuce propriile setări la început: redare, subtitrări, temă și limbă, plus ce reține acest browser, cum ar fi volumul și întârzierea sunetului.",
+      "detailAdmin": "Readuce setările acestui server la cele ale unui server nou (streaming și transcodare, conținut, verificarea bibliotecilor, analiza media, reguli de alertă, tema implicită), și pe ale tale. Bibliotecile, persoanele, cheile, conexiunile, accesul de la distanță, conectarea acasă, copiile de rezervă, actualizările și fusul orar rămân neschimbate.",
+      "button": "Revino la valorile implicite",
+      "confirm": "Readuci setările tale la valorile implicite? Acțiunea nu poate fi anulată.",
+      "confirmAdmin": "Readuci setările serverului și pe ale tale la valorile implicite? Bibliotecile, persoanele, cheile și conexiunile rămân. Acțiunea nu poate fi anulată."
     }
   },
   "language": {

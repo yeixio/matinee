@@ -483,7 +483,9 @@
     "original": "Original",
     "mbps": "{{n}} Mbit/s",
     "hint": "Auto senker bildekvaliteten når tilkoblingen ikke henger med, og øker den igjen når den tar seg opp.",
-    "fellBack": "Byttet til automatisk kvalitet for å spille jevnt"
+    "fellBack": "Byttet til automatisk kvalitet for å spille jevnt",
+    "limitPhone": "På en telefon går Auto opp til {{quality}}. Velg en kvalitet for å gå forbi.",
+    "limitMobileData": "På mobildata går Auto opp til {{quality}}. Velg en kvalitet for å gå forbi."
   },
   "podcasts": {
     "podcast": "Podkast",

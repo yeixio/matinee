@@ -70,6 +70,48 @@ func TestHLSSteps(t *testing.T) {
 	check("uncapped while off", home, video, "auto", "", "original")
 }
 
+func TestSmartQualityCaps(t *testing.T) {
+	c, _ := newTestServer(t)
+	s := c.srv
+	req := func(addr, query string) *http.Request {
+		r := httptest.NewRequest("POST", "/?"+query, nil)
+		r.RemoteAddr = addr
+		return r
+	}
+	const home, away = "192.168.1.20:5000", "203.0.113.5:5000"
+	video := store.Item{VideoCodec: "hevc"}
+	check := func(name string, r *http.Request, ask, wantSteps, wantQuality string) {
+		t.Helper()
+		steps, q, err := s.hlsSteps(r, video, ask)
+		if err != nil {
+			t.Fatalf("%s: %v", name, err)
+		}
+		if got := strings.Join(stepIDs(steps), ","); got != wantSteps || q != wantQuality {
+			t.Errorf("%s: got %q %s, want %q %s", name, got, q, wantSteps, wantQuality)
+		}
+	}
+	set := func(key, v string) {
+		if err := s.Store.SetSetting(t.Context(), key, v); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	// Phones top out at 1080p and mobile data at 720p, for Auto only.
+	check("tv at home", req(home, ""), "auto", "1080p,720p,480p,360p", "auto")
+	check("phone at home", req(home, "device=phone"), "auto", "1080p,720p,480p,360p", "auto")
+	check("phone on mobile data", req(away, "device=phone&network=cellular"), "auto", "720p,480p,360p", "auto")
+	check("mobile data says nothing at home", req(home, "device=phone&network=cellular"), "auto", "1080p,720p,480p,360p", "auto")
+	check("a step goes past it", req(away, "network=cellular"), "1080p", "1080p", "1080p")
+	check("original goes past it", req(away, "network=cellular"), "original", "", "original")
+
+	set(settingPhoneQualityCap, "480p")
+	check("admin's phone limit", req(home, "device=phone"), "auto", "480p,360p", "auto")
+	set(settingMobileDataQualityCap, noCap)
+	check("mobile data limit off", req(away, "network=cellular"), "auto", "1080p,720p,480p,360p", "auto")
+	set(settingRemoteQualityCap, "360p")
+	check("the remote cap still wins", req(away, "device=phone"), "auto", "360p", "auto")
+}
+
 func TestAdaptiveStreaming(t *testing.T) {
 	if _, err := exec.LookPath("ffmpeg"); err != nil {
 		t.Skip("ffmpeg not installed")

@@ -455,7 +455,9 @@
     "original": "原始畫質",
     "mbps": "{{n}} Mbps",
     "hint": "自動會在網路跟不上時降低畫質，網路恢復後再調高。",
-    "fellBack": "已切換為自動畫質，讓播放保持流暢"
+    "fellBack": "已切換為自動畫質，讓播放保持流暢",
+    "limitPhone": "在手機上，自動最高 {{quality}}。選擇畫質可以超過此限制。",
+    "limitMobileData": "使用行動數據時，自動最高 {{quality}}。選擇畫質可以超過此限制。"
   },
   "podcasts": {
     "podcast": "Podcast",

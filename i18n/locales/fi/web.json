@@ -864,7 +864,12 @@
         "videotoolbox": "VideoToolbox (Mac)",
         "amf": "AMD AMF (Windows)",
         "v4l2m2m": "V4L2 (Raspberry Pi)"
-      }
+      },
+      "whyNoGPU": "Miksi GPU:ta ei käytetä",
+      "smartDetail": "Auto ei lähetä enempää kuin laite hyötyy: puhelimet saavat enintään ensimmäisen ja mobiilidata kodin ulkopuolella enintään toisen. Soittimessa valittu laatu ohittaa nämä.",
+      "phoneCap": "Auto puhelimissa, enintään",
+      "mobileDataCap": "Auto mobiilidatalla, enintään",
+      "recommended": "suositus"
     },
     "lyrics": {
       "title": "Laulujen sanat",
@@ -1097,6 +1102,14 @@
       "builtIn": "Valmiina",
       "remove": "Poista",
       "bios": "Jotkin emulaattorit tarvitsevat konsolin BIOS-tiedoston: laita se Matineen datakansion kansioon games/system."
+    },
+    "reset": {
+      "title": "Palauta oletukset",
+      "detail": "Palauttaa omat asetuksesi alkutilaan: toisto, tekstitykset, teema ja kieli sekä se, mitä tämä selain muistaa, kuten äänenvoimakkuus ja äänen viive.",
+      "detailAdmin": "Palauttaa tämän palvelimen asetukset uuden palvelimen tilaan (suoratoisto ja muunnos, sisältö, kirjastojen tarkistus, median analyysi, hälytyssäännöt, oletusteema) ja myös omasi. Kirjastot, ihmiset, avaimet, yhteydet, etäkäyttö, kotikirjautuminen, varmuuskopiot, päivitykset ja aikavyöhyke säilyvät ennallaan.",
+      "button": "Palauta oletukset",
+      "confirm": "Palautetaanko asetuksesi oletuksiin? Tätä ei voi perua.",
+      "confirmAdmin": "Palautetaanko palvelimen ja omat asetuksesi oletuksiin? Kirjastot, ihmiset, avaimet ja yhteydet säilyvät. Tätä ei voi perua."
     }
   },
   "language": {

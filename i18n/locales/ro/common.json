@@ -511,7 +511,9 @@
     "original": "Originală",
     "mbps": "{{n}} Mbps",
     "hint": "Auto scade calitatea imaginii când conexiunea nu face față și o crește la loc când își revine.",
-    "fellBack": "Am trecut la calitate automată ca redarea să meargă fluent"
+    "fellBack": "Am trecut la calitate automată ca redarea să meargă fluent",
+    "limitPhone": "Pe un telefon, Auto merge până la {{quality}}. Alege o calitate pentru a trece de ea.",
+    "limitMobileData": "Pe date mobile, Auto merge până la {{quality}}. Alege o calitate pentru a trece de ea."
   },
   "podcasts": {
     "podcast": "Podcast",

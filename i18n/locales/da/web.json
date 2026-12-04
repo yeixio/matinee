@@ -864,7 +864,12 @@
         "videotoolbox": "VideoToolbox (Mac)",
         "amf": "AMD AMF (Windows)",
         "v4l2m2m": "V4L2 (Raspberry Pi)"
-      }
+      },
+      "whyNoGPU": "Hvorfor GPU’en ikke bruges",
+      "smartDetail": "Auto sender ikke mere, end en enhed har gavn af: telefoner får højst den første og mobildata ude højst den anden. At vælge en kvalitet i afspilleren går ud over dem.",
+      "phoneCap": "Auto på telefoner, højst",
+      "mobileDataCap": "Auto på mobildata, højst",
+      "recommended": "anbefalet"
     },
     "lyrics": {
       "title": "Sangtekster",
@@ -1097,6 +1102,14 @@
       "builtIn": "Indbygget",
       "remove": "Fjern",
       "bios": "Nogle emulatorer skal bruge en BIOS-fil fra konsollen: læg den i games/system i Matinees datamappe."
+    },
+    "reset": {
+      "title": "Nulstil til standard",
+      "detail": "Sætter dine egne indstillinger tilbage: afspilning, undertekster, tema og sprog, og hvad denne browser husker, som lydstyrke og lydforsinkelse.",
+      "detailAdmin": "Sætter serverens indstillinger tilbage til, hvordan en ny server starter (streaming og omkodning, indhold, bibliotekstjek, medieanalyse, advarselsregler, standardtema), og dine egne også. Biblioteker, personer, nøgler, forbindelser, fjernadgang, login hjemme, sikkerhedskopier, opdateringer og tidszone forbliver, som de er.",
+      "button": "Nulstil til standard",
+      "confirm": "Nulstil dine indstillinger til standard? Det kan ikke fortrydes.",
+      "confirmAdmin": "Nulstil serverens og dine indstillinger til standard? Biblioteker, personer, nøgler og forbindelser bliver. Det kan ikke fortrydes."
     }
   },
   "language": {

@@ -870,7 +870,12 @@
         "videotoolbox": "VideoToolbox (Mac)",
         "amf": "AMD AMF (Windows)",
         "v4l2m2m": "V4L2 (Raspberry Pi)"
-      }
+      },
+      "whyNoGPU": "Perché la GPU non viene usata",
+      "smartDetail": "Auto non invia più di quanto un dispositivo possa sfruttare: i telefoni ricevono al massimo la prima, i dati mobili fuori casa al massimo la seconda. Scegliere una qualità nel lettore le supera.",
+      "phoneCap": "Auto sui telefoni, al massimo",
+      "mobileDataCap": "Auto con dati mobili, al massimo",
+      "recommended": "consigliato"
     },
     "lyrics": {
       "title": "Testi",
@@ -1103,6 +1108,14 @@
       "builtIn": "Integrato",
       "remove": "Rimuovi",
       "bios": "Alcuni emulatori richiedono un file BIOS della console: mettilo in games/system nella cartella dati di Matinee."
+    },
+    "reset": {
+      "title": "Ripristina predefiniti",
+      "detail": "Riporta le tue impostazioni a come partono: riproduzione, sottotitoli, tema e lingua, e ciò che questo browser ricorda, come volume e ritardo audio.",
+      "detailAdmin": "Riporta le impostazioni di questo server a come parte un server nuovo (streaming e transcodifica, contenuti, controllo delle librerie, analisi dei media, regole degli avvisi, tema predefinito) e anche le tue. Librerie, persone, chiavi, connessioni, accesso remoto, accesso in casa, backup, aggiornamenti e fuso orario restano come sono.",
+      "button": "Ripristina predefiniti",
+      "confirm": "Ripristinare le tue impostazioni predefinite? Non si può annullare.",
+      "confirmAdmin": "Ripristinare le impostazioni del server e le tue? Librerie, persone, chiavi e connessioni restano. Non si può annullare."
     }
   },
   "language": {

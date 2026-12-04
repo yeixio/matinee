@@ -423,7 +423,7 @@ try {
       await page.getByRole('button', { name: /^Quality/ }).click()
       await shot(page, 'player-quality')
       await page.mouse.click(700, 300) // closes the menu, and pauses
-      await api(token, 'PUT', '/settings', { adaptiveQuality: false })
+      // Adaptive quality stays on, as on a new server.
     }
 
     // Subtitle search: an admin enters an OpenSubtitles key, and the
@@ -800,10 +800,11 @@ try {
       await page.reload()
       await sleep(1000)
       await shot(page, 'adaptive-quality', { target: section(page, 'Transcoding') })
-      await api(token, 'PUT', '/settings', { adaptiveQuality: false, remoteQualityCap: '' })
+      await api(token, 'PUT', '/settings', { remoteQualityCap: '' })
       await page.reload()
       await sleep(1000)
     }
+    await shot(page, 'settings-reset', { target: section(page, 'Reset to default') })
     await settings(page, 'you')
     await shot(page, 'devices', { target: section(page, 'Your devices') })
     await shot(page, 'account', { target: section(page, 'Your account') })

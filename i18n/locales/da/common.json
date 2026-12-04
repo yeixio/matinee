@@ -483,7 +483,9 @@
     "original": "Original",
     "mbps": "{{n}} Mbit/s",
     "hint": "Auto sænker billedkvaliteten, når forbindelsen ikke kan følge med, og hæver den igen, når den kommer sig.",
-    "fellBack": "Skiftede til automatisk kvalitet for at afspille uden afbrydelser"
+    "fellBack": "Skiftede til automatisk kvalitet for at afspille uden afbrydelser",
+    "limitPhone": "På en telefon går Auto op til {{quality}}. Vælg en kvalitet for at gå forbi.",
+    "limitMobileData": "På mobildata går Auto op til {{quality}}. Vælg en kvalitet for at gå forbi."
   },
   "podcasts": {
     "podcast": "Podcast",

@@ -864,7 +864,12 @@
         "videotoolbox": "VideoToolbox (Mac)",
         "amf": "AMD AMF (Windows)",
         "v4l2m2m": "V4L2 (Raspberry Pi)"
-      }
+      },
+      "whyNoGPU": "Waarom de GPU niet wordt gebruikt",
+      "smartDetail": "Auto stuurt niet meer dan een apparaat benut: telefoons krijgen hoogstens de eerste, mobiele data buitenshuis hoogstens de tweede. Een kwaliteit kiezen in de speler gaat daaroverheen.",
+      "phoneCap": "Auto op telefoons, hoogstens",
+      "mobileDataCap": "Auto op mobiele data, hoogstens",
+      "recommended": "aanbevolen"
     },
     "lyrics": {
       "title": "Songteksten",
@@ -1097,6 +1102,14 @@
       "builtIn": "Ingebouwd",
       "remove": "Verwijderen",
       "bios": "Sommige emulators hebben een BIOS-bestand van de console nodig: zet het in games/system in de datamap van Matinee."
+    },
+    "reset": {
+      "title": "Standaardinstellingen herstellen",
+      "detail": "Zet je eigen instellingen terug naar het begin: afspelen, ondertitels, thema en taal, en wat deze browser onthoudt, zoals volume en audiovertraging.",
+      "detailAdmin": "Zet de instellingen van deze server terug naar die van een nieuwe server (streaming en transcoderen, inhoud, bibliotheekcontrole, media-analyse, meldingsregels, standaardthema) en die van jou ook. Bibliotheken, mensen, sleutels, koppelingen, toegang op afstand, aanmelden thuis, back-ups, updates en tijdzone blijven zoals ze zijn.",
+      "button": "Standaardinstellingen herstellen",
+      "confirm": "Je instellingen terugzetten naar de standaard? Dit kan niet ongedaan worden gemaakt.",
+      "confirmAdmin": "De instellingen van de server en die van jou terugzetten naar de standaard? Bibliotheken, mensen, sleutels en koppelingen blijven. Dit kan niet ongedaan worden gemaakt."
     }
   },
   "language": {

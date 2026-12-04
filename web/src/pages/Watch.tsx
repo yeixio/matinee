@@ -23,7 +23,7 @@ import { AudioDelayMenu } from '../player/AudioDelayMenu'
 import { AudioMenu } from '../player/AudioMenu'
 import { clampDelay, DELAY_STEP_MS, delayLabel, loadClearVoice, loadDelay, saveClearVoice, saveDelay, type Delay } from '../player/audioDelay'
 import { QualityMenu } from '../player/QualityMenu'
-import { LONG_STALL_MS, levelName, overCap, Rebuffers, startQuality, type Quality } from '../player/quality'
+import { LONG_STALL_MS, levelName, limitFor, overCap, Rebuffers, RESTART_EVERY_MS, startQuality, type Quality } from '../player/quality'
 import { parseVTT, type Cue } from '../player/vtt'
 import { chapterMarks, chapterTitleAt } from '../player/chapters'
 import { grabFrame, HeldFrame, preloadSheets, SeekPreview } from '../player/SeekPreview'
@@ -280,7 +280,7 @@ function Player({ id }: { id: number }) {
         // Auto takes the picture as it is, repackaged, when this browser
         // decodes it, until the connection can't keep up with it.
         const plays = currentPlays(el)
-        const repack = qualityNow.current === 'auto' && !burn && !repackFellBack.current && repackages(item, plays) && !overCap(item, streaming?.cap)
+        const repack = qualityNow.current === 'auto' && !burn && !repackFellBack.current && repackages(item, plays) && !overCap(item, limitFor(streaming, 'auto'))
         repacked.current = repack
         const { url } = await api.startHls(
           item.id,
@@ -366,7 +366,7 @@ function Player({ id }: { id: number }) {
       !(voiceNow.current && item.videoCodec) &&
       audioNow.current === undefined &&
       canDirectPlay(item, el) &&
-      !overCap(item, streaming?.cap)
+      !overCap(item, limitFor(streaming, q))
     )
   }
 
@@ -466,6 +466,17 @@ function Player({ id }: { id: number }) {
     flash(tr('common:quality.fellBack'), 6000)
     startHls(position())
     return true
+  }
+
+  // An adaptive stream that keeps buffering starts again where it is, now
+  // and then: a server converting on its CPU learns when it can't keep up,
+  // and makes the next stream lighter.
+  const lastRestart = useRef(0)
+  const restartLighter = () => {
+    if (modeNow.current !== 'hls' || repacked.current || qualityNow.current !== 'auto' || !streaming?.adaptive) return
+    if (Date.now() - lastRestart.current < RESTART_EVERY_MS) return
+    lastRestart.current = Date.now()
+    startHls(position())
   }
 
   // Text subtitles are drawn by the player; fetch the cues when the choice
@@ -1173,6 +1184,9 @@ function Player({ id }: { id: number }) {
           if (canFallBack && !video.current?.seeking && time > 1 && rebuffers.current.add()) {
             rebuffers.current.reset()
             fallBack()
+          } else if (!canFallBack && !video.current?.seeking && time > 1 && rebuffers.current.add()) {
+            rebuffers.current.reset()
+            restartLighter()
           }
         }}
         onPlaying={() => (setWaiting(false), setHeld(undefined))}
@@ -1391,6 +1405,7 @@ function Player({ id }: { id: number }) {
                   steps={streaming.steps}
                   selected={quality}
                   playing={mode === 'direct' ? tr('common:quality.original') : level}
+                  limit={streaming.autoCap && streaming.autoCapFor ? { step: streaming.autoCap, why: streaming.autoCapFor } : undefined}
                   onSelect={selectQuality}
                   onOpenChange={(open) => {
                     menuOpen.current = open

@@ -483,7 +483,9 @@
     "original": "Eredeti",
     "mbps": "{{n}} Mb/s",
     "hint": "Az Auto csökkenti a képminőséget, ha a kapcsolat nem bírja, és visszaemeli, amikor helyreáll.",
-    "fellBack": "Átváltottunk automatikus minőségre, hogy akadás nélkül menjen tovább"
+    "fellBack": "Átváltottunk automatikus minőségre, hogy akadás nélkül menjen tovább",
+    "limitPhone": "Telefonon az Automatikus legfeljebb {{quality}}. Válassz minőséget, ha többet szeretnél.",
+    "limitMobileData": "Mobiladaton az Automatikus legfeljebb {{quality}}. Válassz minőséget, ha többet szeretnél."
   },
   "podcasts": {
     "podcast": "Podcast",

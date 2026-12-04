@@ -215,6 +215,11 @@
       "pinLabel": "{{name}} în bara de sus",
       "openOn": "Deschide pe",
       "openOnHint": "Unde pornește aplicația"
+    },
+    "reset": {
+      "title": "Revino la valorile implicite",
+      "detail": "Readuce setările tale la început: redare, subtitrări, temă și limbă, plus ce reține acest dispozitiv, cum ar fi calitatea descărcărilor, întârzierea sunetului și bara de sus a televizorului. Contul, serverele și descărcările rămân.",
+      "confirm": "Readuci setările tale la valorile implicite? Acțiunea nu poate fi anulată."
     }
   },
   "language": {

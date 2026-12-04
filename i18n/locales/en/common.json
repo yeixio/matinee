@@ -483,7 +483,9 @@
     "original": "Original",
     "mbps": "{{n}} Mbps",
     "hint": "Auto steps the picture down when the connection can't keep up, and back up when it recovers.",
-    "fellBack": "Switched to Auto quality to keep playing smoothly"
+    "fellBack": "Switched to Auto quality to keep playing smoothly",
+    "limitPhone": "On a phone, Auto goes up to {{quality}}. Pick a quality to go past it.",
+    "limitMobileData": "On mobile data, Auto goes up to {{quality}}. Pick a quality to go past it."
   },
   "podcasts": {
     "podcast": "Podcast",

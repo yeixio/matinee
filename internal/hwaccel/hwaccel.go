@@ -188,7 +188,17 @@ func Args(a *Accel, m Mode, v Video) (input, output []string) {
 	if v.KeyframeSeconds > 0 {
 		keyframes = []string{"-force_key_frames", fmt.Sprintf("expr:gte(t,n_forced*%d)", v.KeyframeSeconds)}
 	}
-	input, chain := filters(a, m, v.Codec, v.ToneMap)
+	toneMap := v.ToneMap
+	// On the CPU, tone mapping is the slowest step by far: an adaptive
+	// stream tone maps once, at its best size, before the copies are made,
+	// rather than once for every copy (a 4K HDR film converts about a
+	// fifth faster).
+	var pre string
+	if m == CPU && toneMap != "" && len(renditions) > 1 {
+		pre = fmt.Sprintf("scale='min(%d,iw)':-2,%s,", renditions[0].MaxWidth, toneMap)
+		toneMap = ""
+	}
+	input, chain := filters(a, m, v.Codec, toneMap)
 	input = append(input, v.ToneMapInput...)
 	chains := make([]string, len(renditions))
 	var enc []string
@@ -200,7 +210,7 @@ func Args(a *Accel, m Mode, v Video) (input, output []string) {
 		}
 		enc = append(enc, e...)
 	}
-	return input, append(videoFilter(v, chains), enc...)
+	return input, append(videoFilter(v, pre, chains), enc...)
 }
 
 // filters returns the input arguments for mode m on a, and the filter chain
@@ -341,7 +351,7 @@ func perStream(opts []string, i int) []string {
 
 // videoFilter maps the video through each chain, drawing in a burned-in
 // subtitle first. Several chains split the picture, one copy for each.
-func videoFilter(v Video, chains []string) []string {
+func videoFilter(v Video, pre string, chains []string) []string {
 	src, graph := "[0:v:0]", ""
 	if v.BurnSub >= 0 {
 		// Picture subtitles are drawn at the video's size (their canvas can
@@ -360,6 +370,12 @@ func videoFilter(v Video, chains []string) []string {
 		return []string{"-map", "0:v:0", "-vf", chains[0]}
 	}
 	var maps []string
+	if src == "" {
+		// After the subtitles' overlay, which ends graph with a comma.
+		graph += pre
+	} else {
+		src += pre
+	}
 	graph += src + "split=" + strconv.Itoa(len(chains))
 	for i := range chains {
 		graph += fmt.Sprintf("[s%d]", i)

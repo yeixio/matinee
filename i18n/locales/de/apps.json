@@ -213,6 +213,11 @@
       "pinLabel": "{{name}} in der oberen Leiste",
       "openOn": "Öffnen mit",
       "openOnHint": "Wo die App startet"
+    },
+    "reset": {
+      "title": "Auf Standard zurücksetzen",
+      "detail": "Setzt deine Einstellungen auf den Anfang zurück: Wiedergabe, Untertitel, Design und Sprache sowie was dieses Gerät sich merkt, etwa Download-Qualität, Tonverzögerung und die obere Leiste am Fernseher. Konto, Server und Downloads bleiben.",
+      "confirm": "Deine Einstellungen auf Standard zurücksetzen? Das lässt sich nicht rückgängig machen."
     }
   },
   "language": {

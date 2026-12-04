@@ -215,6 +215,11 @@
       "pinLabel": "{{name}} dans la barre du haut",
       "openOn": "Ouvrir sur",
       "openOnHint": "Où l’app démarre"
+    },
+    "reset": {
+      "title": "Rétablir les valeurs par défaut",
+      "detail": "Remet vos réglages comme au départ : lecture, sous-titres, thème et langue, et ce que cet appareil retient, comme la qualité des téléchargements, le décalage audio et la barre du haut sur la TV. Votre compte, vos serveurs et vos téléchargements restent.",
+      "confirm": "Rétablir vos réglages par défaut ? C’est irréversible."
     }
   },
   "language": {

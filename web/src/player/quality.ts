@@ -21,11 +21,25 @@ export function overCap(item: { width?: number; mediaInfo?: { bitrate?: number }
   return !!bitrate && bitrate > (cap.videoBps + cap.audioBps) * 1.15
 }
 
+// limitFor is the cap a quality pick plays within: Auto also keeps to the
+// phone or mobile data limit (autoCap); a step or Original picked by hand
+// goes past that, up to the cap away from home.
+export function limitFor(info: Streaming | undefined, q: Quality): QualityStep | null | undefined {
+  const cap = info?.cap
+  const auto = q === 'auto' ? info?.autoCap : undefined
+  if (!auto) return cap
+  if (!cap) return auto
+  return auto.width < cap.width ? auto : cap
+}
+
 // Buffering this many times within the window, or once for this long,
-// means the connection can't keep up with the file as it is.
+// means the connection can't keep up with the file as it is. An adaptive
+// stream that keeps buffering starts again, at most once per
+// RESTART_EVERY_MS: the server may have learned to make it lighter.
 export const REBUFFERS = 3
 export const REBUFFER_WINDOW_MS = 2 * 60_000
 export const LONG_STALL_MS = 5_000
+export const RESTART_EVERY_MS = 3 * 60_000
 
 // Rebuffers counts the times playback stopped to buffer (not counting
 // seeks), and says when there have been too many lately.

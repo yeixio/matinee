@@ -101,7 +101,7 @@ func ToneMap(pic Picture, algorithm string, tools ToneTools) (chain string, inpu
 			if !tools.Placebo {
 				return "", nil
 			}
-			return "libplacebo=tonemapping=" + algorithm + ":colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv:format=yuv420p",
+			return "libplacebo=tonemapping=" + algorithm + ":colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv:format=yuv420p," + dropHDRInfo,
 				[]string{"-init_hw_device", "vulkan"}
 		}
 		// Profiles 7 and 8 carry an HDR10 or HLG picture underneath.
@@ -122,5 +122,11 @@ func ToneMap(pic Picture, algorithm string, tools ToneTools) (chain string, inpu
 	// To linear light, then BT.709's colours, the tone curve, and back to
 	// BT.709's gamma in 8 bits.
 	return "zscale=tin=" + transfer + ":min=bt2020nc:pin=bt2020:t=linear:npl=100,format=gbrpf32le,zscale=p=bt709," +
-		"tonemap=tonemap=" + algorithm + ":desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p", nil
+		"tonemap=tonemap=" + algorithm + ":desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p," + dropHDRInfo, nil
 }
+
+// dropHDRInfo takes the HDR brightness information off tone-mapped frames.
+// Encoders copy it into the stream (FFmpeg 7's x264 does, on every
+// keyframe), and an SDR picture that claims 1000-nit mastering trips up
+// some players: Chromium's (the Xbox and Windows apps) fails to parse it.
+const dropHDRInfo = "sidedata=mode=delete:type=MASTERING_DISPLAY_METADATA,sidedata=mode=delete:type=CONTENT_LIGHT_LEVEL"

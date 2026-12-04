@@ -215,6 +215,11 @@
       "pinLabel": "{{name}} nella barra in alto",
       "openOn": "Apri su",
       "openOnHint": "Dove parte l’app"
+    },
+    "reset": {
+      "title": "Ripristina predefiniti",
+      "detail": "Riporta le tue impostazioni a come partono: riproduzione, sottotitoli, tema e lingua, e ciò che questo dispositivo ricorda, come qualità dei download, ritardo audio e barra superiore della TV. Account, server e download restano.",
+      "confirm": "Ripristinare le tue impostazioni predefinite? Non si può annullare."
     }
   },
   "language": {

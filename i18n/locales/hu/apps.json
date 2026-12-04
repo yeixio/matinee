@@ -213,6 +213,11 @@
       "pinLabel": "{{name}} a felső sávban",
       "openOn": "Megnyitás itt",
       "openOnHint": "Hol indul az alkalmazás"
+    },
+    "reset": {
+      "title": "Alapértelmezések visszaállítása",
+      "detail": "Visszaállítja a beállításaidat: lejátszás, feliratok, téma és nyelv, valamint amit ez az eszköz megjegyez, például letöltési minőség, hangkésleltetés és a tévé felső sávja. A fiók, a szerverek és a letöltések maradnak.",
+      "confirm": "Visszaállítod a beállításaidat alapértelmezettre? Ez nem vonható vissza."
     }
   },
   "language": {

@@ -483,7 +483,9 @@
     "original": "Original",
     "mbps": "{{n}} Mbit/s",
     "hint": "Auto senkt die Bildqualität, wenn die Verbindung nicht mithält, und hebt sie wieder an, sobald sie sich erholt.",
-    "fellBack": "Auf automatische Qualität umgestellt, damit es flüssig weiterläuft"
+    "fellBack": "Auf automatische Qualität umgestellt, damit es flüssig weiterläuft",
+    "limitPhone": "Auf einem Handy geht Auto bis {{quality}}. Wähle eine Qualität, um darüber zu gehen.",
+    "limitMobileData": "Bei mobilen Daten geht Auto bis {{quality}}. Wähle eine Qualität, um darüber zu gehen."
   },
   "podcasts": {
     "podcast": "Podcast",

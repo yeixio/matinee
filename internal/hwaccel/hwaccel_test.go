@@ -127,6 +127,20 @@ func TestArgs(t *testing.T) {
 			output: "-map 0:v:0 -vf scale='min(1920,iw)':-2,TM -c:v libx264 -preset veryfast -crf 22 -maxrate 10M -bufsize 20M -pix_fmt yuv420p" + keyframes,
 		},
 		{
+			name: "adaptive tone mapped once on the cpu", accel: nil, mode: CPU,
+			video: Video{Codec: "hevc", BurnSub: -1, ToneMap: "TM", Renditions: []Rendition{{1280, 4_000_000}, {854, 1_500_000}}},
+			output: "-filter_complex [0:v:0]scale='min(1280,iw)':-2,TM,split=2[s0][s1];[s0]scale='min(1280,iw)':-2[v0];[s1]scale='min(854,iw)':-2[v1] -map [v0] -map [v1] " +
+				"-c:v:0 libx264 -preset:v:0 veryfast -crf:v:0 22 -maxrate:v:0 4000000 -bufsize:v:0 8000000 -pix_fmt:v:0 yuv420p " +
+				"-c:v:1 libx264 -preset:v:1 veryfast -crf:v:1 22 -maxrate:v:1 1500000 -bufsize:v:1 3000000 -pix_fmt:v:1 yuv420p",
+		},
+		{
+			name: "adaptive tone mapped once under a subtitle", accel: nil, mode: CPU,
+			video: Video{Codec: "hevc", BurnSub: 1, ToneMap: "TM", Renditions: []Rendition{{1280, 4_000_000}, {854, 1_500_000}}},
+			output: "-filter_complex [0:s:1][0:v:0]scale2ref[sub][vid];[vid][sub]overlay=eof_action=pass,scale='min(1280,iw)':-2,TM,split=2[s0][s1];[s0]scale='min(1280,iw)':-2[v0];[s1]scale='min(854,iw)':-2[v1] -map [v0] -map [v1] " +
+				"-c:v:0 libx264 -preset:v:0 veryfast -crf:v:0 22 -maxrate:v:0 4000000 -bufsize:v:0 8000000 -pix_fmt:v:0 yuv420p " +
+				"-c:v:1 libx264 -preset:v:1 veryfast -crf:v:1 22 -maxrate:v:1 1500000 -bufsize:v:1 3000000 -pix_fmt:v:1 yuv420p",
+		},
+		{
 			name: "tone mapped for a gpu encoder", accel: &Accel{Kind: NVENC}, mode: Encode, video: hdr,
 			output: "-map 0:v:0 -vf scale='min(1920,iw)':-2,TM,format=yuv420p -c:v h264_nvenc -preset p4 -tune hq -rc vbr -cq 23 -b:v 8M -maxrate 10M -bufsize 20M -profile:v high -forced-idr 1" + keyframes,
 		},

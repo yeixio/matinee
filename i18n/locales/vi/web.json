@@ -858,7 +858,12 @@
         "videotoolbox": "VideoToolbox (Mac)",
         "amf": "AMD AMF (Windows)",
         "v4l2m2m": "V4L2 (Raspberry Pi)"
-      }
+      },
+      "whyNoGPU": "Vì sao không dùng GPU",
+      "smartDetail": "Tự động không gửi nhiều hơn mức thiết bị dùng được: điện thoại nhận tối đa mức thứ nhất, dữ liệu di động khi ra ngoài tối đa mức thứ hai. Chọn chất lượng trong trình phát sẽ vượt qua các giới hạn này.",
+      "phoneCap": "Tự động trên điện thoại, tối đa",
+      "mobileDataCap": "Tự động khi dùng dữ liệu di động, tối đa",
+      "recommended": "khuyên dùng"
     },
     "lyrics": {
       "title": "Lời bài hát",
@@ -1091,6 +1096,14 @@
       "builtIn": "Có sẵn",
       "remove": "Gỡ",
       "bios": "Một số trình giả lập cần tệp BIOS từ máy chơi game: đặt nó vào games/system trong thư mục dữ liệu của Matinee."
+    },
+    "reset": {
+      "title": "Khôi phục mặc định",
+      "detail": "Đưa cài đặt của riêng bạn về ban đầu: phát lại, phụ đề, giao diện và ngôn ngữ, cùng những gì trình duyệt này ghi nhớ như âm lượng và độ trễ âm thanh.",
+      "detailAdmin": "Đưa cài đặt của máy chủ này về như một máy chủ mới (phát trực tuyến và chuyển mã, nội dung, kiểm tra thư viện, phân tích nội dung, quy tắc cảnh báo, giao diện mặc định), và cả của bạn. Thư viện, mọi người, khóa, kết nối, truy cập từ xa, đăng nhập tại nhà, sao lưu, cập nhật và múi giờ được giữ nguyên.",
+      "button": "Khôi phục mặc định",
+      "confirm": "Khôi phục cài đặt của bạn về mặc định? Không thể hoàn tác.",
+      "confirmAdmin": "Khôi phục cài đặt máy chủ và của bạn về mặc định? Thư viện, mọi người, khóa và kết nối được giữ lại. Không thể hoàn tác."
     }
   },
   "language": {

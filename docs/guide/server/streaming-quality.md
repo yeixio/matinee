@@ -1,6 +1,6 @@
 ---
 title: Streaming quality
-description: Adaptive quality makes playback steps the picture down on a slow connection instead of stopping to buffer, pick a quality in the player, and cap streams away from home.
+description: Adaptive quality steps the picture down on a slow connection instead of stopping to buffer. Pick a quality in the player, keep phones and mobile data light, and cap streams away from home.
 since: v0.1.5
 sidebar:
   order: 3
@@ -8,8 +8,12 @@ sidebar:
 
 On a slow or busy connection (a phone on mobile data, a hotel's Wi-Fi, a crowded network at home) a film can play faster than it arrives, and the player stops to buffer. **Adaptive quality** fixes that: the picture steps down to a lighter stream when the connection struggles and back up when it recovers, the way the big streaming services work.
 
+<!-- until: v0.2.14 -->
+It's off until an admin turns it on, because it asks more of the server.
+
+<!-- /until -->
 <!-- since: v0.2.14 -->
-It's on unless an admin turns it off, because it keeps playback going on any connection. (Before version 0.2.14 it was off until an admin turned it on; a server that had it off keeps it off.)
+It's on unless an admin turns it off, because it keeps playback going on any connection and any server. A server updated from an older version turns it on too, unless an admin had turned it off by hand.
 
 <!-- /since -->
 ## Turning it on or off
@@ -37,6 +41,21 @@ With adaptive quality on, the player has a **Quality** button next to the subtit
 
 The phone and TV apps have the same **Quality** choice from version 1.0.14: on a phone it's the gauge at the top of the player, on a TV it sits under the progress bar with Audio, Subtitles and Sleep timer.
 
+<!-- since: v0.2.14 -->
+## Phones and mobile data
+
+There's no point sending a 4K film's full stream to a phone's small screen, least of all over mobile data. So **Auto** sends no more than a device gains from:
+
+- **On a phone**, Auto goes up to **1080p**. A file that's bigger, or heavier than 1080p's 8 Mbps, plays through an adaptive stream instead of as it is.
+- **On mobile data** away from home, Auto goes up to **720p**, about 1.8 GB an hour instead of several.
+
+The quality menu says when one of these applies, such as *On mobile data, Auto goes up to 720p*. Picking a quality in the menu, or **Original**, goes past them. Tablets, computers and TVs aren't limited, and neither is a phone on the home Wi-Fi beyond the phone limit.
+
+Admins change both in **Settings → Streaming → Transcoding**: **Auto on phones, at most** and **Auto on mobile data, at most**. **No limit** turns either one off. They only steer Auto, so they need adaptive quality on.
+
+The web player knows mobile data where the browser says (Chrome on Android does, and so does any browser with its data saver on). The phone and tablet apps always know.
+
+<!-- /since -->
 ## Limit away from home
 
 **Limit away from home** sets the best quality a device gets when it isn't on your home network, for a slow upload at home or someone's data plan. Anything better is converted down to it, and the player only offers steps up to it. The limit works even with adaptive quality off: a file over it plays as one converted stream at the limit.
@@ -49,11 +68,22 @@ An adaptive stream converts the picture into every step at once, so each one cou
 
 - **With a GPU** (see [Hardware transcoding](/docs/server/transcoding/)), every step you picked is made, and a modern GPU handles a few viewers at once easily.
 - **Without a GPU**, an adaptive stream makes two steps: the best one that fits the film and one from the middle, so the CPU can keep up.
+<!-- since: v0.2.14 -->
+- **Without a GPU, 4K HDR films start at 720p.** Decoding a 4K picture and making it SDR is the heaviest thing a server does: an ordinary CPU, like an older Mac mini's, only manages it at about real time for 1080p, so the player keeps catching up and stalling. At 720p it runs nearly twice as fast. Servers with 16 or more CPU threads keep 1080p.
+- **Matinee learns what your CPU can do.** About 45 seconds into each conversion on the CPU it checks how far ahead of the player it is. Too close, and the next conversions of files like it (as big, and as HDR) start a step lower (two when it was slower than real time); with lots to spare, a step comes back. A player that keeps buffering on Auto starts its stream again on its own, so it gets the lighter one. Picking a quality in the player still gets that quality.
+<!-- /since -->
 - Steps bigger than the file are left out: a 720p episode is never made in 1080p.
 - Files that play as they are cost nothing extra. Auto only converts when the connection, the limit or the device needs it.
 
 Each adaptive stream counts as someone watching, so [media analysis](/docs/server/media-analysis/) waits for it as for any other.
 
+<!-- until: v0.2.14 -->
 :::tip
 On a Raspberry Pi or a small NAS without a GPU, leave adaptive quality off and set a limit away from home instead. Converting to one step is the lightest way to keep remote playback smooth.
 :::
+<!-- /until -->
+<!-- since: v0.2.14 -->
+:::tip
+On a Raspberry Pi, an older Mac mini or a small NAS without a GPU, keep adaptive quality on: Matinee sizes its streams to what the CPU keeps up with. A limit away from home lightens remote playback further.
+:::
+<!-- /since -->

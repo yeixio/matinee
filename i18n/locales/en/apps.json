@@ -213,6 +213,11 @@
       "pinLabel": "{{name}} in the top bar",
       "openOn": "Open on",
       "openOnHint": "Where the app starts"
+    },
+    "reset": {
+      "title": "Reset to default",
+      "detail": "Puts your settings back to how they start: playback, subtitles, theme and language, and what this device remembers, such as download quality, audio delay and the TV’s top bar. Your account, servers and downloads stay.",
+      "confirm": "Reset your settings to their defaults? This can’t be undone."
     }
   },
   "language": {

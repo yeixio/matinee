@@ -455,7 +455,9 @@
     "original": "Gốc",
     "mbps": "{{n}} Mbps",
     "hint": "Tự động giảm chất lượng hình khi kết nối không theo kịp và tăng lại khi kết nối phục hồi.",
-    "fellBack": "Đã chuyển sang chất lượng tự động để phát mượt mà"
+    "fellBack": "Đã chuyển sang chất lượng tự động để phát mượt mà",
+    "limitPhone": "Trên điện thoại, Tự động lên tới {{quality}}. Chọn chất lượng để vượt qua.",
+    "limitMobileData": "Khi dùng dữ liệu di động, Tự động lên tới {{quality}}. Chọn chất lượng để vượt qua."
   },
   "podcasts": {
     "podcast": "Podcast",

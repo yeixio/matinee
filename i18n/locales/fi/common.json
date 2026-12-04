@@ -483,7 +483,9 @@
     "original": "Alkuperäinen",
     "mbps": "{{n}} Mbit/s",
     "hint": "Auto laskee kuvanlaatua, kun yhteys ei pysy perässä, ja nostaa sen taas, kun yhteys paranee.",
-    "fellBack": "Vaihdettiin automaattiseen laatuun, jotta toisto jatkuu sujuvasti"
+    "fellBack": "Vaihdettiin automaattiseen laatuun, jotta toisto jatkuu sujuvasti",
+    "limitPhone": "Puhelimessa Auto menee enintään {{quality}}. Valitse laatu ylittääksesi sen.",
+    "limitMobileData": "Mobiilidatalla Auto menee enintään {{quality}}. Valitse laatu ylittääksesi sen."
   },
   "podcasts": {
     "podcast": "Podcast",

@@ -483,7 +483,9 @@
     "original": "Orijinal",
     "mbps": "{{n}} Mbps",
     "hint": "Otomatik, bağlantı yetişemediğinde görüntü kalitesini düşürür, toparlandığında yeniden yükseltir.",
-    "fellBack": "Kesintisiz oynatmak için otomatik kaliteye geçildi"
+    "fellBack": "Kesintisiz oynatmak için otomatik kaliteye geçildi",
+    "limitPhone": "Telefonda Otomatik en fazla {{quality}} olur. Aşmak için bir kalite seçin.",
+    "limitMobileData": "Mobil veride Otomatik en fazla {{quality}} olur. Aşmak için bir kalite seçin."
   },
   "podcasts": {
     "podcast": "Podcast",

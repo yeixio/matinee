@@ -864,7 +864,12 @@
         "videotoolbox": "VideoToolbox (Mac)",
         "amf": "AMD AMF (Windows)",
         "v4l2m2m": "V4L2 (Raspberry Pi)"
-      }
+      },
+      "whyNoGPU": "Hvorfor GPU-en ikke brukes",
+      "smartDetail": "Auto sender ikke mer enn en enhet har nytte av: telefoner får høyst den første, og mobildata borte høyst den andre. Å velge en kvalitet i spilleren går forbi dem.",
+      "phoneCap": "Auto på telefoner, høyst",
+      "mobileDataCap": "Auto på mobildata, høyst",
+      "recommended": "anbefalt"
     },
     "lyrics": {
       "title": "Sangtekster",
@@ -1097,6 +1102,14 @@
       "builtIn": "Innebygd",
       "remove": "Fjern",
       "bios": "Noen emulatorer trenger en BIOS-fil fra konsollen: legg den i games/system i Matinees datamappe."
+    },
+    "reset": {
+      "title": "Tilbakestill til standard",
+      "detail": "Setter dine egne innstillinger tilbake: avspilling, undertekster, tema og språk, og det denne nettleseren husker, som volum og lydforsinkelse.",
+      "detailAdmin": "Setter serverens innstillinger tilbake til slik en ny server starter (strømming og omkoding, innhold, biblioteksjekk, medieanalyse, varselregler, standardtema), og dine egne også. Biblioteker, personer, nøkler, tilkoblinger, fjerntilgang, pålogging hjemme, sikkerhetskopier, oppdateringer og tidssone forblir som de er.",
+      "button": "Tilbakestill til standard",
+      "confirm": "Tilbakestille innstillingene dine til standard? Dette kan ikke angres.",
+      "confirmAdmin": "Tilbakestille serverens og dine innstillinger til standard? Biblioteker, personer, nøkler og tilkoblinger blir værende. Dette kan ikke angres."
     }
   },
   "language": {

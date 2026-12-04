@@ -870,7 +870,12 @@
         "videotoolbox": "VideoToolbox (Mac)",
         "amf": "AMD AMF (Windows)",
         "v4l2m2m": "V4L2 (Raspberry Pi)"
-      }
+      },
+      "whyNoGPU": "Por que a GPU não é usada",
+      "smartDetail": "O Auto não envia mais do que um aparelho aproveita: celulares recebem no máximo a primeira, e dados móveis fora de casa no máximo a segunda. Escolher uma qualidade no player passa desses limites.",
+      "phoneCap": "Auto em celulares, no máximo",
+      "mobileDataCap": "Auto em dados móveis, no máximo",
+      "recommended": "recomendado"
     },
     "lyrics": {
       "title": "Letras",
@@ -1103,6 +1108,14 @@
       "builtIn": "Embutido",
       "remove": "Remover",
       "bios": "Alguns emuladores precisam de um arquivo de BIOS do console: coloque-o em games/system na pasta de dados do Matinee."
+    },
+    "reset": {
+      "title": "Restaurar padrões",
+      "detail": "Volta suas próprias configurações ao início: reprodução, legendas, tema e idioma, e o que este navegador lembra, como volume e atraso de áudio.",
+      "detailAdmin": "Volta as configurações deste servidor ao início de um servidor novo (streaming e transcodificação, conteúdo, verificação das bibliotecas, análise de mídia, regras de alertas, tema padrão) e as suas também. Bibliotecas, pessoas, chaves, conexões, acesso remoto, login em casa, backups, atualizações e fuso horário continuam como estão.",
+      "button": "Restaurar padrões",
+      "confirm": "Restaurar suas configurações para o padrão? Isso não pode ser desfeito.",
+      "confirmAdmin": "Restaurar as configurações do servidor e as suas para o padrão? Bibliotecas, pessoas, chaves e conexões continuam. Isso não pode ser desfeito."
     }
   },
   "language": {

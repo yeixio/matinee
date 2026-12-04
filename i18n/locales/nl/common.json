@@ -483,7 +483,9 @@
     "original": "Origineel",
     "mbps": "{{n}} Mbps",
     "hint": "Auto verlaagt de beeldkwaliteit als de verbinding het niet bijhoudt, en verhoogt die weer zodra ze herstelt.",
-    "fellBack": "Overgeschakeld op automatische kwaliteit om soepel door te spelen"
+    "fellBack": "Overgeschakeld op automatische kwaliteit om soepel door te spelen",
+    "limitPhone": "Op een telefoon gaat Auto tot {{quality}}. Kies een kwaliteit om daarboven te gaan.",
+    "limitMobileData": "Op mobiele data gaat Auto tot {{quality}}. Kies een kwaliteit om daarboven te gaan."
   },
   "podcasts": {
     "podcast": "Podcast",

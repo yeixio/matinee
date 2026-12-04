@@ -211,6 +211,11 @@
       "pinLabel": "{{name}} di bilah atas",
       "openOn": "Buka di",
       "openOnHint": "Tempat aplikasi dimulai"
+    },
+    "reset": {
+      "title": "Kembalikan ke bawaan",
+      "detail": "Mengembalikan pengaturan Anda ke awal: pemutaran, subtitel, tema dan bahasa, serta yang diingat perangkat ini, seperti kualitas unduhan, jeda audio, dan bilah atas TV. Akun, server, dan unduhan tetap ada.",
+      "confirm": "Kembalikan pengaturan Anda ke bawaan? Ini tidak bisa dibatalkan."
     }
   },
   "language": {

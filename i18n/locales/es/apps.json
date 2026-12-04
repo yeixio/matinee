@@ -215,6 +215,11 @@
       "pinLabel": "{{name}} en la barra superior",
       "openOn": "Abrir en",
       "openOnHint": "Dónde empieza la app"
+    },
+    "reset": {
+      "title": "Restablecer valores predeterminados",
+      "detail": "Devuelve tus ajustes a como empiezan: reproducción, subtítulos, tema e idioma, y lo que recuerda este dispositivo, como la calidad de descarga, el retardo de audio y la barra superior de la TV. Tu cuenta, servidores y descargas se mantienen.",
+      "confirm": "¿Restablecer tus ajustes a los valores predeterminados? No se puede deshacer."
     }
   },
   "language": {

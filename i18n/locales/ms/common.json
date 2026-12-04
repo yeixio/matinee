@@ -455,7 +455,9 @@
     "original": "Asal",
     "mbps": "{{n}} Mbps",
     "hint": "Auto menurunkan kualiti gambar apabila sambungan tidak dapat mengikut, dan menaikkannya semula apabila pulih.",
-    "fellBack": "Ditukar kepada kualiti automatik supaya main dengan lancar"
+    "fellBack": "Ditukar kepada kualiti automatik supaya main dengan lancar",
+    "limitPhone": "Pada telefon, Auto sehingga {{quality}}. Pilih kualiti untuk melepasinya.",
+    "limitMobileData": "Pada data mudah alih, Auto sehingga {{quality}}. Pilih kualiti untuk melepasinya."
   },
   "podcasts": {
     "podcast": "Podcast",

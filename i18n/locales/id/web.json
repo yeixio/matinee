@@ -858,7 +858,12 @@
         "videotoolbox": "VideoToolbox (Mac)",
         "amf": "AMD AMF (Windows)",
         "v4l2m2m": "V4L2 (Raspberry Pi)"
-      }
+      },
+      "whyNoGPU": "Mengapa GPU tidak dipakai",
+      "smartDetail": "Otomatis tidak mengirim lebih dari yang berguna bagi perangkat: ponsel mendapat paling tinggi yang pertama, dan data seluler di luar rumah paling tinggi yang kedua. Memilih kualitas di pemutar melewati batas ini.",
+      "phoneCap": "Otomatis di ponsel, paling tinggi",
+      "mobileDataCap": "Otomatis di data seluler, paling tinggi",
+      "recommended": "disarankan"
     },
     "lyrics": {
       "title": "Lirik",
@@ -1091,6 +1096,14 @@
       "builtIn": "Bawaan",
       "remove": "Hapus",
       "bios": "Beberapa emulator butuh file BIOS dari konsol: taruh di games/system dalam folder data Matinee."
+    },
+    "reset": {
+      "title": "Kembalikan ke bawaan",
+      "detail": "Mengembalikan pengaturan Anda sendiri ke awal: pemutaran, subtitel, tema dan bahasa, serta yang diingat browser ini, seperti volume dan jeda audio.",
+      "detailAdmin": "Mengembalikan pengaturan server ini seperti server baru (streaming dan transkode, konten, pemeriksaan pustaka, analisis media, aturan peringatan, tema bawaan), dan pengaturan Anda juga. Pustaka, orang, kunci, koneksi, akses jarak jauh, masuk di rumah, cadangan, pembaruan, dan zona waktu tetap seperti semula.",
+      "button": "Kembalikan ke bawaan",
+      "confirm": "Kembalikan pengaturan Anda ke bawaan? Ini tidak bisa dibatalkan.",
+      "confirmAdmin": "Kembalikan pengaturan server dan milik Anda ke bawaan? Pustaka, orang, kunci, dan koneksi tetap ada. Ini tidak bisa dibatalkan."
     }
   },
   "language": {

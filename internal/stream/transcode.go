@@ -15,6 +15,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"regexp"
+	"runtime"
 	"slices"
 	"strconv"
 	"strings"
@@ -53,7 +54,11 @@ type Transcoder struct {
 	// failed remembers items whose transcodes failed on the GPU, so their
 	// next ones go straight to a mode that works.
 	failed map[int64]failure
-	stop   chan struct{}
+	// cpuTops is the widest step CPU conversions of files of each
+	// heaviness start with, learned from how fast earlier ones ran (see
+	// budget.go); missing means no limit.
+	cpuTops map[heaviness]int
+	stop    chan struct{}
 	// claims holds the newest start asked for each viewer's stream (see
 	// claim), so a start that lost a race with a newer seek stops itself.
 	claims map[sessionKey]claimed
@@ -224,6 +229,12 @@ type session struct {
 	// live is a live TV channel (see StartLive): players start near its
 	// newest piece, and old pieces are gone.
 	live bool
+	// heavy and topWidth say what kind of file a CPU conversion is of and
+	// the widest step it makes; judged once its speed has been looked at
+	// (see budget.go).
+	heavy    heaviness
+	topWidth int
+	judged   bool
 
 	// Room (see space.go), under Transcoder.mu. rate is about how many
 	// bytes a second FFmpeg writes (0 for streams not checked); saving says
@@ -247,7 +258,7 @@ func NewTranscoder(ffmpeg, dir string, hw Accelerator, log *slog.Logger) *Transc
 	// Leftovers from a previous run are never valid.
 	os.RemoveAll(dir)
 	os.MkdirAll(dir, 0o755)
-	t := &Transcoder{FFmpeg: ffmpeg, Dir: dir, Log: log, HW: hw, sessions: map[string]*session{}, failed: map[int64]failure{},
+	t := &Transcoder{FFmpeg: ffmpeg, Dir: dir, Log: log, HW: hw, sessions: map[string]*session{}, failed: map[int64]failure{}, cpuTops: map[heaviness]int{},
 		claims: map[sessionKey]claimed{}, stop: make(chan struct{}),
 		StartTimes: NewHistogram(0.25, 0.5, 1, 2, 4, 8, 15, 30), SegmentWaits: NewHistogram(0.05, 0.25, 1, 2, 5, 10, 15)}
 	go t.reap()
@@ -449,6 +460,12 @@ func (t *Transcoder) start(ctx context.Context, claim uint64, userID int64, it s
 	}
 	adaptive := len(steps) > 1 && it.VideoCodec != ""
 	if adaptive {
+		if mode == hwaccel.CPU && !copyVideo {
+			if video.ToneMap != "" {
+				steps = cpuToneMapSteps(it, steps, runtime.NumCPU())
+			}
+			steps = t.withinCPUTop(heavinessOf(it, video.ToneMap != ""), steps)
+		}
 		steps = Ladder(it, steps, mode == hwaccel.CPU)
 		video.Renditions = renditions(steps)
 	} else if len(steps) == 1 {
@@ -586,7 +603,10 @@ func (t *Transcoder) start(ctx context.Context, claim uint64, userID int64, it s
 	}
 	s := &session{id: id, userID: userID, itemID: it.ID, dir: dir, cmd: cmd, done: make(chan struct{}), lastSeen: time.Now(),
 		started: time.Now(), startSec: startSec, mode: mode, quality: quality, copyVideo: copyVideo, why: why, toneMapped: video.ToneMap != "", audioOnly: it.VideoCodec == "", burnSub: video.BurnSub >= 0 || video.Styled != "",
-		rate: rate, saving: saving, segFmt: segFmt}
+		rate: rate, saving: saving, segFmt: segFmt, heavy: heavinessOf(it, video.ToneMap != "")}
+	if adaptive && mode == hwaccel.CPU && !copyVideo && len(steps) > 0 {
+		s.topWidth = steps[0].Width
+	}
 	if saving {
 		t.mu.Lock()
 		t.shortLocked()

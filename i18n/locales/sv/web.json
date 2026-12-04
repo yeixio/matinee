@@ -864,7 +864,12 @@
         "videotoolbox": "VideoToolbox (Mac)",
         "amf": "AMD AMF (Windows)",
         "v4l2m2m": "V4L2 (Raspberry Pi)"
-      }
+      },
+      "whyNoGPU": "Varför GPU:n inte används",
+      "smartDetail": "Auto skickar inte mer än en enhet har nytta av: telefoner får högst den första och mobildata borta högst den andra. Att välja en kvalitet i spelaren går förbi dem.",
+      "phoneCap": "Auto på telefoner, högst",
+      "mobileDataCap": "Auto på mobildata, högst",
+      "recommended": "rekommenderas"
     },
     "lyrics": {
       "title": "Låttexter",
@@ -1097,6 +1102,14 @@
       "builtIn": "Inbyggd",
       "remove": "Ta bort",
       "bios": "Vissa emulatorer behöver en BIOS-fil från konsolen: lägg den i games/system i Matinees datamapp."
+    },
+    "reset": {
+      "title": "Återställ standard",
+      "detail": "Återställer dina egna inställningar: uppspelning, undertexter, tema och språk, och det den här webbläsaren minns, som volym och ljudfördröjning.",
+      "detailAdmin": "Återställer serverns inställningar till hur en ny server börjar (strömning och omkodning, innehåll, bibliotekskontroll, medieanalys, larmregler, standardtema) och dina egna också. Bibliotek, personer, nycklar, anslutningar, fjärråtkomst, inloggning hemma, säkerhetskopior, uppdateringar och tidszon förblir som de är.",
+      "button": "Återställ standard",
+      "confirm": "Återställa dina inställningar till standard? Det går inte att ångra.",
+      "confirmAdmin": "Återställa serverns och dina inställningar till standard? Bibliotek, personer, nycklar och anslutningar finns kvar. Det går inte att ångra."
     }
   },
   "language": {

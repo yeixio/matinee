@@ -511,7 +511,9 @@
     "original": "Original",
     "mbps": "{{n}} Mbps",
     "hint": "O Auto reduz a qualidade da imagem quando a conexão não acompanha e volta a aumentar quando ela se recupera.",
-    "fellBack": "Mudamos para qualidade automática para continuar sem travar"
+    "fellBack": "Mudamos para qualidade automática para continuar sem travar",
+    "limitPhone": "No celular, o Auto vai até {{quality}}. Escolha uma qualidade para passar disso.",
+    "limitMobileData": "Em dados móveis, o Auto vai até {{quality}}. Escolha uma qualidade para passar disso."
   },
   "podcasts": {
     "podcast": "Podcast",

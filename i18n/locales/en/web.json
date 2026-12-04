@@ -875,7 +875,12 @@
         "videotoolbox": "VideoToolbox (Mac)",
         "amf": "AMD AMF (Windows)",
         "v4l2m2m": "V4L2 (Raspberry Pi)"
-      }
+      },
+      "whyNoGPU": "Why the GPU isn’t used",
+      "smartDetail": "Auto sends no more than a device gains from: phones get at most the first, and mobile data away from home the second. Picking a quality in the player goes past these.",
+      "phoneCap": "Auto on phones, at most",
+      "mobileDataCap": "Auto on mobile data, at most",
+      "recommended": "recommended"
     },
     "tmdb": {
       "title": "Posters and details",
@@ -1097,6 +1102,14 @@
       "builtIn": "Built in",
       "remove": "Remove",
       "bios": "Some emulators need a BIOS file from the console: put it in games/system in Matinee's data folder."
+    },
+    "reset": {
+      "title": "Reset to default",
+      "detail": "Puts your own settings back to how they start: playback, subtitles, theme and language, and what this browser remembers, such as volume and audio delay.",
+      "detailAdmin": "Puts this server’s settings back to how a new server starts (streaming and transcoding, content, library checks, media analysis, alert rules, the default theme), and your own too. Libraries, people, keys, connections, remote access, sign-in at home, backups, updates and the time zone stay as they are.",
+      "button": "Reset to default",
+      "confirm": "Reset your settings to their defaults? This can’t be undone.",
+      "confirmAdmin": "Reset the server’s settings and your own to their defaults? Libraries, people, keys and connections stay. This can’t be undone."
     }
   },
   "language": {

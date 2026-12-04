@@ -511,7 +511,9 @@
     "original": "Originale",
     "mbps": "{{n}} Mb/s",
     "hint": "Auto baisse la qualité d’image quand la connexion ne suit pas, puis la remonte quand elle se rétablit.",
-    "fellBack": "Passage en qualité automatique pour une lecture fluide"
+    "fellBack": "Passage en qualité automatique pour une lecture fluide",
+    "limitPhone": "Sur un téléphone, Auto va jusqu’à {{quality}}. Choisissez une qualité pour aller au-delà.",
+    "limitMobileData": "En données mobiles, Auto va jusqu’à {{quality}}. Choisissez une qualité pour aller au-delà."
   },
   "podcasts": {
     "podcast": "Podcast",

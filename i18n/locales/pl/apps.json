@@ -217,6 +217,11 @@
       "pinLabel": "{{name}} na górnym pasku",
       "openOn": "Otwieraj na",
       "openOnHint": "Gdzie aplikacja się zaczyna"
+    },
+    "reset": {
+      "title": "Przywróć domyślne",
+      "detail": "Przywraca twoje ustawienia do początkowych: odtwarzanie, napisy, motyw i język oraz to, co pamięta to urządzenie, np. jakość pobierania, opóźnienie dźwięku i górny pasek na TV. Konto, serwery i pobrane pliki zostają.",
+      "confirm": "Przywrócić twoje ustawienia domyślne? Tego nie można cofnąć."
     }
   },
   "language": {

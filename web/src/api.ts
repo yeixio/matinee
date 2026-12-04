@@ -3,6 +3,7 @@
 // requests just need to be same-origin.
 
 import { type ItemFilter, toSearchParams } from './filter'
+import { hintsQuery } from './player/hints'
 import i18n from './i18n'
 import type { LevelsJSON } from './player/levels'
 import type { Lyrics } from './player/lyricLines'
@@ -126,6 +127,10 @@ export type Settings = {
   qualitySteps: string[]
   // The best quality step away from home, adaptive or not; '' for no cap.
   remoteQualityCap: string
+  // The best step Auto picks on a phone and on mobile data, or 'none'
+  // (servers before 0.2.14 leave them out).
+  phoneQualityCap?: string
+  mobileDataQualityCap?: string
   // The theme people see until they pick their own.
   theme: string
   // Theme files on the server that couldn't be loaded, and why.
@@ -902,7 +907,9 @@ export type QualityStep = { id: string; label: string; width: number; height: nu
 // Which qualities this device may offer: Auto, steps and Original with
 // adaptive quality on; cap is the best it may stream right now (away from
 // home), or null.
-export type Streaming = { adaptive: boolean; steps: QualityStep[]; cap: QualityStep | null }
+// cap limits every quality away from home; autoCap limits only Auto, on a
+// phone or on mobile data (autoCapFor says which).
+export type Streaming = { adaptive: boolean; steps: QualityStep[]; cap: QualityStep | null; autoCap?: QualityStep | null; autoCapFor?: 'phone' | 'mobileData' }
 
 /** A video's own marked chapter. */
 export type Chapter = { title?: string; startMs: number; endMs: number }
@@ -1755,6 +1762,10 @@ export const api = {
   reanalyze: (id: number) => request<void>('POST', `/api/v1/items/${id}/analyze`),
   settings: () => request<Settings>('GET', '/api/v1/settings'),
   // tmdbKey replaces the server's TMDB key; "" goes back to the one it started with.
+  // Reset to default (components/ResetSettings.tsx): the server's settings
+  // (admins), and the signed-in person's own.
+  resetSettings: () => request<Settings>('POST', '/api/v1/settings/reset'),
+  resetMySettings: () => request<void>('POST', '/api/v1/me/settings/reset'),
   saveSettings: (s: Partial<Omit<Settings, 'hardware' | 'themeProblems' | 'nextScan' | 'systemTimeZone' | 'timeZoneInUse' | 'tmdb'>> & { tmdbKey?: string }) =>
     request<Settings>('PUT', '/api/v1/settings', s),
   connectPlans: () => request<{ plans: ConnectPlan[] }>('GET', '/api/v1/settings/connect/plans').then((r) => r.plans),
@@ -2048,7 +2059,7 @@ export const api = {
   startHls: (id: number, startSec = 0, burnSubtitle?: string, quality?: string, plays = '', audioDelay = 0, audio?: number, voice = false) =>
     request<{ url: string; startSec: number; quality?: string }>(
       'POST',
-      `/api/v1/items/${id}/hls?start=${startSec}${burnSubtitle ? `&subtitle=${encodeURIComponent(burnSubtitle)}` : ''}${quality ? `&quality=${encodeURIComponent(quality)}` : ''}${plays}${audioDelay ? `&audioDelay=${audioDelay}` : ''}${audio !== undefined ? `&audio=${audio}` : ''}${voice ? '&voice=1' : ''}`,
+      `/api/v1/items/${id}/hls?start=${startSec}${burnSubtitle ? `&subtitle=${encodeURIComponent(burnSubtitle)}` : ''}${quality ? `&quality=${encodeURIComponent(quality)}` : ''}${plays}${audioDelay ? `&audioDelay=${audioDelay}` : ''}${audio !== undefined ? `&audio=${audio}` : ''}${voice ? '&voice=1' : ''}${hintsQuery()}`,
     ),
   // One stream of an album's songs, joined without gaps, from start
   // seconds into the first; each song's startSec is on the stream's clock.
@@ -2056,7 +2067,7 @@ export const api = {
     request<GaplessStream>('POST', '/api/v1/gapless', { tracks, start }),
   // on, off, or null to leave it to Matinee.
   setGapless: (id: number, gapless: boolean | null) => request<Item>('PUT', `/api/v1/items/${id}/gapless`, { gapless }),
-  streaming: () => request<Streaming>('GET', '/api/v1/streaming'),
+  streaming: () => request<Streaming>('GET', `/api/v1/streaming?${hintsQuery().slice(1)}`),
   // Tell the server playback stalled (or failed) and hear why (see player/why.ts).
   reportPlayback: (id: number, report: PlaybackReport) =>
     request<{ cause: PlaybackCause }>('POST', `/api/v1/items/${id}/playback-report`, report),

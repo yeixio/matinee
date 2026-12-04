@@ -561,6 +561,19 @@
               }
             },
             {
+              "name": "Auto quality that stays light on phones and mobile data",
+              "doc": "/docs/server/streaming-quality/#phones-and-mobile-data",
+              "since": "v0.2.14",
+              "apps": {
+                "web": true,
+                "ios": true,
+                "android": true,
+                "appletv": {"na": "TVs aren't phones and aren't on mobile data."},
+                "androidtv": {"na": "TVs aren't phones and aren't on mobile data."},
+                "tvweb": {"na": "TVs aren't phones and aren't on mobile data."}
+              }
+            },
+            {
               "name": "Why it buffered",
               "doc": "/docs/watching/why-it-buffered/",
               "since": "v0.2.0",
@@ -1097,6 +1110,19 @@
                 "appletv": {"na": "Admins set up libraries in the web app."},
                 "androidtv": {"na": "Admins set up libraries in the web app."},
                 "tvweb": {"na": "Admins set up libraries in the web app."}
+              }
+            },
+            {
+              "name": "Reset settings to default",
+              "doc": "/docs/server/configuration/#reset-to-default",
+              "since": "v0.2.14",
+              "apps": {
+                "web": true,
+                "ios": true,
+                "android": true,
+                "appletv": true,
+                "androidtv": true,
+                "tvweb": true
               }
             }
           ]

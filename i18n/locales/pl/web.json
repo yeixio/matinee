@@ -876,7 +876,12 @@
         "videotoolbox": "VideoToolbox (Mac)",
         "amf": "AMD AMF (Windows)",
         "v4l2m2m": "V4L2 (Raspberry Pi)"
-      }
+      },
+      "whyNoGPU": "Dlaczego GPU nie jest używane",
+      "smartDetail": "Auto nie wysyła więcej, niż urządzenie wykorzysta: telefony dostają najwyżej pierwszą, a dane komórkowe poza domem najwyżej drugą. Wybranie jakości w odtwarzaczu je pomija.",
+      "phoneCap": "Auto na telefonach, najwyżej",
+      "mobileDataCap": "Auto na danych komórkowych, najwyżej",
+      "recommended": "zalecane"
     },
     "lyrics": {
       "title": "Teksty piosenek",
@@ -1109,6 +1114,14 @@
       "builtIn": "Wbudowany",
       "remove": "Usuń",
       "bios": "Niektóre emulatory potrzebują pliku BIOS z konsoli: umieść go w games/system w folderze danych Matinee."
+    },
+    "reset": {
+      "title": "Przywróć domyślne",
+      "detail": "Przywraca twoje ustawienia do początkowych: odtwarzanie, napisy, motyw i język oraz to, co pamięta ta przeglądarka, np. głośność i opóźnienie dźwięku.",
+      "detailAdmin": "Przywraca ustawienia tego serwera do stanu nowego serwera (streaming i transkodowanie, treści, sprawdzanie bibliotek, analiza multimediów, reguły alertów, domyślny motyw) oraz twoje. Biblioteki, osoby, klucze, połączenia, dostęp zdalny, logowanie w domu, kopie zapasowe, aktualizacje i strefa czasowa zostają bez zmian.",
+      "button": "Przywróć domyślne",
+      "confirm": "Przywrócić twoje ustawienia domyślne? Tego nie można cofnąć.",
+      "confirmAdmin": "Przywrócić domyślne ustawienia serwera i twoje? Biblioteki, osoby, klucze i połączenia zostaną. Tego nie można cofnąć."
     }
   },
   "language": {

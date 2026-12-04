@@ -34,3 +34,19 @@ test('levels are named by the master playlist, or by height', () => {
   expect(Q.levelName({ name: '', height: 480 })).toBe('480p')
   expect(Q.levelName(undefined)).toBeUndefined()
 })
+
+// limitFor: Auto keeps to the phone or mobile data limit; picks by hand don't.
+const step = (id: string, width: number) => ({ id, label: id, width, height: 0, videoBps: 0, audioBps: 0 })
+const p720 = step('720p', 1280)
+const p480 = step('480p', 854)
+test('keeps Auto within the phone or mobile data limit', () => {
+  expect(Q.limitFor({ adaptive: true, steps: [], cap: null, autoCap: p720 }, 'auto')).toBe(p720)
+})
+test('lets a step or Original picked by hand go past it', () => {
+  expect(Q.limitFor({ adaptive: true, steps: [], cap: null, autoCap: p720 }, 'original')).toBeNull()
+  expect(Q.limitFor({ adaptive: true, steps: [], cap: p480, autoCap: p720 }, '1080p')).toBe(p480)
+})
+test('takes the lower of the two', () => {
+  expect(Q.limitFor({ adaptive: true, steps: [], cap: p480, autoCap: p720 }, 'auto')).toBe(p480)
+  expect(Q.limitFor({ adaptive: true, steps: [], cap: p720, autoCap: p480 }, 'auto')).toBe(p480)
+})
