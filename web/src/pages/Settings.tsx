@@ -96,7 +96,7 @@ export default function Settings() {
 
   const footer = (
     <div className="space-y-6">
-      <ResetSettings admin={admin} />
+      {me.kidsLevel === undefined && <ResetSettings admin={admin} />}
       <div className="space-y-3">
       {/* TMDB's API terms ask apps that use it for this notice. */}
       <p className="text-xs text-faint">

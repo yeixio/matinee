@@ -41,7 +41,7 @@ Admins also have **Server health**, a dashboard of the server's load, what's pla
 
 ![Reset to default at the bottom of a settings group, with what it resets and what stays](../images/settings-reset.webp)
 
-- **Everyone** gets their own settings back: playback, subtitles, theme and language, and what that browser remembers, such as volume, audio delay and Clear voice. A film's own lip-sync fix and what's playing stay.
+- **Everyone** (except kids profiles) gets their own settings back: playback, subtitles, theme and language, and what that browser remembers, such as volume, audio delay and Clear voice. A film's own lip-sync fix and what's playing stay.
 - **An admin** resets the server's settings too: streaming and transcoding, content options, Box Office options, the default theme, how library folders are checked, media analysis and alert rules.
 
 What took work to set up stays: libraries, people and profiles, friends, keys (TMDB, OpenSubtitles, Podcast Index), connections (Radarr, Sonarr, Overseerr, Box Office, game hosts), where alerts are sent, remote access, sign-in at home, who may ask for titles, backups, updates and the time zone. Settings given as environment variables, below, aren't touched either.
