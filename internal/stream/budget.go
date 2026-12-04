@@ -22,10 +22,13 @@ type heaviness struct {
 	big bool
 	// toneMapped: HDR made SDR, the slowest filter there is.
 	toneMapped bool
+	// chip: a video decoder chip decodes, and the CPU only does the rest
+	// (hwaccel.DecodeOnly), so it keeps up with more.
+	chip bool
 }
 
-func heavinessOf(it store.Item, toneMapped bool) heaviness {
-	return heaviness{big: it.Width != nil && *it.Width > 1920, toneMapped: toneMapped}
+func heavinessOf(it store.Item, toneMapped bool, mode hwaccel.Mode) heaviness {
+	return heaviness{big: it.Width != nil && *it.Width > 1920, toneMapped: toneMapped, chip: mode == hwaccel.DecodeOnly}
 }
 
 const (
@@ -92,7 +95,7 @@ func (t *Transcoder) judgeSpeeds(now time.Time) {
 		t.cpuTops = map[heaviness]int{}
 	}
 	for _, s := range t.sessions {
-		if s.judged || s.mode != hwaccel.CPU || s.copyVideo || s.audioOnly || s.live || s.topWidth == 0 ||
+		if s.judged || !s.mode.SoftwareEncode() || s.copyVideo || s.audioOnly || s.live || s.topWidth == 0 ||
 			s.saving || s.paused || isDone(s) || now.Sub(s.started) < judgeAfter {
 			continue
 		}

@@ -844,6 +844,7 @@
       "activeOn": "{{name}} on {{detail}}.",
       "fullGPU": "Video is decoded, resized and encoded on the GPU.",
       "encodeOnly": "Video is encoded on the GPU and decoded on the CPU.",
+      "decodeOnly": "Video is decoded by the chip’s video decoder, then resized and encoded on the CPU.",
       "fallback": "If the GPU can't handle a file, it plays through the CPU instead.",
       "testing": "Testing this server’s GPU…",
       "cpuOff": "The CPU. Hardware transcoding is off.",
@@ -873,7 +874,8 @@
         "qsv": "Intel Quick Sync",
         "videotoolbox": "VideoToolbox (Mac)",
         "amf": "AMD AMF (Windows)",
-        "v4l2m2m": "V4L2 (Raspberry Pi)"
+        "v4l2m2m": "V4L2 (Raspberry Pi)",
+        "hwdecode": "Video decoder chip (Apple silicon on Linux, Raspberry Pi)"
       },
       "whyNoGPU": "Why the GPU isn’t used",
       "smartDetail": "Auto sends no more than a device gains from: phones get at most the first, and mobile data away from home the second. Picking a quality in the player goes past these.",

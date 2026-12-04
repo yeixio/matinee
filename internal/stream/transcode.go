@@ -150,8 +150,12 @@ func (s *session) key() sessionKey {
 }
 
 // command is FFmpeg with args, set to stop with the server (see procAttr).
-func (t *Transcoder) command(args []string) *exec.Cmd {
+func (t *Transcoder) command(args []string, env []string) *exec.Cmd {
 	cmd := exec.Command(t.FFmpeg, args...)
+	if env != nil {
+		// What FFmpeg needs to reach a decoder chip (hwaccel.Accel.Env).
+		cmd.Env = append(os.Environ(), env...)
+	}
 	cmd.SysProcAttr = procAttr()
 	return cmd
 }
@@ -460,13 +464,15 @@ func (t *Transcoder) start(ctx context.Context, claim uint64, userID int64, it s
 	}
 	adaptive := len(steps) > 1 && it.VideoCodec != ""
 	if adaptive {
-		if mode == hwaccel.CPU && !copyVideo {
-			if video.ToneMap != "" {
+		if mode.SoftwareEncode() && !copyVideo {
+			// With a chip decoding, the CPU has the time 4K HDR at 1080p
+			// takes; the speed check below still steps it down if not.
+			if video.ToneMap != "" && mode == hwaccel.CPU {
 				steps = cpuToneMapSteps(it, steps, runtime.NumCPU())
 			}
-			steps = t.withinCPUTop(heavinessOf(it, video.ToneMap != ""), steps)
+			steps = t.withinCPUTop(heavinessOf(it, video.ToneMap != "", mode), steps)
 		}
-		steps = Ladder(it, steps, mode == hwaccel.CPU)
+		steps = Ladder(it, steps, mode.SoftwareEncode())
 		video.Renditions = renditions(steps)
 	} else if len(steps) == 1 {
 		video.MaxWidth = steps[0].Width
@@ -580,7 +586,11 @@ func (t *Transcoder) start(ctx context.Context, claim uint64, userID int64, it s
 	}
 
 	t.Log.Debug("ffmpeg command", "session", id, "args", args)
-	cmd := t.command(args)
+	var env []string
+	if accel != nil && mode != hwaccel.CPU {
+		env = accel.Env
+	}
+	cmd := t.command(args, env)
 	// Set once the session is: FFmpeg can't fill the disk before it starts.
 	var started atomic.Pointer[session]
 	cmd.Stderr = &logWriter{log: t.Log, session: id, full: func() {
@@ -603,8 +613,8 @@ func (t *Transcoder) start(ctx context.Context, claim uint64, userID int64, it s
 	}
 	s := &session{id: id, userID: userID, itemID: it.ID, dir: dir, cmd: cmd, done: make(chan struct{}), lastSeen: time.Now(),
 		started: time.Now(), startSec: startSec, mode: mode, quality: quality, copyVideo: copyVideo, why: why, toneMapped: video.ToneMap != "", audioOnly: it.VideoCodec == "", burnSub: video.BurnSub >= 0 || video.Styled != "",
-		rate: rate, saving: saving, segFmt: segFmt, heavy: heavinessOf(it, video.ToneMap != "")}
-	if adaptive && mode == hwaccel.CPU && !copyVideo && len(steps) > 0 {
+		rate: rate, saving: saving, segFmt: segFmt, heavy: heavinessOf(it, video.ToneMap != "", mode)}
+	if adaptive && mode.SoftwareEncode() && !copyVideo && len(steps) > 0 {
 		s.topWidth = steps[0].Width
 	}
 	if saving {
@@ -658,7 +668,7 @@ func (t *Transcoder) start(ctx context.Context, claim uint64, userID int64, it s
 	// A CPU that's only just fast enough for files like this one gets a
 	// head start: the player waits a few seconds more at the start rather
 	// than stopping to buffer every so often (see budget.go).
-	if mode == hwaccel.CPU && !copyVideo && it.VideoCodec != "" && t.needsHeadStart(s.heavy) {
+	if mode.SoftwareEncode() && !copyVideo && it.VideoCodec != "" && t.needsHeadStart(s.heavy) {
 		first := firstSegments[0]
 		head := filepath.Join(filepath.Dir(first), strings.Replace(filepath.Base(first), "00000", fmt.Sprintf("%05d", headStartPieces-1), 1))
 		if err := waitFor(ctx, s, head, headStartWait); err != nil {

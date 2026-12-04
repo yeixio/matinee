@@ -187,8 +187,168 @@ func (m *Manager) detect(ctx context.Context) (found []Accel, problem string) {
 			break
 		}
 	}
+	if len(found) == 0 && runtime.GOOS == "linux" {
+		// No GPU encodes, but a chip may still decode: Apple silicon under
+		// Asahi Linux, or a Raspberry Pi's HEVC decoder.
+		if a := m.detectDecode(ctx, dir); a != nil {
+			found = append(found, *a)
+		}
+	}
 	return found, problem
 }
+
+// decodeHwaccels are FFmpeg's -hwaccel methods for decode-only chips, best
+// first, with the frame format a decode on the chip hands over. vaapi
+// reaches V4L2 decoders through libva-v4l2_request (see vaapiV4L2Env).
+var decodeHwaccels = []struct{ hwaccel, format string }{
+	{"v4l2request", "drm_prime"},
+	{"drm", "drm_prime"},
+	{"vaapi", "vaapi"},
+}
+
+// vaapiV4L2Env makes libva load the v4l2_request driver, which passes VA-API
+// decodes to a V4L2 stateless decoder such as Apple silicon's (AVD).
+// Matinee sets it only for FFmpeg's runs on the decoder, so it never gets in
+// the way of a GPU's own VA-API driver.
+var vaapiV4L2Env = []string{"LIBVA_DRIVER_NAME=v4l2_request"}
+
+// decodeSamples are the codecs a decode-only chip is tested with, each
+// with the FFmpeg encoder that makes its sample.
+var decodeSamples = []struct{ codec, encoder string }{
+	{"h264", "libx264"},
+	{"hevc", "libx265"},
+	{"vp9", "libvpx-vp9"},
+}
+
+// detectDecode finds a chip that decodes video but doesn't encode it, and
+// the codecs it decodes. Only a decode that FFmpeg really gave the chip
+// counts: FFmpeg quietly decodes in software when the chip turns it down.
+func (m *Manager) detectDecode(ctx context.Context, dir string) *Accel {
+	hwaccels, err := m.hwaccels(ctx)
+	if err != nil {
+		return nil
+	}
+	encoders, _ := m.list(ctx, "-encoders")
+	var samples []string
+	var codecs []string
+	for _, c := range decodeSamples {
+		if !encoders[c.encoder] {
+			continue
+		}
+		out := filepath.Join(dir, "decode-"+c.codec+".mkv")
+		if err := m.run(ctx, nil, nil, "-hide_banner", "-loglevel", "error", "-nostdin", "-f", "lavfi", "-i", "testsrc2=size=1280x720:rate=30",
+			"-frames:v", "30", "-c:v", c.encoder, "-pix_fmt", "yuv420p", "-y", out); err == nil {
+			samples, codecs = append(samples, out), append(codecs, c.codec)
+		}
+	}
+	if len(samples) == 0 {
+		return nil
+	}
+	for _, h := range decodeHwaccels {
+		if !hwaccels[h.hwaccel] {
+			continue
+		}
+		var tries []Accel
+		if h.hwaccel == "vaapi" {
+			// Only through libva-v4l2_request: a GPU whose VA-API driver
+			// decodes would also encode, and was tried above.
+			for _, dev := range devices(VAAPI) {
+				tries = append(tries, Accel{Device: dev, Env: vaapiV4L2Env})
+			}
+		} else {
+			tries = []Accel{{}}
+		}
+		for _, a := range tries {
+			a.Kind, a.Name, a.Hwaccel = HWDecode, HWDecode.Name(), h.hwaccel
+			var log string
+			for i, sample := range samples {
+				l, ok := m.tryDecode(ctx, &a, sample, h.format)
+				if ok {
+					a.Codecs = append(a.Codecs, codecs[i])
+					log = l
+				}
+			}
+			if len(a.Codecs) == 0 {
+				m.Log.Debug("hardware transcoding: no test decode on the chip", "hwaccel", h.hwaccel, "device", a.Device)
+				continue
+			}
+			a.Detail = boardName()
+			if a.Detail == "" {
+				a.Detail = gpuName(VAAPI, log)
+			}
+			return &a
+		}
+	}
+	return nil
+}
+
+// tryDecode decodes a second of sample on a's chip and says whether the
+// chip did it (FFmpeg picked the chip's frame format).
+func (m *Manager) tryDecode(ctx context.Context, a *Accel, sample, format string) (string, bool) {
+	args := append([]string{"-hide_banner", "-loglevel", "debug", "-nostdin"}, decodeInput(a)...)
+	args = append(args, "-i", sample, "-frames:v", "30", "-f", "null", "-")
+	var log bytes.Buffer
+	err := m.run(ctx, &log, a.Env, args...)
+	if err != nil {
+		m.Log.Debug("hardware transcoding: test decode failed", "hwaccel", a.Hwaccel, "sample", filepath.Base(sample), "err", why(log.String()))
+		return log.String(), false
+	}
+	return log.String(), onChip(log.String(), format)
+}
+
+// onChip says whether FFmpeg's debug log shows frames decoded in format,
+// a chip's own, rather than in software.
+func onChip(log, format string) bool {
+	return strings.Contains(log, "Format "+format+" chosen by get_format()")
+}
+
+// run runs FFmpeg for at most 20 seconds, with env added to the
+// environment, and its log into log when given.
+func (m *Manager) run(ctx context.Context, log *bytes.Buffer, env []string, args ...string) error {
+	ctx, cancel := context.WithTimeout(ctx, 20*time.Second)
+	defer cancel()
+	cmd := exec.CommandContext(ctx, m.FFmpeg, args...)
+	if log != nil {
+		cmd.Stderr = log
+	}
+	if env != nil {
+		cmd.Env = append(os.Environ(), env...)
+	}
+	return cmd.Run()
+}
+
+// hwaccels lists FFmpeg's -hwaccel methods.
+func (m *Manager) hwaccels(ctx context.Context) (map[string]bool, error) {
+	ctx, cancel := context.WithTimeout(ctx, 10*time.Second)
+	defer cancel()
+	out, err := exec.CommandContext(ctx, m.FFmpeg, "-hide_banner", "-hwaccels").Output()
+	if err != nil {
+		return nil, err
+	}
+	return parseHwaccels(string(out)), nil
+}
+
+func parseHwaccels(out string) map[string]bool {
+	names := map[string]bool{}
+	for _, l := range strings.Split(out, "\n") {
+		if l = strings.TrimSpace(l); l != "" && !strings.HasSuffix(l, ":") {
+			names[l] = true
+		}
+	}
+	return names
+}
+
+// boardName is the machine's name from its device tree, such as "Apple Mac
+// mini (M1, 2020)" or "Raspberry Pi 5 Model B Rev 1.0", or "".
+func boardName() string {
+	b, err := os.ReadFile(deviceTreeModel)
+	if err != nil {
+		return ""
+	}
+	return strings.TrimSpace(strings.TrimRight(string(b), "\x00"))
+}
+
+var deviceTreeModel = "/proc/device-tree/model"
 
 // devices lists the render nodes to try for backends that need one.
 func devices(k Kind) []string {

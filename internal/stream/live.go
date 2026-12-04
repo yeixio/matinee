@@ -41,7 +41,7 @@ func (t *Transcoder) StartLive(ctx context.Context, userID int64, in LiveInput) 
 		"-i", in.URL, "-map", "0:v:0?", "-map", "0:a:0?", "-c:v", "copy", "-c:a", "aac", "-ac", "2", "-b:a", "192k", "-sn",
 		"-f", "hls", "-hls_time", strconv.Itoa(segmentSeconds), "-hls_list_size", "15", "-hls_flags", "delete_segments+omit_endlist",
 		"-hls_segment_filename", filepath.Join(dir, "seg%05d.ts"), filepath.Join(dir, "index.m3u8"))
-	cmd := t.command(args)
+	cmd := t.command(args, nil)
 	cmd.Stderr = &logWriter{log: t.Log, session: id}
 	if err := cmd.Start(); err != nil {
 		os.RemoveAll(dir)

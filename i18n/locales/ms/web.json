@@ -827,6 +827,7 @@
       "activeOn": "{{name}} pada {{detail}}.",
       "fullGPU": "Video dinyahkod, disaiz semula dan dikod pada GPU.",
       "encodeOnly": "Video dikod pada GPU dan dinyahkod pada CPU.",
+      "decodeOnly": "Video dinyahkod oleh penyahkod video cip, kemudian diubah saiz dan dikod pada CPU.",
       "fallback": "Jika GPU tidak dapat mengendalikan fail, ia dimainkan melalui CPU.",
       "testing": "Menguji GPU pelayan ini…",
       "cpuOff": "CPU. Transkod perkakasan dimatikan.",
@@ -856,7 +857,8 @@
         "qsv": "Intel Quick Sync",
         "videotoolbox": "VideoToolbox (Mac)",
         "amf": "AMD AMF (Windows)",
-        "v4l2m2m": "V4L2 (Raspberry Pi)"
+        "v4l2m2m": "V4L2 (Raspberry Pi)",
+        "hwdecode": "Cip penyahkod video (Apple silicon pada Linux, Raspberry Pi)"
       },
       "whyNoGPU": "Mengapa GPU tidak digunakan",
       "smartDetail": "Auto tidak menghantar lebih daripada yang berguna kepada peranti: telefon mendapat paling tinggi yang pertama, dan data mudah alih di luar rumah paling tinggi yang kedua. Memilih kualiti dalam pemain melepasi had ini.",

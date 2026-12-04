@@ -833,6 +833,7 @@
       "activeOn": "{{name}} op {{detail}}.",
       "fullGPU": "Video wordt op de GPU gedecodeerd, geschaald en gecodeerd.",
       "encodeOnly": "Video wordt op de GPU gecodeerd en op de CPU gedecodeerd.",
+      "decodeOnly": "De video wordt gedecodeerd door de videodecoder van de chip en daarna door de CPU geschaald en gecodeerd.",
       "fallback": "Kan de GPU een bestand niet aan, dan speelt het via de CPU.",
       "testing": "De GPU van deze server testen…",
       "cpuOff": "De CPU. Hardwaretranscoderen staat uit.",
@@ -862,7 +863,8 @@
         "qsv": "Intel Quick Sync",
         "videotoolbox": "VideoToolbox (Mac)",
         "amf": "AMD AMF (Windows)",
-        "v4l2m2m": "V4L2 (Raspberry Pi)"
+        "v4l2m2m": "V4L2 (Raspberry Pi)",
+        "hwdecode": "Videodecoderchip (Apple silicon op Linux, Raspberry Pi)"
       },
       "whyNoGPU": "Waarom de GPU niet wordt gebruikt",
       "smartDetail": "Auto stuurt niet meer dan een apparaat benut: telefoons krijgen hoogstens de eerste, mobiele data buitenshuis hoogstens de tweede. Een kwaliteit kiezen in de speler gaat daaroverheen.",

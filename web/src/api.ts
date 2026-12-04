@@ -214,7 +214,7 @@ export type ThemeColor =
   | 'danger' | 'glow' | 'glass' | 'glassFocused' | 'scrim' | 'track' | 'shade' | 'veil'
 export type ThemeList = { default: string; themes: Theme[] }
 // A GPU backend that passed its test encode on the server.
-export type Accelerator = { id: string; name: string; device?: string; detail?: string; decode: boolean }
+export type Accelerator = { id: string; name: string; device?: string; detail?: string; decode: boolean; hwaccel?: string; codecs?: string[] }
 
 // A trailer file next to the media (local), which plays like the title
 // itself, or a YouTube trailer from TMDB.

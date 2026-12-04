@@ -827,6 +827,7 @@
       "activeOn": "{{detail}}上の{{name}}。",
       "fullGPU": "映像のデコード、リサイズ、エンコードを GPU で行います。",
       "encodeOnly": "映像のエンコードは GPU、デコードは CPU で行います。",
+      "decodeOnly": "動画はチップの動画デコーダーでデコードされ、CPU でサイズ変更とエンコードが行われます。",
       "fallback": "GPU で処理できないファイルは CPU で再生します。",
       "testing": "このサーバーの GPU をテストしています…",
       "cpuOff": "CPU。ハードウェアトランスコードはオフです。",
@@ -856,7 +857,8 @@
         "qsv": "Intel Quick Sync",
         "videotoolbox": "VideoToolbox（Mac）",
         "amf": "AMD AMF（Windows）",
-        "v4l2m2m": "V4L2（Raspberry Pi）"
+        "v4l2m2m": "V4L2（Raspberry Pi）",
+        "hwdecode": "動画デコーダーチップ(Linux 上の Apple シリコン、Raspberry Pi)"
       },
       "whyNoGPU": "GPUが使われない理由",
       "smartDetail": "自動は端末が活かせる以上のデータを送りません。スマートフォンは最大で1つ目、外出先のモバイルデータは最大で2つ目まで。プレーヤーで画質を選ぶとこの上限を超えられます。",

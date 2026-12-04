@@ -17,8 +17,8 @@ import (
 // it start a step lower; one with room to spare brings a step back.
 func TestCPUBudgetLearns(t *testing.T) {
 	tr := &Transcoder{Log: slog.New(slog.DiscardHandler), sessions: map[string]*session{}}
-	heavy4K := heavinessOf(store.Item{Width: intp(3840)}, true)
-	light := heavinessOf(store.Item{Width: intp(1920)}, false)
+	heavy4K := heavinessOf(store.Item{Width: intp(3840)}, true, hwaccel.CPU)
+	light := heavinessOf(store.Item{Width: intp(1920)}, false, hwaccel.CPU)
 	now := time.Now()
 	// run adds a CPU conversion of h, top step width wide, that has made
 	// pieces seconds of video in elapsed.
@@ -82,9 +82,9 @@ func TestCPUBudgetLearns(t *testing.T) {
 // head start; everything else starts as soon as the first piece is ready.
 func TestHeadStart(t *testing.T) {
 	tr := &Transcoder{cpuTops: map[heaviness]int{}}
-	heavy4K := heavinessOf(store.Item{Width: intp(3840)}, true)
-	plain4K := heavinessOf(store.Item{Width: intp(3840)}, false)
-	hd := heavinessOf(store.Item{Width: intp(1920)}, false)
+	heavy4K := heavinessOf(store.Item{Width: intp(3840)}, true, hwaccel.CPU)
+	plain4K := heavinessOf(store.Item{Width: intp(3840)}, false, hwaccel.CPU)
+	hd := heavinessOf(store.Item{Width: intp(1920)}, false, hwaccel.CPU)
 	if !tr.needsHeadStart(heavy4K) {
 		t.Error("4K HDR gets no head start")
 	}

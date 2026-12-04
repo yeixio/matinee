@@ -137,7 +137,7 @@ func TestOlderStartLosesTheRace(t *testing.T) {
 	newer := tr.claim(k)
 
 	start := func(claim uint64) (*session, bool) {
-		cmd := tr.command([]string{"30"})
+		cmd := tr.command([]string{"30"}, nil)
 		if err := cmd.Start(); err != nil {
 			t.Fatal(err)
 		}

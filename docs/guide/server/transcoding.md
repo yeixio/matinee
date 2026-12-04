@@ -31,7 +31,18 @@ If the GPU can't handle a file (an old codec, a profile it doesn't decode), that
 <!-- since: v0.2.14 -->
 A server without a GPU that works converts on the CPU, and that's fine: Matinee keeps its streams to what the CPU can make ahead of the player (see [What it costs the server](/docs/server/streaming-quality/#what-it-costs-the-server)). When a GPU is there but its test failed, **Why the GPU isn't used** under **Converting with** shows FFmpeg's message, for when you want to look into it.
 
-On a Mac, [Matinee Server](/docs/getting-started/mac/) uses the Mac's own video engine (VideoToolbox). Linux on a Mac, such as Asahi Linux on an M1, can't reach that engine yet, so Matinee converts on the CPU there.
+## Video decoder chips
+
+Some machines have a chip that decodes video but can't encode it: Apple silicon running Asahi Linux, and the HEVC decoder on a Raspberry Pi 4 or 5. Unpacking a 4K HEVC picture is more than half the work of converting it, so Matinee uses such a chip when there's no GPU that encodes: the chip decodes, and the CPU resizes and encodes. **Converting with** then says *Video is decoded by the chip's video decoder, then resized and encoded on the CPU.*
+
+At startup Matinee decodes a short H.264, HEVC and VP9 sample on the chip and keeps only the codecs where the chip really did the work; other files convert on the CPU as before. The CPU still encodes, so the [limits for converting on the CPU](/docs/server/streaming-quality/#what-it-costs-the-server) still apply, except that 4K HDR keeps 1080p.
+
+What the chip needs:
+
+- **Raspberry Pi:** Raspberry Pi OS's own FFmpeg, which can decode HEVC on the chip. Install Matinee from the [packages](/docs/getting-started/install/) so it uses that FFmpeg. If you try it, a [compatibility report](https://github.com/yeixio/matinee/issues/new?template=compatibility_report.yml) helps.
+- **Apple silicon on Linux:** the Asahi video decoder driver with its firmware, and [libva-v4l2_request](https://github.com/EdupugantiAkhil/libva-v4l2_request), which lets FFmpeg reach it. Matinee sets `LIBVA_DRIVER_NAME=v4l2_request` itself, only for its own conversions. As of late 2026 the Asahi team hasn't switched the decoder on for everyone yet, so on most Asahi installs Matinee still converts on the CPU. It starts using the chip on its own once your distribution ships it.
+
+On a Mac running macOS, [Matinee Server](/docs/getting-started/mac/) uses the Mac's own video engine (VideoToolbox), which decodes and encodes.
 
 <!-- /since -->
 

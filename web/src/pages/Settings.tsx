@@ -1515,7 +1515,7 @@ function HolidayRows() {
 }
 
 // Every accelerator the server knows, so an admin can pick one before it's set up.
-const accelerators = ['nvenc', 'vaapi', 'qsv', 'videotoolbox', 'amf', 'v4l2m2m']
+const accelerators = ['nvenc', 'vaapi', 'qsv', 'videotoolbox', 'amf', 'v4l2m2m', 'hwdecode']
 
 function Transcoding() {
   const { t } = useTranslation()
@@ -1535,7 +1535,11 @@ function Transcoding() {
   else if (active)
     status = [
       active.detail ? t('settings.transcoding.activeOn', { name: active.name, detail: active.detail }) : t('settings.transcoding.active', { name: active.name }),
-      active.decode ? t('settings.transcoding.fullGPU') : t('settings.transcoding.encodeOnly'),
+      active.id === 'hwdecode'
+        ? t('settings.transcoding.decodeOnly')
+        : active.decode
+          ? t('settings.transcoding.fullGPU')
+          : t('settings.transcoding.encodeOnly'),
       t('settings.transcoding.fallback'),
     ].join(' ')
   else if (hw.detecting) status = t('settings.transcoding.testing')
