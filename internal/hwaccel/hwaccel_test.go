@@ -3,6 +3,8 @@ package hwaccel
 import (
 	"io"
 	"log/slog"
+	"os"
+	"path/filepath"
 	"slices"
 	"strings"
 	"testing"
@@ -285,5 +287,72 @@ func TestDetectWithoutHardware(t *testing.T) {
 	for _, a := range s.Available {
 		// A CI runner may genuinely have one; it must then have passed its test.
 		t.Logf("found %s (%s)", a.Name, a.Detail)
+	}
+}
+
+// A decoder chip without an encoder (Apple silicon under Asahi Linux, a
+// Raspberry Pi) decodes; the CPU resizes, tone maps and encodes.
+func TestDecodeOnly(t *testing.T) {
+	avd := &Accel{Kind: HWDecode, Hwaccel: "vaapi", Device: "/dev/dri/renderD128", Codecs: []string{"h264", "hevc"}, Env: []string{"LIBVA_DRIVER_NAME=v4l2_request"}}
+	if got := Plan(avd, hevc); !slices.Equal(got, []Mode{DecodeOnly, CPU}) {
+		t.Errorf("plan: %v", got)
+	}
+	if got := Plan(avd, Video{Codec: "vp9", BurnSub: -1}); !slices.Equal(got, []Mode{CPU}) {
+		t.Errorf("a codec the chip didn't decode: %v", got)
+	}
+	// Frames are in memory, so drawn-in subtitles work as on the CPU.
+	if got := Plan(avd, Video{Codec: "hevc", BurnSub: 0}); !slices.Equal(got, []Mode{DecodeOnly, CPU}) {
+		t.Errorf("subtitles: %v", got)
+	}
+	in, out := Args(avd, DecodeOnly, hdr)
+	if got := strings.Join(in, " "); got != "-hwaccel vaapi -hwaccel_device /dev/dri/renderD128" {
+		t.Errorf("input: %s", got)
+	}
+	_, cpu := Args(nil, CPU, hdr)
+	if !slices.Equal(out, cpu) {
+		t.Errorf("output differs from the CPU's:\n%v\n%v", out, cpu)
+	}
+	in, _ = Args(&Accel{Kind: HWDecode, Hwaccel: "v4l2request", Codecs: []string{"hevc"}}, DecodeOnly, hevc)
+	if got := strings.Join(in, " "); got != "-hwaccel v4l2request" {
+		t.Errorf("v4l2request input: %s", got)
+	}
+	if !DecodeOnly.SoftwareEncode() || !CPU.SoftwareEncode() || Full.SoftwareEncode() || DecodeOnly.String() != "decode" {
+		t.Error("modes")
+	}
+	if !ValidPreference("hwdecode") {
+		t.Error("hwdecode isn't a valid preference")
+	}
+}
+
+func TestDecodeDetection(t *testing.T) {
+	hw := parseHwaccels("Hardware acceleration methods:\nvdpau\nvaapi\nv4l2request\n\n")
+	if !hw["vaapi"] || !hw["v4l2request"] || hw["Hardware acceleration methods:"] || len(hw) != 3 {
+		t.Errorf("hwaccels: %v", hw)
+	}
+	if !onChip("[hevc @ 0x1] Format vaapi chosen by get_format().\n", "vaapi") {
+		t.Error("missed a decode on the chip")
+	}
+	// FFmpeg falls back to software quietly; that isn't the chip.
+	if onChip("[h264 @ 0x1] Format yuv420p chosen by get_format().\n", "vaapi") {
+		t.Error("software decode counted as the chip's")
+	}
+	dir := t.TempDir()
+	deviceTreeModel = filepath.Join(dir, "model")
+	os.WriteFile(deviceTreeModel, []byte("Apple Mac mini (M1, 2020)\x00"), 0o644)
+	if got := boardName(); got != "Apple Mac mini (M1, 2020)" {
+		t.Errorf("board %q", got)
+	}
+}
+
+// On a machine with FFmpeg but no decoder chip, looking for one finds
+// nothing, quickly.
+func TestDetectDecodeWithoutChip(t *testing.T) {
+	m := NewManager("ffmpeg", slog.New(slog.NewTextHandler(io.Discard, nil)))
+	if _, err := m.hwaccels(t.Context()); err != nil {
+		t.Skip("ffmpeg not installed")
+	}
+	t.Setenv("MATINEE_VAAPI_DEVICE", "/nonexistent/renderD128")
+	if a := m.detectDecode(t.Context(), t.TempDir()); a != nil {
+		t.Logf("found %+v", a) // a runner may really have one
 	}
 }

@@ -845,6 +845,7 @@
       "activeOn": "{{name}} na {{detail}}.",
       "fullGPU": "Video se dekóduje, škáluje a kóduje na GPU.",
       "encodeOnly": "Video se kóduje na GPU a dekóduje na CPU.",
+      "decodeOnly": "Video dekóduje videodekodér čipu, pak ho procesor zmenší a zakóduje.",
       "fallback": "Pokud GPU soubor nezvládne, přehraje se místo toho přes CPU.",
       "testing": "Testuji GPU tohoto serveru…",
       "cpuOff": "CPU. Hardwarové překódování je vypnuté.",
@@ -874,7 +875,8 @@
         "qsv": "Intel Quick Sync",
         "videotoolbox": "VideoToolbox (Mac)",
         "amf": "AMD AMF (Windows)",
-        "v4l2m2m": "V4L2 (Raspberry Pi)"
+        "v4l2m2m": "V4L2 (Raspberry Pi)",
+        "hwdecode": "Čip dekodéru videa (Apple silicon v Linuxu, Raspberry Pi)"
       },
       "whyNoGPU": "Proč se nepoužívá GPU",
       "smartDetail": "Auto neposílá víc, než zařízení využije: telefony dostanou nejvýš první, mobilní data mimo domov nejvýš druhou. Volba kvality v přehrávači je překročí.",

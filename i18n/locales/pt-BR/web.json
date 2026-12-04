@@ -839,6 +839,7 @@
       "activeOn": "{{name}} em {{detail}}.",
       "fullGPU": "O vídeo é decodificado, redimensionado e codificado na GPU.",
       "encodeOnly": "O vídeo é codificado na GPU e decodificado na CPU.",
+      "decodeOnly": "O vídeo é decodificado pelo decodificador do chip e depois redimensionado e codificado na CPU.",
       "fallback": "Se a GPU não der conta de um arquivo, ele toca pela CPU.",
       "testing": "Testando a GPU deste servidor…",
       "cpuOff": "A CPU. A transcodificação por hardware está desativada.",
@@ -868,7 +869,8 @@
         "qsv": "Intel Quick Sync",
         "videotoolbox": "VideoToolbox (Mac)",
         "amf": "AMD AMF (Windows)",
-        "v4l2m2m": "V4L2 (Raspberry Pi)"
+        "v4l2m2m": "V4L2 (Raspberry Pi)",
+        "hwdecode": "Chip decodificador de vídeo (Apple silicon no Linux, Raspberry Pi)"
       },
       "whyNoGPU": "Por que a GPU não é usada",
       "smartDetail": "O Auto não envia mais do que um aparelho aproveita: celulares recebem no máximo a primeira, e dados móveis fora de casa no máximo a segunda. Escolher uma qualidade no player passa desses limites.",

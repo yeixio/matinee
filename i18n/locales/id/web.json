@@ -827,6 +827,7 @@
       "activeOn": "{{name}} di {{detail}}.",
       "fullGPU": "Video didekode, diubah ukurannya, dan dienkode di GPU.",
       "encodeOnly": "Video dienkode di GPU dan didekode di CPU.",
+      "decodeOnly": "Video didekode oleh dekoder video chip, lalu diubah ukurannya dan dienkode di CPU.",
       "fallback": "Jika GPU tidak sanggup menangani file, file diputar lewat CPU.",
       "testing": "Menguji GPU server ini…",
       "cpuOff": "CPU. Transkode perangkat keras dimatikan.",
@@ -856,7 +857,8 @@
         "qsv": "Intel Quick Sync",
         "videotoolbox": "VideoToolbox (Mac)",
         "amf": "AMD AMF (Windows)",
-        "v4l2m2m": "V4L2 (Raspberry Pi)"
+        "v4l2m2m": "V4L2 (Raspberry Pi)",
+        "hwdecode": "Chip dekoder video (Apple silicon di Linux, Raspberry Pi)"
       },
       "whyNoGPU": "Mengapa GPU tidak dipakai",
       "smartDetail": "Otomatis tidak mengirim lebih dari yang berguna bagi perangkat: ponsel mendapat paling tinggi yang pertama, dan data seluler di luar rumah paling tinggi yang kedua. Memilih kualitas di pemutar melewati batas ini.",

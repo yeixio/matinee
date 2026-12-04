@@ -839,6 +839,7 @@
       "activeOn": "{{name}} pe {{detail}}.",
       "fullGPU": "Video este decodat, redimensionat și codat pe GPU.",
       "encodeOnly": "Video este codat pe GPU și decodat pe CPU.",
+      "decodeOnly": "Videoclipul este decodat de decodorul video al cipului, apoi redimensionat și codat pe CPU.",
       "fallback": "Dacă GPU-ul nu poate procesa un fișier, acesta este redat prin CPU.",
       "testing": "Se testează GPU-ul acestui server…",
       "cpuOff": "CPU-ul. Transcodarea hardware este dezactivată.",
@@ -868,7 +869,8 @@
         "qsv": "Intel Quick Sync",
         "videotoolbox": "VideoToolbox (Mac)",
         "amf": "AMD AMF (Windows)",
-        "v4l2m2m": "V4L2 (Raspberry Pi)"
+        "v4l2m2m": "V4L2 (Raspberry Pi)",
+        "hwdecode": "Cip decodor video (Apple silicon pe Linux, Raspberry Pi)"
       },
       "whyNoGPU": "De ce nu se folosește GPU-ul",
       "smartDetail": "Auto nu trimite mai mult decât folosește un dispozitiv: telefoanele primesc cel mult prima, iar datele mobile în afara casei cel mult a doua. Alegerea unei calități în player le depășește.",

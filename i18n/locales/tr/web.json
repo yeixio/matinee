@@ -833,6 +833,7 @@
       "activeOn": "{{detail}} üzerinde {{name}}.",
       "fullGPU": "Video GPU'da çözülür, yeniden boyutlandırılır ve kodlanır.",
       "encodeOnly": "Video GPU'da kodlanır, CPU'da çözülür.",
+      "decodeOnly": "Video, çipin video kod çözücüsüyle çözülür, ardından CPU’da boyutlandırılıp kodlanır.",
       "fallback": "GPU bir dosyayı işleyemezse onun yerine CPU üzerinden oynar.",
       "testing": "Bu sunucunun GPU'su test ediliyor…",
       "cpuOff": "CPU. Donanımsal kod dönüştürme kapalı.",
@@ -862,7 +863,8 @@
         "qsv": "Intel Quick Sync",
         "videotoolbox": "VideoToolbox (Mac)",
         "amf": "AMD AMF (Windows)",
-        "v4l2m2m": "V4L2 (Raspberry Pi)"
+        "v4l2m2m": "V4L2 (Raspberry Pi)",
+        "hwdecode": "Video kod çözücü çip (Linux’ta Apple silicon, Raspberry Pi)"
       },
       "whyNoGPU": "GPU neden kullanılmıyor",
       "smartDetail": "Otomatik, bir cihazın yararlanabileceğinden fazlasını göndermez: telefonlar en fazla ilkini, evden uzakta mobil veri en fazla ikincisini alır. Oynatıcıda bir kalite seçmek bunları aşar.",

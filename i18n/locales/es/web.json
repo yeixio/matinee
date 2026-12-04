@@ -839,6 +839,7 @@
       "activeOn": "{{name}} en {{detail}}.",
       "fullGPU": "El vídeo se decodifica, se escala y se codifica en la GPU.",
       "encodeOnly": "El vídeo se codifica en la GPU y se decodifica en la CPU.",
+      "decodeOnly": "El vídeo lo decodifica el decodificador del chip y luego la CPU lo redimensiona y codifica.",
       "fallback": "Si la GPU no puede con un archivo, se reproduce con la CPU.",
       "testing": "Probando la GPU de este servidor…",
       "cpuOff": "La CPU. La transcodificación por hardware está desactivada.",
@@ -868,7 +869,8 @@
         "qsv": "Intel Quick Sync",
         "videotoolbox": "VideoToolbox (Mac)",
         "amf": "AMD AMF (Windows)",
-        "v4l2m2m": "V4L2 (Raspberry Pi)"
+        "v4l2m2m": "V4L2 (Raspberry Pi)",
+        "hwdecode": "Chip decodificador de vídeo (Apple silicon en Linux, Raspberry Pi)"
       },
       "whyNoGPU": "Por qué no se usa la GPU",
       "smartDetail": "Auto no envía más de lo que un dispositivo aprovecha: los teléfonos reciben como mucho la primera y los datos móviles fuera de casa la segunda. Elegir una calidad en el reproductor las supera.",

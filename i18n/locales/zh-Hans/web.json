@@ -827,6 +827,7 @@
       "activeOn": "{{detail}} 上的 {{name}}。",
       "fullGPU": "视频的解码、缩放和编码都在 GPU 上进行。",
       "encodeOnly": "视频在 GPU 上编码，在 CPU 上解码。",
+      "decodeOnly": "视频由芯片的视频解码器解码,然后由 CPU 缩放和编码。",
       "fallback": "如果 GPU 处理不了某个文件，就改用 CPU 播放。",
       "testing": "正在测试此服务器的 GPU…",
       "cpuOff": "CPU。硬件转码已关闭。",
@@ -856,7 +857,8 @@
         "qsv": "Intel Quick Sync",
         "videotoolbox": "VideoToolbox（Mac）",
         "amf": "AMD AMF（Windows）",
-        "v4l2m2m": "V4L2（Raspberry Pi）"
+        "v4l2m2m": "V4L2（Raspberry Pi）",
+        "hwdecode": "视频解码芯片(Linux 上的 Apple 芯片、Raspberry Pi)"
       },
       "whyNoGPU": "为什么没有使用 GPU",
       "smartDetail": "自动不会发送超过设备所需的内容：手机最多第一项，在外使用移动数据时最多第二项。在播放器中选择画质可以超过这些限制。",

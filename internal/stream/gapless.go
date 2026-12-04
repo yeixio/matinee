@@ -61,7 +61,7 @@ func (t *Transcoder) StartGapless(ctx context.Context, userID int64, group strin
 	args = append(args, "-f", "hls", "-hls_time", strconv.Itoa(segmentSeconds), "-hls_list_size", "0",
 		"-hls_segment_filename", filepath.Join(dir, "seg%05d.ts"), filepath.Join(dir, "ffmpeg.m3u8"))
 
-	cmd := t.command(args)
+	cmd := t.command(args, nil)
 	cmd.Stderr = &logWriter{log: t.Log, session: id}
 	if err := cmd.Start(); err != nil {
 		os.RemoveAll(dir)

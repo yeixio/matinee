@@ -25,6 +25,10 @@ const (
 	VideoToolbox Kind = "videotoolbox" // Macs
 	AMF          Kind = "amf"          // AMD GPUs on Windows
 	V4L2         Kind = "v4l2m2m"      // Raspberry Pi and other ARM boards
+	// HWDecode is a video decoder without an encoder, such as Apple
+	// silicon's under Asahi Linux or a Raspberry Pi's HEVC decoder: the
+	// chip decodes and the CPU does the rest (see DecodeOnly).
+	HWDecode Kind = "hwdecode"
 )
 
 // Kinds lists every backend in the order Matinee prefers them when it picks
@@ -38,6 +42,7 @@ var names = map[Kind]string{
 	VideoToolbox: "VideoToolbox",
 	AMF:          "AMD AMF",
 	V4L2:         "V4L2",
+	HWDecode:     "Hardware decoding",
 }
 
 // Name is the backend's name as people know it.
@@ -97,20 +102,32 @@ type Accel struct {
 	// Decode means the full pipeline works too: decoding (and, where the
 	// backend can, resizing) on the GPU, not only encoding.
 	Decode bool `json:"decode"`
+	// For HWDecode: Hwaccel is FFmpeg's -hwaccel that decodes (vaapi,
+	// v4l2request or drm), Codecs the source codecs that passed a test
+	// decode, and Env what FFmpeg needs set to reach the decoder, such as
+	// LIBVA_DRIVER_NAME=v4l2_request.
+	Hwaccel string   `json:"hwaccel,omitempty"`
+	Codecs  []string `json:"codecs,omitempty"`
+	Env     []string `json:"-"`
 }
 
 // Mode is how much of a transcode the hardware does.
 type Mode int
 
 const (
-	CPU    Mode = iota // all in software
-	Encode             // software decode and resize, hardware encode
-	Full               // hardware decode, resize where the backend can, and encode
+	CPU        Mode = iota // all in software
+	Encode                 // software decode and resize, hardware encode
+	Full                   // hardware decode, resize where the backend can, and encode
+	DecodeOnly             // hardware decode; resize and encode in software (HWDecode)
 )
 
 func (m Mode) String() string {
-	return [...]string{"cpu", "encode", "full"}[m]
+	return [...]string{"cpu", "encode", "full", "decode"}[m]
 }
+
+// SoftwareEncode says whether the CPU encodes in mode m, so the CPU's
+// limits apply (see stream's CPU budget).
+func (m Mode) SoftwareEncode() bool { return m == CPU || m == DecodeOnly }
 
 // Video describes the picture a stream transcode makes.
 type Video struct {
@@ -167,6 +184,13 @@ func Plan(a *Accel, v Video) []Mode {
 	if a == nil {
 		return []Mode{CPU}
 	}
+	if a.Kind == HWDecode {
+		// Frames come back to memory, so subtitles can be drawn in as usual.
+		if slices.Contains(a.Codecs, v.Codec) {
+			return []Mode{DecodeOnly, CPU}
+		}
+		return []Mode{CPU}
+	}
 	if a.Decode && v.BurnSub < 0 && v.Styled == "" && slices.Contains(decodes[a.Kind], v.Codec) {
 		return []Mode{Full, Encode, CPU}
 	}
@@ -194,7 +218,7 @@ func Args(a *Accel, m Mode, v Video) (input, output []string) {
 	// rather than once for every copy (a 4K HDR film converts about a
 	// fifth faster).
 	var pre string
-	if m == CPU && toneMap != "" && len(renditions) > 1 {
+	if m.SoftwareEncode() && toneMap != "" && len(renditions) > 1 {
 		pre = fmt.Sprintf("scale='min(%d,iw)':-2,%s,", renditions[0].MaxWidth, toneMap)
 		toneMap = ""
 	}
@@ -225,6 +249,9 @@ func filters(a *Accel, m Mode, codec, toneMap string) (input []string, chain fun
 	}
 	if m == CPU {
 		return nil, scale
+	}
+	if m == DecodeOnly {
+		return decodeInput(a), scale
 	}
 	k := a.Kind
 	// The software filters' last step hands the encoder frames in a format
@@ -295,10 +322,21 @@ func filters(a *Accel, m Mode, codec, toneMap string) (input []string, chain fun
 	return input, chain
 }
 
+// decodeInput is what goes before -i to decode on a decode-only chip. The
+// frames come back to memory on their own, and a stream the chip turns
+// down at the start (a profile it lacks) decodes in software instead.
+func decodeInput(a *Accel) []string {
+	in := []string{"-hwaccel", a.Hwaccel}
+	if a.Device != "" {
+		in = append(in, "-hwaccel_device", a.Device)
+	}
+	return in
+}
+
 // encodeArgs returns the encoder and its rate options for mode m on a, peaking
 // at maxRate bits per second (0 for the defaults).
 func encodeArgs(a *Accel, m Mode, maxRate int) []string {
-	if m == CPU {
+	if m.SoftwareEncode() {
 		peak, buf := maxrate, bufsize
 		if maxRate > 0 {
 			peak, buf = strconv.Itoa(maxRate), strconv.Itoa(2*maxRate)

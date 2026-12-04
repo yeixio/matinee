@@ -827,6 +827,7 @@
       "activeOn": "{{name}} บน {{detail}}",
       "fullGPU": "วิดีโอถอดรหัส ปรับขนาด และเข้ารหัสบน GPU",
       "encodeOnly": "วิดีโอเข้ารหัสบน GPU และถอดรหัสบน CPU",
+      "decodeOnly": "ชิปถอดรหัสวิดีโอ จากนั้น CPU ปรับขนาดและเข้ารหัส",
       "fallback": "ถ้า GPU รับมือกับไฟล์ไม่ได้ จะเล่นผ่าน CPU แทน",
       "testing": "กำลังทดสอบ GPU ของเซิร์ฟเวอร์…",
       "cpuOff": "CPU การแปลงรหัสด้วยฮาร์ดแวร์ปิดอยู่",
@@ -856,7 +857,8 @@
         "qsv": "Intel Quick Sync",
         "videotoolbox": "VideoToolbox (Mac)",
         "amf": "AMD AMF (Windows)",
-        "v4l2m2m": "V4L2 (Raspberry Pi)"
+        "v4l2m2m": "V4L2 (Raspberry Pi)",
+        "hwdecode": "ชิปถอดรหัสวิดีโอ (Apple silicon บน Linux, Raspberry Pi)"
       },
       "whyNoGPU": "ทำไมไม่ใช้ GPU",
       "smartDetail": "อัตโนมัติจะไม่ส่งมากกว่าที่อุปกรณ์ใช้ประโยชน์ได้: โทรศัพท์ได้สูงสุดค่าแรก และข้อมูลมือถือนอกบ้านได้สูงสุดค่าที่สอง การเลือกคุณภาพในเครื่องเล่นจะข้ามขีดจำกัดนี้",

@@ -833,6 +833,7 @@
       "activeOn": "{{name}}، {{detail}} پر۔",
       "fullGPU": "ویڈیو GPU پر ڈی کوڈ، ری سائز اور انکوڈ ہوتی ہے۔",
       "encodeOnly": "ویڈیو GPU پر انکوڈ اور CPU پر ڈی کوڈ ہوتی ہے۔",
+      "decodeOnly": "ویڈیو چپ کے ویڈیو ڈیکوڈر سے ڈیکوڈ ہوتی ہے، پھر CPU اس کا سائز بدلتا اور انکوڈ کرتا ہے۔",
       "fallback": "اگر GPU کسی فائل کو نہ سنبھال سکے تو وہ CPU کے ذریعے چلتی ہے۔",
       "testing": "اس سرور کا GPU جانچا جا رہا ہے…",
       "cpuOff": "CPU۔ ہارڈ ویئر ٹرانس کوڈنگ بند ہے۔",
@@ -862,7 +863,8 @@
         "qsv": "Intel Quick Sync",
         "videotoolbox": "VideoToolbox (Mac)",
         "amf": "AMD AMF (Windows)",
-        "v4l2m2m": "V4L2 (Raspberry Pi)"
+        "v4l2m2m": "V4L2 (Raspberry Pi)",
+        "hwdecode": "ویڈیو ڈیکوڈر چپ (Linux پر Apple silicon، Raspberry Pi)"
       },
       "whyNoGPU": "GPU کیوں استعمال نہیں ہو رہا",
       "smartDetail": "آٹو کسی ڈیوائس کو اس سے زیادہ نہیں بھیجتا جتنا اس کے کام کا ہو: فون کو زیادہ سے زیادہ پہلا، اور گھر سے باہر موبائل ڈیٹا پر زیادہ سے زیادہ دوسرا۔ پلیئر میں کوالٹی چننے سے یہ حدیں نہیں رہتیں۔",

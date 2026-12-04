@@ -827,6 +827,7 @@
       "activeOn": "{{name}} trên {{detail}}.",
       "fullGPU": "Video được giải mã, đổi kích thước và mã hóa trên GPU.",
       "encodeOnly": "Video được mã hóa trên GPU và giải mã trên CPU.",
+      "decodeOnly": "Video được bộ giải mã của chip giải mã, rồi CPU đổi kích thước và mã hóa.",
       "fallback": "Nếu GPU không xử lý được một tệp, tệp đó sẽ phát qua CPU.",
       "testing": "Đang kiểm tra GPU của máy chủ…",
       "cpuOff": "CPU. Chuyển mã phần cứng đang tắt.",
@@ -856,7 +857,8 @@
         "qsv": "Intel Quick Sync",
         "videotoolbox": "VideoToolbox (Mac)",
         "amf": "AMD AMF (Windows)",
-        "v4l2m2m": "V4L2 (Raspberry Pi)"
+        "v4l2m2m": "V4L2 (Raspberry Pi)",
+        "hwdecode": "Chip giải mã video (Apple silicon trên Linux, Raspberry Pi)"
       },
       "whyNoGPU": "Vì sao không dùng GPU",
       "smartDetail": "Tự động không gửi nhiều hơn mức thiết bị dùng được: điện thoại nhận tối đa mức thứ nhất, dữ liệu di động khi ra ngoài tối đa mức thứ hai. Chọn chất lượng trong trình phát sẽ vượt qua các giới hạn này.",

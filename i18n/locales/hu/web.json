@@ -833,6 +833,7 @@
       "activeOn": "{{name}}, {{detail}}.",
       "fullGPU": "A videó dekódolása, átméretezése és kódolása a GPU-n történik.",
       "encodeOnly": "A videó kódolása a GPU-n, dekódolása a CPU-n történik.",
+      "decodeOnly": "A videót a chip videódekódolója bontja ki, majd a processzor méretezi és kódolja.",
       "fallback": "Ha a GPU nem bír egy fájllal, az a CPU-n keresztül játszódik le.",
       "testing": "A szerver GPU-jának tesztelése…",
       "cpuOff": "A CPU. A hardveres átkódolás ki van kapcsolva.",
@@ -862,7 +863,8 @@
         "qsv": "Intel Quick Sync",
         "videotoolbox": "VideoToolbox (Mac)",
         "amf": "AMD AMF (Windows)",
-        "v4l2m2m": "V4L2 (Raspberry Pi)"
+        "v4l2m2m": "V4L2 (Raspberry Pi)",
+        "hwdecode": "Videódekódoló chip (Apple silicon Linuxon, Raspberry Pi)"
       },
       "whyNoGPU": "Miért nem használja a GPU-t",
       "smartDetail": "Az Automatikus nem küld többet, mint amennyit egy eszköz kihasznál: a telefonok legfeljebb az elsőt, a mobiladat otthonon kívül legfeljebb a másodikat kapja. A lejátszóban választott minőség túllép rajtuk.",

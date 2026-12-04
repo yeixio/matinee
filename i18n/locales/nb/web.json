@@ -833,6 +833,7 @@
       "activeOn": "{{name}} på {{detail}}.",
       "fullGPU": "Video dekodes, skaleres og kodes på GPU-en.",
       "encodeOnly": "Video kodes på GPU-en og dekodes på CPU-en.",
+      "decodeOnly": "Videoen dekodes av brikkens videodekoder, og skaleres og kodes så av prosessoren.",
       "fallback": "Hvis GPU-en ikke klarer en fil, spilles den av via CPU-en i stedet.",
       "testing": "Tester serverens GPU…",
       "cpuOff": "CPU-en. Maskinvareomkoding er slått av.",
@@ -862,7 +863,8 @@
         "qsv": "Intel Quick Sync",
         "videotoolbox": "VideoToolbox (Mac)",
         "amf": "AMD AMF (Windows)",
-        "v4l2m2m": "V4L2 (Raspberry Pi)"
+        "v4l2m2m": "V4L2 (Raspberry Pi)",
+        "hwdecode": "Videodekoderbrikke (Apple silicon på Linux, Raspberry Pi)"
       },
       "whyNoGPU": "Hvorfor GPU-en ikke brukes",
       "smartDetail": "Auto sender ikke mer enn en enhet har nytte av: telefoner får høyst den første, og mobildata borte høyst den andre. Å velge en kvalitet i spilleren går forbi dem.",
