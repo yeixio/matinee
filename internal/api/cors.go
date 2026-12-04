@@ -23,7 +23,8 @@ import (
 // scheme only the Mac app serves. At home they are a device like the Apple
 // TV, so they get the home network's guest account the same way.
 var appOrigins = map[string]bool{
-	"https://app.matinee.example": true, // Windows and Xbox (packaging/desktop/windows in matinee-apps)
+	"http://app.matinee.example":  true, // Windows and Xbox (packaging/desktop/windows in matinee-apps)
+	"https://app.matinee.example": true, // Windows and Xbox test builds before 1.0.62
 	"matinee-app://app":           true, // Mac (packaging/desktop/mac)
 }
 
