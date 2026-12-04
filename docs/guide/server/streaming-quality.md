@@ -1,6 +1,6 @@
 ---
 title: Streaming quality
-description: Turn on adaptive quality so playback steps the picture down on a slow connection instead of stopping to buffer, pick a quality in the player, and cap streams away from home.
+description: Adaptive quality makes playback steps the picture down on a slow connection instead of stopping to buffer, pick a quality in the player, and cap streams away from home.
 since: v0.1.5
 sidebar:
   order: 3
@@ -8,11 +8,13 @@ sidebar:
 
 On a slow or busy connection (a phone on mobile data, a hotel's Wi-Fi, a crowded network at home) a film can play faster than it arrives, and the player stops to buffer. **Adaptive quality** fixes that: the picture steps down to a lighter stream when the connection struggles and back up when it recovers, the way the big streaming services work.
 
-It's off until an admin turns it on, because it asks more of the server.
+<!-- since: v0.2.14 -->
+It's on unless an admin turns it off, because it keeps playback going on any connection. (Before version 0.2.14 it was off until an admin turned it on; a server that had it off keeps it off.)
 
-## Turning it on
+<!-- /since -->
+## Turning it on or off
 
-In **Settings → Streaming → Transcoding**, turn on **Adaptive quality**, then pick the **Quality steps** players can use:
+In **Settings → Streaming → Transcoding**, **Adaptive quality** turns it on or off, and **Quality steps** picks the steps players can use:
 
 | Step | Picture | Video | Sound |
 | --- | --- | --- | --- |

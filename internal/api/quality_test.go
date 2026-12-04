@@ -37,7 +37,9 @@ func TestHLSSteps(t *testing.T) {
 		}
 	}
 
-	// Off by default: everyone gets the original, whatever they ask for.
+	// On by default, until an admin turns it off.
+	check("on by default", home, video, "auto", "1080p,720p,480p,360p", "auto")
+	set(settingAdaptiveQuality, "false")
 	check("off", home, video, "auto", "", "original")
 	check("off, a step", home, video, "480p", "", "original")
 
@@ -93,8 +95,8 @@ func TestAdaptiveStreaming(t *testing.T) {
 
 	var info streamingView
 	c.do("GET", "/api/streaming", nil, &info)
-	if info.Adaptive || len(info.Steps) != 0 || info.Cap != nil {
-		t.Fatalf("off by default: %+v", info)
+	if !info.Adaptive || len(info.Steps) != len(stream.Steps) || info.Cap != nil {
+		t.Fatalf("on by default, every step: %+v", info)
 	}
 
 	var set serverSettings

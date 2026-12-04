@@ -16,7 +16,8 @@ import (
 // connection allows; people can also pick one step themselves. A cap for
 // streams away from home applies either way.
 const (
-	// settingAdaptiveQuality is "true" once an admin turns adaptive quality on.
+	// settingAdaptiveQuality is "false" once an admin turns adaptive quality
+	// off; it's on until then, since that's what keeps playback going.
 	settingAdaptiveQuality = "adaptive_quality"
 	// settingQualitySteps lists the steps adaptive streams use, by id and
 	// comma-separated; unset means all of stream.Steps.
@@ -56,7 +57,7 @@ func (s *Server) qualitySettings(ctx context.Context) (qualitySettings, error) {
 	if err != nil {
 		return q, err
 	}
-	q.Adaptive = on == "true"
+	q.Adaptive = on != "false"
 	q.Steps = parseSteps(steps)
 	if _, ok := stream.StepByID(q.Cap); !ok {
 		q.Cap = ""
