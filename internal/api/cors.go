@@ -17,6 +17,22 @@ import (
 // the sign-in limits (signInKeys). A TV app signs in like an app away from
 // home, with a code or a password.
 
+// The Windows, Xbox and Mac apps are the app's screens in a web view too,
+// but each loads them from an origin of its own that no website can have:
+// a .example name, which can never be registered (RFC 2606), and a URL
+// scheme only the Mac app serves. At home they are a device like the Apple
+// TV, so they get the home network's guest account the same way.
+var appOrigins = map[string]bool{
+	"https://app.matinee.example": true, // Windows and Xbox (packaging/desktop/windows in matinee-apps)
+	"matinee-app://app":           true, // Mac (packaging/desktop/mac)
+}
+
+// fromWebsite reports whether a request comes from another origin's page
+// that isn't one of the Matinee apps.
+func fromWebsite(r *http.Request) bool {
+	return crossOrigin(r) && !appOrigins[strings.ToLower(r.Header.Get("Origin"))]
+}
+
 // crossOrigin reports whether a browser sent the request from another
 // origin's page. Same-origin requests carry no Origin, or the server's own.
 func crossOrigin(r *http.Request) bool {
