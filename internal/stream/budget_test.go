@@ -5,6 +5,7 @@ import (
 	"log/slog"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -93,5 +94,23 @@ func TestHeadStart(t *testing.T) {
 	tr.cpuTops[hd] = 1280
 	if !tr.needsHeadStart(hd) {
 		t.Error("no head start once the CPU was too slow")
+	}
+}
+
+// Decoder complaints FFmpeg works around are noted once per conversion,
+// not as a warning per line.
+func TestHarmlessFFmpegNotes(t *testing.T) {
+	var buf strings.Builder
+	l := &logWriter{log: slog.New(slog.NewTextHandler(&buf, nil)), session: "s"}
+	for range 5 {
+		l.Write([]byte("[hevc @ 0x5581] PPS changed between slices.\n"))
+	}
+	l.Write([]byte("[aac @ 0x55] Invalid data found\n"))
+	out := buf.String()
+	if n := strings.Count(out, "glitches"); n != 1 {
+		t.Errorf("noted %d times, want once:\n%s", n, out)
+	}
+	if strings.Count(out, "level=WARN") != 1 {
+		t.Errorf("want one warning, for the real problem:\n%s", out)
 	}
 }

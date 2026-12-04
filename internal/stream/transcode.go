@@ -980,6 +980,30 @@ type logWriter struct {
 	// full, if set, is called once when FFmpeg says the disk is full.
 	full     func()
 	fullOnce sync.Once
+	// quirks counts harmless decoder complaints already noted.
+	quirks atomic.Int64
+}
+
+// harmless are FFmpeg complaints about how a file was encoded that it
+// works around without a visible problem. They come many times a file, so
+// each conversion notes them once, in plain words, instead of as warnings.
+var harmless = []string{
+	"PPS changed between slices",
+	"Could not find ref with POC",
+	"Error constructing the frame RPS",
+	"Skipping invalid undecodable NALU",
+	"Two slices reporting being the first in the same frame",
+	"deprecated pixel format used",
+	"Last message repeated",
+}
+
+func isHarmless(msg string) bool {
+	for _, h := range harmless {
+		if strings.Contains(msg, h) {
+			return true
+		}
+	}
+	return false
 }
 
 func (l *logWriter) Write(p []byte) (int, error) {
@@ -990,6 +1014,12 @@ func (l *logWriter) Write(p []byte) (int, error) {
 	// Some errors list every pixel format FFmpeg knows, kilobytes of them.
 	if len(msg) > maxLogLine {
 		msg = strings.ToValidUTF8(msg[:maxLogLine], "") + "…"
+	}
+	if isHarmless(msg) {
+		if l.quirks.Add(1) == 1 {
+			l.log.Info("ffmpeg works around small encoding glitches in this file; playback isn't affected", "session", l.session, "first", strings.TrimSpace(msg))
+		}
+		return len(p), nil
 	}
 	l.log.Warn("ffmpeg", "session", l.session, "msg", msg)
 	return len(p), nil
