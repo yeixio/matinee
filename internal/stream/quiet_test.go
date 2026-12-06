@@ -48,6 +48,13 @@ func TestQuietPlayerComesBackToItsStream(t *testing.T) {
 		return ok, ok && s.quiet
 	}
 
+	// Playing from its buffer, a player can go minutes without asking.
+	ago(quietAfter - 10*time.Second)
+	tr.reapIdle(time.Now())
+	if ok, quiet := state(); !ok || quiet {
+		t.Fatalf("after %v: kept %v, paused %v; want kept and still going", quietAfter-10*time.Second, ok, quiet)
+	}
+
 	ago(quietAfter + 30*time.Second)
 	tr.reapIdle(time.Now())
 	if ok, quiet := state(); !ok || !quiet {
@@ -70,11 +77,11 @@ func TestQuietPlayerComesBackToItsStream(t *testing.T) {
 	}
 }
 
-// Live TV can't wait paused (its pieces move on), so it stops after quietAfter.
+// Live TV can't wait paused (its pieces move on), so it stops after liveIdle.
 func TestQuietLiveStreamStops(t *testing.T) {
 	tr := NewTranscoder("ffmpeg", filepath.Join(t.TempDir(), "cache"), nil, slog.New(slog.NewTextHandler(io.Discard, nil)))
 	defer tr.Close()
-	s := &session{id: "live", userID: 7, live: true, cmd: &exec.Cmd{}, done: make(chan struct{}), lastSeen: time.Now().Add(-quietAfter - time.Second), started: time.Now()}
+	s := &session{id: "live", userID: 7, live: true, cmd: &exec.Cmd{}, done: make(chan struct{}), lastSeen: time.Now().Add(-liveIdle - time.Second), started: time.Now()}
 	close(s.done)
 	tr.mu.Lock()
 	tr.sessions[s.id] = s

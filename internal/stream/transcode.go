@@ -31,12 +31,17 @@ const (
 	segmentSeconds = 4
 	maxWidth       = 1920
 	// quietAfter is how long a stream goes without its player asking for
-	// anything (paused, or the TV's network dropped) before its FFmpeg is
-	// paused where it is, so it costs no CPU; idleTimeout how long before
-	// it's stopped for good. A player that comes back in between carries on
-	// with the same stream instead of finding it gone.
-	quietAfter  = 2 * time.Minute
+	// anything before its FFmpeg is paused where it is, so it costs no CPU;
+	// idleTimeout how long before it's stopped for good. A player that
+	// comes back in between carries on with the same stream instead of
+	// finding it gone. Players stop asking for minutes at a time while they
+	// play from what they've buffered (an Apple TV went 2.5 minutes), not
+	// only when paused, so FFmpeg keeps going well past that.
+	quietAfter  = 5 * time.Minute
 	idleTimeout = 30 * time.Minute
+	// liveIdle is how long a live TV stream is kept with nobody asking:
+	// players reload its playlist every few seconds while they play.
+	liveIdle = 2 * time.Minute
 	// claimKeep is how long a start's claim (see claim) is kept: a start
 	// takes a minute at most (startup waits, GPU retries).
 	claimKeep     = 2 * time.Minute
@@ -948,15 +953,15 @@ func (t *Transcoder) reap() {
 }
 
 // reapIdle pauses the FFmpeg of streams no player has asked anything of in
-// quietAfter, and stops those quiet for idleTimeout. Streams that can't be
-// paused (live TV, whose pieces move on, or where the system can't pause a
-// process) stop after quietAfter.
+// quietAfter, and stops those quiet for idleTimeout. Live TV, whose pieces
+// move on, stops after liveIdle; streams the system can't pause stop after
+// quietAfter.
 func (t *Transcoder) reapIdle(now time.Time) {
 	t.mu.Lock()
 	defer t.mu.Unlock()
 	for id, s := range t.sessions {
 		idle := now.Sub(s.lastSeen)
-		if idle <= quietAfter {
+		if idle <= quietAfter && !(s.live && idle > liveIdle) {
 			continue
 		}
 		if idle <= idleTimeout && (s.quiet || t.quietLocked(s)) {

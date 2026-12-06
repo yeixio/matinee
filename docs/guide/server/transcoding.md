@@ -124,7 +124,7 @@ Matinee keeps 512 MB free on the disk for everything else, such as the database.
 <!-- since: v0.2.14 -->
 ## Pausing during a transcode
 
-When a player stops asking for video for two minutes, because it's paused or its network dropped, Matinee pauses that transcode where it is, so it uses no processor time while nobody watches. Press play within 30 minutes and the video carries on straight away from the same transcode. After 30 minutes it's stopped and its files are cleared, and pressing play starts a new one from the same spot, which takes a few seconds. Live TV can't wait like this, so its transcode stops after two minutes.
+Players often stop asking for video for a few minutes while they play from what they've already loaded, so a transcode keeps going while its player is quiet. When a player asks for nothing for five minutes, because it's paused or its network dropped, Matinee pauses that transcode where it is, so it uses no processor time while nobody watches. Press play within 30 minutes and the video carries on straight away from the same transcode. After 30 minutes it's stopped and its files are cleared, and pressing play starts a new one from the same spot, which takes a few seconds. A live TV transcode stops after two minutes with nobody watching.
 
 <!-- /since -->
 
