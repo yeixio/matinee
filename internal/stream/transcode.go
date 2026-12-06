@@ -30,9 +30,23 @@ import (
 const (
 	segmentSeconds = 4
 	maxWidth       = 1920
-	idleTimeout    = 2 * time.Minute
-	startupWait    = 20 * time.Second
-	hwStartupWait  = 10 * time.Second
+	// quietAfter is how long a stream goes without its player asking for
+	// anything before its FFmpeg is paused where it is, so it costs no CPU;
+	// idleTimeout how long before it's stopped for good. A player that
+	// comes back in between carries on with the same stream instead of
+	// finding it gone. Players stop asking for minutes at a time while they
+	// play from what they've buffered (an Apple TV went 2.5 minutes), not
+	// only when paused, so FFmpeg keeps going well past that.
+	quietAfter  = 5 * time.Minute
+	idleTimeout = 30 * time.Minute
+	// liveIdle is how long a live TV stream is kept with nobody asking:
+	// players reload its playlist every few seconds while they play.
+	liveIdle = 2 * time.Minute
+	// claimKeep is how long a start's claim (see claim) is kept: a start
+	// takes a minute at most (startup waits, GPU retries).
+	claimKeep     = 2 * time.Minute
+	startupWait   = 20 * time.Second
+	hwStartupWait = 10 * time.Second
 )
 
 // ErrSuperseded means a newer Start for the same viewer and item replaced this
@@ -256,6 +270,9 @@ type session struct {
 	pausedAt  time.Time
 	pausedFor time.Duration
 	noSpace   bool
+	// quiet says FFmpeg is paused because no player has asked for anything
+	// in quietAfter (see reapIdle); the next request starts it again.
+	quiet bool
 }
 
 func NewTranscoder(ffmpeg, dir string, hw Accelerator, log *slog.Logger) *Transcoder {
@@ -705,6 +722,14 @@ func (t *Transcoder) ServeFile(w http.ResponseWriter, r *http.Request, userID in
 	t.mu.Lock()
 	s, ok := t.sessions[sessionID]
 	if ok && s.userID == userID {
+		if s.quiet {
+			t.Log.Info("player came back, transcode going on", "session", sessionID, "item", s.itemID,
+				"quietFor", time.Since(s.lastSeen).Round(time.Second).String(), "lastSegment", s.lastSeg)
+			s.quiet = false
+			if !isDone(s) {
+				t.resumeLocked(s)
+			}
+		}
 		s.lastSeen = time.Now()
 	}
 	t.mu.Unlock()
@@ -922,30 +947,63 @@ func (t *Transcoder) reap() {
 		case <-t.stop:
 			return
 		case <-tick.C:
-			t.mu.Lock()
-			for id, s := range t.sessions {
-				if time.Since(s.lastSeen) > idleTimeout {
-					t.Log.Info("transcode idle, stopping", "session", id, "item", s.itemID,
-						"ranFor", time.Since(s.started).Round(time.Second).String(), "lastSegment", s.lastSeg,
-						"lastAsked", s.lastSeen.UTC().Format(time.RFC3339))
-					t.killLocked(id)
-				}
-			}
-			// A start takes a minute at most (startup waits, GPU retries),
-			// so older claims can't be raced any more.
-			for k, c := range t.claims {
-				if time.Since(c.at) > idleTimeout {
-					delete(t.claims, k)
-				}
-			}
-			for k, at := range t.refusals {
-				if time.Since(at) > refusalLogEvery {
-					delete(t.refusals, k)
-				}
-			}
-			t.mu.Unlock()
+			t.reapIdle(time.Now())
 		}
 	}
+}
+
+// reapIdle pauses the FFmpeg of streams no player has asked anything of in
+// quietAfter, and stops those quiet for idleTimeout. Live TV, whose pieces
+// move on, stops after liveIdle; streams the system can't pause stop after
+// quietAfter.
+func (t *Transcoder) reapIdle(now time.Time) {
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	for id, s := range t.sessions {
+		idle := now.Sub(s.lastSeen)
+		if idle <= quietAfter && !(s.live && idle > liveIdle) {
+			continue
+		}
+		if idle <= idleTimeout && (s.quiet || t.quietLocked(s)) {
+			continue
+		}
+		t.Log.Info("transcode idle, stopping", "session", id, "item", s.itemID,
+			"ranFor", now.Sub(s.started).Round(time.Second).String(), "lastSegment", s.lastSeg,
+			"lastAsked", s.lastSeen.UTC().Format(time.RFC3339))
+		t.killLocked(id)
+	}
+	for k, c := range t.claims {
+		if now.Sub(c.at) > claimKeep {
+			delete(t.claims, k)
+		}
+	}
+	for k, at := range t.refusals {
+		if now.Sub(at) > refusalLogEvery {
+			delete(t.refusals, k)
+		}
+	}
+}
+
+// quietLocked pauses s's FFmpeg because its player has gone quiet, and
+// reports whether it's kept for the player to come back to. t.mu is held.
+func (t *Transcoder) quietLocked(s *session) bool {
+	if s.live || s.killed {
+		return false
+	}
+	switch {
+	case isDone(s):
+		// Finished converting: only its files are left to keep.
+	case s.paused:
+		// Already paused, far enough ahead (see throttle).
+	case s.cmd == nil || s.cmd.Process == nil || !pauseProcess(s.cmd.Process):
+		return false
+	default:
+		s.paused, s.pausedAt = true, time.Now()
+	}
+	s.quiet = true
+	t.Log.Info("no player asking, transcode paused", "session", s.id, "item", s.itemID, "lastSegment", s.lastSeg,
+		"lastAsked", s.lastSeen.UTC().Format(time.RFC3339), "keptFor", idleTimeout.String())
+	return true
 }
 
 // Close stops every session and waits a few seconds for their FFmpegs
