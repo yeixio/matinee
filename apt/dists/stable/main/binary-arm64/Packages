@@ -1,0 +1,20 @@
+Package: matinee
+Version: 0.2.14
+Architecture: arm64
+Maintainer: YEIXIO LLC <hello@yeix.io>
+Installed-Size: 328156
+Depends: ffmpeg
+Filename: pool/main/matinee_0.2.14_arm64.deb
+Size: 97372612
+MD5sum: d68a7699c78f29152d7d14e79aa9f0a9
+SHA1: da23d03677fb85a241faa7440a32d51fcf24a551
+SHA256: 8228f0db0300a288bff13d32422e665ae2ed455a302c694f7f7db448aafc18ea
+Section: video
+Priority: optional
+Homepage: https://matinee.yeix.io
+Description: Self-hosted media server for movies, TV and music
+ A fast, free and open source, self-hosted media server for your movies, TV
+ and music. Runs as matinee.service on port 7171, with its data in
+ /var/lib/matinee.
+License: AGPL-3.0-or-later
+
