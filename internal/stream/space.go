@@ -387,7 +387,7 @@ func (t *Transcoder) keepWindow(s *session) {
 func (t *Transcoder) throttle(s *session) {
 	t.mu.Lock()
 	defer t.mu.Unlock()
-	if s.segFmt == "" || s.cmd == nil || s.cmd.Process == nil || isDone(s) || s.killed {
+	if s.segFmt == "" || s.cmd == nil || s.cmd.Process == nil || isDone(s) || s.killed || s.quiet {
 		return
 	}
 	switch {

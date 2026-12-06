@@ -121,6 +121,13 @@ Admins see the room left under **Transcodes** in [Server health](/docs/server/se
 Matinee keeps 512 MB free on the disk for everything else, such as the database. When the folder's volume has a size limit smaller than its disk, as a Kubernetes `emptyDir` does, set `MATINEE_CACHE_LIMIT` to it so Matinee keeps within it ([configuration](/docs/server/configuration/)). The [Helm chart](/docs/server/kubernetes/) does this for you.
 <!-- /since -->
 
+<!-- since: v0.2.14 -->
+## Pausing during a transcode
+
+When a player stops asking for video for two minutes, because it's paused or its network dropped, Matinee pauses that transcode where it is, so it uses no processor time while nobody watches. Press play within 30 minutes and the video carries on straight away from the same transcode. After 30 minutes it's stopped and its files are cleared, and pressing play starts a new one from the same spot, which takes a few seconds. Live TV can't wait like this, so its transcode stops after two minutes.
+
+<!-- /since -->
+
 ## Giving Matinee a GPU
 
 **Docker:** pass `/dev/dri` in for AMD and Intel, and add the group that owns it on the host:
