@@ -3,30 +3,30 @@
 class Matinee < Formula
   desc "Self-hosted media server for movies, TV and music"
   homepage "https://matinee.yeix.io"
-  version "0.2.13"
+  version "0.2.14"
   license "AGPL-3.0-or-later"
 
   depends_on "ffmpeg"
 
   on_macos do
     on_arm do
-      url "https://github.com/yeixio/matinee/releases/download/v0.2.13/matinee_0.2.13_darwin_arm64.tar.gz"
-      sha256 "4bfc48808ddbed83867befb487e17e07a2fc88238c18e47fb1640f1faee631af"
+      url "https://github.com/yeixio/matinee/releases/download/v0.2.14/matinee_0.2.14_darwin_arm64.tar.gz"
+      sha256 "a18f4a2b5179d52fb1376b844087ebf18d38df5145dde17472ff4a04603593f5"
     end
     on_intel do
-      url "https://github.com/yeixio/matinee/releases/download/v0.2.13/matinee_0.2.13_darwin_amd64.tar.gz"
-      sha256 "3760fea338664edc07f2c8dc8f88c3d8701a920200eb86ecee13207fc12e4241"
+      url "https://github.com/yeixio/matinee/releases/download/v0.2.14/matinee_0.2.14_darwin_amd64.tar.gz"
+      sha256 "c6ac601bfe98358da64b61c1e07b9cff909bdd6e089f23e83dbf21e563e7e61c"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/yeixio/matinee/releases/download/v0.2.13/matinee_0.2.13_linux_arm64.tar.gz"
-      sha256 "a157b4f97d570b41ed3e5b702ecd896837d5e35fdbf99a1450cdf3451d7f8431"
+      url "https://github.com/yeixio/matinee/releases/download/v0.2.14/matinee_0.2.14_linux_arm64.tar.gz"
+      sha256 "91b8a135edb1d1f2fa72ec6f444e363674cc3d33ddcf0f2e367304963eb280c7"
     end
     on_intel do
-      url "https://github.com/yeixio/matinee/releases/download/v0.2.13/matinee_0.2.13_linux_amd64.tar.gz"
-      sha256 "c70da759f8ea9bf1a5ddd3db6361084bc44b38fb223af59ff303b3b32143f875"
+      url "https://github.com/yeixio/matinee/releases/download/v0.2.14/matinee_0.2.14_linux_amd64.tar.gz"
+      sha256 "7a04cdd0f392bd94e18115448f2e7266a358737b373a4ac3771bafbbc8bf7921"
     end
   end
 
