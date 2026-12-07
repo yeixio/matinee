@@ -118,6 +118,7 @@
   "the_upload_didnt_finish": "το ανέβασμα δεν ολοκληρώθηκε",
   "this_cant_be_rated": "αυτό δεν μπορεί να βαθμολογηθεί",
   "this_code_expired_ask_for_another": "ο κωδικός έληξε· ζήτησε άλλον",
+  "this_copy_of_the_video_stops_at_time_before_its_end_report_a_problem_to_get_a_complete_copy": "αυτό το αντίγραφο του βίντεο σταματά στο {{time}}, πριν από το τέλος του. Αναφέρετε ένα πρόβλημα για να πάρετε πλήρες αντίγραφο",
   "this_download_belongs_to_another_device": "αυτή η λήψη ανήκει σε άλλη συσκευή",
   "this_plugin_was_made_for_a_different_version_of_matinee": "αυτό το πρόσθετο φτιάχτηκε για άλλη έκδοση του Matinee",
   "this_server_doesnt_watch_library_folders": "αυτός ο διακομιστής δεν παρακολουθεί φακέλους βιβλιοθήκης",

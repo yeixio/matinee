@@ -118,6 +118,7 @@
   "the_upload_didnt_finish": "การอัปโหลดไม่เสร็จสมบูรณ์",
   "this_cant_be_rated": "รายการนี้ให้คะแนนไม่ได้",
   "this_code_expired_ask_for_another": "รหัสนี้หมดอายุแล้ว ขอรหัสใหม่",
+  "this_copy_of_the_video_stops_at_time_before_its_end_report_a_problem_to_get_a_complete_copy": "สำเนาวิดีโอนี้หยุดที่ {{time}} ก่อนถึงตอนจบ รายงานปัญหาเพื่อรับสำเนาที่สมบูรณ์",
   "this_download_belongs_to_another_device": "การดาวน์โหลดนี้เป็นของอุปกรณ์อื่น",
   "this_plugin_was_made_for_a_different_version_of_matinee": "ปลั๊กอินนี้สร้างมาสำหรับ Matinee เวอร์ชันอื่น",
   "this_server_doesnt_watch_library_folders": "เซิร์ฟเวอร์นี้ไม่ได้เฝ้าดูโฟลเดอร์คลัง",

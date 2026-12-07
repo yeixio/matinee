@@ -20,6 +20,7 @@ import (
 	"github.com/yeixio/matinee/internal/hwaccel"
 	"github.com/yeixio/matinee/internal/live"
 	"github.com/yeixio/matinee/internal/netstate"
+	"github.com/yeixio/matinee/internal/probe"
 	"github.com/yeixio/matinee/internal/remote"
 	"github.com/yeixio/matinee/internal/scan"
 	"github.com/yeixio/matinee/internal/store"
@@ -279,6 +280,19 @@ func (s *Server) getHealth(w http.ResponseWriter, r *http.Request) {
 		out.Jobs.UnreadableCount = n
 		for _, v := range vids {
 			out.Jobs.Unreadable = append(out.Jobs.Unreadable, healthFile{ItemID: v.ID, Title: v.Title, Path: v.Path})
+		}
+	}
+	// Copies that stop before their end are as good as unreadable past
+	// that point: listed with them.
+	if vids, _, err := s.Store.CutOffVideos(dbCtx, probe.MediaInfoVersion, unreadableShown); err == nil {
+		for _, v := range vids {
+			if slices.ContainsFunc(out.Jobs.Unreadable, func(f healthFile) bool { return f.ItemID == v.ID }) {
+				continue
+			}
+			out.Jobs.UnreadableCount++
+			if len(out.Jobs.Unreadable) < unreadableShown {
+				out.Jobs.Unreadable = append(out.Jobs.Unreadable, healthFile{ItemID: v.ID, Title: v.Title, Path: v.Path})
+			}
 		}
 	}
 	out.Jobs.Downloads = map[string]int{}

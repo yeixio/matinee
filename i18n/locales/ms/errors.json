@@ -118,6 +118,7 @@
   "the_upload_didnt_finish": "muat naik tidak selesai",
   "this_cant_be_rated": "ini tidak boleh ditarafkan",
   "this_code_expired_ask_for_another": "kod ini tamat tempoh; minta yang lain",
+  "this_copy_of_the_video_stops_at_time_before_its_end_report_a_problem_to_get_a_complete_copy": "salinan video ini berhenti pada {{time}}, sebelum penghujungnya. Laporkan masalah untuk mendapatkan salinan lengkap",
   "this_download_belongs_to_another_device": "muat turun ini milik peranti lain",
   "this_plugin_was_made_for_a_different_version_of_matinee": "pemalam ini dibuat untuk versi Matinee yang lain",
   "this_server_doesnt_watch_library_folders": "pelayan ini tidak memantau folder pustaka",

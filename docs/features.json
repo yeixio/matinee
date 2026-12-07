@@ -600,6 +600,19 @@
               }
             },
             {
+              "name": "Says when a copy stops before its end",
+              "doc": "/docs/server/media-analysis/#copies-that-stop-before-their-end",
+              "since": "v0.2.15",
+              "apps": {
+                "web": true,
+                "ios": true,
+                "android": true,
+                "appletv": true,
+                "androidtv": true,
+                "tvweb": true
+              }
+            },
+            {
               "name": "Watch together",
               "doc": "/docs/watching/watch-together/",
               "since": "v0.1.10",

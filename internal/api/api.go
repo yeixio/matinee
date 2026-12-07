@@ -6,6 +6,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"io/fs"
 	"log/slog"
@@ -1721,6 +1722,22 @@ func (s *Server) directFile(w http.ResponseWriter, r *http.Request) {
 	stream.ServeDirect(w, r, it)
 }
 
+// pastCutOff says whether a stream starting at start seconds starts where
+// a cut-off copy has nothing left (see probe.MediaInfo.CutOffMs), or within
+// a few seconds of it, where a player would stop again at once.
+func pastCutOff(cutOffMs int64, start float64) bool {
+	return cutOffMs > 0 && start*1000 >= float64(cutOffMs)-5000
+}
+
+// clockTime writes ms as h:mm:ss, or m:ss under an hour.
+func clockTime(ms int64) string {
+	sec := ms / 1000
+	if sec >= 3600 {
+		return fmt.Sprintf("%d:%02d:%02d", sec/3600, sec/60%60, sec%60)
+	}
+	return fmt.Sprintf("%d:%02d", sec/60, sec%60)
+}
+
 // filesAnswering says whether an item's file can be read now, and otherwise
 // answers that its network share isn't answering, at once and with a 503,
 // so a player says the title can't be read right now rather than waiting
@@ -1749,6 +1766,14 @@ func (s *Server) startHLS(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	start, _ := strconv.ParseFloat(r.URL.Query().Get("start"), 64)
+	if mi, stale := s.mediaInfo(r, it); mi != nil && !stale && pastCutOff(mi.CutOffMs, start) {
+		// A copy whose end was never written: say so rather than start a
+		// transcode that has nothing to read (and the player trying again).
+		writeErrorWith(w, http.StatusUnprocessableEntity,
+			"this copy of the video stops at {{time}}, before its end. Report a problem to get a complete copy",
+			map[string]string{"time": clockTime(mi.CutOffMs)})
+		return
+	}
 	burn := -1
 	var styled *stream.StyledSub
 	burnFile := ""

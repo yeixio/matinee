@@ -1727,7 +1727,7 @@
       "approvalDetail": "Even when what people ask for is added right away. Only with Box Office.",
       "approvalReports": "Reported problems too, which Box Office otherwise fixes straight away.",
       "replaceDamaged": "Replace damaged videos by themselves",
-      "replaceDamagedDetail": "When Matinee finds a movie or episode damaged (reading it keeps timing out while its share answers, and jumping around in it does too), it reports a picture problem and Box Office gets another copy. Off: damaged videos are only listed in Server health."
+      "replaceDamagedDetail": "When Matinee finds a movie or episode damaged (reading it keeps timing out while its share answers, and jumping around in it does too, or the copy stops well before its end), it reports a picture problem and Box Office gets another copy. Off: damaged videos are only listed in Server health."
     }
   },
   "games": {

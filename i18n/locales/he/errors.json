@@ -118,6 +118,7 @@
   "the_upload_didnt_finish": "ההעלאה לא הסתיימה",
   "this_cant_be_rated": "אי אפשר לדרג את זה",
   "this_code_expired_ask_for_another": "תוקף הקוד הזה פג; בקש קוד אחר",
+  "this_copy_of_the_video_stops_at_time_before_its_end_report_a_problem_to_get_a_complete_copy": "עותק זה של הסרטון נעצר ב-{{time}}, לפני סופו. דווחו על בעיה כדי לקבל עותק שלם",
   "this_download_belongs_to_another_device": "ההורדה הזו שייכת למכשיר אחר",
   "this_plugin_was_made_for_a_different_version_of_matinee": "התוסף הזה נוצר לגרסה אחרת של Matinee",
   "this_server_doesnt_watch_library_folders": "השרת הזה לא עוקב אחרי תיקיות ספרייה",

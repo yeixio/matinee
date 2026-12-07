@@ -91,6 +91,9 @@ type Analyzer struct {
 	// Thumbs, when set, makes the seek bar's pictures of every video after
 	// that, when the admin has them made for all videos (see thumbs.Mode).
 	Thumbs *thumbs.Generator
+	// OnCutOff, when set, hears about each video found cut off before its
+	// end (see probe.MediaInfo.CutOffMs), to have it replaced.
+	OnCutOff func(ctx context.Context, id, cutOffMs int64)
 	// Gapless, when set, listens for albums whose songs run into each
 	// other (see internal/gapless), after the intros.
 	Gapless *gapless.Detector
@@ -774,6 +777,14 @@ func (a *Analyzer) analyze(ctx context.Context, f store.AnalysisFile) bool {
 	if err != nil {
 		a.Log.Warn("media analysis: save", "item", f.ID, "err", err)
 		return false
+	}
+	if ok && mi.CutOffMs > 0 {
+		a.Log.Warn("media analysis: this copy stops before its end", "path", f.Path,
+			"stopsAt", (time.Duration(mi.CutOffMs) * time.Millisecond).String(),
+			"length", (time.Duration(mi.DurationMs) * time.Millisecond).String())
+		if a.OnCutOff != nil {
+			a.OnCutOff(ctx, f.ID, mi.CutOffMs)
+		}
 	}
 	return ok
 }

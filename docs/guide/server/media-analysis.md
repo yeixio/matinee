@@ -29,6 +29,15 @@ After that, it makes the small pictures players show above the seek bar while yo
 
 The analysis reads one file at a time at the lowest priority, waits while someone's watching something <!-- until: v0.2.4 -->being converted<!-- /until --><!-- since: v0.2.4 -->(see below)<!-- /since -->, and rests for a few minutes when files are slow to read.<!-- since: v0.2.4 --> When a network share stops answering altogether, as when the NAS is waking a sleeping drive or its mover is busy, the analysis, intro and credits detection, gapless listening and seek bar pictures all wait for the share instead of queuing more reads behind the stuck one, checking every 30 seconds; Server health shows them as resting until it answers.<!-- /since --> It looks at a file again only when the file changes, so after the first pass it has little to do.<!-- since: v0.2.4 --> Each job looks at a file once, and again only when the file changes. A file that times out while its share is answering is checked once more, by jumping to a few points in it: if those time out too, as they do in a damaged file, it counts as looked at: it's left alone until it changes, and [Server health](/docs/server/server-health/#background-jobs) lists the videos among them, so they don't cost a long read again. A timeout while the share isn't answering, or in a file whose jumps come back quickly, is a slow moment rather than damage, so that file is tried again later. For seek bar pictures of a big file, one slow jump is skipped, and a file whose end alone can't be read keeps its pictures up to there instead of counting as damaged.<!-- /since -->
 
+<!-- since: v0.2.15 -->
+### Copies that stop before their end
+
+A download whose end was never written still has its header, so it says it runs the full length of the film, but its picture stops partway: a 1:44:24 film whose file ends at 37:36. Players then stop at that point and can't go on. The analysis finds these ahead of time. For each video it jumps near the end and reads a few frames, which reads only a few kilobytes of a whole file. When there's nothing there, it narrows down where the picture stops. A copy that stops more than a minute before its end is tagged **damaged**, and it's listed under **Videos that couldn't be read** in [Server health](/docs/server/server-health/#background-jobs). With **Replace damaged videos by themselves** on, it's reported to Box Office, which gets another copy (see [Problems Box Office fixes by itself](/docs/server/radarr-and-sonarr/#problems-box-office-fixes-by-itself)). Playing past that point says *this copy of the video stops at 37:36, before its end. Report a problem to get a complete copy*, rather than the player stopping without a reason.
+
+After you update, the analysis looks at every file once more to check for this, at the same gentle pace.
+<!-- /since -->
+
+
 Admins can see its progress under **Settings → Libraries → Media analysis** and pick a speed:
 
 | Speed | |
