@@ -118,6 +118,7 @@
   "the_upload_didnt_finish": "de upload is niet afgerond",
   "this_cant_be_rated": "dit kan niet worden beoordeeld",
   "this_code_expired_ask_for_another": "deze code is verlopen; vraag een nieuwe aan",
+  "this_copy_of_the_video_stops_at_time_before_its_end_report_a_problem_to_get_a_complete_copy": "deze kopie van de video stopt bij {{time}}, vóór het einde. Meld een probleem om een volledige kopie te krijgen",
   "this_download_belongs_to_another_device": "deze download hoort bij een ander apparaat",
   "this_plugin_was_made_for_a_different_version_of_matinee": "deze plug-in is gemaakt voor een andere versie van Matinee",
   "this_server_doesnt_watch_library_folders": "deze server let niet op bibliotheekmappen",

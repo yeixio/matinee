@@ -1082,6 +1082,16 @@ func (s *Server) reportIssue(w http.ResponseWriter, r *http.Request) {
 // video it gave up reading.
 const unreadableNote = "Reported by Matinee: reading this file keeps timing out while its share answers, so it's most likely damaged (for example, a download whose end was never written)."
 
+// cutOffNote is the note on the problem Matinee reports itself for a video
+// whose data stops well before its end.
+const cutOffNote = "Reported by Matinee: this copy stops at %s, well before its end (a download whose end was never written)."
+
+// ReportCutOff reports a problem with a video the media analysis found cut
+// off before its end, as ReportUnreadable does for one it gave up reading.
+func (s *Server) ReportCutOff(ctx context.Context, itemID, cutOffMs int64) {
+	s.reportDamaged(ctx, itemID, fmt.Sprintf(cutOffNote, clockTime(cutOffMs)))
+}
+
 // ReportUnreadable reports a problem with a video the background jobs gave
 // up reading as damaged, when a Box Office that fixes problems is
 // connected and an admin turned this on (settingReplaceDamaged), so Box
@@ -1089,6 +1099,12 @@ const unreadableNote = "Reported by Matinee: reading this file keeps timing out 
 // in the name of the first admin, and not while the video has a problem
 // reported already.
 func (s *Server) ReportUnreadable(ctx context.Context, itemID int64) {
+	s.reportDamaged(ctx, itemID, unreadableNote)
+}
+
+// reportDamaged files a problem with note for a damaged video (see
+// ReportUnreadable).
+func (s *Server) reportDamaged(ctx context.Context, itemID int64, note string) {
 	if on, err := s.Store.Setting(ctx, settingReplaceDamaged); err != nil || on != "true" {
 		return // an admin hasn't asked for it (Settings → Box Office)
 	}
@@ -1116,7 +1132,7 @@ func (s *Server) ReportUnreadable(ctx context.Context, itemID int64) {
 	if err != nil {
 		return
 	}
-	x, err := s.Store.CreateIssue(ctx, store.Issue{ItemID: it.ID, Kind: "video", Note: unreadableNote, UserID: admin.ID, FileKey: key})
+	x, err := s.Store.CreateIssue(ctx, store.Issue{ItemID: it.ID, Kind: "video", Note: note, UserID: admin.ID, FileKey: key})
 	if err != nil {
 		s.Log.Warn("report a damaged video", "item", it.ID, "err", err)
 		return

@@ -118,6 +118,7 @@
   "the_upload_didnt_finish": "上传未完成",
   "this_cant_be_rated": "无法为此评分",
   "this_code_expired_ask_for_another": "此代码已过期，请重新获取",
+  "this_copy_of_the_video_stops_at_time_before_its_end_report_a_problem_to_get_a_complete_copy": "此视频副本在 {{time}} 处中断，未到结尾。报告问题即可获取完整副本",
   "this_download_belongs_to_another_device": "此下载属于另一台设备",
   "this_plugin_was_made_for_a_different_version_of_matinee": "此插件是为其他版本的 Matinee 制作的",
   "this_server_doesnt_watch_library_folders": "此服务器未监视媒体库文件夹",

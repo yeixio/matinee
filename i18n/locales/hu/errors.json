@@ -118,6 +118,7 @@
   "the_upload_didnt_finish": "a feltöltés nem fejeződött be",
   "this_cant_be_rated": "ez nem értékelhető",
   "this_code_expired_ask_for_another": "a kód lejárt; kérj újat",
+  "this_copy_of_the_video_stops_at_time_before_its_end_report_a_problem_to_get_a_complete_copy": "a videó ezen példánya {{time}}-nál, a vége előtt megszakad. Jelezz problémát, hogy teljes példányt kapj",
   "this_download_belongs_to_another_device": "ez a letöltés egy másik eszközé",
   "this_plugin_was_made_for_a_different_version_of_matinee": "ez a bővítmény a Matinee egy másik verziójához készült",
   "this_server_doesnt_watch_library_folders": "ez a szerver nem figyeli a könyvtármappákat",

@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"os/exec"
 	"slices"
@@ -14,8 +15,8 @@ import (
 
 // MediaInfoVersion goes up when Analyze learns something new, so files
 // analyzed before are looked at again. 4 keeps the chapters themselves,
-// not just how many there are.
-const MediaInfoVersion = 4
+// not just how many there are; 5 finds videos cut off before their end.
+const MediaInfoVersion = 5
 
 // MediaInfo is everything worth knowing about a file's streams, from a
 // slower and more thorough look than the scanner's.
@@ -36,10 +37,14 @@ type MediaInfo struct {
 	CreditsMs int64 `json:"creditsMs,omitempty"`
 	// IntroStartMs and IntroEndMs are where the intro (opening titles,
 	// theme song) is, when a chapter says so. Players offer to skip it.
-	IntroStartMs int64  `json:"introStartMs,omitempty"`
-	IntroEndMs   int64  `json:"introEndMs,omitempty"`
-	Error        string `json:"error,omitempty"` // set when ffprobe couldn't read the file
-	AnalyzedAt   int64  `json:"analyzedAt"`      // Unix seconds
+	IntroStartMs int64 `json:"introStartMs,omitempty"`
+	IntroEndMs   int64 `json:"introEndMs,omitempty"`
+	// CutOffMs is where a video's data ends when the file stops well
+	// before the length its header gives (a download whose end was never
+	// written); 0 for a whole file. It plays up to there and no further.
+	CutOffMs   int64  `json:"cutOffMs,omitempty"`
+	Error      string `json:"error,omitempty"` // set when ffprobe couldn't read the file
+	AnalyzedAt int64  `json:"analyzedAt"`      // Unix seconds
 }
 
 type VideoStream struct {
@@ -108,6 +113,15 @@ func (p Prober) Analyze(ctx context.Context, file string) (MediaInfo, error) {
 		} else if ctx.Err() != nil {
 			return MediaInfo{}, err
 		}
+	}
+	cut, err := p.cutOff(ctx, file, mi)
+	if err != nil && errors.Is(ctx.Err(), context.Canceled) {
+		return MediaInfo{}, ctx.Err()
+	}
+	// Only a cut well short of the end counts: the last moments of some
+	// files are missing a few frames without anyone noticing.
+	if cut > 0 && mi.DurationMs-cut > 60*1000 {
+		mi.CutOffMs = cut
 	}
 	return mi, nil
 }
@@ -386,7 +400,8 @@ func lossless(codec string) bool {
 // Tags sums a file up as short keys that lists can filter on: resolution
 // (4k, 1080p…), hdr plus its kind, the video codec, atmos or dts-x, the most
 // audio channels (7.1, 5.1, stereo, mono), and lossless or hi-res for music.
-// A file ffprobe couldn't read is tagged unreadable.
+// A file ffprobe couldn't read is tagged unreadable, and a video cut off
+// before its end damaged.
 func (mi MediaInfo) Tags() []string {
 	if mi.Error != "" {
 		return []string{"unreadable"}
@@ -396,6 +411,9 @@ func (mi MediaInfo) Tags() []string {
 		if t != "" && !slices.Contains(tags, t) {
 			tags = append(tags, t)
 		}
+	}
+	if mi.CutOffMs > 0 {
+		add("damaged")
 	}
 	if len(mi.Video) > 0 {
 		v := mi.Video[0]

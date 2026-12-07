@@ -354,6 +354,7 @@ func run() (err error) {
 	// A video given up on as damaged is reported to Box Office, which
 	// fetches another copy.
 	thumbnails.OnUnreadable(apiServer.ReportUnreadable)
+	analyzer.OnCutOff = apiServer.ReportCutOff
 	monitor.Streams = apiServer.StreamCounts
 	go monitor.Run(ctx)
 	// Admin alerts (Settings → Server health → Alerts) go straight to the

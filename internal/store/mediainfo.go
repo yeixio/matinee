@@ -151,3 +151,35 @@ func (s *Store) fillContainerTags(ctx context.Context, items []Item) error {
 	}
 	return nil
 }
+
+// CutOffVideos lists the videos whose analysis, as they are now, found them
+// cut off before their end (tagged damaged, see probe.MediaInfo.Tags), by
+// title, at most limit of them, and how many there are in all.
+func (s *Store) CutOffVideos(ctx context.Context, version, limit int) ([]UnreadableVideo, int, error) {
+	rows, err := s.db.QueryContext(ctx, `
+		SELECT id, title, path, COALESCE(size, 0), COALESCE(mtime, 0), COALESCE(media_key, '')
+		FROM items WHERE path IS NOT NULL AND (media_tags = 'damaged' OR media_tags LIKE 'damaged,%')
+		ORDER BY sort_title, id`)
+	if err != nil {
+		return nil, 0, err
+	}
+	defer rows.Close()
+	var out []UnreadableVideo
+	total := 0
+	for rows.Next() {
+		var v UnreadableVideo
+		var size, mtime int64
+		var key string
+		if err := rows.Scan(&v.ID, &v.Title, &v.Path, &size, &mtime, &key); err != nil {
+			return nil, 0, err
+		}
+		if key != MediaKey(version, size, mtime) {
+			continue // changed since; looked at again
+		}
+		total++
+		if len(out) < limit {
+			out = append(out, v)
+		}
+	}
+	return out, total, rows.Err()
+}

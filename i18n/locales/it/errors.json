@@ -118,6 +118,7 @@
   "the_upload_didnt_finish": "il caricamento non è terminato",
   "this_cant_be_rated": "questo non si può valutare",
   "this_code_expired_ask_for_another": "questo codice è scaduto; chiedine un altro",
+  "this_copy_of_the_video_stops_at_time_before_its_end_report_a_problem_to_get_a_complete_copy": "questa copia del video si interrompe a {{time}}, prima della fine. Segnala un problema per avere una copia completa",
   "this_download_belongs_to_another_device": "questo download appartiene a un altro dispositivo",
   "this_plugin_was_made_for_a_different_version_of_matinee": "questo plugin è stato fatto per un’altra versione di Matinee",
   "this_server_doesnt_watch_library_folders": "questo server non controlla le cartelle delle librerie",

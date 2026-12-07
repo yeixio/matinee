@@ -118,6 +118,7 @@
   "the_upload_didnt_finish": "việc tải lên chưa hoàn tất",
   "this_cant_be_rated": "mục này không thể đánh giá",
   "this_code_expired_ask_for_another": "mã này đã hết hạn; hãy xin mã khác",
+  "this_copy_of_the_video_stops_at_time_before_its_end_report_a_problem_to_get_a_complete_copy": "bản sao video này dừng ở {{time}}, trước khi kết thúc. Hãy báo cáo sự cố để lấy bản sao đầy đủ",
   "this_download_belongs_to_another_device": "bản tải xuống này thuộc thiết bị khác",
   "this_plugin_was_made_for_a_different_version_of_matinee": "tiện ích này được làm cho một phiên bản Matinee khác",
   "this_server_doesnt_watch_library_folders": "máy chủ này không theo dõi thư mục thư viện",
