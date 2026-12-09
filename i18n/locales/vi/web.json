@@ -1847,5 +1847,13 @@
       "guide": "Hướng dẫn thiết lập",
       "playHint": "Steam trên {{name}}, chạy trên card đồ họa của nó và stream đến đây."
     }
+  },
+  "playOn": {
+    "title": "Phát trên",
+    "looking": "Đang tìm trình phát…",
+    "none": "Hiện không có trình phát nào khác đang bật. Hãy mở Matinee trên thiết bị bạn muốn.",
+    "unavailable": "Đăng nhập để phát trên thiết bị khác.",
+    "sent": "Đang phát trên {{name}}",
+    "failed": "Không thể phát trên {{name}}"
   }
 }

@@ -1861,5 +1861,13 @@
       "guide": "Handleiding",
       "playHint": "Steam op {{name}}, gespeeld op de videokaart en hierheen gestreamd."
     }
+  },
+  "playOn": {
+    "title": "Afspelen op",
+    "looking": "Spelers zoeken…",
+    "none": "Er staat nu geen andere speler aan. Open Matinee op het apparaat dat je wilt.",
+    "unavailable": "Log in om op een ander apparaat af te spelen.",
+    "sent": "Speelt af op {{name}}",
+    "failed": "Afspelen op {{name}} is niet gelukt"
   }
 }

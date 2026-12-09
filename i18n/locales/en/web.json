@@ -1861,5 +1861,13 @@
       "guide": "Setup guide",
       "playHint": "Steam on {{name}}, played on its graphics card and streamed here."
     }
+  },
+  "playOn": {
+    "title": "Play on",
+    "looking": "Looking for players…",
+    "none": "No other player is on right now. Open Matinee on the device you want.",
+    "unavailable": "Sign in to play on another device.",
+    "sent": "Playing on {{name}}",
+    "failed": "Couldn't play on {{name}}"
   }
 }

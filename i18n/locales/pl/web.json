@@ -1889,5 +1889,13 @@
       "guide": "Poradnik konfiguracji",
       "playHint": "Steam na {{name}}, grany na jego karcie graficznej i streamowany tutaj."
     }
+  },
+  "playOn": {
+    "title": "Odtwórz na",
+    "looking": "Szukanie odtwarzaczy…",
+    "none": "Żaden inny odtwarzacz nie jest teraz włączony. Otwórz Matinee na wybranym urządzeniu.",
+    "unavailable": "Zaloguj się, aby odtwarzać na innym urządzeniu.",
+    "sent": "Odtwarzanie na {{name}}",
+    "failed": "Nie udało się odtworzyć na {{name}}"
   }
 }

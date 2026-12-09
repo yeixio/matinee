@@ -1847,5 +1847,13 @@
       "guide": "Panduan penyiapan",
       "playHint": "Steam di {{name}}, dimainkan di kartu grafisnya dan di-streaming ke sini."
     }
+  },
+  "playOn": {
+    "title": "Putar di",
+    "looking": "Mencari pemutar…",
+    "none": "Tidak ada pemutar lain yang menyala saat ini. Buka Matinee di perangkat yang Anda inginkan.",
+    "unavailable": "Masuk untuk memutar di perangkat lain.",
+    "sent": "Memutar di {{name}}",
+    "failed": "Tidak dapat memutar di {{name}}"
   }
 }

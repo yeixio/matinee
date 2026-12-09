@@ -1861,5 +1861,13 @@
       "guide": "Kurulum kılavuzu",
       "playHint": "{{name}} üzerinde Steam, ekran kartında oynanır ve buraya yayınlanır."
     }
+  },
+  "playOn": {
+    "title": "Şurada oynat",
+    "looking": "Oynatıcılar aranıyor…",
+    "none": "Şu anda açık başka bir oynatıcı yok. İstediğiniz cihazda Matinee'yi açın.",
+    "unavailable": "Başka bir cihazda oynatmak için oturum açın.",
+    "sent": "{{name}} üzerinde oynatılıyor",
+    "failed": "{{name}} üzerinde oynatılamadı"
   }
 }

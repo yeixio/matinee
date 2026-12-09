@@ -1889,5 +1889,13 @@
       "guide": "Návod k nastavení",
       "playHint": "Steam na {{name}}, hraný na jeho grafické kartě a streamovaný sem."
     }
+  },
+  "playOn": {
+    "title": "Přehrát na",
+    "looking": "Hledají se přehrávače…",
+    "none": "Žádný jiný přehrávač teď není zapnutý. Otevřete Matinee na zařízení, které chcete.",
+    "unavailable": "Pro přehrávání na jiném zařízení se přihlaste.",
+    "sent": "Hraje na {{name}}",
+    "failed": "Na {{name}} se nepodařilo přehrát"
   }
 }
