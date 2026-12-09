@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { api, fileUrl, imageUrl, type Book, type Item } from '../api'
-import { remote, watchPath, type CommandType, type PlayerHooks } from '../remote'
+import { remote, watchPath, type CommandType, type PlayerHooks, type Playing } from '../remote'
 import * as B from './book'
 import * as G from './gapless'
 import { BookBar } from './BookBar'
@@ -1035,6 +1035,33 @@ function useMediaSession(s: AudioState) {
 // Remote control (see remote.ts): Home Assistant and people's other devices
 // see what's playing here and control it, and can start music on this
 // browser. The video player takes over while it's open.
+/** What the music player plays right now, as it tells the server and other players; undefined when nothing does. */
+export function remoteState(s: AudioState): Playing | undefined {
+  const { current, audio, book } = s
+  const el = audio.current
+  if (!current || !el) return undefined
+  // A book reports itself, on its own clock.
+  if (book) {
+    return {
+      itemId: book.id,
+      positionMs: Math.round(B.bookTime(book, s.queue.pos, el.currentTime) * 1000),
+      durationMs: Math.round(B.bookLength(book) * 1000),
+      paused: el.paused,
+      volume: el.volume,
+      muted: el.muted,
+    }
+  }
+  const { time, dur } = songTime(el, s.clock.current)
+  return {
+    itemId: current.id,
+    positionMs: Math.round(time * 1000),
+    durationMs: current.durationMs ?? (dur > 0 ? Math.round(dur * 1000) : undefined),
+    paused: el.paused,
+    volume: el.volume,
+    muted: el.muted,
+  }
+}
+
 function useRemote(s: AudioState) {
   const ref = useRef(s)
   ref.current = s
@@ -1045,31 +1072,7 @@ function useRemote(s: AudioState) {
         if (ref.current.current) c.push('play', 'pause', 'stop', 'seek', 'next', 'previous', 'volume', 'mute', 'sleep')
         return c
       },
-      state: () => {
-        const { current, audio, book } = ref.current
-        const el = audio.current
-        if (!current || !el) return undefined
-        // A book reports itself, on its own clock.
-        if (book) {
-          return {
-            itemId: book.id,
-            positionMs: Math.round(B.bookTime(book, ref.current.queue.pos, el.currentTime) * 1000),
-            durationMs: Math.round(B.bookLength(book) * 1000),
-            paused: el.paused,
-            volume: el.volume,
-            muted: el.muted,
-          }
-        }
-        const { time, dur } = songTime(el, ref.current.clock.current)
-        return {
-          itemId: current.id,
-          positionMs: Math.round(time * 1000),
-          durationMs: current.durationMs ?? (dur > 0 ? Math.round(dur * 1000) : undefined),
-          paused: el.paused,
-          volume: el.volume,
-          muted: el.muted,
-        }
-      },
+      state: () => remoteState(ref.current),
       handle: (c) => {
         const st = ref.current
         const el = st.audio.current

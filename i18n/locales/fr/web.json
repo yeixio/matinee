@@ -1875,5 +1875,13 @@
       "guide": "Guide d'installation",
       "playHint": "Steam sur {{name}}, joué sur sa carte graphique et diffusé ici."
     }
+  },
+  "playOn": {
+    "title": "Lire sur",
+    "looking": "Recherche de lecteurs…",
+    "none": "Aucun autre lecteur n'est allumé pour l'instant. Ouvrez Matinee sur l'appareil voulu.",
+    "unavailable": "Connectez-vous pour lire sur un autre appareil.",
+    "sent": "Lecture sur {{name}}",
+    "failed": "Impossible de lire sur {{name}}"
   }
 }

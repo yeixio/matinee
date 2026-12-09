@@ -1861,5 +1861,13 @@
       "guide": "Opsætningsvejledning",
       "playHint": "Steam på {{name}}, spillet på dens grafikkort og streamet hertil."
     }
+  },
+  "playOn": {
+    "title": "Afspil på",
+    "looking": "Leder efter afspillere…",
+    "none": "Ingen anden afspiller er tændt lige nu. Åbn Matinee på den enhed, du vil bruge.",
+    "unavailable": "Log ind for at afspille på en anden enhed.",
+    "sent": "Afspiller på {{name}}",
+    "failed": "Kunne ikke afspille på {{name}}"
   }
 }

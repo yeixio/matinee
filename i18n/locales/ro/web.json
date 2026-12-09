@@ -1875,5 +1875,13 @@
       "guide": "Ghid de configurare",
       "playHint": "Steam pe {{name}}, jucat pe placa lui video și transmis aici."
     }
+  },
+  "playOn": {
+    "title": "Redă pe",
+    "looking": "Se caută playere…",
+    "none": "Niciun alt player nu este pornit acum. Deschide Matinee pe dispozitivul dorit.",
+    "unavailable": "Conectează-te pentru a reda pe alt dispozitiv.",
+    "sent": "Se redă pe {{name}}",
+    "failed": "Nu s-a putut reda pe {{name}}"
   }
 }

@@ -1861,5 +1861,13 @@
       "guide": "Installationsguide",
       "playHint": "Steam på {{name}}, spelat på dess grafikkort och streamat hit."
     }
+  },
+  "playOn": {
+    "title": "Spela på",
+    "looking": "Letar efter spelare…",
+    "none": "Ingen annan spelare är på just nu. Öppna Matinee på den enhet du vill använda.",
+    "unavailable": "Logga in för att spela på en annan enhet.",
+    "sent": "Spelar på {{name}}",
+    "failed": "Det gick inte att spela på {{name}}"
   }
 }

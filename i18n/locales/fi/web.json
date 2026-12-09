@@ -1861,5 +1861,13 @@
       "guide": "Asennusohje",
       "playHint": "Steam koneella {{name}}, pelataan sen näytönohjaimella ja striimataan tänne."
     }
+  },
+  "playOn": {
+    "title": "Toista laitteella",
+    "looking": "Etsitään soittimia…",
+    "none": "Mikään muu soitin ei ole nyt päällä. Avaa Matinee haluamallasi laitteella.",
+    "unavailable": "Kirjaudu sisään, niin voit toistaa toisella laitteella.",
+    "sent": "Toistetaan laitteella {{name}}",
+    "failed": "Toisto laitteella {{name}} ei onnistunut"
   }
 }

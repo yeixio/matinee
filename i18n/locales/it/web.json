@@ -1875,5 +1875,13 @@
       "guide": "Guida alla configurazione",
       "playHint": "Steam su {{name}}, giocato sulla sua scheda grafica e trasmesso qui."
     }
+  },
+  "playOn": {
+    "title": "Riproduci su",
+    "looking": "Ricerca dei lettori…",
+    "none": "Al momento nessun altro lettore è acceso. Apri Matinee sul dispositivo che vuoi.",
+    "unavailable": "Accedi per riprodurre su un altro dispositivo.",
+    "sent": "In riproduzione su {{name}}",
+    "failed": "Impossibile riprodurre su {{name}}"
   }
 }

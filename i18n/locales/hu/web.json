@@ -1861,5 +1861,13 @@
       "guide": "Beállítási útmutató",
       "playHint": "Steam ezen: {{name}}, a videokártyáján játszva és ide streamelve."
     }
+  },
+  "playOn": {
+    "title": "Lejátszás itt",
+    "looking": "Lejátszók keresése…",
+    "none": "Most nincs bekapcsolva másik lejátszó. Nyisd meg a Matinee-t a kívánt eszközön.",
+    "unavailable": "Jelentkezz be, ha másik eszközön szeretnél lejátszani.",
+    "sent": "Lejátszás itt: {{name}}",
+    "failed": "Nem sikerült a lejátszás itt: {{name}}"
   }
 }

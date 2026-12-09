@@ -56,6 +56,17 @@ behaviour for the web player (`web/src/remote.ts`) and the apps. The API is
   seconds, so nobody wonders why the film paused by itself.
 - After a command, report the new state right away.
 
+## Play on
+
+- The web player's music player has **Play on** (`web/src/player/PlayOnMenu.tsx`):
+  it lists the other players that are online and take `playItem`, from
+  `GET /clients`, so the person's own, or everyone's for an admin.
+- Picking one sends it `playItem` with what's playing and `positionMs`
+  (none for a radio station), then pauses here. The other player carries
+  on from the same place. A book is sent as the book, on the book's clock.
+- The home guest and kids can't list players, and the menu tells them to
+  sign in.
+
 ## Notifications
 
 - A player that shows notifications says `notifications: true` in its

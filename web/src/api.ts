@@ -1510,6 +1510,19 @@ export interface PlaybackCause {
   at: number
 }
 
+// A player the server knows (see docs/remote-control.md): this browser, an
+// app on a phone or TV, or something that plays for Matinee such as an
+// Air-Mixer speaker group.
+export type RemoteClient = {
+  id: string
+  name: string
+  platform?: string
+  app?: string
+  online: boolean
+  /** What it can do right now. */
+  commands?: string[]
+}
+
 async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
   const res = await fetch(path, {
     method,
@@ -1654,6 +1667,11 @@ export const gameHostDesktopUrl =
   '/api/v1/games/host/desktop/web/index.html?path=api/v1/games/host/desktop/websockify&autoconnect=true&resize=remote&audio=false'
 
 export const api = {
+  // The players of this account (all of them for an admin). Grown-ups who
+  // signed in only; the home guest and kids get a 403.
+  clients: () => request<RemoteClient[]>('GET', '/api/v1/clients'),
+  sendCommand: (client: string, command: { type: string; itemId?: number; positionMs?: number }) =>
+    request<unknown>('POST', `/api/v1/clients/${encodeURIComponent(client)}/commands`, command),
   gameStreaming: () => request<GameStreaming>('GET', '/api/v1/games/streaming'),
   gameFiles: (path?: string) => request<GameFolder>('GET', `/api/v1/games/files${path ? `?path=${encodeURIComponent(path)}` : ''}`),
   gameHostGames: () => request<{ games: GameHostGame[]; pc?: string }>('GET', '/api/v1/games/host'),

@@ -22,7 +22,7 @@ You need a Matinee admin account and Air-Mixer on the same network as Matinee.
 
 1. In Air-Mixer, add an **input server** with the protocol **Matinee** and a name, such as _Whole house_.
 2. Add a **route** from it to the speakers you want.
-3. In Matinee, the new player is there with the others. Start music on it from Home Assistant, or from anything else that controls Matinee players.
+3. In Matinee, the new player is there with the others. Start a song in the web player, press **Play on** in the music player (the screen with waves, next to the volume) and pick it: the song carries on from the same place on Air-Mixer's speakers, and the browser pauses. Home Assistant, and anything else that controls Matinee players, can start music on it too.
 
 The player takes play, pause, seek, stop, previous, next and volume. A song goes on to the next song of its album when it ends, and Matinee remembers where you were in audiobooks and podcasts, as on any other player.
 

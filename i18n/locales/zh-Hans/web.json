@@ -1847,5 +1847,13 @@
       "guide": "设置指南",
       "playHint": "{{name}} 上的 Steam，在其显卡上运行并串流到这里。"
     }
+  },
+  "playOn": {
+    "title": "播放到",
+    "looking": "正在查找播放器…",
+    "none": "现在没有其他播放器处于开启状态。请在想用的设备上打开 Matinee。",
+    "unavailable": "登录后才能在其他设备上播放。",
+    "sent": "正在 {{name}} 上播放",
+    "failed": "无法在 {{name}} 上播放"
   }
 }

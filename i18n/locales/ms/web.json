@@ -1847,5 +1847,13 @@
       "guide": "Panduan persediaan",
       "playHint": "Steam pada {{name}}, dimainkan pada kad grafiknya dan distrim ke sini."
     }
+  },
+  "playOn": {
+    "title": "Main pada",
+    "looking": "Mencari pemain…",
+    "none": "Tiada pemain lain yang hidup sekarang. Buka Matinee pada peranti yang anda mahu.",
+    "unavailable": "Log masuk untuk main pada peranti lain.",
+    "sent": "Dimainkan pada {{name}}",
+    "failed": "Tidak dapat main pada {{name}}"
   }
 }

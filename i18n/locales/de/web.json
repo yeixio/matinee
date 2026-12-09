@@ -1861,5 +1861,13 @@
       "guide": "Einrichtungsanleitung",
       "playHint": "Steam auf {{name}}, auf seiner Grafikkarte gespielt und hierher gestreamt."
     }
+  },
+  "playOn": {
+    "title": "Wiedergeben auf",
+    "looking": "Player werden gesucht…",
+    "none": "Gerade ist kein anderer Player an. Öffne Matinee auf dem gewünschten Gerät.",
+    "unavailable": "Melde dich an, um auf einem anderen Gerät wiederzugeben.",
+    "sent": "Wiedergabe auf {{name}}",
+    "failed": "Wiedergabe auf {{name}} nicht möglich"
   }
 }

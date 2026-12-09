@@ -1861,5 +1861,13 @@
       "guide": "Oppsettsveiledning",
       "playHint": "Steam på {{name}}, spilt på skjermkortet og strømmet hit."
     }
+  },
+  "playOn": {
+    "title": "Spill av på",
+    "looking": "Leter etter avspillere…",
+    "none": "Ingen annen avspiller er på akkurat nå. Åpne Matinee på enheten du vil bruke.",
+    "unavailable": "Logg inn for å spille av på en annen enhet.",
+    "sent": "Spiller av på {{name}}",
+    "failed": "Kunne ikke spille av på {{name}}"
   }
 }

@@ -1875,5 +1875,13 @@
       "guide": "Guía de configuración",
       "playHint": "Steam en {{name}}, jugado en su tarjeta gráfica y transmitido aquí."
     }
+  },
+  "playOn": {
+    "title": "Reproducir en",
+    "looking": "Buscando reproductores…",
+    "none": "Ahora no hay ningún otro reproductor encendido. Abre Matinee en el dispositivo que quieras.",
+    "unavailable": "Inicia sesión para reproducir en otro dispositivo.",
+    "sent": "Reproduciendo en {{name}}",
+    "failed": "No se pudo reproducir en {{name}}"
   }
 }

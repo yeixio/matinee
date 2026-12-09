@@ -10,6 +10,7 @@ import { useAudio, useAudioTime } from './AudioPlayer'
 import { LyricsView } from './Lyrics'
 import { LivePill } from './Live'
 import { Controls, Seek, VolumeControl } from './MusicBar'
+import { PlayOnMenu } from './PlayOnMenu'
 import { isStation, useStationNow } from './station'
 import { upNext } from './queue'
 import { Visualizer } from './Visualizer'
@@ -66,8 +67,9 @@ export function NowPlaying() {
           <X className="size-6" />
         </button>
         {/* As wide as the buttons on the other side, so the title stays in the middle. */}
-        <div className="w-10 lg:hidden" />
+        <div className="w-20 lg:w-10" />
         <div className="flex-1 text-center text-xs font-semibold tracking-widest text-muted uppercase">{t('common:music.nowPlaying')}</div>
+        <PlayOnMenu s={s} large />
         <button
           onClick={() => setVisual(true)}
           className="rounded-full p-2 text-muted hover:bg-text/10 hover:text-text"

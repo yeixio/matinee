@@ -6,6 +6,7 @@ import { Artwork } from '../components/Artwork'
 import { clock } from '../format'
 import { useAudio, useAudioTime, type AudioState } from './AudioPlayer'
 import { LivePill } from './Live'
+import { PlayOnMenu } from './PlayOnMenu'
 import { isStation, useStationNow } from './station'
 
 // The music player along the bottom of every page: what's playing, the
@@ -87,6 +88,7 @@ export function MusicBar() {
           >
             <ListMusic className="size-5" />
           </button>
+          <PlayOnMenu s={s} up />
           <VolumeControl s={s} />
           <button onClick={s.stop} className="rounded-full p-2 text-faint hover:bg-text/5 hover:text-text" aria-label={t('player.closePlayer')} title={t('player.closePlayer')}>
             <X className="size-5" />
