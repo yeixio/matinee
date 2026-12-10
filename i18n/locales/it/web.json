@@ -814,9 +814,36 @@
       "forwardPort": "Ho inoltrato io la porta {{port}}",
       "forwardHint": "Se il router non apre una porta quando richiesto, inoltra nelle sue impostazioni la porta 443 (o 80) alla porta {{port}} di questo computer, poi scegli quella porta qui.",
       "findable": "Se l’indirizzo internet di casa cambia, le app trovano comunque questo server.",
-      "direct": "Le app si collegano sempre direttamente a questo server, mai tramite quello di qualcun altro, quindi serve un indirizzo pubblico dal tuo provider.",
-      "postQuantum": "Crittografia post-quantistica: {{pq}} connessioni su {{total}} dall’avvio del server.",
-      "postQuantumOthers": "Le altre provenivano da app o browser che non la offrono ancora."
+      "direct": "Le app si collegano sempre direttamente a questo server, mai tramite quello di qualcun altro, quindi serve un indirizzo pubblico dal tuo provider."
+    },
+    "encryption": {
+      "title": "Crittografia post-quantistica",
+      "aboutLabel": "Cos’è la crittografia post-quantistica?",
+      "about": "La crittografia mantiene privato ciò che guardi mentre arriva ai tuoi dispositivi. La crittografia post-quantistica concorda le chiavi in un modo che nemmeno un futuro computer quantistico può violare, quindi il traffico registrato oggi non potrà essere decifrato in futuro. App e browser compatibili la usano da soli; gli altri si collegano ancora con la crittografia standard.",
+      "state": {
+        "on": "Attiva",
+        "partly": "Attiva in parte",
+        "off": "Disattivata",
+        "unknown": "Impossibile verificare",
+        "none": "Non in uso"
+      },
+      "on": "App e browser compatibili si collegano a questo server con crittografia post-quantistica.",
+      "partly": "Alcuni indirizzi HTTPS di questo server usano la crittografia post-quantistica e altri no. Quelli segnati come Standard passano da un reverse proxy o ingress, che decide.",
+      "off": "L’indirizzo HTTPS di questo server usa solo la crittografia standard. Passa da un reverse proxy o ingress, che decide, e la maggior parte può attivare quella post-quantistica.",
+      "unknown": "Matinee non è riuscito a collegarsi al proprio indirizzo HTTPS per verificarlo.",
+      "none": "Questo server si raggiunge solo in http semplice sulla rete di casa, quindi non c’è HTTPS da proteggere. Con l’accesso remoto o un indirizzo HTTPS, si attiva da sola.",
+      "kind": {
+        "remote": "Accesso remoto",
+        "public": "Indirizzo pubblico",
+        "current": "Questo indirizzo"
+      },
+      "pq": "Post-quantistica",
+      "classic": "Standard",
+      "notChecked": "Non verificato",
+      "connections": "{{pq}} connessioni da fuori su {{total}} l’hanno usata dall’avvio del server.",
+      "others": "Le altre provenivano da app o browser che non la offrono ancora.",
+      "howTo": "Come attivarla",
+      "learnMore": "Scopri di più"
     },
     "playback": {
       "title": "Riproduzione",
@@ -968,7 +995,7 @@
       },
       "network": {
         "title": "Rete",
-        "hint": "Rete domestica e accesso remoto"
+        "hint": "Rete di casa, accesso remoto e crittografia"
       },
       "add-ons": {
         "title": "Componenti aggiuntivi",

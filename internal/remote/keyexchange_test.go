@@ -90,3 +90,18 @@ func TestRemoteTLSPostQuantum(t *testing.T) {
 		}
 	}
 }
+
+func TestCheckKeyExchange(t *testing.T) {
+	m := &Manager{}
+	if _, ok, _ := m.CheckKeyExchange(); ok {
+		t.Error("checked without a certificate")
+	}
+	m.cert.Store(testCert(t))
+	id, ok, err := m.CheckKeyExchange()
+	if !ok || err != nil || id != tls.X25519MLKEM768 {
+		t.Errorf("CheckKeyExchange() = %v, %v, %v", id, ok, err)
+	}
+	if n := len(m.KeyExchanges()); n != 0 {
+		t.Errorf("the self-check was counted as a connection: %+v", m.KeyExchanges())
+	}
+}

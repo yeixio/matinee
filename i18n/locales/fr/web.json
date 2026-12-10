@@ -814,9 +814,36 @@
       "forwardPort": "J’ai redirigé le port {{port}} moi-même",
       "forwardHint": "Si votre routeur n’ouvre pas de port sur demande, redirigez dans ses réglages le port 443 (ou 80) vers le port {{port}} de cet ordinateur, puis choisissez ce port ici.",
       "findable": "Si l’adresse internet de votre domicile change, les apps trouvent toujours ce serveur.",
-      "direct": "Les apps se connectent toujours directement à ce serveur, jamais par celui de quelqu’un d’autre : il faut donc une adresse publique de votre fournisseur d’accès.",
-      "postQuantum": "Chiffrement post-quantique : {{pq}} connexions sur {{total}} depuis le démarrage du serveur.",
-      "postQuantumOthers": "Les autres venaient d’apps ou de navigateurs qui ne le proposent pas encore."
+      "direct": "Les apps se connectent toujours directement à ce serveur, jamais par celui de quelqu’un d’autre : il faut donc une adresse publique de votre fournisseur d’accès."
+    },
+    "encryption": {
+      "title": "Chiffrement post-quantique",
+      "aboutLabel": "Qu’est-ce que le chiffrement post-quantique ?",
+      "about": "Le chiffrement protège ce que vous regardez pendant son trajet vers vos appareils. Le chiffrement post-quantique convient de ses clés d’une façon que même un futur ordinateur quantique ne peut pas casser : le trafic enregistré aujourd’hui ne pourra pas être déchiffré plus tard. Les apps et navigateurs compatibles l’utilisent d’eux-mêmes ; les autres se connectent toujours avec un chiffrement standard.",
+      "state": {
+        "on": "Activé",
+        "partly": "Activé en partie",
+        "off": "Désactivé",
+        "unknown": "Vérification impossible",
+        "none": "Non utilisé"
+      },
+      "on": "Les apps et navigateurs compatibles se connectent à ce serveur avec un chiffrement post-quantique.",
+      "partly": "Certaines adresses HTTPS de ce serveur utilisent le chiffrement post-quantique, d’autres non. Celles marquées Standard passent par un proxy inverse ou un ingress, qui en décide.",
+      "off": "L’adresse HTTPS de ce serveur n’utilise que le chiffrement standard. Elle passe par un proxy inverse ou un ingress, qui en décide, et la plupart peuvent activer le chiffrement post-quantique.",
+      "unknown": "Matinee n’a pas pu se connecter à sa propre adresse HTTPS pour la vérifier.",
+      "none": "Ce serveur n’est joignable qu’en http simple sur votre réseau domestique : il n’y a pas de HTTPS à protéger. Avec l’accès à distance ou une adresse HTTPS, il s’active tout seul.",
+      "kind": {
+        "remote": "Accès à distance",
+        "public": "Adresse publique",
+        "current": "Cette adresse"
+      },
+      "pq": "Post-quantique",
+      "classic": "Standard",
+      "notChecked": "Non vérifiée",
+      "connections": "{{pq}} connexions de l’extérieur sur {{total}} l’ont utilisé depuis le démarrage du serveur.",
+      "others": "Les autres venaient d’apps ou de navigateurs qui ne le proposent pas encore.",
+      "howTo": "Comment l’activer",
+      "learnMore": "En savoir plus"
     },
     "playback": {
       "title": "Lecture",
@@ -968,7 +995,7 @@
       },
       "network": {
         "title": "Réseau",
-        "hint": "Réseau domestique et accès à distance"
+        "hint": "Réseau domestique, accès à distance et chiffrement"
       },
       "add-ons": {
         "title": "Extensions",

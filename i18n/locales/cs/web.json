@@ -820,9 +820,36 @@
       "forwardPort": "Port {{port}} jsem přesměroval sám",
       "forwardHint": "Pokud router na požádání port neotevře, přesměruj v jeho nastavení port 443 (nebo 80) na port {{port}} tohoto počítače a pak ten port vyber tady.",
       "findable": "Když se internetová adresa tvé domácnosti změní, aplikace tento server stále najdou.",
-      "direct": "Aplikace se vždy připojují přímo k tomuto serveru, nikdy přes cizí, proto je potřeba veřejná adresa od tvého poskytovatele internetu.",
-      "postQuantum": "Postkvantové šifrování: {{pq}} z {{total}} připojení od spuštění serveru.",
-      "postQuantumOthers": "Ostatní přišla z aplikací nebo prohlížečů, které ho zatím nenabízejí."
+      "direct": "Aplikace se vždy připojují přímo k tomuto serveru, nikdy přes cizí, proto je potřeba veřejná adresa od tvého poskytovatele internetu."
+    },
+    "encryption": {
+      "title": "Postkvantové šifrování",
+      "aboutLabel": "Co je postkvantové šifrování?",
+      "about": "Šifrování chrání to, co sledujete, na cestě do vašich zařízení. Postkvantové šifrování se na klíčích dohodne tak, že je neprolomí ani budoucí kvantový počítač, takže provoz nahraný dnes nepůjde později rozšifrovat. Aplikace a prohlížeče, které ho podporují, ho používají samy; ostatní se dál připojují se standardním šifrováním.",
+      "state": {
+        "on": "Zapnuto",
+        "partly": "Částečně zapnuto",
+        "off": "Vypnuto",
+        "unknown": "Nelze ověřit",
+        "none": "Nepoužívá se"
+      },
+      "on": "Aplikace a prohlížeče, které ho podporují, se k tomuto serveru připojují s postkvantovým šifrováním.",
+      "partly": "Některé adresy HTTPS tohoto serveru používají postkvantové šifrování a jiné ne. Ty označené jako Standardní vedou přes reverzní proxy nebo ingress, který o tom rozhoduje.",
+      "off": "Adresa HTTPS tohoto serveru používá jen standardní šifrování. Vede přes reverzní proxy nebo ingress, který o tom rozhoduje, a většina z nich postkvantové šifrování zapnout umí.",
+      "unknown": "Matinee se nemohl připojit ke své vlastní adrese HTTPS, aby ji ověřil.",
+      "none": "Tento server je dostupný jen přes obyčejné http v domácí síti, takže není co chránit přes HTTPS. Se vzdáleným přístupem nebo adresou HTTPS se zapne samo.",
+      "kind": {
+        "remote": "Vzdálený přístup",
+        "public": "Veřejná adresa",
+        "current": "Tato adresa"
+      },
+      "pq": "Postkvantové",
+      "classic": "Standardní",
+      "notChecked": "Neověřeno",
+      "connections": "Od spuštění serveru ho použilo {{pq}} z {{total}} připojení zvenku.",
+      "others": "Ostatní přišla z aplikací nebo prohlížečů, které ho zatím nenabízejí.",
+      "howTo": "Jak ho zapnout",
+      "learnMore": "Další informace"
     },
     "playback": {
       "title": "Přehrávání",
@@ -974,7 +1001,7 @@
       },
       "network": {
         "title": "Síť",
-        "hint": "Domácí síť a vzdálený přístup"
+        "hint": "Domácí síť, vzdálený přístup a šifrování"
       },
       "add-ons": {
         "title": "Doplňky",

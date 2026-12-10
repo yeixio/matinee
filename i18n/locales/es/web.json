@@ -814,9 +814,36 @@
       "forwardPort": "Redirigí el puerto {{port}} yo mismo",
       "forwardHint": "Si tu router no abre un puerto cuando se le pide, redirige en su configuración el puerto 443 (o 80) al puerto {{port}} de este equipo y elige ese puerto aquí.",
       "findable": "Si cambia la dirección de internet de tu casa, las apps siguen encontrando este servidor.",
-      "direct": "Las apps siempre se conectan directamente a este servidor, nunca a través del de otra persona, así que hace falta una dirección pública de tu proveedor de internet.",
-      "postQuantum": "Cifrado poscuántico: {{pq}} de {{total}} conexiones desde que se inició el servidor.",
-      "postQuantumOthers": "Las demás vinieron de apps o navegadores que todavía no lo ofrecen."
+      "direct": "Las apps siempre se conectan directamente a este servidor, nunca a través del de otra persona, así que hace falta una dirección pública de tu proveedor de internet."
+    },
+    "encryption": {
+      "title": "Cifrado poscuántico",
+      "aboutLabel": "¿Qué es el cifrado poscuántico?",
+      "about": "El cifrado mantiene en privado lo que ves mientras viaja a tus dispositivos. El cifrado poscuántico acuerda sus claves de una forma que ni siquiera un futuro ordenador cuántico puede romper, así que el tráfico que alguien grabe hoy no podrá descifrarse más adelante. Las apps y navegadores compatibles lo usan solos; el resto sigue conectándose con cifrado estándar.",
+      "state": {
+        "on": "Activado",
+        "partly": "Activado en parte",
+        "off": "Desactivado",
+        "unknown": "No se pudo comprobar",
+        "none": "Sin uso"
+      },
+      "on": "Las apps y navegadores compatibles se conectan a este servidor con cifrado poscuántico.",
+      "partly": "Algunas direcciones HTTPS de este servidor usan cifrado poscuántico y otras no. Las marcadas como Estándar pasan por un proxy inverso o ingress, que es quien lo decide.",
+      "off": "La dirección HTTPS de este servidor solo usa cifrado estándar. Pasa por un proxy inverso o ingress, que es quien lo decide, y la mayoría puede activar el cifrado poscuántico.",
+      "unknown": "Matinee no pudo conectarse a su propia dirección HTTPS para comprobarla.",
+      "none": "A este servidor solo se llega por http simple en tu red doméstica, así que no hay HTTPS que proteger. Con el acceso remoto o una dirección HTTPS, se activa solo.",
+      "kind": {
+        "remote": "Acceso remoto",
+        "public": "Dirección pública",
+        "current": "Esta dirección"
+      },
+      "pq": "Poscuántico",
+      "classic": "Estándar",
+      "notChecked": "Sin comprobar",
+      "connections": "{{pq}} de {{total}} conexiones desde fuera lo usaron desde que se inició el servidor.",
+      "others": "Las demás vinieron de apps o navegadores que todavía no lo ofrecen.",
+      "howTo": "Cómo activarlo",
+      "learnMore": "Más información"
     },
     "playback": {
       "title": "Reproducción",
@@ -968,7 +995,7 @@
       },
       "network": {
         "title": "Red",
-        "hint": "Red doméstica y acceso remoto"
+        "hint": "Red doméstica, acceso remoto y cifrado"
       },
       "add-ons": {
         "title": "Complementos",

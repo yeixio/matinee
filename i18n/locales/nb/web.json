@@ -808,9 +808,36 @@
       "forwardPort": "Jeg videresendte port {{port}} selv",
       "forwardHint": "Hvis ruteren ikke åpner en port når den blir bedt om det, videresend port 443 (eller 80) i innstillingene til port {{port}} på denne datamaskinen, og velg den porten her.",
       "findable": "Hvis internettadressen hjemme endres, finner appene fortsatt denne serveren.",
-      "direct": "Appene kobler seg alltid direkte til denne serveren, aldri via noen andres, så dette krever en offentlig adresse fra internettleverandøren.",
-      "postQuantum": "Postkvantekryptering: {{pq}} av {{total}} tilkoblinger siden serveren startet.",
-      "postQuantumOthers": "De andre kom fra apper eller nettlesere som ikke tilbyr det ennå."
+      "direct": "Appene kobler seg alltid direkte til denne serveren, aldri via noen andres, så dette krever en offentlig adresse fra internettleverandøren."
+    },
+    "encryption": {
+      "title": "Postkvantekryptering",
+      "aboutLabel": "Hva er postkvantekryptering?",
+      "about": "Kryptering holder det du ser privat på vei til enhetene dine. Postkvantekryptering avtaler nøklene sine på en måte som selv en fremtidig kvantedatamaskin ikke kan knekke, så trafikk noen tar opp i dag, ikke kan dekrypteres senere. Apper og nettlesere som støtter det, bruker det av seg selv; resten kobler fortsatt til med vanlig kryptering.",
+      "state": {
+        "on": "På",
+        "partly": "Delvis på",
+        "off": "Av",
+        "unknown": "Kunne ikke sjekke",
+        "none": "Ikke i bruk"
+      },
+      "on": "Apper og nettlesere som støtter det, kobler til denne serveren med postkvantekryptering.",
+      "partly": "Noen av serverens HTTPS-adresser bruker postkvantekryptering og andre ikke. De som er merket Vanlig, går gjennom en omvendt proxy eller ingress, som bestemmer det.",
+      "off": "Serverens HTTPS-adresse bruker bare vanlig kryptering. Den går gjennom en omvendt proxy eller ingress, som bestemmer det, og de fleste kan slå på postkvantekryptering.",
+      "unknown": "Matinee kunne ikke koble til sin egen HTTPS-adresse for å sjekke den.",
+      "none": "Serveren nås bare via vanlig http på hjemmenettverket, så det er ingen HTTPS å beskytte. Med fjerntilgang eller en HTTPS-adresse er det på av seg selv.",
+      "kind": {
+        "remote": "Fjerntilgang",
+        "public": "Offentlig adresse",
+        "current": "Denne adressen"
+      },
+      "pq": "Postkvante",
+      "classic": "Vanlig",
+      "notChecked": "Ikke sjekket",
+      "connections": "{{pq}} av {{total}} tilkoblinger utenfra har brukt det siden serveren startet.",
+      "others": "De andre kom fra apper eller nettlesere som ikke tilbyr det ennå.",
+      "howTo": "Slik slår du det på",
+      "learnMore": "Les mer"
     },
     "playback": {
       "title": "Avspilling",
@@ -962,7 +989,7 @@
       },
       "network": {
         "title": "Nettverk",
-        "hint": "Hjemmenettverk og fjerntilgang"
+        "hint": "Hjemmenettverk, fjerntilgang og kryptering"
       },
       "add-ons": {
         "title": "Tillegg",

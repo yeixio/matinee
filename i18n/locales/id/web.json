@@ -802,9 +802,36 @@
       "forwardPort": "Saya meneruskan port {{port}} sendiri",
       "forwardHint": "Jika router-mu tidak membuka port saat diminta, teruskan port 443 (atau 80) di pengaturannya ke port {{port}} di komputer ini, lalu pilih port itu di sini.",
       "findable": "Jika alamat internet rumahmu berubah, aplikasi tetap menemukan server ini.",
-      "direct": "Aplikasi selalu terhubung langsung ke server ini, tidak pernah melalui server orang lain, jadi diperlukan alamat publik dari penyedia internetmu.",
-      "postQuantum": "Enkripsi pascakuantum: {{pq}} dari {{total}} koneksi sejak server dimulai.",
-      "postQuantumOthers": "Sisanya berasal dari aplikasi atau browser yang belum menawarkannya."
+      "direct": "Aplikasi selalu terhubung langsung ke server ini, tidak pernah melalui server orang lain, jadi diperlukan alamat publik dari penyedia internetmu."
+    },
+    "encryption": {
+      "title": "Enkripsi pascakuantum",
+      "aboutLabel": "Apa itu enkripsi pascakuantum?",
+      "about": "Enkripsi menjaga tontonan Anda tetap privat dalam perjalanan ke perangkat Anda. Enkripsi pascakuantum menyepakati kuncinya dengan cara yang bahkan tidak bisa dibobol komputer kuantum masa depan, jadi lalu lintas yang direkam hari ini tidak bisa didekripsi nanti. Aplikasi dan browser yang mendukungnya memakainya sendiri; sisanya tetap tersambung dengan enkripsi standar.",
+      "state": {
+        "on": "Aktif",
+        "partly": "Aktif sebagian",
+        "off": "Nonaktif",
+        "unknown": "Tidak bisa diperiksa",
+        "none": "Tidak dipakai"
+      },
+      "on": "Aplikasi dan browser yang mendukungnya tersambung ke server ini dengan enkripsi pascakuantum.",
+      "partly": "Sebagian alamat HTTPS server ini memakai enkripsi pascakuantum dan sebagian tidak. Yang ditandai Standar melewati reverse proxy atau ingress, yang menentukannya.",
+      "off": "Alamat HTTPS server ini hanya memakai enkripsi standar. Alamat ini melewati reverse proxy atau ingress, yang menentukannya, dan sebagian besar bisa menyalakan enkripsi pascakuantum.",
+      "unknown": "Matinee tidak bisa tersambung ke alamat HTTPS-nya sendiri untuk memeriksanya.",
+      "none": "Server ini hanya bisa dijangkau lewat http biasa di jaringan rumah Anda, jadi tidak ada HTTPS untuk dilindungi. Dengan akses jarak jauh atau alamat HTTPS, fitur ini aktif dengan sendirinya.",
+      "kind": {
+        "remote": "Akses jarak jauh",
+        "public": "Alamat publik",
+        "current": "Alamat ini"
+      },
+      "pq": "Pascakuantum",
+      "classic": "Standar",
+      "notChecked": "Belum diperiksa",
+      "connections": "{{pq}} dari {{total}} koneksi dari luar memakainya sejak server dimulai.",
+      "others": "Sisanya berasal dari aplikasi atau browser yang belum menawarkannya.",
+      "howTo": "Cara menyalakannya",
+      "learnMore": "Pelajari lebih lanjut"
     },
     "playback": {
       "title": "Pemutaran",
@@ -956,7 +983,7 @@
       },
       "network": {
         "title": "Jaringan",
-        "hint": "Jaringan rumah dan akses jarak jauh"
+        "hint": "Jaringan rumah, akses jarak jauh, dan enkripsi"
       },
       "add-ons": {
         "title": "Pengaya",

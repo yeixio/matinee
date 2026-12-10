@@ -2,8 +2,10 @@ package remote
 
 import (
 	"crypto/tls"
+	"net"
 	"sort"
 	"sync"
+	"time"
 )
 
 // Post-quantum key exchange. The remote access port agrees on its
@@ -80,3 +82,33 @@ func (m *Manager) KeyExchanges() []KeyExchange { return m.keyExchanges.list() }
 
 // countKeyExchange records what a finished handshake agreed on.
 func (m *Manager) countKeyExchange(cs tls.ConnectionState) { m.keyExchanges.add(cs.CurveID) }
+
+// selfCheckName marks the handshake CheckKeyExchange makes, so it isn't
+// counted as a connection.
+const selfCheckName = "matinee-self-check.invalid"
+
+// CheckKeyExchange makes a handshake with the remote access port's own TLS
+// settings, in memory, as an up-to-date app would, and reports what they
+// agreed on. ok is false while there's no certificate to serve yet.
+func (m *Manager) CheckKeyExchange() (id tls.CurveID, ok bool, err error) {
+	if m.cert.Load() == nil {
+		return 0, false, nil
+	}
+	a, b := net.Pipe()
+	defer a.Close()
+	defer b.Close()
+	deadline := time.Now().Add(5 * time.Second)
+	a.SetDeadline(deadline)
+	b.SetDeadline(deadline)
+	errc := make(chan error, 1)
+	go func() { errc <- tls.Server(a, m.tlsConfig()).Handshake() }()
+	// Only the key exchange matters here, not who the certificate is for.
+	c := tls.Client(b, &tls.Config{ServerName: selfCheckName, InsecureSkipVerify: true})
+	if err := c.Handshake(); err != nil {
+		return 0, true, err
+	}
+	if err := <-errc; err != nil {
+		return 0, true, err
+	}
+	return c.ConnectionState().CurveID, true, nil
+}

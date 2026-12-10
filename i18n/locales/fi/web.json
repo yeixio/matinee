@@ -808,9 +808,36 @@
       "forwardPort": "Ohjasin portin {{port}} itse",
       "forwardHint": "Jos reititin ei avaa porttia pyydettäessä, ohjaa sen asetuksissa portti 443 (tai 80) tämän tietokoneen porttiin {{port}} ja valitse se portti tästä.",
       "findable": "Vaikka kotisi internetosoite vaihtuisi, sovellukset löytävät tämän palvelimen.",
-      "direct": "Sovellukset yhdistävät aina suoraan tähän palvelimeen, eivät koskaan kenenkään muun kautta, joten tähän tarvitaan julkinen osoite internetpalveluntarjoajalta.",
-      "postQuantum": "Kvanttiturvallinen salaus: {{pq}}/{{total}} yhteyttä palvelimen käynnistyksen jälkeen.",
-      "postQuantumOthers": "Muut tulivat sovelluksista tai selaimista, jotka eivät vielä tarjoa sitä."
+      "direct": "Sovellukset yhdistävät aina suoraan tähän palvelimeen, eivät koskaan kenenkään muun kautta, joten tähän tarvitaan julkinen osoite internetpalveluntarjoajalta."
+    },
+    "encryption": {
+      "title": "Kvanttiturvallinen salaus",
+      "aboutLabel": "Mitä kvanttiturvallinen salaus on?",
+      "about": "Salaus pitää katsomasi yksityisenä matkalla laitteillesi. Kvanttiturvallinen salaus sopii avaimistaan tavalla, jota edes tuleva kvanttitietokone ei pysty murtamaan, joten tänään tallennettua liikennettä ei voi purkaa myöhemmin. Sitä tukevat sovellukset ja selaimet käyttävät sitä itsestään; muut yhdistävät edelleen tavallisella salauksella.",
+      "state": {
+        "on": "Käytössä",
+        "partly": "Osittain käytössä",
+        "off": "Ei käytössä",
+        "unknown": "Tarkistus ei onnistunut",
+        "none": "Ei käytetä"
+      },
+      "on": "Sitä tukevat sovellukset ja selaimet yhdistävät tähän palvelimeen kvanttiturvallisella salauksella.",
+      "partly": "Osa palvelimen HTTPS-osoitteista käyttää kvanttiturvallista salausta ja osa ei. Tavalliseksi merkityt kulkevat käänteisen välityspalvelimen tai ingressin kautta, joka päättää asiasta.",
+      "off": "Palvelimen HTTPS-osoite käyttää vain tavallista salausta. Se kulkee käänteisen välityspalvelimen tai ingressin kautta, joka päättää asiasta, ja useimmissa kvanttiturvallisen salauksen voi ottaa käyttöön.",
+      "unknown": "Matinee ei saanut yhteyttä omaan HTTPS-osoitteeseensa tarkistaakseen sen.",
+      "none": "Tähän palvelimeen pääsee vain tavallisella http:llä kotiverkossa, joten suojattavaa HTTPS:ää ei ole. Etäkäytön tai HTTPS-osoitteen kanssa se on käytössä itsestään.",
+      "kind": {
+        "remote": "Etäkäyttö",
+        "public": "Julkinen osoite",
+        "current": "Tämä osoite"
+      },
+      "pq": "Kvanttiturvallinen",
+      "classic": "Tavallinen",
+      "notChecked": "Ei tarkistettu",
+      "connections": "{{pq}}/{{total}} ulkoa tullutta yhteyttä on käyttänyt sitä palvelimen käynnistyksen jälkeen.",
+      "others": "Muut tulivat sovelluksista tai selaimista, jotka eivät vielä tarjoa sitä.",
+      "howTo": "Näin otat sen käyttöön",
+      "learnMore": "Lue lisää"
     },
     "playback": {
       "title": "Toisto",
@@ -962,7 +989,7 @@
       },
       "network": {
         "title": "Verkko",
-        "hint": "Kotiverkko ja etäkäyttö"
+        "hint": "Kotiverkko, etäkäyttö ja salaus"
       },
       "add-ons": {
         "title": "Lisäosat",

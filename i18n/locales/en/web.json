@@ -819,9 +819,36 @@
       "forwardPort": "I forwarded port {{port}} myself",
       "forwardHint": "If your router won’t open a port when asked, forward port 443 (or 80) in its settings to port {{port}} on this computer, then pick that port here.",
       "findable": "If your home’s internet address changes, the apps still find this server.",
-      "direct": "The apps always connect straight to this server, never through anyone else’s, so this needs a public address from your internet provider.",
-      "postQuantum": "Post-quantum encryption: {{pq}} of {{total}} connections since the server started.",
-      "postQuantumOthers": "The others came from apps or browsers that don’t offer it yet."
+      "direct": "The apps always connect straight to this server, never through anyone else’s, so this needs a public address from your internet provider."
+    },
+    "encryption": {
+      "title": "Post-quantum encryption",
+      "aboutLabel": "What is post-quantum encryption?",
+      "about": "Encryption keeps what you watch private on its way to your devices. Post-quantum encryption agrees on its keys in a way that even a future quantum computer can’t break, so traffic someone records today can’t be decrypted later. Apps and browsers that support it use it by themselves; the rest still connect with standard encryption.",
+      "state": {
+        "on": "On",
+        "partly": "Partly on",
+        "off": "Off",
+        "unknown": "Couldn’t check",
+        "none": "Not in use"
+      },
+      "on": "Apps and browsers that support it connect to this server with post-quantum encryption.",
+      "partly": "Some of this server’s HTTPS addresses use post-quantum encryption and some don’t. Those marked Standard go through a reverse proxy or ingress, which decides.",
+      "off": "This server’s HTTPS address uses standard encryption only. It goes through a reverse proxy or ingress, which decides, and most can turn post-quantum encryption on.",
+      "unknown": "Matinee couldn’t connect to its own HTTPS address to check it.",
+      "none": "This server is only reached over plain http on your home network, so there’s no HTTPS to protect. With remote access or an HTTPS address, it’s on by itself.",
+      "kind": {
+        "remote": "Remote access",
+        "public": "Public address",
+        "current": "This address"
+      },
+      "pq": "Post-quantum",
+      "classic": "Standard",
+      "notChecked": "Not checked",
+      "connections": "{{pq}} of {{total}} connections from away since the server started used it.",
+      "others": "The others came from apps or browsers that don’t offer it yet.",
+      "howTo": "How to turn it on",
+      "learnMore": "Learn more"
     },
     "playback": {
       "title": "Playback",
@@ -962,7 +989,7 @@
       },
       "network": {
         "title": "Network",
-        "hint": "Home network and remote access"
+        "hint": "Home network, remote access and encryption"
       },
       "add-ons": {
         "title": "Add-ons",

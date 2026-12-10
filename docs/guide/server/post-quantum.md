@@ -34,9 +34,22 @@ The certificate that proves your server is yours is still signed the classic way
 
 Devices that don't offer it are protected exactly as before.
 
-## See how many connections use it
+## Check it in Settings
 
-**Settings → Network → Remote access** shows, once people have connected from away, how many connections since the server started used post-quantum encryption. If some didn't, they came from apps or browsers that don't offer it yet.
+**Settings → Network → Post-quantum encryption** tells you whether your server uses it. Matinee checks for itself: it tests its own remote access port, and connects to its HTTPS address (the one set with `MATINEE_PUBLIC_URL`, and the one you opened Settings through) the way an up-to-date browser would. So when a reverse proxy sits in front, the card shows what that proxy really does.
+
+![Settings showing post-quantum encryption on](../images/encryption-on.webp)
+
+- **On:** everything it checked uses post-quantum encryption.
+- **Partly on** or **Off:** an address marked **Standard** goes through a reverse proxy or ingress that doesn't use it yet. [Behind a reverse proxy](#behind-a-reverse-proxy) says how to turn it on.
+- **Not in use:** you only reach the server over plain `http://` at home, so there's nothing to upgrade.
+- **Couldn't check:** the server couldn't connect to its own address, for example because the name only works outside your network.
+
+With remote access on, the card also says how many connections from away used it since the server started. If some didn't, they came from apps or browsers that don't offer it yet.
+
+Hover over or tap the ⓘ next to the title for a short explanation of what it means.
+
+![The explanation next to the title](../images/encryption-about.webp)
 
 With [Prometheus metrics](/docs/server/server-health/) on, `matinee_remote_tls_handshakes_total` counts connections to the remote access port by key exchange, with a `post_quantum` label.
 

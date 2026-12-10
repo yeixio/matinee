@@ -243,7 +243,7 @@ func (m *Manager) tlsConfig() *tls.Config {
 		// CurvePreferences stays unset on purpose: Go's default puts the
 		// post-quantum hybrids first (keyexchange.go).
 		VerifyConnection: func(cs tls.ConnectionState) error {
-			if cs.NegotiatedProtocol != acme.ALPNProto {
+			if cs.NegotiatedProtocol != acme.ALPNProto && cs.ServerName != selfCheckName {
 				m.countKeyExchange(cs)
 			}
 			return nil

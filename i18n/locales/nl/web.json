@@ -808,9 +808,36 @@
       "forwardPort": "Ik heb poort {{port}} zelf doorgestuurd",
       "forwardHint": "Als je router niet op verzoek een poort opent, stuur dan in de instellingen poort 443 (of 80) door naar poort {{port}} op deze computer en kies die poort hier.",
       "findable": "Als het internetadres van je huis verandert, vinden de apps deze server nog steeds.",
-      "direct": "De apps maken altijd rechtstreeks verbinding met deze server, nooit via die van een ander, dus hiervoor is een openbaar adres van je internetprovider nodig.",
-      "postQuantum": "Post-kwantumversleuteling: {{pq}} van {{total}} verbindingen sinds de server is gestart.",
-      "postQuantumOthers": "De rest kwam van apps of browsers die het nog niet aanbieden."
+      "direct": "De apps maken altijd rechtstreeks verbinding met deze server, nooit via die van een ander, dus hiervoor is een openbaar adres van je internetprovider nodig."
+    },
+    "encryption": {
+      "title": "Post-kwantumversleuteling",
+      "aboutLabel": "Wat is post-kwantumversleuteling?",
+      "about": "Versleuteling houdt wat je kijkt privé onderweg naar je apparaten. Post-kwantumversleuteling spreekt sleutels af op een manier die zelfs een toekomstige kwantumcomputer niet kan kraken, dus verkeer dat iemand vandaag opneemt kan later niet worden ontsleuteld. Apps en browsers die het ondersteunen gebruiken het vanzelf; de rest verbindt nog steeds met standaardversleuteling.",
+      "state": {
+        "on": "Aan",
+        "partly": "Deels aan",
+        "off": "Uit",
+        "unknown": "Kon niet controleren",
+        "none": "Niet in gebruik"
+      },
+      "on": "Apps en browsers die het ondersteunen verbinden met deze server via post-kwantumversleuteling.",
+      "partly": "Sommige HTTPS-adressen van deze server gebruiken post-kwantumversleuteling en andere niet. Die met Standaard lopen via een reverse proxy of ingress, die dat bepaalt.",
+      "off": "Het HTTPS-adres van deze server gebruikt alleen standaardversleuteling. Het loopt via een reverse proxy of ingress, die dat bepaalt, en de meeste kunnen post-kwantumversleuteling aanzetten.",
+      "unknown": "Matinee kon geen verbinding maken met zijn eigen HTTPS-adres om het te controleren.",
+      "none": "Deze server is alleen via gewone http op je thuisnetwerk bereikbaar, dus er is geen HTTPS om te beschermen. Met externe toegang of een HTTPS-adres staat het vanzelf aan.",
+      "kind": {
+        "remote": "Externe toegang",
+        "public": "Openbaar adres",
+        "current": "Dit adres"
+      },
+      "pq": "Post-kwantum",
+      "classic": "Standaard",
+      "notChecked": "Niet gecontroleerd",
+      "connections": "{{pq}} van {{total}} verbindingen van buitenaf gebruikten het sinds de server is gestart.",
+      "others": "De rest kwam van apps of browsers die het nog niet aanbieden.",
+      "howTo": "Zo zet je het aan",
+      "learnMore": "Meer informatie"
     },
     "playback": {
       "title": "Afspelen",
@@ -962,7 +989,7 @@
       },
       "network": {
         "title": "Netwerk",
-        "hint": "Thuisnetwerk en toegang op afstand"
+        "hint": "Thuisnetwerk, externe toegang en versleuteling"
       },
       "add-ons": {
         "title": "Uitbreidingen",

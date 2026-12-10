@@ -808,9 +808,36 @@
       "forwardPort": "{{port}} portunu kendim yönlendirdim",
       "forwardHint": "Yönlendiricin istendiğinde port açmıyorsa ayarlarından 443 (veya 80) portunu bu bilgisayarın {{port}} portuna yönlendir, sonra o portu burada seç.",
       "findable": "Evinin internet adresi değişse de uygulamalar bu sunucuyu bulmaya devam eder.",
-      "direct": "Uygulamalar her zaman doğrudan bu sunucuya bağlanır, asla başkasının sunucusu üzerinden değil; bu yüzden internet sağlayıcından genel bir adres gerekir.",
-      "postQuantum": "Kuantum sonrası şifreleme: Sunucu başladığından beri {{total}} bağlantının {{pq}} tanesi.",
-      "postQuantumOthers": "Diğerleri bunu henüz sunmayan uygulama veya tarayıcılardan geldi."
+      "direct": "Uygulamalar her zaman doğrudan bu sunucuya bağlanır, asla başkasının sunucusu üzerinden değil; bu yüzden internet sağlayıcından genel bir adres gerekir."
+    },
+    "encryption": {
+      "title": "Kuantum sonrası şifreleme",
+      "aboutLabel": "Kuantum sonrası şifreleme nedir?",
+      "about": "Şifreleme, izlediklerinizi cihazlarınıza giderken gizli tutar. Kuantum sonrası şifreleme, anahtarlarını gelecekteki bir kuantum bilgisayarın bile kıramayacağı şekilde belirler; böylece bugün kaydedilen trafik daha sonra çözülemez. Destekleyen uygulamalar ve tarayıcılar bunu kendiliğinden kullanır; diğerleri standart şifrelemeyle bağlanmaya devam eder.",
+      "state": {
+        "on": "Açık",
+        "partly": "Kısmen açık",
+        "off": "Kapalı",
+        "unknown": "Kontrol edilemedi",
+        "none": "Kullanılmıyor"
+      },
+      "on": "Destekleyen uygulamalar ve tarayıcılar bu sunucuya kuantum sonrası şifrelemeyle bağlanır.",
+      "partly": "Bu sunucunun bazı HTTPS adresleri kuantum sonrası şifreleme kullanıyor, bazıları kullanmıyor. Standart olarak işaretlenenler bir ters proxy veya ingress üzerinden geçer ve kararı o verir.",
+      "off": "Bu sunucunun HTTPS adresi yalnızca standart şifreleme kullanıyor. Bir ters proxy veya ingress üzerinden geçer, kararı o verir ve çoğu kuantum sonrası şifrelemeyi açabilir.",
+      "unknown": "Matinee kendi HTTPS adresine bağlanıp kontrol edemedi.",
+      "none": "Bu sunucuya yalnızca ev ağınızda düz http ile ulaşılıyor, bu yüzden korunacak HTTPS yok. Uzaktan erişim veya bir HTTPS adresiyle kendiliğinden açılır.",
+      "kind": {
+        "remote": "Uzaktan erişim",
+        "public": "Herkese açık adres",
+        "current": "Bu adres"
+      },
+      "pq": "Kuantum sonrası",
+      "classic": "Standart",
+      "notChecked": "Kontrol edilmedi",
+      "connections": "Sunucu başladığından beri dışarıdan gelen {{total}} bağlantının {{pq}} tanesi bunu kullandı.",
+      "others": "Diğerleri bunu henüz sunmayan uygulama veya tarayıcılardan geldi.",
+      "howTo": "Nasıl açılır",
+      "learnMore": "Daha fazla bilgi"
     },
     "playback": {
       "title": "Oynatma",
@@ -962,7 +989,7 @@
       },
       "network": {
         "title": "Ağ",
-        "hint": "Ev ağı ve uzaktan erişim"
+        "hint": "Ev ağı, uzaktan erişim ve şifreleme"
       },
       "add-ons": {
         "title": "Eklentiler",
