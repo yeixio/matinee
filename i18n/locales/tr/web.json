@@ -808,7 +808,9 @@
       "forwardPort": "{{port}} portunu kendim yönlendirdim",
       "forwardHint": "Yönlendiricin istendiğinde port açmıyorsa ayarlarından 443 (veya 80) portunu bu bilgisayarın {{port}} portuna yönlendir, sonra o portu burada seç.",
       "findable": "Evinin internet adresi değişse de uygulamalar bu sunucuyu bulmaya devam eder.",
-      "direct": "Uygulamalar her zaman doğrudan bu sunucuya bağlanır, asla başkasının sunucusu üzerinden değil; bu yüzden internet sağlayıcından genel bir adres gerekir."
+      "direct": "Uygulamalar her zaman doğrudan bu sunucuya bağlanır, asla başkasının sunucusu üzerinden değil; bu yüzden internet sağlayıcından genel bir adres gerekir.",
+      "postQuantum": "Kuantum sonrası şifreleme: Sunucu başladığından beri {{total}} bağlantının {{pq}} tanesi.",
+      "postQuantumOthers": "Diğerleri bunu henüz sunmayan uygulama veya tarayıcılardan geldi."
     },
     "playback": {
       "title": "Oynatma",

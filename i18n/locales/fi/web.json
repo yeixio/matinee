@@ -808,7 +808,9 @@
       "forwardPort": "Ohjasin portin {{port}} itse",
       "forwardHint": "Jos reititin ei avaa porttia pyydettäessä, ohjaa sen asetuksissa portti 443 (tai 80) tämän tietokoneen porttiin {{port}} ja valitse se portti tästä.",
       "findable": "Vaikka kotisi internetosoite vaihtuisi, sovellukset löytävät tämän palvelimen.",
-      "direct": "Sovellukset yhdistävät aina suoraan tähän palvelimeen, eivät koskaan kenenkään muun kautta, joten tähän tarvitaan julkinen osoite internetpalveluntarjoajalta."
+      "direct": "Sovellukset yhdistävät aina suoraan tähän palvelimeen, eivät koskaan kenenkään muun kautta, joten tähän tarvitaan julkinen osoite internetpalveluntarjoajalta.",
+      "postQuantum": "Kvanttiturvallinen salaus: {{pq}}/{{total}} yhteyttä palvelimen käynnistyksen jälkeen.",
+      "postQuantumOthers": "Muut tulivat sovelluksista tai selaimista, jotka eivät vielä tarjoa sitä."
     },
     "playback": {
       "title": "Toisto",

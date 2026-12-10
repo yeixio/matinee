@@ -814,7 +814,9 @@
       "forwardPort": "Ho inoltrato io la porta {{port}}",
       "forwardHint": "Se il router non apre una porta quando richiesto, inoltra nelle sue impostazioni la porta 443 (o 80) alla porta {{port}} di questo computer, poi scegli quella porta qui.",
       "findable": "Se l’indirizzo internet di casa cambia, le app trovano comunque questo server.",
-      "direct": "Le app si collegano sempre direttamente a questo server, mai tramite quello di qualcun altro, quindi serve un indirizzo pubblico dal tuo provider."
+      "direct": "Le app si collegano sempre direttamente a questo server, mai tramite quello di qualcun altro, quindi serve un indirizzo pubblico dal tuo provider.",
+      "postQuantum": "Crittografia post-quantistica: {{pq}} connessioni su {{total}} dall’avvio del server.",
+      "postQuantumOthers": "Le altre provenivano da app o browser che non la offrono ancora."
     },
     "playback": {
       "title": "Riproduzione",

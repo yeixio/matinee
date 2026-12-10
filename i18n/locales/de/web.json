@@ -808,7 +808,9 @@
       "forwardPort": "Ich habe Port {{port}} selbst weitergeleitet",
       "forwardHint": "Wenn dein Router auf Anfrage keinen Port öffnet, leite in seinen Einstellungen Port 443 (oder 80) an Port {{port}} auf diesem Computer weiter und wähle den Port dann hier aus.",
       "findable": "Wenn sich die Internetadresse deines Zuhauses ändert, finden die Apps diesen Server trotzdem.",
-      "direct": "Die Apps verbinden sich immer direkt mit diesem Server, nie über einen fremden, deshalb braucht es eine öffentliche Adresse von deinem Internetanbieter."
+      "direct": "Die Apps verbinden sich immer direkt mit diesem Server, nie über einen fremden, deshalb braucht es eine öffentliche Adresse von deinem Internetanbieter.",
+      "postQuantum": "Post-Quanten-Verschlüsselung: {{pq}} von {{total}} Verbindungen seit dem Start des Servers.",
+      "postQuantumOthers": "Die übrigen kamen von Apps oder Browsern, die sie noch nicht anbieten."
     },
     "playback": {
       "title": "Wiedergabe",

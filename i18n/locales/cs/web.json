@@ -820,7 +820,9 @@
       "forwardPort": "Port {{port}} jsem přesměroval sám",
       "forwardHint": "Pokud router na požádání port neotevře, přesměruj v jeho nastavení port 443 (nebo 80) na port {{port}} tohoto počítače a pak ten port vyber tady.",
       "findable": "Když se internetová adresa tvé domácnosti změní, aplikace tento server stále najdou.",
-      "direct": "Aplikace se vždy připojují přímo k tomuto serveru, nikdy přes cizí, proto je potřeba veřejná adresa od tvého poskytovatele internetu."
+      "direct": "Aplikace se vždy připojují přímo k tomuto serveru, nikdy přes cizí, proto je potřeba veřejná adresa od tvého poskytovatele internetu.",
+      "postQuantum": "Postkvantové šifrování: {{pq}} z {{total}} připojení od spuštění serveru.",
+      "postQuantumOthers": "Ostatní přišla z aplikací nebo prohlížečů, které ho zatím nenabízejí."
     },
     "playback": {
       "title": "Přehrávání",

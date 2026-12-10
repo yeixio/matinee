@@ -802,7 +802,9 @@
       "forwardPort": "Saya meneruskan port {{port}} sendiri",
       "forwardHint": "Jika router-mu tidak membuka port saat diminta, teruskan port 443 (atau 80) di pengaturannya ke port {{port}} di komputer ini, lalu pilih port itu di sini.",
       "findable": "Jika alamat internet rumahmu berubah, aplikasi tetap menemukan server ini.",
-      "direct": "Aplikasi selalu terhubung langsung ke server ini, tidak pernah melalui server orang lain, jadi diperlukan alamat publik dari penyedia internetmu."
+      "direct": "Aplikasi selalu terhubung langsung ke server ini, tidak pernah melalui server orang lain, jadi diperlukan alamat publik dari penyedia internetmu.",
+      "postQuantum": "Enkripsi pascakuantum: {{pq}} dari {{total}} koneksi sejak server dimulai.",
+      "postQuantumOthers": "Sisanya berasal dari aplikasi atau browser yang belum menawarkannya."
     },
     "playback": {
       "title": "Pemutaran",

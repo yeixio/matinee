@@ -820,7 +820,9 @@
       "forwardPort": "Sam przekierowałem port {{port}}",
       "forwardHint": "Jeśli router nie otwiera portu na żądanie, przekieruj w jego ustawieniach port 443 (lub 80) na port {{port}} tego komputera i wybierz ten port tutaj.",
       "findable": "Gdy adres internetowy Twojego domu się zmieni, aplikacje nadal znajdą ten serwer.",
-      "direct": "Aplikacje zawsze łączą się bezpośrednio z tym serwerem, nigdy przez cudzy, dlatego potrzebny jest publiczny adres od dostawcy internetu."
+      "direct": "Aplikacje zawsze łączą się bezpośrednio z tym serwerem, nigdy przez cudzy, dlatego potrzebny jest publiczny adres od dostawcy internetu.",
+      "postQuantum": "Szyfrowanie postkwantowe: {{pq}} z {{total}} połączeń od uruchomienia serwera.",
+      "postQuantumOthers": "Pozostałe pochodziły z aplikacji lub przeglądarek, które jeszcze go nie oferują."
     },
     "playback": {
       "title": "Odtwarzanie",

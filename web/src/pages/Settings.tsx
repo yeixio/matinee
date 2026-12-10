@@ -1103,6 +1103,7 @@ function RemoteState({ status }: { status?: RemoteStatus }) {
         <Trans i18nKey="settings.remote.ready" values={{ url: status.url }} components={{ url: <span className="font-medium text-text" dir="ltr" /> }} />
         {status.router && ` ${t('settings.remote.router', { router: status.router })}`} {t('settings.remote.pickUp')}
         {status.findable && ` ${t('settings.remote.findable')}`}
+        <PostQuantum status={status} />
       </>
     )
   return (
@@ -1110,6 +1111,22 @@ function RemoteState({ status }: { status?: RemoteStatus }) {
       <span className="block text-danger">{status.problem}</span>{' '}
       {status.sharedAddress ? t('settings.remote.direct') : t('settings.remote.retry')}
     </>
+  )
+}
+
+// How many connections from away used post-quantum encryption, once some
+// have come in.
+function PostQuantum({ status }: { status: RemoteStatus }) {
+  const { t } = useTranslation()
+  const all = status.keyExchanges ?? []
+  const total = all.reduce((n, k) => n + k.connections, 0)
+  if (!total) return null
+  const pq = all.filter((k) => k.postQuantum).reduce((n, k) => n + k.connections, 0)
+  return (
+    <span className="mt-2 block">
+      {t('settings.remote.postQuantum', { pq: String(pq), total: String(total) })}
+      {pq < total && ` ${t('settings.remote.postQuantumOthers')}`}
+    </span>
   )
 }
 

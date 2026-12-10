@@ -20,6 +20,10 @@ Turn on **Settings → Network → Remote access → Watch away from home** and 
 
 ![Remote access while it opens a port and gets a certificate](../images/remote-access-working.webp)
 
+<!-- since: v0.2.15 -->
+Connections through this port use [post-quantum encryption](/docs/server/post-quantum/) with every app and browser that offers it.
+<!-- /since -->
+
 Everyone signs in from outside. Nothing that arrives through this port counts as [home](/docs/server/home-network/); [Who has to sign in](/docs/household/signing-in/) explains the rules.
 
 ### The video never goes through anyone else

@@ -240,6 +240,14 @@ func (m *Manager) challengeHandler() http.Handler {
 func (m *Manager) tlsConfig() *tls.Config {
 	return &tls.Config{
 		NextProtos: []string{"h2", "http/1.1", acme.ALPNProto},
+		// CurvePreferences stays unset on purpose: Go's default puts the
+		// post-quantum hybrids first (keyexchange.go).
+		VerifyConnection: func(cs tls.ConnectionState) error {
+			if cs.NegotiatedProtocol != acme.ALPNProto {
+				m.countKeyExchange(cs)
+			}
+			return nil
+		},
 		GetCertificate: func(hello *tls.ClientHelloInfo) (*tls.Certificate, error) {
 			for _, p := range hello.SupportedProtos {
 				if p == acme.ALPNProto {

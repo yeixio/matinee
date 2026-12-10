@@ -814,7 +814,9 @@
       "forwardPort": "Am redirecționat eu portul {{port}}",
       "forwardHint": "Dacă routerul nu deschide un port la cerere, redirecționează din setările lui portul 443 (sau 80) către portul {{port}} al acestui computer, apoi alege acel port aici.",
       "findable": "Dacă adresa de internet a casei se schimbă, aplicațiile găsesc în continuare acest server.",
-      "direct": "Aplicațiile se conectează mereu direct la acest server, niciodată prin serverul altcuiva, deci e nevoie de o adresă publică de la furnizorul de internet."
+      "direct": "Aplicațiile se conectează mereu direct la acest server, niciodată prin serverul altcuiva, deci e nevoie de o adresă publică de la furnizorul de internet.",
+      "postQuantum": "Criptare post-cuantică: {{pq}} din {{total}} conexiuni de la pornirea serverului.",
+      "postQuantumOthers": "Celelalte au venit din aplicații sau browsere care încă nu o oferă."
     },
     "playback": {
       "title": "Redare",

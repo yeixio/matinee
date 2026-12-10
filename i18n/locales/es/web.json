@@ -814,7 +814,9 @@
       "forwardPort": "Redirigí el puerto {{port}} yo mismo",
       "forwardHint": "Si tu router no abre un puerto cuando se le pide, redirige en su configuración el puerto 443 (o 80) al puerto {{port}} de este equipo y elige ese puerto aquí.",
       "findable": "Si cambia la dirección de internet de tu casa, las apps siguen encontrando este servidor.",
-      "direct": "Las apps siempre se conectan directamente a este servidor, nunca a través del de otra persona, así que hace falta una dirección pública de tu proveedor de internet."
+      "direct": "Las apps siempre se conectan directamente a este servidor, nunca a través del de otra persona, así que hace falta una dirección pública de tu proveedor de internet.",
+      "postQuantum": "Cifrado poscuántico: {{pq}} de {{total}} conexiones desde que se inició el servidor.",
+      "postQuantumOthers": "Las demás vinieron de apps o navegadores que todavía no lo ofrecen."
     },
     "playback": {
       "title": "Reproducción",

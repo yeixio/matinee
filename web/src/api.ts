@@ -185,6 +185,9 @@ export type RemoteStatus = {
   connect?: ConnectStatus
   certificateExpires?: string
   checkedAt?: string
+  // What connections to the remote access port agreed on since the server
+  // started, most used first; postQuantum ones resist a quantum computer.
+  keyExchanges?: { name: string; postQuantum: boolean; connections: number }[]
 }
 
 // checkout: a checkout is open, waiting for payment.

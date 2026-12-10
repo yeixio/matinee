@@ -808,7 +808,9 @@
       "forwardPort": "Jeg har selv videresendt port {{port}}",
       "forwardHint": "Hvis din router ikke åbner en port, når den bliver bedt om det, så videresend port 443 (eller 80) i dens indstillinger til port {{port}} på denne computer, og vælg den port her.",
       "findable": "Hvis dit hjems internetadresse ændrer sig, finder apps stadig denne server.",
-      "direct": "Apps forbinder altid direkte til denne server, aldrig gennem en andens, så det kræver en offentlig adresse fra din internetudbyder."
+      "direct": "Apps forbinder altid direkte til denne server, aldrig gennem en andens, så det kræver en offentlig adresse fra din internetudbyder.",
+      "postQuantum": "Post-kvante-kryptering: {{pq}} af {{total}} forbindelser siden serveren startede.",
+      "postQuantumOthers": "De andre kom fra apps eller browsere, der ikke tilbyder det endnu."
     },
     "playback": {
       "title": "Afspilning",

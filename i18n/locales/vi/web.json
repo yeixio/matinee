@@ -802,7 +802,9 @@
       "forwardPort": "Tôi đã tự chuyển tiếp cổng {{port}}",
       "forwardHint": "Nếu bộ định tuyến không mở cổng khi được yêu cầu, hãy chuyển tiếp cổng 443 (hoặc 80) trong phần cài đặt của nó tới cổng {{port}} trên máy tính này, rồi chọn cổng đó ở đây.",
       "findable": "Nếu địa chỉ internet của nhà bạn thay đổi, các ứng dụng vẫn tìm thấy máy chủ này.",
-      "direct": "Các ứng dụng luôn kết nối thẳng tới máy chủ này, không bao giờ qua máy chủ của người khác, nên cần một địa chỉ công khai từ nhà cung cấp internet."
+      "direct": "Các ứng dụng luôn kết nối thẳng tới máy chủ này, không bao giờ qua máy chủ của người khác, nên cần một địa chỉ công khai từ nhà cung cấp internet.",
+      "postQuantum": "Mã hóa hậu lượng tử: {{pq}} trên {{total}} kết nối kể từ khi máy chủ khởi động.",
+      "postQuantumOthers": "Số còn lại đến từ ứng dụng hoặc trình duyệt chưa hỗ trợ."
     },
     "playback": {
       "title": "Phát lại",

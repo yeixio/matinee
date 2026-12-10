@@ -808,7 +808,9 @@
       "forwardPort": "A(z) {{port}} portot én irányítottam át",
       "forwardHint": "Ha a routered kérésre nem nyit portot, a beállításaiban irányítsd át a 443-as (vagy 80-as) portot ennek a számítógépnek a(z) {{port}} portjára, majd itt válaszd ki azt a portot.",
       "findable": "Ha az otthoni internetcím megváltozik, az alkalmazások akkor is megtalálják ezt a szervert.",
-      "direct": "Az alkalmazások mindig közvetlenül ehhez a szerverhez csatlakoznak, soha nem más szerverén át, ezért nyilvános címre van szükség az internetszolgáltatódtól."
+      "direct": "Az alkalmazások mindig közvetlenül ehhez a szerverhez csatlakoznak, soha nem más szerverén át, ezért nyilvános címre van szükség az internetszolgáltatódtól.",
+      "postQuantum": "Posztkvantum titkosítás: {{total}} kapcsolatból {{pq}} a szerver indulása óta.",
+      "postQuantumOthers": "A többi olyan appokból vagy böngészőkből jött, amelyek még nem kínálják."
     },
     "playback": {
       "title": "Lejátszás",
