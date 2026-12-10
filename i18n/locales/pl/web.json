@@ -822,6 +822,35 @@
       "findable": "Gdy adres internetowy Twojego domu się zmieni, aplikacje nadal znajdą ten serwer.",
       "direct": "Aplikacje zawsze łączą się bezpośrednio z tym serwerem, nigdy przez cudzy, dlatego potrzebny jest publiczny adres od dostawcy internetu."
     },
+    "encryption": {
+      "title": "Szyfrowanie postkwantowe",
+      "aboutLabel": "Czym jest szyfrowanie postkwantowe?",
+      "about": "Szyfrowanie chroni to, co oglądasz, w drodze do twoich urządzeń. Szyfrowanie postkwantowe uzgadnia klucze tak, że nie złamie ich nawet przyszły komputer kwantowy, więc ruchu nagranego dziś nie da się później odszyfrować. Aplikacje i przeglądarki, które je obsługują, używają go same; pozostałe nadal łączą się ze zwykłym szyfrowaniem.",
+      "state": {
+        "on": "Włączone",
+        "partly": "Włączone częściowo",
+        "off": "Wyłączone",
+        "unknown": "Nie udało się sprawdzić",
+        "none": "Nieużywane"
+      },
+      "on": "Aplikacje i przeglądarki, które je obsługują, łączą się z tym serwerem z szyfrowaniem postkwantowym.",
+      "partly": "Niektóre adresy HTTPS tego serwera używają szyfrowania postkwantowego, a inne nie. Te oznaczone jako Zwykłe przechodzą przez odwrotne proxy lub ingress, które o tym decyduje.",
+      "off": "Adres HTTPS tego serwera używa tylko zwykłego szyfrowania. Przechodzi przez odwrotne proxy lub ingress, które o tym decyduje, a większość z nich potrafi włączyć szyfrowanie postkwantowe.",
+      "unknown": "Matinee nie udało się połączyć z własnym adresem HTTPS, aby go sprawdzić.",
+      "none": "Ten serwer jest dostępny tylko przez zwykłe http w sieci domowej, więc nie ma HTTPS do ochrony. Z dostępem zdalnym lub adresem HTTPS włącza się samo.",
+      "kind": {
+        "remote": "Dostęp zdalny",
+        "public": "Adres publiczny",
+        "current": "Ten adres"
+      },
+      "pq": "Postkwantowe",
+      "classic": "Zwykłe",
+      "notChecked": "Nie sprawdzono",
+      "connections": "Od uruchomienia serwera użyło go {{pq}} z {{total}} połączeń z zewnątrz.",
+      "others": "Pozostałe pochodziły z aplikacji lub przeglądarek, które jeszcze go nie oferują.",
+      "howTo": "Jak je włączyć",
+      "learnMore": "Więcej informacji"
+    },
     "playback": {
       "title": "Odtwarzanie",
       "autoPlay": "Odtwórz następny odcinek",
@@ -972,7 +1001,7 @@
       },
       "network": {
         "title": "Sieć",
-        "hint": "Sieć domowa i dostęp zdalny"
+        "hint": "Sieć domowa, dostęp zdalny i szyfrowanie"
       },
       "add-ons": {
         "title": "Dodatki",

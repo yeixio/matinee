@@ -17,7 +17,7 @@ sidebar:
 | **People and profiles** | People and Profiles |
 | **Content** | Posters and details, Podcast search, Trailers and Home (holiday rows) |
 | **Streaming** | Transcoding and streaming quality |
-| **Network** | Home network and Remote access |
+| **Network** | Home network, Remote access<!-- since: v0.2.15 --> and Post-quantum encryption<!-- /since --> |
 | **Add-ons** | Radarr and Sonarr, Overseerr, and Plugins |
 
 The server's version is at the bottom of every group.

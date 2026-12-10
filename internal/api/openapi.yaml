@@ -1779,6 +1779,38 @@ paths:
             application/json:
               schema: { $ref: "#/components/schemas/AnalysisStatus" }
         "400": { $ref: "#/components/responses/Error" }
+  /admin/encryption:
+    get:
+      summary: Whether this server's HTTPS uses post-quantum encryption (admins only)
+      description: >
+        Checks the remote access port with an in-memory handshake, and
+        connects to the address set with MATINEE_PUBLIC_URL and to the HTTPS
+        address the request came through (X-Forwarded-Proto/Host) the way an
+        up-to-date browser would, then reports the key exchange each agreed
+        on. Only the handshake happens. Results are kept for two minutes.
+        state is on, partly, off, unknown (nothing could be reached) or none
+        (no HTTPS in use).
+      responses:
+        "200":
+          description: What each address agreed on.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  state: { type: string, enum: [on, partly, off, unknown, none] }
+                  checks:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        kind: { type: string, enum: [remote, public, current] }
+                        url: { type: string }
+                        postQuantum: { type: boolean }
+                        keyExchange: { type: string, example: X25519MLKEM768 }
+                        problem: { type: string }
+                        connections: { type: integer }
+                        postQuantumConnections: { type: integer }
   /admin/health:
     get:
       summary: The server's health, for the admin dashboard (admins only)
@@ -6167,6 +6199,15 @@ components:
                 problem: { type: string }
             certificateExpires: { type: string, format: date-time }
             checkedAt: { type: string, format: date-time }
+            keyExchanges:
+              type: array
+              description: What connections to the remote access port agreed on since the server started, most used first.
+              items:
+                type: object
+                properties:
+                  name: { type: string, example: X25519MLKEM768 }
+                  postQuantum: { type: boolean }
+                  connections: { type: integer }
         publicURL:
           type: string
           readOnly: true

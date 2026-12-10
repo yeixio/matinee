@@ -810,6 +810,35 @@
       "findable": "Hvis dit hjems internetadresse ændrer sig, finder apps stadig denne server.",
       "direct": "Apps forbinder altid direkte til denne server, aldrig gennem en andens, så det kræver en offentlig adresse fra din internetudbyder."
     },
+    "encryption": {
+      "title": "Post-kvante-kryptering",
+      "aboutLabel": "Hvad er post-kvante-kryptering?",
+      "about": "Kryptering holder det, du ser, privat på vej til dine enheder. Post-kvante-kryptering aftaler sine nøgler på en måde, som selv en fremtidig kvantecomputer ikke kan bryde, så trafik, som nogen optager i dag, ikke kan dekrypteres senere. Apps og browsere, der understøtter det, bruger det af sig selv; resten forbinder stadig med almindelig kryptering.",
+      "state": {
+        "on": "Til",
+        "partly": "Delvist til",
+        "off": "Fra",
+        "unknown": "Kunne ikke tjekke",
+        "none": "Ikke i brug"
+      },
+      "on": "Apps og browsere, der understøtter det, forbinder til denne server med post-kvante-kryptering.",
+      "partly": "Nogle af serverens HTTPS-adresser bruger post-kvante-kryptering, og andre gør ikke. Dem markeret Almindelig går gennem en reverse proxy eller ingress, som bestemmer det.",
+      "off": "Serverens HTTPS-adresse bruger kun almindelig kryptering. Den går gennem en reverse proxy eller ingress, som bestemmer det, og de fleste kan slå post-kvante-kryptering til.",
+      "unknown": "Matinee kunne ikke forbinde til sin egen HTTPS-adresse for at tjekke den.",
+      "none": "Serveren kan kun nås via almindelig http på dit hjemmenetværk, så der er ingen HTTPS at beskytte. Med fjernadgang eller en HTTPS-adresse er det slået til af sig selv.",
+      "kind": {
+        "remote": "Fjernadgang",
+        "public": "Offentlig adresse",
+        "current": "Denne adresse"
+      },
+      "pq": "Post-kvante",
+      "classic": "Almindelig",
+      "notChecked": "Ikke tjekket",
+      "connections": "{{pq}} af {{total}} forbindelser udefra har brugt det, siden serveren startede.",
+      "others": "De andre kom fra apps eller browsere, der ikke tilbyder det endnu.",
+      "howTo": "Sådan slår du det til",
+      "learnMore": "Læs mere"
+    },
     "playback": {
       "title": "Afspilning",
       "autoPlay": "Afspil næste afsnit",
@@ -960,7 +989,7 @@
       },
       "network": {
         "title": "Netværk",
-        "hint": "Hjemmenetværk og fjernadgang"
+        "hint": "Hjemmenetværk, fjernadgang og kryptering"
       },
       "add-ons": {
         "title": "Tilføjelser",

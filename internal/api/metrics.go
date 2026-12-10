@@ -128,6 +128,12 @@ func (s *Server) metrics(w http.ResponseWriter, r *http.Request) {
 		b.histogram("matinee_segment_wait_seconds", "How long players wait for each transcoded piece they ask for. Long waits are buffering.", s.Transcoder.SegmentWaits)
 	}
 	writeRuntimeMetrics(&b)
+	if s.Remote != nil {
+		b.help("matinee_remote_tls_handshakes_total", "counter", "Connections to the remote access port since the server started, by the key exchange they agreed on. post_quantum=\"false\" ones come from apps or browsers that don't offer a post-quantum one yet.")
+		for _, k := range s.Remote.KeyExchanges() {
+			b.sample("matinee_remote_tls_handshakes_total", float64(k.Connections), "key_exchange", k.Name, "post_quantum", strconv.FormatBool(k.PostQuantum))
+		}
+	}
 
 	libs, _ := s.Store.Libraries(r.Context())
 	disks := s.disks(s.storageUses(libs))

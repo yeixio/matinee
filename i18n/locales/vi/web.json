@@ -804,6 +804,35 @@
       "findable": "Nếu địa chỉ internet của nhà bạn thay đổi, các ứng dụng vẫn tìm thấy máy chủ này.",
       "direct": "Các ứng dụng luôn kết nối thẳng tới máy chủ này, không bao giờ qua máy chủ của người khác, nên cần một địa chỉ công khai từ nhà cung cấp internet."
     },
+    "encryption": {
+      "title": "Mã hóa hậu lượng tử",
+      "aboutLabel": "Mã hóa hậu lượng tử là gì?",
+      "about": "Mã hóa giữ cho nội dung bạn xem được riêng tư trên đường đến thiết bị của bạn. Mã hóa hậu lượng tử thỏa thuận khóa theo cách mà ngay cả máy tính lượng tử trong tương lai cũng không phá được, nên lưu lượng bị ghi lại hôm nay sẽ không thể giải mã sau này. Ứng dụng và trình duyệt hỗ trợ sẽ tự dùng nó; số còn lại vẫn kết nối bằng mã hóa tiêu chuẩn.",
+      "state": {
+        "on": "Bật",
+        "partly": "Bật một phần",
+        "off": "Tắt",
+        "unknown": "Không kiểm tra được",
+        "none": "Không dùng"
+      },
+      "on": "Ứng dụng và trình duyệt hỗ trợ kết nối với máy chủ này bằng mã hóa hậu lượng tử.",
+      "partly": "Một số địa chỉ HTTPS của máy chủ này dùng mã hóa hậu lượng tử, một số thì không. Những địa chỉ ghi Tiêu chuẩn đi qua reverse proxy hoặc ingress, và nó quyết định.",
+      "off": "Địa chỉ HTTPS của máy chủ này chỉ dùng mã hóa tiêu chuẩn. Nó đi qua reverse proxy hoặc ingress, nó quyết định, và hầu hết có thể bật mã hóa hậu lượng tử.",
+      "unknown": "Matinee không kết nối được tới địa chỉ HTTPS của chính nó để kiểm tra.",
+      "none": "Máy chủ này chỉ truy cập được qua http thường trong mạng gia đình, nên không có HTTPS nào cần bảo vệ. Khi có truy cập từ xa hoặc địa chỉ HTTPS, nó tự bật.",
+      "kind": {
+        "remote": "Truy cập từ xa",
+        "public": "Địa chỉ công khai",
+        "current": "Địa chỉ này"
+      },
+      "pq": "Hậu lượng tử",
+      "classic": "Tiêu chuẩn",
+      "notChecked": "Chưa kiểm tra",
+      "connections": "{{pq}} trên {{total}} kết nối từ bên ngoài đã dùng nó kể từ khi máy chủ khởi động.",
+      "others": "Số còn lại đến từ ứng dụng hoặc trình duyệt chưa hỗ trợ.",
+      "howTo": "Cách bật",
+      "learnMore": "Tìm hiểu thêm"
+    },
     "playback": {
       "title": "Phát lại",
       "autoPlay": "Phát tập tiếp theo",
@@ -954,7 +983,7 @@
       },
       "network": {
         "title": "Mạng",
-        "hint": "Mạng gia đình và truy cập từ xa"
+        "hint": "Mạng gia đình, truy cập từ xa và mã hóa"
       },
       "add-ons": {
         "title": "Tiện ích bổ sung",

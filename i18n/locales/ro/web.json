@@ -816,6 +816,35 @@
       "findable": "Dacă adresa de internet a casei se schimbă, aplicațiile găsesc în continuare acest server.",
       "direct": "Aplicațiile se conectează mereu direct la acest server, niciodată prin serverul altcuiva, deci e nevoie de o adresă publică de la furnizorul de internet."
     },
+    "encryption": {
+      "title": "Criptare post-cuantică",
+      "aboutLabel": "Ce este criptarea post-cuantică?",
+      "about": "Criptarea păstrează privat ce urmărești pe drumul spre dispozitivele tale. Criptarea post-cuantică stabilește cheile într-un mod pe care nici un viitor computer cuantic nu îl poate sparge, așa că traficul înregistrat azi nu va putea fi decriptat mai târziu. Aplicațiile și browserele compatibile o folosesc singure; celelalte se conectează în continuare cu criptare standard.",
+      "state": {
+        "on": "Activată",
+        "partly": "Activată parțial",
+        "off": "Dezactivată",
+        "unknown": "Nu s-a putut verifica",
+        "none": "Nefolosită"
+      },
+      "on": "Aplicațiile și browserele compatibile se conectează la acest server cu criptare post-cuantică.",
+      "partly": "Unele adrese HTTPS ale acestui server folosesc criptare post-cuantică, altele nu. Cele marcate Standard trec printr-un proxy invers sau ingress, care decide.",
+      "off": "Adresa HTTPS a acestui server folosește doar criptare standard. Trece printr-un proxy invers sau ingress, care decide, iar majoritatea pot activa criptarea post-cuantică.",
+      "unknown": "Matinee nu s-a putut conecta la propria adresă HTTPS ca s-o verifice.",
+      "none": "Acest server e accesibil doar prin http simplu în rețeaua de acasă, deci nu există HTTPS de protejat. Cu acces de la distanță sau o adresă HTTPS, se activează singură.",
+      "kind": {
+        "remote": "Acces de la distanță",
+        "public": "Adresă publică",
+        "current": "Această adresă"
+      },
+      "pq": "Post-cuantică",
+      "classic": "Standard",
+      "notChecked": "Neverificată",
+      "connections": "{{pq}} din {{total}} conexiuni din afară au folosit-o de la pornirea serverului.",
+      "others": "Celelalte au venit din aplicații sau browsere care încă nu o oferă.",
+      "howTo": "Cum o activezi",
+      "learnMore": "Află mai multe"
+    },
     "playback": {
       "title": "Redare",
       "autoPlay": "Redă episodul următor",
@@ -966,7 +995,7 @@
       },
       "network": {
         "title": "Rețea",
-        "hint": "Rețeaua de acasă și acces la distanță"
+        "hint": "Rețea de acasă, acces de la distanță și criptare"
       },
       "add-ons": {
         "title": "Suplimente",

@@ -185,7 +185,25 @@ export type RemoteStatus = {
   connect?: ConnectStatus
   certificateExpires?: string
   checkedAt?: string
+  // What connections to the remote access port agreed on since the server
+  // started, most used first; postQuantum ones resist a quantum computer.
+  keyExchanges?: { name: string; postQuantum: boolean; connections: number }[]
 }
+
+// Settings → Network → Encryption: whether this server's HTTPS addresses
+// use post-quantum encryption. kind: remote (Matinee's own remote access
+// port), public (MATINEE_PUBLIC_URL) or current (the address this page came
+// through). problem: the server couldn't connect to check.
+export type EncryptionCheck = {
+  kind: 'remote' | 'public' | 'current'
+  url?: string
+  postQuantum: boolean
+  keyExchange?: string
+  problem?: string
+  connections?: number
+  postQuantumConnections?: number
+}
+export type EncryptionStatus = { state: 'on' | 'partly' | 'off' | 'unknown' | 'none'; checks: EncryptionCheck[] }
 
 // checkout: a checkout is open, waiting for payment.
 export type ConnectStatus = { state: 'none' | 'checkout' | 'active' | 'ended'; until?: string; checkout?: string; problem?: string }
@@ -1762,6 +1780,7 @@ export const api = {
 
   analysis: () => request<AnalysisStatus>('GET', '/api/v1/analysis'),
   health: () => request<Health>('GET', '/api/v1/admin/health'),
+  encryption: () => request<EncryptionStatus>('GET', '/api/v1/admin/encryption'),
   logs: (q: LogQuery) => request<{ lines: LogLine[]; more: boolean; crash?: string }>('GET', `/api/v1/admin/logs?${logParams(q)}`),
   logRuns: () => request<{ runs: LogRun[]; kept: boolean }>('GET', '/api/v1/admin/logs/runs'),
   logsDownloadURL: (q: LogQuery) => `/api/v1/admin/logs/download?${logParams(q)}`,

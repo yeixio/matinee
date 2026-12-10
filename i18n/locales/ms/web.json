@@ -804,6 +804,35 @@
       "findable": "Jika alamat internet rumah anda berubah, apl masih menemui pelayan ini.",
       "direct": "Apl sentiasa bersambung terus ke pelayan ini, tidak pernah melalui pelayan orang lain, jadi ini memerlukan alamat awam daripada penyedia internet anda."
     },
+    "encryption": {
+      "title": "Penyulitan pasca-kuantum",
+      "aboutLabel": "Apakah penyulitan pasca-kuantum?",
+      "about": "Penyulitan memastikan apa yang anda tonton kekal peribadi dalam perjalanan ke peranti anda. Penyulitan pasca-kuantum menetapkan kuncinya dengan cara yang tidak dapat dipecahkan walaupun oleh komputer kuantum masa depan, jadi trafik yang dirakam hari ini tidak dapat dinyahsulit kemudian. Apl dan pelayar yang menyokongnya menggunakannya sendiri; yang lain masih bersambung dengan penyulitan standard.",
+      "state": {
+        "on": "Hidup",
+        "partly": "Hidup sebahagian",
+        "off": "Mati",
+        "unknown": "Tidak dapat menyemak",
+        "none": "Tidak digunakan"
+      },
+      "on": "Apl dan pelayar yang menyokongnya bersambung ke pelayan ini dengan penyulitan pasca-kuantum.",
+      "partly": "Sesetengah alamat HTTPS pelayan ini menggunakan penyulitan pasca-kuantum dan sesetengah tidak. Yang ditanda Standard melalui proksi songsang atau ingress, yang menentukannya.",
+      "off": "Alamat HTTPS pelayan ini hanya menggunakan penyulitan standard. Ia melalui proksi songsang atau ingress, yang menentukannya, dan kebanyakannya boleh menghidupkan penyulitan pasca-kuantum.",
+      "unknown": "Matinee tidak dapat bersambung ke alamat HTTPS sendiri untuk menyemaknya.",
+      "none": "Pelayan ini hanya boleh dicapai melalui http biasa di rangkaian rumah anda, jadi tiada HTTPS untuk dilindungi. Dengan akses jauh atau alamat HTTPS, ia hidup dengan sendirinya.",
+      "kind": {
+        "remote": "Akses jauh",
+        "public": "Alamat awam",
+        "current": "Alamat ini"
+      },
+      "pq": "Pasca-kuantum",
+      "classic": "Standard",
+      "notChecked": "Belum disemak",
+      "connections": "{{pq}} daripada {{total}} sambungan dari luar menggunakannya sejak pelayan dimulakan.",
+      "others": "Selebihnya datang daripada apl atau pelayar yang belum menawarkannya.",
+      "howTo": "Cara menghidupkannya",
+      "learnMore": "Ketahui lebih lanjut"
+    },
     "playback": {
       "title": "Main balik",
       "autoPlay": "Main episod seterusnya",
@@ -954,7 +983,7 @@
       },
       "network": {
         "title": "Rangkaian",
-        "hint": "Rangkaian rumah dan akses jauh"
+        "hint": "Rangkaian rumah, akses jauh dan penyulitan"
       },
       "add-ons": {
         "title": "Tambahan",

@@ -810,6 +810,35 @@
       "findable": "Wenn sich die Internetadresse deines Zuhauses ändert, finden die Apps diesen Server trotzdem.",
       "direct": "Die Apps verbinden sich immer direkt mit diesem Server, nie über einen fremden, deshalb braucht es eine öffentliche Adresse von deinem Internetanbieter."
     },
+    "encryption": {
+      "title": "Post-Quanten-Verschlüsselung",
+      "aboutLabel": "Was ist Post-Quanten-Verschlüsselung?",
+      "about": "Verschlüsselung hält privat, was du schaust, auf dem Weg zu deinen Geräten. Post-Quanten-Verschlüsselung vereinbart ihre Schlüssel so, dass selbst ein künftiger Quantencomputer sie nicht knacken kann. Was heute mitgeschnitten wird, lässt sich also auch später nicht entschlüsseln. Apps und Browser, die sie unterstützen, nutzen sie von selbst; alle anderen verbinden sich weiter mit normaler Verschlüsselung.",
+      "state": {
+        "on": "An",
+        "partly": "Teilweise an",
+        "off": "Aus",
+        "unknown": "Konnte nicht prüfen",
+        "none": "Nicht genutzt"
+      },
+      "on": "Apps und Browser, die sie unterstützen, verbinden sich mit Post-Quanten-Verschlüsselung mit diesem Server.",
+      "partly": "Einige HTTPS-Adressen dieses Servers nutzen Post-Quanten-Verschlüsselung, andere nicht. Die als Normal markierten laufen über einen Reverse Proxy oder Ingress, der das entscheidet.",
+      "off": "Die HTTPS-Adresse dieses Servers nutzt nur normale Verschlüsselung. Sie läuft über einen Reverse Proxy oder Ingress, der das entscheidet, und die meisten können Post-Quanten-Verschlüsselung einschalten.",
+      "unknown": "Matinee konnte seine eigene HTTPS-Adresse nicht erreichen, um sie zu prüfen.",
+      "none": "Dieser Server ist nur über einfaches http in deinem Heimnetz erreichbar, also gibt es kein HTTPS zu schützen. Mit Fernzugriff oder einer HTTPS-Adresse ist sie von selbst an.",
+      "kind": {
+        "remote": "Fernzugriff",
+        "public": "Öffentliche Adresse",
+        "current": "Diese Adresse"
+      },
+      "pq": "Post-Quanten",
+      "classic": "Normal",
+      "notChecked": "Nicht geprüft",
+      "connections": "{{pq}} von {{total}} Verbindungen von unterwegs seit dem Start des Servers nutzten sie.",
+      "others": "Die übrigen kamen von Apps oder Browsern, die sie noch nicht anbieten.",
+      "howTo": "So schaltest du sie ein",
+      "learnMore": "Mehr erfahren"
+    },
     "playback": {
       "title": "Wiedergabe",
       "autoPlay": "Nächste Folge abspielen",
@@ -960,7 +989,7 @@
       },
       "network": {
         "title": "Netzwerk",
-        "hint": "Heimnetz und Fernzugriff"
+        "hint": "Heimnetz, Fernzugriff und Verschlüsselung"
       },
       "add-ons": {
         "title": "Erweiterungen",

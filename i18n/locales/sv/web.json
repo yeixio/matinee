@@ -810,6 +810,35 @@
       "findable": "Om hemmets internetadress ändras hittar apparna ändå den här servern.",
       "direct": "Apparna ansluter alltid direkt till den här servern, aldrig via någon annans, så det behövs en offentlig adress från din internetleverantör."
     },
+    "encryption": {
+      "title": "Postkvantkryptering",
+      "aboutLabel": "Vad är postkvantkryptering?",
+      "about": "Kryptering håller det du tittar på privat på vägen till dina enheter. Postkvantkryptering kommer överens om sina nycklar på ett sätt som inte ens en framtida kvantdator kan knäcka, så trafik som någon spelar in i dag inte kan dekrypteras senare. Appar och webbläsare som stöder det använder det av sig själva; resten ansluter fortfarande med vanlig kryptering.",
+      "state": {
+        "on": "På",
+        "partly": "Delvis på",
+        "off": "Av",
+        "unknown": "Kunde inte kontrollera",
+        "none": "Används inte"
+      },
+      "on": "Appar och webbläsare som stöder det ansluter till den här servern med postkvantkryptering.",
+      "partly": "Vissa av serverns HTTPS-adresser använder postkvantkryptering och andra inte. De som är märkta Vanlig går via en omvänd proxy eller ingress, som bestämmer det.",
+      "off": "Serverns HTTPS-adress använder bara vanlig kryptering. Den går via en omvänd proxy eller ingress, som bestämmer det, och de flesta kan slå på postkvantkryptering.",
+      "unknown": "Matinee kunde inte ansluta till sin egen HTTPS-adress för att kontrollera den.",
+      "none": "Servern nås bara via vanlig http i ditt hemnätverk, så det finns ingen HTTPS att skydda. Med fjärråtkomst eller en HTTPS-adress är det på av sig självt.",
+      "kind": {
+        "remote": "Fjärråtkomst",
+        "public": "Offentlig adress",
+        "current": "Den här adressen"
+      },
+      "pq": "Postkvant",
+      "classic": "Vanlig",
+      "notChecked": "Inte kontrollerad",
+      "connections": "{{pq}} av {{total}} anslutningar utifrån har använt det sedan servern startade.",
+      "others": "De andra kom från appar eller webbläsare som inte erbjuder det än.",
+      "howTo": "Så slår du på det",
+      "learnMore": "Läs mer"
+    },
     "playback": {
       "title": "Uppspelning",
       "autoPlay": "Spela nästa avsnitt",
@@ -960,7 +989,7 @@
       },
       "network": {
         "title": "Nätverk",
-        "hint": "Hemnätverk och fjärråtkomst"
+        "hint": "Hemnätverk, fjärråtkomst och kryptering"
       },
       "add-ons": {
         "title": "Tillägg",

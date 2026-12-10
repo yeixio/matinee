@@ -810,6 +810,35 @@
       "findable": "Ha az otthoni internetcím megváltozik, az alkalmazások akkor is megtalálják ezt a szervert.",
       "direct": "Az alkalmazások mindig közvetlenül ehhez a szerverhez csatlakoznak, soha nem más szerverén át, ezért nyilvános címre van szükség az internetszolgáltatódtól."
     },
+    "encryption": {
+      "title": "Posztkvantum titkosítás",
+      "aboutLabel": "Mi az a posztkvantum titkosítás?",
+      "about": "A titkosítás bizalmasan tartja, amit nézel, amíg eljut az eszközeidre. A posztkvantum titkosítás úgy egyezik meg a kulcsokról, hogy azt még egy jövőbeli kvantumszámítógép sem tudja feltörni, így a ma rögzített forgalmat később sem lehet visszafejteni. Az ezt támogató appok és böngészők maguktól használják; a többiek továbbra is normál titkosítással csatlakoznak.",
+      "state": {
+        "on": "Be",
+        "partly": "Részben be",
+        "off": "Ki",
+        "unknown": "Nem sikerült ellenőrizni",
+        "none": "Nincs használatban"
+      },
+      "on": "Az ezt támogató appok és böngészők posztkvantum titkosítással csatlakoznak ehhez a szerverhez.",
+      "partly": "A szerver egyes HTTPS-címei posztkvantum titkosítást használnak, mások nem. A Normál jelölésűek egy fordított proxyn vagy ingressen mennek át, és az dönt.",
+      "off": "A szerver HTTPS-címe csak normál titkosítást használ. Egy fordított proxyn vagy ingressen megy át, és az dönt; a legtöbbnél bekapcsolható a posztkvantum titkosítás.",
+      "unknown": "A Matinee nem tudott csatlakozni a saját HTTPS-címéhez, hogy ellenőrizze.",
+      "none": "Ez a szerver csak sima http-n érhető el az otthoni hálózaton, így nincs védendő HTTPS. Távoli eléréssel vagy HTTPS-címmel magától bekapcsol.",
+      "kind": {
+        "remote": "Távoli elérés",
+        "public": "Nyilvános cím",
+        "current": "Ez a cím"
+      },
+      "pq": "Posztkvantum",
+      "classic": "Normál",
+      "notChecked": "Nincs ellenőrizve",
+      "connections": "A szerver indulása óta {{total}} kívülről jövő kapcsolatból {{pq}} használta.",
+      "others": "A többi olyan appokból vagy böngészőkből jött, amelyek még nem kínálják.",
+      "howTo": "Bekapcsolás",
+      "learnMore": "További információ"
+    },
     "playback": {
       "title": "Lejátszás",
       "autoPlay": "A következő rész lejátszása",
@@ -960,7 +989,7 @@
       },
       "network": {
         "title": "Hálózat",
-        "hint": "Otthoni hálózat és távoli elérés"
+        "hint": "Otthoni hálózat, távoli elérés és titkosítás"
       },
       "add-ons": {
         "title": "Bővítmények",

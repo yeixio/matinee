@@ -139,6 +139,10 @@ type Server struct {
 	// LookupHost resolves PublicURL's host; nil uses the system resolver.
 	LookupHost  func(ctx context.Context, host string) ([]string, error)
 	publicCheck publicCheck // whether PublicURL's address is public (see remote.go)
+	// TLSProbe checks an HTTPS address's key exchange for Settings →
+	// Encryption; nil connects for real (see encryption.go).
+	TLSProbe tlsProbe
+	probes   probeCache
 
 	// HomeListener means the home network has its own listener (HomeHandler),
 	// so requests to the main one never count as coming from home.
@@ -339,6 +343,7 @@ func (s *Server) routes() []route {
 		{"PUT /analysis", adminOnly, s.putAnalysis},
 		{"POST /items/{id}/analyze", adminOnly, s.analyzeItem},
 		{"GET /admin/health", adminOnly, s.getHealth},
+		{"GET /admin/encryption", adminOnly, s.getEncryption},
 		{"GET /admin/logs", adminOnly, s.getLogs},
 		{"GET /admin/logs/download", adminOnly, s.downloadLogs},
 		{"GET /admin/logs/runs", adminOnly, s.getLogRuns},

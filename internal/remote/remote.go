@@ -60,6 +60,9 @@ type Status struct {
 	Connect            *ConnectStatus `json:"connect,omitempty"`
 	CertificateExpires *time.Time     `json:"certificateExpires,omitempty"`
 	CheckedAt          *time.Time     `json:"checkedAt,omitempty"`
+	// KeyExchanges is what connections to the remote access port agreed
+	// on since the server started, most used first (keyexchange.go).
+	KeyExchanges []KeyExchange `json:"keyExchanges,omitempty"`
 }
 
 const (
@@ -109,6 +112,8 @@ type Manager struct {
 	alpnCert        atomic.Pointer[tls.Certificate]
 	httpToken       atomic.Pointer[httpAnswer]
 	failedChallenge atomic.Value
+
+	keyExchanges keyExchangeCounts
 }
 
 // How often a working setup is checked, and how soon a failed one is
@@ -186,6 +191,9 @@ func (m *Manager) Status() Status {
 	}
 	m.mu.Unlock()
 	s.Connect = m.ConnectStatus()
+	if s.Enabled {
+		s.KeyExchanges = m.KeyExchanges()
+	}
 	return s
 }
 

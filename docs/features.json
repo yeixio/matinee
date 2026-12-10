@@ -1137,6 +1137,19 @@
                 "androidtv": true,
                 "tvweb": true
               }
+            },
+            {
+              "name": "Post-quantum encryption away from home",
+              "doc": "/docs/server/post-quantum/",
+              "since": "v0.2.15",
+              "apps": {
+                "web": true,
+                "ios": true,
+                "android": "matinee-apps#286",
+                "appletv": true,
+                "androidtv": "matinee-apps#286",
+                "tvweb": {"na": "It's up to the TV's built-in browser, which Matinee can't change."}
+              }
             }
           ]
         }
