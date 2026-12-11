@@ -16,6 +16,16 @@ Click any poster to open its page. Everything Matinee knows about the title is h
 - **Audio and subtitle languages** in the file.
 - **Tagline, description, director, writers, music and the main cast.** Click a name to see their [page](#people).
 
+<!-- since: v0.2.15 -->
+### Full descriptions
+
+A long description is never lost. On a season's page each episode shows two lines of its description; **Read more** under it opens the rest in place, and **Show less** folds it again.
+
+In the TV apps (from version 1.0.56) a title's page shows four lines of the description beside the buttons. When there's more, **READ MORE** sits under it: press Up from the buttons to reach it and select it to open **More details**, which starts with the whole description. A phone shows the whole description on the title's page already.
+
+![A movie's page in the TV app, with Read more under a long description](../images/app-tv-read-more.webp)
+<!-- /since -->
+
 ## The buttons
 
 | Button | What it does |

@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Check, CheckCheck, ChevronRight, ImageOff, Info, LoaderCircle, Play } from 'lucide-react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
 import { api, pendingRefetch, type Item, type ItemDetail, type User } from '../api'
@@ -288,12 +289,10 @@ function EpisodeList({ items }: { items: Item[] }) {
     <section className="space-y-2">
       <h2 className="mb-4 text-lg font-semibold">{t('item.episodes')}</h2>
       {items.map((ep) => (
-        <Link
-          key={ep.id}
-          to={`/watch/${ep.id}`}
-          className="group flex gap-4 rounded-xl p-2 transition-colors hover:bg-text/5 md:p-3"
-        >
-          <div className="relative w-36 shrink-0 md:w-56">
+        // The picture and the title play the episode; the overview, cut to
+        // two lines, opens in place with Read more (Mike, 2026-12-11).
+        <div key={ep.id} className="group flex gap-4 rounded-xl p-2 transition-colors hover:bg-text/5 md:p-3">
+          <Link to={`/watch/${ep.id}`} aria-label={ep.title} className="relative w-36 shrink-0 md:w-56">
             <Artwork item={ep} type="poster" label={false} className="aspect-video rounded-lg ring-1 ring-text/5" />
             <div className="absolute inset-0 grid place-items-center opacity-0 transition-opacity group-hover:opacity-100">
               <span className="grid size-10 place-items-center rounded-full bg-black/60 backdrop-blur">
@@ -305,19 +304,50 @@ function EpisodeList({ items }: { items: Item[] }) {
                 <div className="h-full bg-accent" style={{ width: `${progressFraction(ep.positionMs, ep.durationMs) * 100}%` }} />
               </div>
             )}
-          </div>
+          </Link>
           <div className="min-w-0 flex-1 py-1">
-            <div className="flex items-baseline gap-2">
+            <Link to={`/watch/${ep.id}`} className="flex items-baseline gap-2">
               <span className="text-sm text-faint tabular-nums">{ep.index ?? '–'}</span>
-              <span className="truncate font-medium group-hover:text-accent-strong">{ep.title}</span>
+              <span className="truncate font-medium hover:text-accent-strong">{ep.title}</span>
               {ep.played && <Check className="size-4 shrink-0 text-accent" />}
-            </div>
+            </Link>
             <div className="mt-0.5 text-xs text-muted">{duration(ep.durationMs)}</div>
-            {ep.overview && <p className="mt-2 line-clamp-2 hidden text-sm text-muted sm:block">{ep.overview}</p>}
+            {ep.overview && <EpisodeOverview text={ep.overview} />}
           </div>
-        </Link>
+        </div>
       ))}
     </section>
+  )
+}
+
+// EpisodeOverview is an episode's overview in two lines, with Read more
+// when there's more of it.
+function EpisodeOverview({ text }: { text: string }) {
+  const { t } = useTranslation()
+  const [open, setOpen] = useState(false)
+  const ref = useRef<HTMLParagraphElement>(null)
+  const [cut, setCut] = useState(false)
+  // Cut is whether the two lines hide any of it, at the width it has now.
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const check = () => setCut(el.scrollHeight > el.clientHeight + 1)
+    check()
+    const ro = new ResizeObserver(check)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [text])
+  return (
+    <div className="mt-2 text-sm text-muted">
+      <p ref={ref} className={open ? '' : 'line-clamp-2'}>
+        {text}
+      </p>
+      {(cut || open) && (
+        <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="mt-0.5 font-medium text-text/80 hover:text-accent-strong">
+          {open ? t('common:music.less') : t('common:music.readMore')}
+        </button>
+      )}
+    </div>
   )
 }
 
