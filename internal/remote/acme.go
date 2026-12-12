@@ -16,6 +16,7 @@ import (
 	"net/netip"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"time"
 
@@ -159,7 +160,9 @@ func (m *Manager) challengeOrder() []challenge {
 
 // openChallenge serves the challenge's answer and forwards the router's
 // port to it, until done is called. It listens on a port of its own, since
-// NAT-PMP routers keep one forward per internal port.
+// NAT-PMP routers keep one forward per internal port: the one after the
+// remote access port (7444 next to 7443), so a firewall on the computer
+// can let it in. Only if that's taken does it take any free port.
 func (m *Manager) openChallenge(ctx context.Context, client *acme.Client, r router, chal *acme.Challenge, identifier string, ext int) (done func(), err error) {
 	if fr, ok := r.(*forwardedPort); ok {
 		// A port forwarded by hand goes to the remote access listener,
@@ -172,7 +175,7 @@ func (m *Manager) openChallenge(ctx context.Context, client *acme.Client, r rout
 		}
 		return m.clearChallenge, nil
 	}
-	l, err := net.Listen("tcp", ":0")
+	l, err := m.challengeListener()
 	if err != nil {
 		return nil, err
 	}
@@ -201,6 +204,27 @@ func (m *Manager) openChallenge(ctx context.Context, client *acme.Client, r rout
 }
 
 // prepareChallenge has the listeners answer chal.
+// ChallengePort is the port the certificate check comes in on: the one
+// after the remote access port.
+func (m *Manager) ChallengePort() int {
+	if m.port == 0 {
+		return 0
+	}
+	return m.port + 1
+}
+
+func (m *Manager) challengeListener() (net.Listener, error) {
+	host, _, _ := net.SplitHostPort(m.Addr)
+	if p := m.ChallengePort(); p != 0 && p <= 65535 {
+		l, err := net.Listen("tcp", net.JoinHostPort(host, strconv.Itoa(p)))
+		if err == nil {
+			return l, nil
+		}
+		m.Log.Warn("the certificate check's port is taken; using any free port, which a firewall on this computer may block", "port", p, "err", err)
+	}
+	return net.Listen("tcp", net.JoinHostPort(host, "0"))
+}
+
 func (m *Manager) prepareChallenge(client *acme.Client, chal *acme.Challenge, identifier string) error {
 	switch chal.Type {
 	case "http-01":

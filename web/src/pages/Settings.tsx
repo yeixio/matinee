@@ -1104,6 +1104,7 @@ function RemoteState({ status }: { status?: RemoteStatus }) {
         <Trans i18nKey="settings.remote.ready" values={{ url: status.url }} components={{ url: <span className="font-medium text-text" dir="ltr" /> }} />
         {status.router && ` ${t('settings.remote.router', { router: status.router })}`} {t('settings.remote.pickUp')}
         {status.findable && ` ${t('settings.remote.findable')}`}
+        {status.problem && <span className="mt-1 block text-danger">{status.problem}</span>}
       </>
     )
   return (

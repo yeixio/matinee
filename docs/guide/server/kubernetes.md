@@ -153,7 +153,7 @@ The chart runs a small announcer on a node's host network so the apps find the s
 <!-- since: v0.1.1 -->
 ## Watching away from home
 
-If your ingress is reachable from the internet, it's the way in from outside and there's nothing to set. If it only works at home, set `remoteAccess.enabled=true` and Matinee sets up [remote access](/docs/server/remote-access/) itself: it asks your router for a port and gets its own certificate. Talking to the router takes the node's own network, so the pod then runs on its node's host network, with ports 7171, the home port and `remoteAccess.port` (7443) opened on that node. Its key, certificate and [Matinee Connect](/docs/server/remote-access/#matinee-connect) subscription go on a small volume (`remoteAccess.persistence`) so the server keeps its identity across restarts. Don't set `MATINEE_PUBLIC_URL` alongside it.
+If your ingress is reachable from the internet, it's the way in from outside and there's nothing to set. If it only works at home, set `remoteAccess.enabled=true` and Matinee sets up [remote access](/docs/server/remote-access/) itself: it asks your router for a port and gets its own certificate. Talking to the router takes the node's own network, so the pod then runs on its node's host network, with ports 7171, the home port, `remoteAccess.port` (7443) and the port after it (7444, for renewing the certificate) opened on that node. Its key, certificate and [Matinee Connect](/docs/server/remote-access/#matinee-connect) subscription go on a small volume (`remoteAccess.persistence`) so the server keeps its identity across restarts. Don't set `MATINEE_PUBLIC_URL` alongside it.
 
 ## Following the latest build
 
