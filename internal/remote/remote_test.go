@@ -385,3 +385,73 @@ func runPebble(t *testing.T, bin, src string, refuse map[int]bool, byHand bool) 
 		t.Error("saved certificate didn't load")
 	}
 }
+
+// A certificate that can't be renewed yet keeps remote access ready while
+// it still works, with the problem shown, and isn't retried every check
+// (the CA allows only a few failed checks an hour).
+func TestRenewalFailureKeepsWorkingCertificate(t *testing.T) {
+	ip := netip.MustParseAddr("127.0.0.1")
+	mk := func(left time.Duration) *tls.Certificate {
+		return &tls.Certificate{Leaf: &x509.Certificate{
+			IPAddresses: []net.IP{net.ParseIP("127.0.0.1")},
+			NotBefore:   time.Now().Add(left - 6*24*time.Hour), NotAfter: time.Now().Add(left),
+		}}
+	}
+	r := &fakeRouter{ip: ip}
+	m := &Manager{Addr: "127.0.0.1:0", Dir: t.TempDir(), Log: slog.New(slog.DiscardHandler), Handler: http.NotFoundHandler(),
+		CA: "http://127.0.0.1:1/dir", AllowPrivate: true, FindRouter: func(context.Context) (router, error) { return r, nil }}
+	m.cert.Store(mk(24 * time.Hour))
+	m.SetEnabled(true)
+	m.check(context.Background())
+	defer m.stop(context.Background())
+	st := m.Status()
+	if st.State != StateReady || st.URL == "" || m.URL() == "" || !strings.Contains(st.Problem, "renew") {
+		t.Fatalf("status %+v", st)
+	}
+	first := m.renewFail
+	if first.IsZero() {
+		t.Fatal("renewal failure not noted")
+	}
+	m.check(context.Background())
+	if st := m.Status(); st.State != StateReady || m.renewFail != first || st.Problem == "" {
+		t.Fatalf("retried at once or lost the problem: %+v", st)
+	}
+
+	// Once it has run out, remote access fails as before.
+	m.cert.Store(mk(30 * time.Minute))
+	m.renewFail = time.Time{}
+	m.check(context.Background())
+	if st := m.Status(); st.State != StateFailed || m.URL() != "" {
+		t.Fatalf("status %+v", st)
+	}
+}
+
+// The certificate check listens on the port after the remote access port,
+// so a firewall on the computer can let it in.
+func TestChallengePort(t *testing.T) {
+	m := &Manager{Addr: "127.0.0.1:0", Log: slog.New(slog.DiscardHandler), Handler: http.NotFoundHandler()}
+	if err := m.listen(); err != nil {
+		t.Fatal(err)
+	}
+	defer m.srv.Close()
+	l, err := m.challengeListener()
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := l.Addr().(*net.TCPAddr).Port
+	l.Close()
+	if got != m.port+1 {
+		t.Errorf("challenge port %d, want %d", got, m.port+1)
+	}
+	// When it's taken, any free port does.
+	busy, err := net.Listen("tcp", "127.0.0.1:"+strconv.Itoa(m.port+1))
+	if err != nil {
+		t.Skip("port after the listener is taken:", err)
+	}
+	defer busy.Close()
+	if l, err := m.challengeListener(); err != nil {
+		t.Fatal(err)
+	} else {
+		l.Close()
+	}
+}

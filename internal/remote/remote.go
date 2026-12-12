@@ -103,6 +103,9 @@ type Manager struct {
 	router    router // nil until found
 	mapped    int    // external port forwarded to the listener; 0 if none
 	lastFail  time.Time
+	// renewFail is when getting a new certificate last failed while the
+	// old one still worked; renewing waits retryAfter before trying again.
+	renewFail time.Time
 
 	subMu      sync.Mutex // guards subscription.json and subProblem
 	subProblem string
@@ -353,12 +356,29 @@ func (m *Manager) setUp(ctx context.Context) (Status, error) {
 	}
 	m.mapped = got
 	if c := m.cert.Load(); !current(c, ip) {
-		m.Log.Info("getting a certificate for remote access", "ip", ip)
-		if c, err = m.obtain(ctx, r, ip); err != nil {
-			return st, err
+		// A certificate that's still good for this address keeps remote
+		// access going while a new one can't be had: the apps keep using
+		// the address and the connect service keeps knowing it, and Status
+		// says what's wrong in time to fix it before it runs out.
+		usable := valid(c, ip)
+		if usable && !m.renewFail.IsZero() && time.Since(m.renewFail) < retryAfter {
+			st.Problem = m.status.Problem
+		} else {
+			m.Log.Info("getting a certificate for remote access", "ip", ip)
+			fresh, err := m.obtain(ctx, r, ip)
+			switch {
+			case err == nil:
+				m.renewFail = time.Time{}
+				m.cert.Store(fresh)
+				m.Log.Info("remote access is ready", "url", url(ip, got), "expires", fresh.Leaf.NotAfter)
+			case usable:
+				m.renewFail = time.Now()
+				m.Log.Warn("couldn't renew the remote access certificate; the current one still works", "expires", c.Leaf.NotAfter, "err", err)
+				st.Problem = sentence(fmt.Sprintf("couldn't renew the certificate, which runs out %s: %v", c.Leaf.NotAfter.Format("Jan 2 15:04 MST"), err))
+			default:
+				return st, err
+			}
 		}
-		m.cert.Store(c)
-		m.Log.Info("remote access is ready", "url", url(ip, got), "expires", c.Leaf.NotAfter)
 	}
 	exp := m.cert.Load().Leaf.NotAfter
 	st.CertificateExpires = &exp
@@ -380,6 +400,20 @@ func current(c *tls.Certificate, ip netip.Addr) bool {
 	}
 	life := c.Leaf.NotAfter.Sub(c.Leaf.NotBefore)
 	return match && time.Until(c.Leaf.NotAfter) > life/3
+}
+
+// valid reports whether c is for ip and hasn't run out yet (with an hour
+// to spare, so apps don't get one that ends mid-film).
+func valid(c *tls.Certificate, ip netip.Addr) bool {
+	if c == nil || c.Leaf == nil || time.Until(c.Leaf.NotAfter) < time.Hour {
+		return false
+	}
+	for _, a := range c.Leaf.IPAddresses {
+		if b, ok := netip.AddrFromSlice(a); ok && b.Unmap() == ip {
+			return true
+		}
+	}
+	return false
 }
 
 // public reports whether ip is reachable from the internet.

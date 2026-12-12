@@ -205,7 +205,8 @@ discovery:
 # (docs/guide/server/remote-access.md). Matinee asks the home router for a
 # port and gets its own certificate, which it can only do from the node's
 # network, so this runs the pod on the host network of its node: its ports
-# (7171, the home port and remoteAccess.port) are opened on that node.
+# (7171, the home port, remoteAccess.port and the port after it, where the
+# certificate check comes in when it renews) are opened on that node.
 # Leave it off when your ingress is already reachable from the internet.
 remoteAccess:
   enabled: false

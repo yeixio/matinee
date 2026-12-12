@@ -52,6 +52,18 @@ Two setups can't be reached directly:
 
 In both cases, ask your provider for a public address (many give one for free or a small fee when asked), put the modem in bridge mode, or use your own domain through a tunnel or VPN (below).
 
+<!-- since: v0.2.15 -->
+### A firewall on the server's computer
+
+If the computer running Matinee has a firewall of its own (firewalld on Fedora, ufw on Ubuntu, the macOS firewall), let in TCP **7443**, the remote access port, and **7444**, the port the certificate check comes in on while Matinee renews it every few days. With 7444 blocked, remote access works for a few days and then stops when the certificate can't be renewed. On Fedora:
+
+```sh
+sudo firewall-cmd --permanent --add-port=7443-7444/tcp && sudo firewall-cmd --reload
+```
+
+When a renewal fails while the current certificate still works, remote access keeps going and Settings says what went wrong and when the certificate runs out, so there's time to fix it.
+<!-- /since -->
+
 <!-- since: v0.1.1 -->
 ### Forwarding a port yourself
 
