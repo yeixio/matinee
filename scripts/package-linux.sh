@@ -126,9 +126,14 @@ overrides:
   rpm:
     # Fedora's ffmpeg-free and RPM Fusion's ffmpeg both provide these.
     depends: [/usr/bin/ffmpeg, /usr/bin/ffprobe, shadow-utils]
+# xz, not nfpm's default gzip: the games' MAME core alone is 240 MB, and
+# a gzip package passed GitHub's 100 MB file limit on the packages branch
+# (0.2.15). xz makes them about a third smaller.
+deb:
+  compression: xz
 YAML
   if [ "$rpmarch" != - ]; then
-    printf 'rpm:\n  arch: %s\n' "$rpmarch" >> "$cfg"
+    printf 'rpm:\n  arch: %s\n  compression: xz\n' "$rpmarch" >> "$cfg"
   fi
   nfpm package -p deb -f "$cfg" -t "dist/matinee_${VERSION}_${debarch}.deb"
   if [ "$rpmarch" != - ]; then
