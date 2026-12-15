@@ -94,6 +94,12 @@ An admin can turn on **Look up lyrics online** in **Settings → Content → Lyr
 ![Settings → Content → Lyrics](../images/settings-lyrics.webp)
 <!-- /since -->
 
+<!-- since: v0.2.15 -->
+## Play on another player
+
+**Play on**, in the bar along the bottom and in the full player, hands what's playing to another player: a TV app, a phone, or an [Air-Mixer](/docs/server/air-mixer/) speaker group. It lists your players that are online (an admin sees everyone's). Pick one and the song carries on there from the same place, and the browser pauses. A radio station starts live, and a book carries on from the same place in the book. The home guest and kids profiles are asked to sign in first.
+<!-- /since -->
+
 ## Play next and Add to queue
 
 The **⋯** button on any song, album or artist has:

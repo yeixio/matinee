@@ -918,6 +918,19 @@
               }
             },
             {
+              "name": "Play on another player",
+              "doc": "/docs/watching/music/#play-on-another-player",
+              "since": "v0.2.15",
+              "apps": {
+                "web": true,
+                "ios": "matinee-apps#290",
+                "android": "matinee-apps#290",
+                "appletv": {"na": "A TV is the player music is handed to."},
+                "androidtv": {"na": "A TV is the player music is handed to."},
+                "tvweb": {"na": "A TV is the player music is handed to."}
+              }
+            },
+            {
               "name": "Lyrics",
               "doc": "/docs/watching/music/#lyrics",
               "since": "v0.1.14",
