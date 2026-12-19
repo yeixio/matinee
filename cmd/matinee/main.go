@@ -190,6 +190,11 @@ func run() (err error) {
 	if cfg.Wikidata {
 		fetcher.Awards = metadata.NewWikidata(version.Version)
 	}
+	// IMDb, Rotten Tomatoes and Metacritic scores, once there's an OMDb key
+	// (see internal/api/scores.go). The key is read for each lookup, so one
+	// an admin saves is used at once.
+	omdb := metadata.NewOMDb(func(ctx context.Context) (string, error) { return api.OMDbKey(ctx, db, cfg.OMDbKey) })
+	fetcher.Scores = omdb
 	// Covers for admins to pick share the lookups' clients, which keep to
 	// each service's rate limit.
 	var mb *metadata.MusicBrainz
@@ -423,6 +428,8 @@ func run() (err error) {
 			fetcher.FetchLibrary(ctx, lib)
 		}
 	}
+	apiServer.OMDb, apiServer.OMDbFallback = omdb, cfg.OMDbKey
+	apiServer.OnOMDbKey = func() { go fetcher.ScoreAll(ctx) }
 	apiServer.OnTMDBKey = func() {
 		if cfg.Wikipedia {
 			fetcher.Providers = append(fetcher.Providers, metadata.NewWikipedia(version.Version))

@@ -924,6 +924,18 @@
       "remove": "Remove saved key",
       "saved": "Saved. Matinee is filling in posters and details now."
     },
+    "scores": {
+      "title": "Scores",
+      "intro": "Title pages can show what movies and shows scored on IMDb, Rotten Tomatoes and Metacritic. The scores come from OMDb, with a free API key from <site>omdbapi.com</site>. OMDb emails the key with a link that turns it on; open that link first.",
+      "usingSaved": "Using the key saved here, ending in {{hint}}.",
+      "usingEnvironment": "Using the key from MATINEE_OMDB_KEY, ending in {{hint}}. A key saved here replaces it.",
+      "none": "No key yet, so title pages show no scores.",
+      "label": "OMDb API key",
+      "limit": "A free key looks up 1,000 titles a day, so a big library fills in over a few days. Scores are checked again every two weeks in a title's first year, and every six months after that.",
+      "save": "Save key",
+      "remove": "Remove saved key",
+      "saved": "Saved. Matinee is looking up scores now."
+    },
     "podcastIndex": {
       "title": "Podcast search",
       "intro": "Searching for podcasts uses Podcast Index, a free and open directory. Get a free API key and secret at <site>api.podcastindex.org</site>. Shows can always be added by their feed address without one.",
@@ -981,7 +993,7 @@
       },
       "content": {
         "title": "Content",
-        "hint": "Posters, podcast and subtitle search, lyrics, trailers and Home rows"
+        "hint": "Posters, scores, podcast and subtitle search, lyrics, trailers and Home rows"
       },
       "streaming": {
         "title": "Streaming",

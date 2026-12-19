@@ -12,6 +12,9 @@ Click any poster to open its page. Everything Matinee knows about the title is h
 ## At the top
 
 - **The basics:** year, age rating, length, TMDB's rating and genres.
+<!-- since: v0.2.17 -->
+- **Scores** from IMDb, Rotten Tomatoes and Metacritic, once an admin adds an OMDb key. See [IMDb, Rotten Tomatoes and Metacritic scores](/docs/getting-started/scores/).
+<!-- /since -->
 - **Badges** for the picture and sound, from [media analysis](/docs/server/media-analysis/): 4K, HDR10, Dolby Vision, Dolby Atmos, 5.1 and so on.
 - **Audio and subtitle languages** in the file.
 - **Tagline, description, director, writers, music and the main cast.** Click a name to see their [page](#people).

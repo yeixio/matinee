@@ -69,6 +69,11 @@ func (s *Server) addDetails(ctx context.Context, v *itemView) error {
 	}
 	v.Details = d
 	v.Credits = &credits
+	if it.Kind == "movie" || it.Kind == "show" {
+		if v.Scores, err = s.Store.ItemScores(ctx, it.ID); err != nil {
+			return err
+		}
+	}
 	return nil
 }
 

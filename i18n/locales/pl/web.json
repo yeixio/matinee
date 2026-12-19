@@ -936,6 +936,18 @@
       "remove": "Usuń zapisany klucz",
       "saved": "Zapisano. Matinee uzupełnia teraz plakaty i szczegóły."
     },
+    "scores": {
+      "title": "Oceny",
+      "intro": "Strony tytułów mogą pokazywać oceny filmów i seriali w IMDb, Rotten Tomatoes i Metacritic. Oceny pochodzą z OMDb, z bezpłatnym kluczem API z <site>omdbapi.com</site>. OMDb wysyła klucz e-mailem z linkiem, który go włącza; najpierw otwórz ten link.",
+      "usingSaved": "Używany jest klucz zapisany tutaj, kończący się na {{hint}}.",
+      "usingEnvironment": "Używany jest klucz z MATINEE_OMDB_KEY, kończący się na {{hint}}. Klucz zapisany tutaj go zastąpi.",
+      "none": "Nie ma jeszcze klucza, więc strony tytułów nie pokazują ocen.",
+      "label": "Klucz API OMDb",
+      "limit": "Bezpłatny klucz sprawdza 1000 tytułów dziennie, więc duża biblioteka uzupełni się w kilka dni. Oceny są sprawdzane ponownie co dwa tygodnie w pierwszym roku tytułu, a potem co sześć miesięcy.",
+      "save": "Zapisz klucz",
+      "remove": "Usuń zapisany klucz",
+      "saved": "Zapisano. Matinee wyszukuje teraz oceny."
+    },
     "podcastIndex": {
       "title": "Wyszukiwanie podcastów",
       "intro": "Wyszukiwanie podcastów korzysta z Podcast Index, wolnego i otwartego katalogu. Darmowy klucz i sekret API zdobędziesz na <site>api.podcastindex.org</site>. Bez nich audycje zawsze można dodać po adresie kanału.",
@@ -993,7 +1005,7 @@
       },
       "content": {
         "title": "Treści",
-        "hint": "Plakaty, wyszukiwanie podcastów i napisów, teksty piosenek, zwiastuny i rzędy na stronie głównej"
+        "hint": "Plakaty, oceny, wyszukiwanie podcastów i napisów, teksty piosenek, zwiastuny i rzędy na stronie głównej"
       },
       "streaming": {
         "title": "Strumieniowanie",

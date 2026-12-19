@@ -924,6 +924,18 @@
       "remove": "Poista tallennettu avain",
       "saved": "Tallennettu. Matinee täydentää nyt julisteita ja tietoja."
     },
+    "scores": {
+      "title": "Arviot",
+      "intro": "Nimikkeiden sivuilla voi näkyä, millaiset arviot elokuvat ja sarjat ovat saaneet IMDb:ssä, Rotten Tomatoesissa ja Metacriticissä. Arviot tulevat OMDb:stä ilmaisella API-avaimella osoitteesta <site>omdbapi.com</site>. OMDb lähettää avaimen sähköpostilla, jossa on linkki sen käyttöönottoon; avaa se linkki ensin.",
+      "usingSaved": "Käytössä on tähän tallennettu avain, joka päättyy {{hint}}.",
+      "usingEnvironment": "Käytössä on MATINEE_OMDB_KEY-avain, joka päättyy {{hint}}. Tähän tallennettu avain korvaa sen.",
+      "none": "Avainta ei vielä ole, joten nimikkeiden sivuilla ei näy arvioita.",
+      "label": "OMDb-API-avain",
+      "limit": "Ilmainen avain hakee 1 000 nimikettä päivässä, joten suuri kirjasto täyttyy muutamassa päivässä. Arviot tarkistetaan uudelleen kahden viikon välein nimikkeen ensimmäisenä vuonna ja sen jälkeen puolen vuoden välein.",
+      "save": "Tallenna avain",
+      "remove": "Poista tallennettu avain",
+      "saved": "Tallennettu. Matinee hakee nyt arvioita."
+    },
     "podcastIndex": {
       "title": "Podcastien haku",
       "intro": "Podcastien haku käyttää Podcast Indexiä, vapaata ja avointa hakemistoa. Hanki ilmainen API-avain ja salaisuus osoitteesta <site>api.podcastindex.org</site>. Ilman niitäkin ohjelmia voi aina lisätä syötteen osoitteella.",
@@ -981,7 +993,7 @@
       },
       "content": {
         "title": "Sisältö",
-        "hint": "Julisteet, podcastien ja tekstitysten haku, laulujen sanat, trailerit ja Kotinäkymän rivit"
+        "hint": "Julisteet, arviot, podcastien ja tekstitysten haku, laulujen sanat, trailerit ja Kotinäkymän rivit"
       },
       "streaming": {
         "title": "Suoratoisto",

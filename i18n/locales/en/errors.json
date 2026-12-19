@@ -140,6 +140,8 @@
   "nothing_found_to_play": "nothing found to play",
   "nothing_saved_under_that_name": "nothing saved under that name",
   "nothing_to_import": "nothing to import",
+  "omdb_couldnt_be_reached_to_check_the_key": "OMDb couldn't be reached to check the key",
+  "omdb_didnt_accept_that_key": "OMDb didn't accept that key",
   "on_kubernetes_the_data_folder_is_emptied_whenever_matinees_pod_is_replaced_so_the_database_cant_be_a_sqlite_file_there_move_it_to_a_postgresql_database": "on Kubernetes the data folder is emptied whenever Matinee's pod is replaced, so the database can't be a SQLite file there; move it to a PostgreSQL database",
   "only_a_movies_or_an_episodes_file_can_be_replaced": "only a movie's or an episode's file can be replaced",
   "only_admins_add_titles_on_this_server": "only admins add titles on this server",

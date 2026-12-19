@@ -75,6 +75,8 @@
   "not_available_on_a_kids_profile": "na dětském profilu nedostupné",
   "nothing_saved_under_that_name": "pod tímto názvem není nic uloženo",
   "nothing_to_import": "není co importovat",
+  "omdb_couldnt_be_reached_to_check_the_key": "OMDb se nepodařilo kontaktovat kvůli kontrole klíče",
+  "omdb_didnt_accept_that_key": "OMDb tento klíč nepřijal",
   "only_a_movies_or_an_episodes_file_can_be_replaced": "nahradit lze jen soubor filmu nebo dílu",
   "only_admins_add_titles_on_this_server": "na tomto serveru přidávají tituly jen správci",
   "only_an_admin_can_change_a_shared_collection": "sdílenou kolekci může měnit jen správce",

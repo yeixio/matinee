@@ -128,8 +128,11 @@ try {
     await page.getByRole('searchbox').or(page.getByRole('textbox')).first().fill('harbor')
     await shot(page, 'search')
 
+    // Scores come after the details; wait for them to be looked up.
+    for (let i = 0; i < 40 && !(await api(token, 'GET', `/items/${lm.id}`)).scores; i++) await sleep(250)
     await page.goto(`${origin}/item/${lm.id}`)
     await shot(page, 'movie')
+    await shot(page, 'scores', { target: page.locator('h1').locator('..') })
     await page.getByRole('heading', { name: 'Cast' }).scrollIntoViewIfNeeded()
     await page.mouse.wheel(0, 500)
     await shot(page, 'movie-more')
@@ -788,6 +791,7 @@ try {
     await shot(page, 'time-zone', { target: section(page, 'Time zone') })
     await settings(page, 'content')
     await shot(page, 'tmdb-key', { target: section(page, 'Posters and details') })
+    await shot(page, 'scores-key', { target: section(page, 'Scores') })
     await shot(page, 'settings-lyrics', { target: section(page, 'Lyrics') })
     await shot(page, 'trailers', { target: section(page, 'Trailers') })
     await shot(page, 'holiday-rows', { target: section(page, 'Home') })

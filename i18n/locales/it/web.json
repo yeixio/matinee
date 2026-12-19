@@ -930,6 +930,18 @@
       "remove": "Rimuovi la chiave salvata",
       "saved": "Salvata. Matinee sta completando locandine e dettagli."
     },
+    "scores": {
+      "title": "Punteggi",
+      "intro": "Le pagine dei titoli possono mostrare i punteggi di film e serie su IMDb, Rotten Tomatoes e Metacritic. I punteggi arrivano da OMDb, con una chiave API gratuita da <site>omdbapi.com</site>. OMDb invia la chiave via e-mail con un link che la attiva; apri prima quel link.",
+      "usingSaved": "Viene usata la chiave salvata qui, che termina con {{hint}}.",
+      "usingEnvironment": "Viene usata la chiave di MATINEE_OMDB_KEY, che termina con {{hint}}. Una chiave salvata qui la sostituisce.",
+      "none": "Nessuna chiave per ora, quindi le pagine dei titoli non mostrano punteggi.",
+      "label": "Chiave API OMDb",
+      "limit": "Una chiave gratuita cerca 1.000 titoli al giorno, quindi una libreria grande si completa in pochi giorni. I punteggi vengono ricontrollati ogni due settimane nel primo anno di un titolo e poi ogni sei mesi.",
+      "save": "Salva chiave",
+      "remove": "Rimuovi la chiave salvata",
+      "saved": "Salvata. Matinee sta cercando i punteggi."
+    },
     "podcastIndex": {
       "title": "Ricerca podcast",
       "intro": "La ricerca podcast usa Podcast Index, un elenco libero e aperto. Ottieni una chiave e un secret API gratuiti su <site>api.podcastindex.org</site>. Senza, i programmi si possono sempre aggiungere con l’indirizzo del feed.",
@@ -987,7 +999,7 @@
       },
       "content": {
         "title": "Contenuti",
-        "hint": "Poster, ricerca di podcast e sottotitoli, testi, trailer e righe della Home"
+        "hint": "Poster, punteggi, ricerca di podcast e sottotitoli, testi, trailer e righe della Home"
       },
       "streaming": {
         "title": "Streaming",

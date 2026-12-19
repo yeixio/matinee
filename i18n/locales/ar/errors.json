@@ -75,6 +75,8 @@
   "not_available_on_a_kids_profile": "غير متاح في ملف الأطفال",
   "nothing_saved_under_that_name": "لا يوجد شيء محفوظ بهذا الاسم",
   "nothing_to_import": "لا يوجد ما يُستورد",
+  "omdb_couldnt_be_reached_to_check_the_key": "تعذّر الوصول إلى OMDb للتحقق من المفتاح",
+  "omdb_didnt_accept_that_key": "لم يقبل OMDb هذا المفتاح",
   "only_a_movies_or_an_episodes_file_can_be_replaced": "يمكن استبدال ملف فيلم أو حلقة فقط",
   "only_admins_add_titles_on_this_server": "المسؤولون فقط يضيفون العناوين على هذا الخادم",
   "only_an_admin_can_change_a_shared_collection": "المسؤول فقط يمكنه تغيير مجموعة مشتركة",

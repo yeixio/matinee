@@ -75,6 +75,8 @@
   "not_available_on_a_kids_profile": "no disponible en un perfil infantil",
   "nothing_saved_under_that_name": "no hay nada guardado con ese nombre",
   "nothing_to_import": "no hay nada que importar",
+  "omdb_couldnt_be_reached_to_check_the_key": "No se pudo contactar con OMDb para comprobar la clave",
+  "omdb_didnt_accept_that_key": "OMDb no aceptó esa clave",
   "only_a_movies_or_an_episodes_file_can_be_replaced": "solo se puede sustituir el archivo de una película o de un episodio",
   "only_admins_add_titles_on_this_server": "en este servidor solo los administradores añaden títulos",
   "only_an_admin_can_change_a_shared_collection": "solo un administrador puede cambiar una colección compartida",

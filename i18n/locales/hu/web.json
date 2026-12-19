@@ -924,6 +924,18 @@
       "remove": "Mentett kulcs eltávolítása",
       "saved": "Mentve. A Matinee most kiegészíti a plakátokat és részleteket."
     },
+    "scores": {
+      "title": "Értékelések",
+      "intro": "A címek oldalai megmutathatják, milyen értékelést kaptak a filmek és sorozatok az IMDb-n, a Rotten Tomatoeson és a Metacriticen. Az értékelések az OMDb-ből jönnek, ingyenes API-kulccsal a <site>omdbapi.com</site> oldalról. Az OMDb e-mailben küldi a kulcsot egy linkkel, amely bekapcsolja; először nyisd meg azt a linket.",
+      "usingSaved": "Az itt mentett kulcs van használatban, végződése: {{hint}}.",
+      "usingEnvironment": "A MATINEE_OMDB_KEY kulcs van használatban, végződése: {{hint}}. Az itt mentett kulcs felváltja.",
+      "none": "Még nincs kulcs, ezért a címek oldalai nem mutatnak értékelést.",
+      "label": "OMDb API-kulcs",
+      "limit": "Egy ingyenes kulcs naponta 1000 címet keres meg, így egy nagy könyvtár néhány nap alatt töltődik fel. Az értékeléseket egy cím első évében kéthetente, utána félévente ellenőrzi újra.",
+      "save": "Kulcs mentése",
+      "remove": "Mentett kulcs eltávolítása",
+      "saved": "Mentve. A Matinee most keresi az értékeléseket."
+    },
     "podcastIndex": {
       "title": "Podcastkeresés",
       "intro": "A podcastkeresés a Podcast Indexet használja, amely szabad és nyílt katalógus. Ingyenes API-kulcsot és titkos kulcsot itt kaphatsz: <site>api.podcastindex.org</site>. Nélkülük is bármikor hozzáadhatók műsorok a hírcsatorna címével.",
@@ -981,7 +993,7 @@
       },
       "content": {
         "title": "Tartalom",
-        "hint": "Poszterek, podcast- és feliratkeresés, dalszövegek, előzetesek és a Kezdőlap sorai"
+        "hint": "Poszterek, értékelések, podcast- és feliratkeresés, dalszövegek, előzetesek és a Kezdőlap sorai"
       },
       "streaming": {
         "title": "Streamelés",

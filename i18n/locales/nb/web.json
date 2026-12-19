@@ -924,6 +924,18 @@
       "remove": "Fjern lagret nøkkel",
       "saved": "Lagret. Matinee fyller nå inn plakater og detaljer."
     },
+    "scores": {
+      "title": "Karakterer",
+      "intro": "Tittelsider kan vise hvilke karakterer filmer og serier har fått på IMDb, Rotten Tomatoes og Metacritic. Karakterene kommer fra OMDb, med en gratis API-nøkkel fra <site>omdbapi.com</site>. OMDb sender nøkkelen på e-post med en lenke som aktiverer den; åpne den lenken først.",
+      "usingSaved": "Bruker nøkkelen som er lagret her, som slutter på {{hint}}.",
+      "usingEnvironment": "Bruker nøkkelen fra MATINEE_OMDB_KEY, som slutter på {{hint}}. En nøkkel lagret her erstatter den.",
+      "none": "Ingen nøkkel ennå, så tittelsider viser ingen karakterer.",
+      "label": "API-nøkkel for OMDb",
+      "limit": "En gratis nøkkel slår opp 1000 titler om dagen, så et stort bibliotek fylles ut i løpet av noen dager. Karakterene sjekkes på nytt annenhver uke i en tittels første år, og hver sjette måned etter det.",
+      "save": "Lagre nøkkel",
+      "remove": "Fjern lagret nøkkel",
+      "saved": "Lagret. Matinee henter karakterer nå."
+    },
     "podcastIndex": {
       "title": "Podkastsøk",
       "intro": "Podkastsøk bruker Podcast Index, en fri og åpen katalog. Skaff en gratis API-nøkkel og hemmelighet på <site>api.podcastindex.org</site>. Uten dem kan programmer alltid legges til med feedadressen.",
@@ -981,7 +993,7 @@
       },
       "content": {
         "title": "Innhold",
-        "hint": "Plakater, søk etter podkaster og undertekster, sangtekster, trailere og rader på Hjem"
+        "hint": "Plakater, karakterer, søk etter podkaster og undertekster, sangtekster, trailere og rader på Hjem"
       },
       "streaming": {
         "title": "Strømming",

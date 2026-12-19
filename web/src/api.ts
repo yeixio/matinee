@@ -974,6 +974,16 @@ export type Details = {
   awardSummary?: string // e.g. "Won 4 Academy Awards · 31 wins and 62 nominations"
 }
 export type Award = { name: string; year?: number; won: boolean; names?: string[] }
+// What a movie or show scored on other sites, looked up through OMDb once an
+// admin enters a key. A site with no score is left out.
+export type Scores = {
+  imdb?: number // out of 10, such as 8.8
+  imdbVotes?: number
+  rottenTomatoes?: number // Tomatometer, percent
+  metacritic?: number // Metascore, out of 100
+}
+// The OMDb key: where the one in use comes from, and its last four characters.
+export type OMDbConnection = { connected: boolean; source: 'settings' | 'environment' | 'none'; hint?: string }
 
 // role is the character, or a job such as Director.
 export type Credit = { personId: number; name: string; role?: string; department?: string; episodes?: number; hasPhoto: boolean }
@@ -1053,6 +1063,7 @@ export type ItemDetail = Item & {
   fileSize?: number
   details?: Details
   credits?: Credits
+  scores?: Scores
   // Podcasts: their feed and whether the person follows them.
   feed?: PodcastFeed
   // Podcast episodes: their web page and type.
@@ -2027,6 +2038,9 @@ export const api = {
   refreshLiveSource: (id: string) => request<LiveSource>('POST', `/api/v1/live/sources/${encodeURIComponent(id)}/refresh`),
   liveSourceChannels: (id: string) => request<LiveChannel[]>('GET', `/api/v1/live/sources/${encodeURIComponent(id)}/channels`),
   iptvOrgChoices: () => request<IPTVOrgChoices>('GET', '/api/v1/live/iptv-org'),
+  omdb: () => request<OMDbConnection>('GET', '/api/v1/integrations/omdb'),
+  saveOMDb: (key: string) => request<OMDbConnection>('PUT', '/api/v1/integrations/omdb', { key }),
+  deleteOMDb: () => request<OMDbConnection>('DELETE', '/api/v1/integrations/omdb'),
   podcastIndex: () => request<{ connected: boolean; hint?: string }>('GET', '/api/v1/integrations/podcastindex'),
   savePodcastIndex: (key: string, secret: string) =>
     request<{ connected: boolean; hint?: string }>('PUT', '/api/v1/integrations/podcastindex', { key, secret }),

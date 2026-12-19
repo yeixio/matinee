@@ -918,6 +918,18 @@
       "remove": "移除已儲存的金鑰",
       "saved": "已儲存。Matinee 正在補齊海報與詳細資料。"
     },
+    "scores": {
+      "title": "評分",
+      "intro": "作品頁面可以顯示電影和影集在 IMDb、Rotten Tomatoes 和 Metacritic 上的評分。評分來自 OMDb，需要在 <site>omdbapi.com</site> 取得免費 API 金鑰。OMDb 會以電子郵件寄送金鑰和啟用連結，請先開啟該連結。",
+      "usingSaved": "正在使用此處儲存的金鑰，結尾為 {{hint}}。",
+      "usingEnvironment": "正在使用 MATINEE_OMDB_KEY 中的金鑰，結尾為 {{hint}}。此處儲存的金鑰會取代它。",
+      "none": "還沒有金鑰，所以作品頁面不顯示評分。",
+      "label": "OMDb API 金鑰",
+      "limit": "免費金鑰每天可查詢 1,000 部作品，大型媒體庫需要幾天才能補齊。作品上映後第一年每兩週重新檢查一次評分，之後每六個月檢查一次。",
+      "save": "儲存金鑰",
+      "remove": "移除已儲存的金鑰",
+      "saved": "已儲存。Matinee 正在查詢評分。"
+    },
     "podcastIndex": {
       "title": "Podcast 搜尋",
       "intro": "Podcast 搜尋使用 Podcast Index，一個自由開放的目錄。在 <site>api.podcastindex.org</site> 免費取得 API 金鑰和密碼。沒有它們，也隨時可以用訂閱來源網址加入節目。",
@@ -975,7 +987,7 @@
       },
       "content": {
         "title": "內容",
-        "hint": "海報、Podcast 與字幕搜尋、歌詞、預告片和首頁列"
+        "hint": "海報、評分、Podcast 與字幕搜尋、歌詞、預告片和首頁列"
       },
       "streaming": {
         "title": "串流",
