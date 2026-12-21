@@ -75,6 +75,9 @@ Most of Matinee is set up in the web player under **Settings**. A few things abo
 <!-- /since -->
 | `MATINEE_DATABASE_URL` | empty | `postgres://…` to use PostgreSQL instead of SQLite ([moving the database](/docs/server/moving-the-database/) copies everything over) |
 | `MATINEE_TMDB_KEY` | empty | TMDB API key or read access token, for [posters and details](/docs/getting-started/posters-and-details/) |
+<!-- since: v0.2.17 -->
+| `MATINEE_OMDB_KEY` | empty | OMDb API key, for [IMDb, Rotten Tomatoes and Metacritic scores](/docs/getting-started/scores/). A key saved in Settings wins |
+<!-- /since -->
 | `MATINEE_RATING_COUNTRY` | `US` | Whose age ratings [kids profiles](/docs/household/profiles/) use, such as `GB`, `CA`, `AU` or `DE` |
 | `MATINEE_MEDIA_ROOT` | `/` | Folder the library picker opens in |
 | `MATINEE_MUSICBRAINZ` | `true` | Look up artists and albums on MusicBrainz, with covers and artist photos. Set `false` to use only local artwork |

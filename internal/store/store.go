@@ -839,6 +839,18 @@ var migrations = []string{
 	// found nothing are looked up again.
 	`UPDATE items SET meta_at = NULL WHERE kind = 'episode' AND tmdb_id IS NULL AND index_number < 100
 		AND parent_id IN (SELECT id FROM items WHERE kind = 'season' AND index_number >= 1900)`,
+	// 148: movies' and shows' scores on IMDb, Rotten Tomatoes and
+	// Metacritic, looked up by IMDb id once an admin enters an OMDb key
+	// (see scores.go). A row with no scores means none were found.
+	`CREATE TABLE item_scores (
+		item_id         BIGINT PRIMARY KEY REFERENCES items(id) ON DELETE CASCADE,
+		imdb_id         TEXT NOT NULL, -- the id they were looked up by
+		imdb_rating     INTEGER, -- tenths: 88 is 8.8 out of 10
+		imdb_votes      BIGINT,
+		rotten_tomatoes INTEGER, -- Tomatometer, percent
+		metacritic      INTEGER, -- Metascore, out of 100
+		looked_at       BIGINT NOT NULL
+	)`,
 }
 
 func now() int64 { return time.Now().Unix() }

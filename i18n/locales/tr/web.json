@@ -924,6 +924,18 @@
       "remove": "Kayıtlı anahtarı kaldır",
       "saved": "Kaydedildi. Matinee şimdi afişleri ve ayrıntıları dolduruyor."
     },
+    "scores": {
+      "title": "Puanlar",
+      "intro": "Başlık sayfaları, filmlerin ve dizilerin IMDb, Rotten Tomatoes ve Metacritic'teki puanlarını gösterebilir. Puanlar OMDb'den, <site>omdbapi.com</site> adresinden alınan ücretsiz bir API anahtarıyla gelir. OMDb anahtarı, onu etkinleştiren bir bağlantıyla e-postayla gönderir; önce o bağlantıyı açın.",
+      "usingSaved": "Burada kaydedilen, {{hint}} ile biten anahtar kullanılıyor.",
+      "usingEnvironment": "MATINEE_OMDB_KEY'deki, {{hint}} ile biten anahtar kullanılıyor. Burada kaydedilen bir anahtar onun yerini alır.",
+      "none": "Henüz anahtar yok, bu yüzden başlık sayfaları puan göstermiyor.",
+      "label": "OMDb API anahtarı",
+      "limit": "Ücretsiz bir anahtar günde 1.000 başlık arar, bu yüzden büyük bir kitaplık birkaç günde dolar. Puanlar bir başlığın ilk yılında iki haftada bir, sonrasında altı ayda bir yeniden kontrol edilir.",
+      "save": "Anahtarı kaydet",
+      "remove": "Kayıtlı anahtarı kaldır",
+      "saved": "Kaydedildi. Matinee şimdi puanları arıyor."
+    },
     "podcastIndex": {
       "title": "Podcast arama",
       "intro": "Podcast arama, özgür ve açık bir dizin olan Podcast Index’i kullanır. Ücretsiz bir API anahtarı ve gizli anahtarı <site>api.podcastindex.org</site> adresinden alın. Bunlar olmadan da programlar her zaman akış adresiyle eklenebilir.",
@@ -981,7 +993,7 @@
       },
       "content": {
         "title": "İçerik",
-        "hint": "Afişler, podcast ve altyazı arama, şarkı sözleri, fragmanlar ve Ana Sayfa satırları"
+        "hint": "Afişler, puanlar, podcast ve altyazı arama, şarkı sözleri, fragmanlar ve Ana Sayfa satırları"
       },
       "streaming": {
         "title": "Akış",

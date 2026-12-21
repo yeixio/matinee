@@ -924,6 +924,18 @@
       "remove": "Opgeslagen sleutel verwijderen",
       "saved": "Opgeslagen. Matinee vult nu posters en details aan."
     },
+    "scores": {
+      "title": "Scores",
+      "intro": "Titelpagina's kunnen laten zien hoe films en series scoren op IMDb, Rotten Tomatoes en Metacritic. De scores komen van OMDb, met een gratis API-sleutel van <site>omdbapi.com</site>. OMDb mailt de sleutel met een link die hem activeert; open die link eerst.",
+      "usingSaved": "De hier opgeslagen sleutel wordt gebruikt, eindigend op {{hint}}.",
+      "usingEnvironment": "De sleutel uit MATINEE_OMDB_KEY wordt gebruikt, eindigend op {{hint}}. Een hier opgeslagen sleutel vervangt hem.",
+      "none": "Nog geen sleutel, dus titelpagina's tonen geen scores.",
+      "label": "OMDb-API-sleutel",
+      "limit": "Een gratis sleutel zoekt 1.000 titels per dag op, dus een grote bibliotheek vult zich in een paar dagen. Scores worden in het eerste jaar van een titel elke twee weken opnieuw gecontroleerd, daarna elke zes maanden.",
+      "save": "Sleutel opslaan",
+      "remove": "Opgeslagen sleutel verwijderen",
+      "saved": "Opgeslagen. Matinee zoekt nu de scores op."
+    },
     "podcastIndex": {
       "title": "Podcasts zoeken",
       "intro": "Podcasts zoeken gebruikt Podcast Index, een vrije en open lijst. Haal een gratis API-sleutel en secret op bij <site>api.podcastindex.org</site>. Zonder sleutel kun je programma’s altijd toevoegen met hun feedadres.",
@@ -981,7 +993,7 @@
       },
       "content": {
         "title": "Inhoud",
-        "hint": "Posters, podcasts en ondertitels zoeken, songteksten, trailers en rijen op Home"
+        "hint": "Posters, scores, podcasts en ondertitels zoeken, songteksten, trailers en rijen op Home"
       },
       "streaming": {
         "title": "Streamen",

@@ -918,6 +918,18 @@
       "remove": "Buang kunci yang disimpan",
       "saved": "Disimpan. Matinee sedang melengkapkan poster dan butiran."
     },
+    "scores": {
+      "title": "Skor",
+      "intro": "Halaman tajuk boleh menunjukkan skor filem dan rancangan di IMDb, Rotten Tomatoes dan Metacritic. Skor datang daripada OMDb, dengan kunci API percuma dari <site>omdbapi.com</site>. OMDb menghantar kunci melalui e-mel bersama pautan yang mengaktifkannya; buka pautan itu dahulu.",
+      "usingSaved": "Menggunakan kunci yang disimpan di sini, berakhir dengan {{hint}}.",
+      "usingEnvironment": "Menggunakan kunci daripada MATINEE_OMDB_KEY, berakhir dengan {{hint}}. Kunci yang disimpan di sini akan menggantikannya.",
+      "none": "Belum ada kunci, jadi halaman tajuk tidak menunjukkan skor.",
+      "label": "Kunci API OMDb",
+      "limit": "Kunci percuma mencari 1,000 tajuk sehari, jadi pustaka besar diisi dalam beberapa hari. Skor disemak semula setiap dua minggu pada tahun pertama sesuatu tajuk, dan setiap enam bulan selepas itu.",
+      "save": "Simpan kunci",
+      "remove": "Buang kunci yang disimpan",
+      "saved": "Disimpan. Matinee sedang mencari skor."
+    },
     "podcastIndex": {
       "title": "Carian podcast",
       "intro": "Carian podcast menggunakan Podcast Index, direktori yang bebas dan terbuka. Dapatkan kunci dan rahsia API percuma di <site>api.podcastindex.org</site>. Tanpanya, rancangan sentiasa boleh ditambah melalui alamat suapan.",
@@ -975,7 +987,7 @@
       },
       "content": {
         "title": "Kandungan",
-        "hint": "Poster, carian podcast dan sari kata, lirik, treler dan baris Laman Utama"
+        "hint": "Poster, skor, carian podcast dan sari kata, lirik, treler dan baris Laman Utama"
       },
       "streaming": {
         "title": "Penstriman",

@@ -35,6 +35,7 @@ import (
 	"github.com/yeixio/matinee/internal/live"
 	"github.com/yeixio/matinee/internal/livetv"
 	"github.com/yeixio/matinee/internal/lyrics"
+	"github.com/yeixio/matinee/internal/metadata"
 	"github.com/yeixio/matinee/internal/netstate"
 	"github.com/yeixio/matinee/internal/pcremote"
 	"github.com/yeixio/matinee/internal/plugin"
@@ -109,6 +110,13 @@ type Server struct {
 	Connections *netstate.Tracker
 	// OnTMDBKey runs after an admin changes the TMDB key.
 	OnTMDBKey func()
+	// OMDb looks up IMDb, Rotten Tomatoes and Metacritic scores (see
+	// scores.go); nil can't check keys. OMDbFallback is the key from the
+	// environment, used while none is saved in Settings. OnOMDbKey runs
+	// after an admin saves a key.
+	OMDb         *metadata.OMDb
+	OMDbFallback string
+	OnOMDbKey    func()
 	// OnArr runs after an admin connects or disconnects Radarr or Sonarr.
 	OnArr func()
 	// ThemeDir holds the admin's own theme files (see themes.go); empty means
@@ -496,6 +504,9 @@ func (s *Server) routes() []route {
 		{"GET /integrations/opensubtitles", adminOnly, s.getOpenSubtitles},
 		{"PUT /integrations/opensubtitles", adminOnly, s.putOpenSubtitles},
 		{"DELETE /integrations/opensubtitles", adminOnly, s.deleteOpenSubtitles},
+		{"GET /integrations/omdb", adminOnly, s.getOMDb},
+		{"PUT /integrations/omdb", adminOnly, s.putOMDb},
+		{"DELETE /integrations/omdb", adminOnly, s.deleteOMDb},
 		{"GET /integrations/podcastindex", adminOnly, s.getPodcastIndex},
 		{"PUT /integrations/podcastindex", adminOnly, s.putPodcastIndex},
 		{"DELETE /integrations/podcastindex", adminOnly, s.deletePodcastIndex},
@@ -1414,6 +1425,9 @@ type itemView struct {
 	// once looked up; Details stays absent until then.
 	Details *store.Details `json:"details,omitempty"`
 	Credits *store.Credits `json:"credits,omitempty"`
+	// Scores are a movie's or show's IMDb, Rotten Tomatoes and Metacritic
+	// scores; absent until looked up, or when it has none.
+	Scores *store.Scores `json:"scores,omitempty"`
 	// Podcast is a show's feed and whether the person follows it; Episode
 	// is a podcast episode's link and type.
 	Podcast *podcastView       `json:"feed,omitempty"`

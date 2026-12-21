@@ -75,6 +75,8 @@
   "not_available_on_a_kids_profile": "δεν είναι διαθέσιμο σε παιδικό προφίλ",
   "nothing_saved_under_that_name": "δεν υπάρχει τίποτα αποθηκευμένο με αυτό το όνομα",
   "nothing_to_import": "δεν υπάρχει τίποτα για εισαγωγή",
+  "omdb_couldnt_be_reached_to_check_the_key": "Δεν ήταν δυνατή η σύνδεση με το OMDb για έλεγχο του κλειδιού",
+  "omdb_didnt_accept_that_key": "Το OMDb δεν δέχτηκε αυτό το κλειδί",
   "only_a_movies_or_an_episodes_file_can_be_replaced": "μόνο το αρχείο μιας ταινίας ή ενός επεισοδίου μπορεί να αντικατασταθεί",
   "only_admins_add_titles_on_this_server": "μόνο οι διαχειριστές προσθέτουν τίτλους σε αυτόν τον διακομιστή",
   "only_an_admin_can_change_a_shared_collection": "μόνο ένας διαχειριστής μπορεί να αλλάξει μια κοινόχρηστη συλλογή",

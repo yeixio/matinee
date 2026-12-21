@@ -930,6 +930,18 @@
       "remove": "Supprimer la clé enregistrée",
       "saved": "Enregistrée. Matinee complète maintenant les affiches et les détails."
     },
+    "scores": {
+      "title": "Notes",
+      "intro": "Les pages des titres peuvent afficher les notes des films et séries sur IMDb, Rotten Tomatoes et Metacritic. Les notes viennent d’OMDb, avec une clé d’API gratuite sur <site>omdbapi.com</site>. OMDb envoie la clé par e-mail avec un lien qui l’active ; ouvrez d’abord ce lien.",
+      "usingSaved": "Clé enregistrée ici utilisée, se terminant par {{hint}}.",
+      "usingEnvironment": "Clé de MATINEE_OMDB_KEY utilisée, se terminant par {{hint}}. Une clé enregistrée ici la remplace.",
+      "none": "Pas encore de clé, les pages des titres n’affichent donc pas de notes.",
+      "label": "Clé d’API OMDb",
+      "limit": "Une clé gratuite consulte 1 000 titres par jour, une grande médiathèque se remplit donc en quelques jours. Les notes sont revérifiées toutes les deux semaines pendant la première année d’un titre, puis tous les six mois.",
+      "save": "Enregistrer la clé",
+      "remove": "Supprimer la clé enregistrée",
+      "saved": "Enregistrée. Matinee recherche les notes."
+    },
     "podcastIndex": {
       "title": "Recherche de podcasts",
       "intro": "La recherche de podcasts utilise Podcast Index, un annuaire libre et ouvert. Obtenez une clé et un secret d’API gratuits sur <site>api.podcastindex.org</site>. Sans eux, on peut toujours ajouter une émission avec l’adresse de son flux.",
@@ -987,7 +999,7 @@
       },
       "content": {
         "title": "Contenu",
-        "hint": "Affiches, recherche de podcasts et de sous-titres, paroles, bandes-annonces et rangées de l’accueil"
+        "hint": "Affiches, notes, recherche de podcasts et de sous-titres, paroles, bandes-annonces et rangées de l’accueil"
       },
       "streaming": {
         "title": "Streaming",

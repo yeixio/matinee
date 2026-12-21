@@ -75,6 +75,8 @@
   "not_available_on_a_kids_profile": "niet beschikbaar in een kinderprofiel",
   "nothing_saved_under_that_name": "onder die naam is niets opgeslagen",
   "nothing_to_import": "niets te importeren",
+  "omdb_couldnt_be_reached_to_check_the_key": "OMDb was niet bereikbaar om de sleutel te controleren",
+  "omdb_didnt_accept_that_key": "OMDb heeft die sleutel niet geaccepteerd",
   "only_a_movies_or_an_episodes_file_can_be_replaced": "alleen het bestand van een film of aflevering kan worden vervangen",
   "only_admins_add_titles_on_this_server": "op deze server voegen alleen beheerders titels toe",
   "only_an_admin_can_change_a_shared_collection": "alleen een beheerder kan een gedeelde collectie wijzigen",

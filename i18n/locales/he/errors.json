@@ -75,6 +75,8 @@
   "not_available_on_a_kids_profile": "לא זמין בפרופיל ילדים",
   "nothing_saved_under_that_name": "לא נשמר דבר בשם הזה",
   "nothing_to_import": "אין מה לייבא",
+  "omdb_couldnt_be_reached_to_check_the_key": "לא ניתן היה להגיע ל-OMDb כדי לבדוק את המפתח",
+  "omdb_didnt_accept_that_key": "OMDb לא קיבל את המפתח הזה",
   "only_a_movies_or_an_episodes_file_can_be_replaced": "אפשר להחליף רק קובץ של סרט או של פרק",
   "only_admins_add_titles_on_this_server": "רק מנהלים מוסיפים כותרים בשרת הזה",
   "only_an_admin_can_change_a_shared_collection": "רק מנהל יכול לשנות אוסף משותף",

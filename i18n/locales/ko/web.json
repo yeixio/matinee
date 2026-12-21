@@ -918,6 +918,18 @@
       "remove": "저장한 키 삭제",
       "saved": "저장했습니다. Matinee가 지금 포스터와 상세 정보를 채우고 있습니다."
     },
+    "scores": {
+      "title": "점수",
+      "intro": "작품 페이지에 영화와 시리즈의 IMDb, Rotten Tomatoes, Metacritic 점수를 표시할 수 있습니다. 점수는 OMDb에서 가져오며, <site>omdbapi.com</site>에서 받는 무료 API 키가 필요합니다. OMDb가 키를 활성화하는 링크가 담긴 이메일을 보내니 먼저 그 링크를 여세요.",
+      "usingSaved": "여기에 저장한 키({{hint}}로 끝남)를 사용 중입니다.",
+      "usingEnvironment": "MATINEE_OMDB_KEY의 키({{hint}}로 끝남)를 사용 중입니다. 여기에 저장한 키가 이를 대신합니다.",
+      "none": "아직 키가 없어 작품 페이지에 점수가 표시되지 않습니다.",
+      "label": "OMDb API 키",
+      "limit": "무료 키는 하루 1,000개 작품을 조회하므로 큰 라이브러리는 며칠에 걸쳐 채워집니다. 점수는 작품 공개 후 첫해에는 2주마다, 그 후에는 6개월마다 다시 확인합니다.",
+      "save": "키 저장",
+      "remove": "저장한 키 삭제",
+      "saved": "저장했습니다. Matinee가 점수를 찾고 있습니다."
+    },
     "podcastIndex": {
       "title": "팟캐스트 검색",
       "intro": "팟캐스트 검색은 자유롭고 열린 디렉터리인 Podcast Index를 사용합니다. 무료 API 키와 시크릿은 <site>api.podcastindex.org</site>에서 받을 수 있습니다. 없어도 프로그램은 언제든 피드 주소로 추가할 수 있습니다.",
@@ -975,7 +987,7 @@
       },
       "content": {
         "title": "콘텐츠",
-        "hint": "포스터, 팟캐스트 및 자막 검색, 가사, 예고편, 홈 줄"
+        "hint": "포스터, 점수, 팟캐스트 및 자막 검색, 가사, 예고편, 홈 줄"
       },
       "streaming": {
         "title": "스트리밍",

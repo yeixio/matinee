@@ -75,6 +75,8 @@
   "not_available_on_a_kids_profile": "키즈 프로필에서는 사용할 수 없습니다",
   "nothing_saved_under_that_name": "그 이름으로 저장된 것이 없습니다",
   "nothing_to_import": "가져올 것이 없습니다",
+  "omdb_couldnt_be_reached_to_check_the_key": "키를 확인하려고 OMDb에 연결하지 못했습니다",
+  "omdb_didnt_accept_that_key": "OMDb가 그 키를 받아들이지 않았습니다",
   "only_a_movies_or_an_episodes_file_can_be_replaced": "영화나 에피소드의 파일만 교체할 수 있습니다",
   "only_admins_add_titles_on_this_server": "이 서버에서는 관리자만 작품을 추가합니다",
   "only_an_admin_can_change_a_shared_collection": "공유 컬렉션은 관리자만 바꿀 수 있습니다",

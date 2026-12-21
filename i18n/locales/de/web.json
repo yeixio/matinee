@@ -924,6 +924,18 @@
       "remove": "Gespeicherten Schlüssel entfernen",
       "saved": "Gespeichert. Matinee ergänzt jetzt Poster und Details."
     },
+    "scores": {
+      "title": "Bewertungen",
+      "intro": "Titelseiten können zeigen, wie Filme und Serien bei IMDb, Rotten Tomatoes und Metacritic bewertet wurden. Die Bewertungen kommen von OMDb, mit einem kostenlosen API-Schlüssel von <site>omdbapi.com</site>. OMDb schickt den Schlüssel per E-Mail mit einem Link, der ihn freischaltet; öffne zuerst diesen Link.",
+      "usingSaved": "Der hier gespeicherte Schlüssel wird verwendet, endet auf {{hint}}.",
+      "usingEnvironment": "Der Schlüssel aus MATINEE_OMDB_KEY wird verwendet, endet auf {{hint}}. Ein hier gespeicherter Schlüssel ersetzt ihn.",
+      "none": "Noch kein Schlüssel, daher zeigen Titelseiten keine Bewertungen.",
+      "label": "OMDb-API-Schlüssel",
+      "limit": "Ein kostenloser Schlüssel schlägt 1.000 Titel am Tag nach, eine große Mediathek füllt sich also über einige Tage. Bewertungen werden im ersten Jahr eines Titels alle zwei Wochen erneut geprüft, danach alle sechs Monate.",
+      "save": "Schlüssel speichern",
+      "remove": "Gespeicherten Schlüssel entfernen",
+      "saved": "Gespeichert. Matinee sucht jetzt die Bewertungen."
+    },
     "podcastIndex": {
       "title": "Podcast-Suche",
       "intro": "Die Podcast-Suche nutzt Podcast Index, ein freies und offenes Verzeichnis. Einen kostenlosen API-Schlüssel und das Secret bekommst du auf <site>api.podcastindex.org</site>. Sendungen lassen sich auch ohne über ihre Feed-Adresse hinzufügen.",
@@ -981,7 +993,7 @@
       },
       "content": {
         "title": "Inhalte",
-        "hint": "Poster, Podcast- und Untertitelsuche, Songtexte, Trailer und Reihen auf der Startseite"
+        "hint": "Poster, Bewertungen, Podcast- und Untertitelsuche, Songtexte, Trailer und Reihen auf der Startseite"
       },
       "streaming": {
         "title": "Streaming",

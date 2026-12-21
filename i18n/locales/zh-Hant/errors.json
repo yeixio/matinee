@@ -75,6 +75,8 @@
   "not_available_on_a_kids_profile": "兒童個人資料無法使用",
   "nothing_saved_under_that_name": "沒有以這個名稱儲存的內容",
   "nothing_to_import": "沒有可匯入的內容",
+  "omdb_couldnt_be_reached_to_check_the_key": "無法連線到 OMDb 來檢查金鑰",
+  "omdb_didnt_accept_that_key": "OMDb 不接受該金鑰",
   "only_a_movies_or_an_episodes_file_can_be_replaced": "只能替換電影或單集的檔案",
   "only_admins_add_titles_on_this_server": "此伺服器上只有管理員能新增作品",
   "only_an_admin_can_change_a_shared_collection": "只有管理員能更改共享合集",

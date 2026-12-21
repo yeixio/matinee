@@ -2,7 +2,7 @@
 // (catalog.mjs), so the screenshot server gets posters, descriptions, cast
 // and crew without a key or the internet. It answers the requests
 // internal/metadata makes, and serves the artwork library.mjs rendered and
-// the list of official plugins.
+// the list of official plugins. It also stands in for omdbapi.com's scores.
 
 import { createReadStream, existsSync } from 'node:fs'
 import http from 'node:http'
@@ -38,6 +38,7 @@ function movieDetails(m) {
     release_dates: { results: [{ iso_3166_1: 'US', release_dates: [{ certification: m.cert, type: 3 }] }] },
     keywords: { keywords: keywords.filter((k) => m.keywords?.includes(k.id)) },
     recommendations: { results: movies.filter((o) => o.id !== m.id && o.genres.some((g) => m.genres.includes(g))).slice(0, 6).map((o) => ({ id: o.id, name: o.title })) },
+    imdb_id: imdbID(m),
     external_ids: {},
   }
 }
@@ -53,7 +54,7 @@ function showDetails(s) {
     content_ratings: { results: [{ iso_3166_1: 'US', rating: s.cert }] },
     keywords: { results: [] },
     recommendations: { results: shows.filter((o) => o.id !== s.id).map((o) => ({ id: o.id, name: o.title })) },
-    external_ids: {},
+    external_ids: { imdb_id: imdbID(s) },
   }
 }
 
@@ -72,6 +73,23 @@ function episode(s, n, e) {
   const name = s.seasons[n - 1]?.[e - 1]
   if (!name) return null
   return { id: s.id * 10000 + n * 100 + e, name, overview: s.episodeOverviews[(e - 1 + (n - 1) * 2) % s.episodeOverviews.length], vote_average: 7 + ((e * 3) % 20) / 10, still_path: `/still-${s.id}-${n}-${e}.jpg` }
+}
+
+// Made-up IMDb ids, so the OMDb stand-in below can answer for every title.
+const imdbID = (t) => `tt9${String(t.id).padStart(6, '0')}`
+
+// What OMDb would answer for a title: scores made from its TMDB vote, so
+// they look like a real spread of good and mixed reviews.
+function omdb(q) {
+  const t = [...movies, ...shows].find((x) => imdbID(x) === q.get('i'))
+  if (!t) return { Response: 'False', Error: 'Incorrect IMDb ID.' }
+  const imdb = Math.min(9.6, Math.max(4.1, t.vote - 0.2)).toFixed(1)
+  const rt = Math.min(100, Math.max(8, Math.round((t.vote - 4.5) * 24)))
+  const mc = Math.min(98, Math.max(18, Math.round((t.vote - 3.2) * 15)))
+  const ratings = [{ Source: 'Internet Movie Database', Value: `${imdb}/10` }, { Source: 'Rotten Tomatoes', Value: `${rt}%` }]
+  // Shows rarely have a Metascore.
+  if (movies.includes(t)) ratings.push({ Source: 'Metacritic', Value: `${mc}/100` })
+  return { Response: 'True', imdbRating: imdb, imdbVotes: (Math.round(t.vote * 41733)).toLocaleString('en-US'), Metascore: movies.includes(t) ? String(mc) : 'N/A', Ratings: ratings }
 }
 
 const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '')
@@ -122,6 +140,8 @@ export function startFakeTMDB(port, images) {
       res.writeHead(200, { 'Content-Type': 'application/json' })
       return createReadStream(path.resolve(import.meta.dirname, '../public/plugins.json')).pipe(res)
     }
+    // OMDb's scores, for title pages once Settings has an OMDb key.
+    if (url.pathname === '/omdb/') return res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify(omdb(url.searchParams)))
     const body = answer(url.pathname, url.searchParams)
     if (!body) return res.writeHead(404, { 'Content-Type': 'application/json' }).end('{"status_code":34}')
     res.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify(body))

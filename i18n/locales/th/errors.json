@@ -75,6 +75,8 @@
   "not_available_on_a_kids_profile": "ใช้ไม่ได้ในโปรไฟล์เด็ก",
   "nothing_saved_under_that_name": "ไม่มีอะไรบันทึกไว้ในชื่อนั้น",
   "nothing_to_import": "ไม่มีอะไรให้นำเข้า",
+  "omdb_couldnt_be_reached_to_check_the_key": "ติดต่อ OMDb เพื่อตรวจคีย์ไม่ได้",
+  "omdb_didnt_accept_that_key": "OMDb ไม่ยอมรับคีย์นั้น",
   "only_a_movies_or_an_episodes_file_can_be_replaced": "แทนที่ได้เฉพาะไฟล์ของภาพยนตร์หรือตอน",
   "only_admins_add_titles_on_this_server": "บนเซิร์ฟเวอร์นี้มีแต่ผู้ดูแลที่เพิ่มเรื่องได้",
   "only_an_admin_can_change_a_shared_collection": "มีแต่ผู้ดูแลที่เปลี่ยนคอลเลกชันที่แชร์ได้",

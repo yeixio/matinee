@@ -930,6 +930,18 @@
       "remove": "Remover chave salva",
       "saved": "Salva. O Matinee está preenchendo pôsteres e detalhes agora."
     },
+    "scores": {
+      "title": "Notas",
+      "intro": "As páginas dos títulos podem mostrar as notas de filmes e séries no IMDb, Rotten Tomatoes e Metacritic. As notas vêm do OMDb, com uma chave de API gratuita em <site>omdbapi.com</site>. O OMDb envia a chave por e-mail com um link que a ativa; abra esse link primeiro.",
+      "usingSaved": "Usando a chave salva aqui, terminada em {{hint}}.",
+      "usingEnvironment": "Usando a chave de MATINEE_OMDB_KEY, terminada em {{hint}}. Uma chave salva aqui a substitui.",
+      "none": "Ainda sem chave, então as páginas dos títulos não mostram notas.",
+      "label": "Chave de API do OMDb",
+      "limit": "Uma chave gratuita consulta 1.000 títulos por dia, então uma biblioteca grande se completa em alguns dias. As notas são verificadas de novo a cada duas semanas no primeiro ano de um título e a cada seis meses depois disso.",
+      "save": "Salvar chave",
+      "remove": "Remover chave salva",
+      "saved": "Salva. O Matinee está buscando as notas agora."
+    },
     "podcastIndex": {
       "title": "Busca de podcasts",
       "intro": "A busca de podcasts usa o Podcast Index, um diretório livre e aberto. Consiga uma chave e um segredo de API gratuitos em <site>api.podcastindex.org</site>. Sem eles, sempre dá para adicionar programas pelo endereço do feed.",
@@ -987,7 +999,7 @@
       },
       "content": {
         "title": "Conteúdo",
-        "hint": "Pôsteres, busca de podcasts e legendas, letras, trailers e fileiras do Início"
+        "hint": "Pôsteres, notas, busca de podcasts e legendas, letras, trailers e fileiras do Início"
       },
       "streaming": {
         "title": "Streaming",

@@ -16,6 +16,7 @@ import { EditDetailsButton } from '../components/EditDetails'
 import { FixMatchButton } from '../components/MatchPicker'
 import { CastRows, KeyPeople, MoreDetailsButton } from '../components/Credits'
 import { RelatedRows } from '../components/Related'
+import { Scores } from '../components/Scores'
 import { StarRating } from '../components/StarRating'
 import { TrailerButton } from '../components/Trailer'
 import { Button, EmptyState, Spinner } from '../components/ui'
@@ -161,6 +162,7 @@ function Header({ item, kids }: { item: ItemDetail; kids?: Item[] }) {
               )}
             </div>
           )}
+          <Scores item={item} />
           <QualityBadges item={item} />
           <Languages item={item} />
           {d?.tagline && item.overview && <p className="max-w-3xl text-text/70 italic">{d.tagline}</p>}

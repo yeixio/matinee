@@ -145,6 +145,19 @@
               }
             },
             {
+              "name": "IMDb, Rotten Tomatoes and Metacritic scores",
+              "doc": "/docs/getting-started/scores/",
+              "since": "v0.2.17",
+              "apps": {
+                "web": true,
+                "ios": true,
+                "android": true,
+                "appletv": true,
+                "androidtv": true,
+                "tvweb": true
+              }
+            },
+            {
               "name": "Full descriptions (Read more)",
               "doc": "/docs/watching/title-pages/#full-descriptions",
               "since": "v0.2.15",

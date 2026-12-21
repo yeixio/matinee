@@ -75,6 +75,8 @@
   "not_available_on_a_kids_profile": "बच्चों की प्रोफ़ाइल पर उपलब्ध नहीं",
   "nothing_saved_under_that_name": "इस नाम से कुछ सहेजा नहीं गया",
   "nothing_to_import": "इम्पोर्ट करने को कुछ नहीं",
+  "omdb_couldnt_be_reached_to_check_the_key": "कुंजी जाँचने के लिए OMDb से संपर्क नहीं हो सका",
+  "omdb_didnt_accept_that_key": "OMDb ने वह कुंजी स्वीकार नहीं की",
   "only_a_movies_or_an_episodes_file_can_be_replaced": "सिर्फ़ किसी फ़िल्म या एपिसोड की फ़ाइल बदली जा सकती है",
   "only_admins_add_titles_on_this_server": "इस सर्वर पर सिर्फ़ एडमिन टाइटल जोड़ते हैं",
   "only_an_admin_can_change_a_shared_collection": "साझा संग्रह को सिर्फ़ एडमिन बदल सकता है",

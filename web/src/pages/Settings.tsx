@@ -40,7 +40,7 @@ export const settingsSections: Record<string, string> = {
   language: 'you', appearance: 'you', playback: 'you', 'subtitle-choices': 'you', account: 'you', devices: 'you',
   libraries: 'libraries', import: 'libraries', 'new-files': 'libraries', 'media-analysis': 'libraries',
   people: 'people', friends: 'people', profiles: 'people',
-  posters: 'content', 'podcast-index': 'content', subtitles: 'content', 'subtitle-sync': 'content', lyrics: 'content', trailers: 'content', 'home-rows': 'content',
+  posters: 'content', scores: 'content', 'podcast-index': 'content', subtitles: 'content', 'subtitle-sync': 'content', lyrics: 'content', trailers: 'content', 'home-rows': 'content',
   transcoding: 'streaming', games: 'streaming',
   'home-network': 'network', 'remote-access': 'network', encryption: 'network',
   arr: 'add-ons', overseerr: 'add-ons', plugins: 'add-ons',
@@ -75,7 +75,7 @@ export default function Settings() {
           { id: 'health', icon: Activity, sections: [['server-health', <ServerHealth />], ['updates', <UpdateSettings />], ['alerts', <AlertSettings />], ['backups', <BackupSettings />], ['database', <DatabaseMove />], ['time-zone', <TimeZoneSetting />]], wide: true },
           { id: 'libraries', icon: LibraryBig, sections: [['libraries', <Libraries />], ['import', <ImportSettings />], ['new-files', <NewFiles />], ['media-analysis', <MediaAnalysis />]] },
           { id: 'people', icon: UsersRound, sections: [['people', <Users me={me} />], ['friends', <Friends />], ['profiles', <Profiles />]] },
-          { id: 'content', icon: ImageIcon, sections: [['posters', <TMDBKey />], ['podcast-index', <PodcastIndexKey />], ['subtitles', <OpenSubtitlesKey />], ['subtitle-sync', <SubtitleSyncSetting />], ['lyrics', <OnlineLyrics />], ['trailers', <Trailers />], ['home-rows', <HolidayRows />]] },
+          { id: 'content', icon: ImageIcon, sections: [['posters', <TMDBKey />], ['scores', <ScoresKey />], ['podcast-index', <PodcastIndexKey />], ['subtitles', <OpenSubtitlesKey />], ['subtitle-sync', <SubtitleSyncSetting />], ['lyrics', <OnlineLyrics />], ['trailers', <Trailers />], ['home-rows', <HolidayRows />]] },
           { id: 'streaming', icon: Gauge, sections: [['transcoding', <Transcoding />], ['games', <GameStreamingSettings />]] },
           { id: 'network', icon: Globe, sections: [['home-network', <HomeNetwork />], ['remote-access', <RemoteAccess />], ['encryption', <Encryption />]] },
           { id: 'live-tv', icon: Tv, sections: [['live-tv', <LiveTVSettings />]] },
@@ -1229,6 +1229,73 @@ function TMDBKey() {
           {tmdb?.source === 'settings' && (
             <Button type="button" variant="ghost" disabled={save.isPending} onClick={() => save.mutate('')}>
               {t('settings.tmdb.remove')}
+            </Button>
+          )}
+        </div>
+      </form>
+    </section>
+  )
+}
+
+// Scores on IMDb, Rotten Tomatoes and Metacritic come from OMDb, with a free
+// key from omdbapi.com; it stays on the server. Saving one starts looking up
+// every library's movies and shows.
+function ScoresKey() {
+  const { t } = useTranslation()
+  const qc = useQueryClient()
+  const { data } = useQuery({ queryKey: ['omdb'], queryFn: api.omdb })
+  const [key, setKey] = useState('')
+  const [saved, setSaved] = useState(false)
+  const save = useMutation({
+    mutationFn: () => api.saveOMDb(key.trim()),
+    onSuccess: (v) => {
+      qc.setQueryData(['omdb'], v)
+      setKey('')
+      setSaved(true)
+    },
+  })
+  const remove = useMutation({
+    mutationFn: api.deleteOMDb,
+    onSuccess: (v) => {
+      qc.setQueryData(['omdb'], v)
+      setSaved(false)
+    },
+  })
+  const submit = (e: FormEvent) => {
+    e.preventDefault()
+    setSaved(false)
+    save.mutate()
+  }
+  const hint = data?.hint ?? '…'
+  const using = {
+    settings: t('settings.scores.usingSaved', { hint }),
+    environment: t('settings.scores.usingEnvironment', { hint }),
+    none: t('settings.scores.none'),
+  }[data?.source ?? 'none']
+  return (
+    <section className="space-y-4">
+      <h2 className="text-lg font-semibold">{t('settings.scores.title')}</h2>
+      <p className="text-sm text-muted">
+        <Trans
+          i18nKey="settings.scores.intro"
+          components={{ site: <a href="https://www.omdbapi.com/apikey.aspx" target="_blank" rel="noreferrer" className="text-accent underline" /> }}
+        />
+      </p>
+      <form onSubmit={submit} className="space-y-3 rounded-xl border border-line/60 bg-surface/50 p-4">
+        <p className="text-sm">{using}</p>
+        <Field label={t('settings.scores.label')}>
+          <input type="password" autoComplete="off" spellCheck={false} className={inputClass} value={key} onChange={(e) => setKey(e.target.value)} />
+        </Field>
+        <p className="text-xs text-muted">{t('settings.scores.limit')}</p>
+        {(save.error || remove.error) && <p className="text-sm text-danger">{(save.error ?? remove.error)?.message}</p>}
+        {saved && !save.error && <p className="text-sm text-muted">{t('settings.scores.saved')}</p>}
+        <div className="flex flex-wrap gap-2">
+          <Button type="submit" variant="primary" icon={<KeyRound className="size-4" />} disabled={!key.trim() || save.isPending}>
+            {t('settings.scores.save')}
+          </Button>
+          {data?.source === 'settings' && (
+            <Button type="button" variant="ghost" disabled={remove.isPending} onClick={() => remove.mutate()}>
+              {t('settings.scores.remove')}
             </Button>
           )}
         </div>

@@ -75,6 +75,8 @@
   "not_available_on_a_kids_profile": "tidak tersedia pada profil kanak-kanak",
   "nothing_saved_under_that_name": "tiada apa-apa disimpan dengan nama itu",
   "nothing_to_import": "tiada apa untuk diimport",
+  "omdb_couldnt_be_reached_to_check_the_key": "OMDb tidak dapat dihubungi untuk menyemak kunci",
+  "omdb_didnt_accept_that_key": "OMDb tidak menerima kunci itu",
   "only_a_movies_or_an_episodes_file_can_be_replaced": "hanya fail filem atau episod boleh diganti",
   "only_admins_add_titles_on_this_server": "hanya pentadbir menambah tajuk pada pelayan ini",
   "only_an_admin_can_change_a_shared_collection": "hanya pentadbir boleh menukar koleksi yang dikongsi",

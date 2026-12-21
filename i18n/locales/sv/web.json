@@ -924,6 +924,18 @@
       "remove": "Ta bort sparad nyckel",
       "saved": "Sparad. Matinee fyller nu i affischer och detaljer."
     },
+    "scores": {
+      "title": "Betyg",
+      "intro": "Titelsidor kan visa vilka betyg filmer och serier fått på IMDb, Rotten Tomatoes och Metacritic. Betygen kommer från OMDb, med en gratis API-nyckel från <site>omdbapi.com</site>. OMDb mejlar nyckeln med en länk som aktiverar den; öppna den länken först.",
+      "usingSaved": "Nyckeln som sparats här används, slutar på {{hint}}.",
+      "usingEnvironment": "Nyckeln från MATINEE_OMDB_KEY används, slutar på {{hint}}. En nyckel som sparas här ersätter den.",
+      "none": "Ingen nyckel än, så titelsidor visar inga betyg.",
+      "label": "API-nyckel för OMDb",
+      "limit": "En gratis nyckel slår upp 1 000 titlar om dagen, så ett stort bibliotek fylls i under några dagar. Betygen kontrolleras igen varannan vecka under en titels första år och var sjätte månad därefter.",
+      "save": "Spara nyckel",
+      "remove": "Ta bort sparad nyckel",
+      "saved": "Sparad. Matinee hämtar betyg nu."
+    },
     "podcastIndex": {
       "title": "Poddsökning",
       "intro": "Poddsökningen använder Podcast Index, en fri och öppen katalog. Skaffa en gratis API-nyckel och hemlighet på <site>api.podcastindex.org</site>. Utan dem kan program alltid läggas till med flödesadressen.",
@@ -981,7 +993,7 @@
       },
       "content": {
         "title": "Innehåll",
-        "hint": "Affischer, sökning efter poddar och undertexter, låttexter, trailrar och rader på Hem"
+        "hint": "Affischer, betyg, sökning efter poddar och undertexter, låttexter, trailrar och rader på Hem"
       },
       "streaming": {
         "title": "Strömning",

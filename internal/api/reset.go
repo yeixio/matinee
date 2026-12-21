@@ -15,7 +15,7 @@ import (
 //
 // What's reset is how Matinee behaves. What's kept is what took work to
 // set up or guards the server: libraries, accounts, profiles and friends,
-// keys (TMDB, OpenSubtitles, Podcast Index), connections (Radarr, Sonarr,
+// keys (TMDB, OMDb, OpenSubtitles, Podcast Index), connections (Radarr, Sonarr,
 // Overseerr, Box Office, game hosts, alert email and webhooks), remote
 // access, sign-in at home, who may ask for titles, backups, updates and
 // the time zone.
@@ -44,7 +44,7 @@ var resetKeys = []string{
 // other (see TestResetCoversEverySetting).
 var keptOnReset = []string{
 	settingRequests, settingHomeSignIn, SettingRemoteAccess, SettingRemoteForwardedPort,
-	SettingTMDBKey, tz.Setting,
+	SettingTMDBKey, SettingOMDbKey, tz.Setting,
 }
 
 // resetSettings puts the server's settings back to their defaults and

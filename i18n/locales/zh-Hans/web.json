@@ -918,6 +918,18 @@
       "remove": "移除已保存的密钥",
       "saved": "已保存。Matinee 正在补全海报和详情。"
     },
+    "scores": {
+      "title": "评分",
+      "intro": "作品页面可以显示电影和剧集在 IMDb、Rotten Tomatoes 和 Metacritic 上的评分。评分来自 OMDb，需要在 <site>omdbapi.com</site> 获取免费 API 密钥。OMDb 会通过邮件发送密钥及激活链接，请先打开该链接。",
+      "usingSaved": "正在使用此处保存的密钥，结尾为 {{hint}}。",
+      "usingEnvironment": "正在使用 MATINEE_OMDB_KEY 中的密钥，结尾为 {{hint}}。此处保存的密钥会取代它。",
+      "none": "还没有密钥，所以作品页面不显示评分。",
+      "label": "OMDb API 密钥",
+      "limit": "免费密钥每天可查询 1,000 部作品，大型媒体库需要几天才能补全。作品上映后第一年每两周重新检查一次评分，之后每六个月检查一次。",
+      "save": "保存密钥",
+      "remove": "移除已保存的密钥",
+      "saved": "已保存。Matinee 正在查询评分。"
+    },
     "podcastIndex": {
       "title": "播客搜索",
       "intro": "播客搜索使用 Podcast Index，一个自由开放的目录。在 <site>api.podcastindex.org</site> 免费获取 API 密钥和密文。没有它们，也随时可以用订阅源地址添加节目。",
@@ -975,7 +987,7 @@
       },
       "content": {
         "title": "内容",
-        "hint": "海报、播客和字幕搜索、歌词、预告片和主页行"
+        "hint": "海报、评分、播客和字幕搜索、歌词、预告片和主页行"
       },
       "streaming": {
         "title": "串流",

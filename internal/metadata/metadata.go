@@ -62,6 +62,9 @@ type Fetcher struct {
 	Plugins func() []Provider
 	// Awards looks up titles' awards, if set.
 	Awards AwardSource
+	// Scores looks up titles' IMDb, Rotten Tomatoes and Metacritic scores,
+	// if set.
+	Scores ScoreSource
 	// Edition reads a video file's edition from its path, for grouping
 	// files matched to the same movie as versions of it (see
 	// store.GroupVersions); nil leaves versions to the scan.
@@ -70,6 +73,7 @@ type Fetcher struct {
 
 	translating      sync.Mutex  // one TranslateAll at a time
 	translatePending atomic.Bool // TranslateAll was asked to run (again)
+	scoring          sync.Mutex  // one FetchScores at a time, so none is looked up twice
 }
 
 func (f *Fetcher) all() []Provider {
@@ -150,6 +154,7 @@ func (f *Fetcher) FetchLibrary(ctx context.Context, lib store.Library) {
 	f.fetchGenres(ctx, lib)
 	f.FetchDetails(ctx, lib)
 	f.FetchTranslations(ctx, lib)
+	f.FetchScores(ctx, lib)
 }
 
 // lookUp looks items up online, and returns how many matched and

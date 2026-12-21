@@ -918,6 +918,18 @@
       "remove": "Hapus kunci tersimpan",
       "saved": "Tersimpan. Matinee sedang melengkapi poster dan detail."
     },
+    "scores": {
+      "title": "Skor",
+      "intro": "Halaman judul dapat menampilkan skor film dan acara di IMDb, Rotten Tomatoes, dan Metacritic. Skornya berasal dari OMDb, dengan kunci API gratis dari <site>omdbapi.com</site>. OMDb mengirim kunci lewat email beserta tautan untuk mengaktifkannya; buka tautan itu dulu.",
+      "usingSaved": "Menggunakan kunci yang disimpan di sini, berakhiran {{hint}}.",
+      "usingEnvironment": "Menggunakan kunci dari MATINEE_OMDB_KEY, berakhiran {{hint}}. Kunci yang disimpan di sini akan menggantikannya.",
+      "none": "Belum ada kunci, jadi halaman judul tidak menampilkan skor.",
+      "label": "Kunci API OMDb",
+      "limit": "Kunci gratis mencari 1.000 judul per hari, jadi pustaka besar terisi dalam beberapa hari. Skor diperiksa ulang setiap dua minggu pada tahun pertama sebuah judul, lalu setiap enam bulan.",
+      "save": "Simpan kunci",
+      "remove": "Hapus kunci tersimpan",
+      "saved": "Tersimpan. Matinee sedang mencari skor."
+    },
     "podcastIndex": {
       "title": "Pencarian podcast",
       "intro": "Pencarian podcast memakai Podcast Index, direktori yang bebas dan terbuka. Dapatkan kunci dan rahasia API gratis di <site>api.podcastindex.org</site>. Tanpa itu, acara selalu bisa ditambahkan lewat alamat feed-nya.",
@@ -975,7 +987,7 @@
       },
       "content": {
         "title": "Konten",
-        "hint": "Poster, pencarian podcast dan subtitle, lirik, trailer, dan baris Beranda"
+        "hint": "Poster, skor, pencarian podcast dan subtitle, lirik, trailer, dan baris Beranda"
       },
       "streaming": {
         "title": "Streaming",

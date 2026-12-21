@@ -59,7 +59,7 @@ export async function startServer() {
   // The server embeds the web player, so build it from this checkout first.
   execFileSync('pnpm', ['install', '--frozen-lockfile'], { cwd: path.join(repo, 'web'), stdio: 'inherit' })
   execFileSync('pnpm', ['build'], { cwd: path.join(repo, 'web'), stdio: 'inherit' })
-  execFileSync('go', ['build', '-o', bin, '-ldflags', `-X github.com/yeixio/matinee/internal/version.Version=${version()} -X ${pkg}.TMDBBaseURL=http://127.0.0.1:${tmdbPort}/3 -X ${pkg}.TMDBImageURL=http://127.0.0.1:${tmdbPort}/t/p/ -X github.com/yeixio/matinee/internal/overseerr.imageBase=http://127.0.0.1:${tmdbPort}/t/p/ -X github.com/yeixio/matinee/internal/podcast.IndexBase=http://127.0.0.1:${podcastsPort}/api/1.0 -X github.com/yeixio/matinee/internal/radio.DirectoryBase=http://127.0.0.1:${podcastsPort} -X github.com/yeixio/matinee/internal/livetv.IPTVOrgBase=http://127.0.0.1:${podcastsPort}/iptv-org -X github.com/yeixio/matinee/internal/subtitle.OpenSubtitlesBase=http://127.0.0.1:${openSubtitlesPort}/api/v1`, './cmd/matinee'], { cwd: repo, stdio: 'inherit' })
+  execFileSync('go', ['build', '-o', bin, '-ldflags', `-X github.com/yeixio/matinee/internal/version.Version=${version()} -X ${pkg}.TMDBBaseURL=http://127.0.0.1:${tmdbPort}/3 -X ${pkg}.TMDBImageURL=http://127.0.0.1:${tmdbPort}/t/p/ -X ${pkg}.OMDbBaseURL=http://127.0.0.1:${tmdbPort}/omdb/ -X github.com/yeixio/matinee/internal/overseerr.imageBase=http://127.0.0.1:${tmdbPort}/t/p/ -X github.com/yeixio/matinee/internal/podcast.IndexBase=http://127.0.0.1:${podcastsPort}/api/1.0 -X github.com/yeixio/matinee/internal/radio.DirectoryBase=http://127.0.0.1:${podcastsPort} -X github.com/yeixio/matinee/internal/livetv.IPTVOrgBase=http://127.0.0.1:${podcastsPort}/iptv-org -X github.com/yeixio/matinee/internal/subtitle.OpenSubtitlesBase=http://127.0.0.1:${openSubtitlesPort}/api/v1`, './cmd/matinee'], { cwd: repo, stdio: 'inherit' })
 
   const data = path.join(cache, 'data')
   rmSync(data, { recursive: true, force: true })
@@ -70,6 +70,8 @@ export async function startServer() {
       MATINEE_ADDR: `127.0.0.1:${port}`,
       MATINEE_DATA_DIR: data,
       MATINEE_TMDB_KEY: 'demo0000000000000000000000007c3e', // a made-up key, as long as a real one
+      // Scores on title pages, from the OMDb stand-in.
+      MATINEE_OMDB_KEY: 'demo7c3e',
       MATINEE_WIKIDATA: 'false',
       MATINEE_MUSICBRAINZ: 'false',
       MATINEE_OPENLIBRARY: 'false',

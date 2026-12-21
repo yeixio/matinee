@@ -930,6 +930,18 @@
       "remove": "Elimină cheia salvată",
       "saved": "Salvată. Matinee completează acum afișele și detaliile."
     },
+    "scores": {
+      "title": "Scoruri",
+      "intro": "Paginile titlurilor pot arăta ce scoruri au filmele și serialele pe IMDb, Rotten Tomatoes și Metacritic. Scorurile vin de la OMDb, cu o cheie API gratuită de pe <site>omdbapi.com</site>. OMDb trimite cheia pe e-mail cu un link care o activează; deschide mai întâi acel link.",
+      "usingSaved": "Se folosește cheia salvată aici, care se termină în {{hint}}.",
+      "usingEnvironment": "Se folosește cheia din MATINEE_OMDB_KEY, care se termină în {{hint}}. O cheie salvată aici o înlocuiește.",
+      "none": "Nicio cheie încă, deci paginile titlurilor nu arată scoruri.",
+      "label": "Cheie API OMDb",
+      "limit": "O cheie gratuită caută 1.000 de titluri pe zi, deci o bibliotecă mare se completează în câteva zile. Scorurile sunt verificate din nou la fiecare două săptămâni în primul an al unui titlu și apoi la fiecare șase luni.",
+      "save": "Salvează cheia",
+      "remove": "Elimină cheia salvată",
+      "saved": "Salvată. Matinee caută acum scorurile."
+    },
     "podcastIndex": {
       "title": "Căutare de podcasturi",
       "intro": "Căutarea de podcasturi folosește Podcast Index, un catalog liber și deschis. Obține gratuit o cheie și un secret API pe <site>api.podcastindex.org</site>. Și fără ele, emisiunile se pot adăuga oricând după adresa fluxului.",
@@ -987,7 +999,7 @@
       },
       "content": {
         "title": "Conținut",
-        "hint": "Postere, căutare de podcasturi și subtitrări, versuri, trailere și rândurile din Acasă"
+        "hint": "Postere, scoruri, căutare de podcasturi și subtitrări, versuri, trailere și rândurile din Acasă"
       },
       "streaming": {
         "title": "Streaming",

@@ -27,6 +27,7 @@ type Config struct {
 	ScanInterval  time.Duration // periodic library rescan; 0 disables it
 	WatchPoll     time.Duration // how often folders on network shares are checked for new files, until an admin picks
 	TMDBKey       string        // themoviedb.org API key or read token; empty disables online metadata
+	OMDbKey       string        // omdbapi.com API key for IMDb, Rotten Tomatoes and Metacritic scores; a key saved in Settings wins
 	RatingCountry string        // whose age ratings to use, such as US or GB
 	DatabaseURL   string        // postgres:// URL; empty uses SQLite in DataDir
 	MediaRoot     string        // where the folder picker starts when adding a library
@@ -130,6 +131,7 @@ func Load(args []string) (Config, error) {
 	fs.StringVar(&c.FFprobePath, "ffprobe", env("MATINEE_FFPROBE", "ffprobe"), "path to ffprobe")
 	fs.StringVar(&c.DatabaseURL, "database-url", env("MATINEE_DATABASE_URL", ""), "PostgreSQL URL (postgres://...); default is SQLite in the data directory")
 	fs.StringVar(&c.TMDBKey, "tmdb-key", env("MATINEE_TMDB_KEY", DefaultTMDBKey), "themoviedb.org API key for posters and descriptions")
+	fs.StringVar(&c.OMDbKey, "omdb-key", env("MATINEE_OMDB_KEY", ""), "omdbapi.com API key for IMDb, Rotten Tomatoes and Metacritic scores")
 	fs.StringVar(&c.RatingCountry, "rating-country", env("MATINEE_RATING_COUNTRY", "US"), "country whose age ratings kids profiles go by, such as US, GB or DE")
 	fs.StringVar(&c.MediaRoot, "media-root", env("MATINEE_MEDIA_ROOT", "/"), "folder the library picker starts in")
 	fs.BoolVar(&c.Wikidata, "wikidata", env("MATINEE_WIKIDATA", "true") != "false", "look up awards on wikidata.org")

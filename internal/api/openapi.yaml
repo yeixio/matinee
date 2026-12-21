@@ -4365,6 +4365,45 @@ paths:
         "400": { $ref: "#/components/responses/Error" }
         "502": { $ref: "#/components/responses/Error" }
 
+  /integrations/omdb:
+    get:
+      summary: The OMDb key (admins only)
+      description: OMDb (omdbapi.com) looks up titles' IMDb, Rotten Tomatoes and Metacritic scores. The key is never returned; `hint` is its last four characters.
+      responses:
+        "200":
+          description: Whether a key is in use, and where it comes from.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OMDbConnection" }
+    put:
+      summary: Set the OMDb key (admins only)
+      description: The free key from omdbapi.com. It's checked with OMDb first; scores are then looked up for every library.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [key]
+              properties:
+                key: { type: string }
+      responses:
+        "200":
+          description: Set.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OMDbConnection" }
+        "400": { $ref: "#/components/responses/Error" }
+        "502": { $ref: "#/components/responses/Error" }
+    delete:
+      summary: Forget the saved OMDb key (admins only)
+      description: Goes back to MATINEE_OMDB_KEY, if it's set.
+      responses:
+        "200":
+          description: Forgotten.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/OMDbConnection" }
   /integrations/podcastindex:
     get:
       summary: The Podcast Index key (admins only)
@@ -6776,6 +6815,20 @@ components:
         downloads: { type: integer }
         matchesFile: { type: boolean, description: Made for this very video file, so its timing fits. }
         trusted: { type: boolean }
+    OMDbConnection:
+      type: object
+      properties:
+        connected: { type: boolean }
+        source: { type: string, enum: [settings, environment, none] }
+        hint: { type: string }
+    Scores:
+      type: object
+      description: What a movie or show scored on other sites, looked up through OMDb. A site with no score is left out.
+      properties:
+        imdb: { type: number, description: "IMDb user rating out of 10, such as 8.8." }
+        imdbVotes: { type: integer }
+        rottenTomatoes: { type: integer, description: "Tomatometer: percent of critics' reviews that are positive." }
+        metacritic: { type: integer, description: "Metascore out of 100." }
     PodcastIndexConnection:
       type: object
       properties:
@@ -6946,6 +6999,7 @@ components:
             fileSize: { type: integer, description: Bytes. }
             details: { $ref: "#/components/schemas/Details" }
             credits: { $ref: "#/components/schemas/Credits" }
+            scores: { $ref: "#/components/schemas/Scores" }
             feed:
               type: object
               description: Podcasts only.
