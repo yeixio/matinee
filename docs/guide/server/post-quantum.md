@@ -22,6 +22,15 @@ At home over plain `http://` there's no encryption to upgrade; that traffic stay
 
 The certificate that proves your server is yours is still signed the classic way, because Let's Encrypt and other public certificate authorities don't issue post-quantum certificates yet. That's fine for now: a signature only has to hold up while a connection is being made, so it can't be broken later from a recording. Matinee will move to post-quantum certificates once Let's Encrypt offers them.
 
+### Not covered yet
+
+A few parts of Matinee use encryption that has no post-quantum version yet. They'll follow when the standards and libraries they depend on do:
+
+- **Playing games in the browser.** Game streams go over WebRTC, whose encryption (DTLS) only gets post-quantum key exchange with DTLS 1.3. Browsers are still adding that, and the WebRTC library Matinee uses doesn't support DTLS 1.3 yet. The Matinee page that starts a game, and everything else on it, still uses post-quantum HTTPS as above.
+- **Playing a gaming PC through Sunshine.** Pairing with the PC and its picture and sound use the Moonlight protocol's own encryption (RSA and AES), which Sunshine decides. That traffic stays on your home network.
+- **Mac app updates.** Updates are checked with an Ed25519 signature, as Sparkle (the Mac app's updater) does. Like a certificate, a signature only has to hold up when an update is installed, so recorded traffic isn't at risk; the update itself downloads over post-quantum HTTPS.
+- **Matinee Connect's server key.** Matinee Connect only carries your server's address, signed with an Ed25519 key, over post-quantum HTTPS. The signature can't be broken later from a recording either.
+
 ## Which apps and browsers use it
 
 | Device | Post-quantum |
