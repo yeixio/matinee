@@ -848,6 +848,8 @@
       "bingeHint": "Gå rett til neste episode når rulleteksten starter. Etter tre på rad uten at du har rørt noe, blir du spurt om du fortsatt ser på.",
       "skipIntros": "Hopp over introer",
       "skipIntrosHint": "Hopper over introen i en serie av seg selv, i stedet for å vise knappen Hopp over intro.",
+      "suggestPicks": "Foreslå noe på slutten av filmer",
+      "suggestPicksHint": "Når rulleteksten i en film starter, vises noen titler fra biblioteket ditt, først neste film i serien.",
       "spoilers": "Skjul spoilere",
       "spoilersHint": "For episoder du ikke har sett ennå, på alle enheter. Trykk Vis på én for å se bare den.",
       "spoilersMode": {

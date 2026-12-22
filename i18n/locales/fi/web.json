@@ -848,6 +848,8 @@
       "bingeHint": "Siirry suoraan seuraavaan jaksoon, kun lopputekstit alkavat. Kun kolme jaksoa on mennyt peräkkäin koskematta mihinkään, sinulta kysytään, katsotko vielä.",
       "skipIntros": "Ohita alkutunnarit",
       "skipIntrosHint": "Hyppää sarjan alkutunnarin yli itsestään sen sijaan, että näyttäisi Ohita alkutunnari -painikkeen.",
+      "suggestPicks": "Ehdota jotain elokuvien lopussa",
+      "suggestPicksHint": "Kun elokuvan lopputekstit alkavat, näytä muutama nimike kirjastostasi, ensin sarjan seuraava elokuva.",
       "spoilers": "Piilota juonipaljastukset",
       "spoilersHint": "Jaksoille, joita et ole vielä katsonut, kaikilla laitteilla. Paina jaksossa Näytä nähdäksesi vain sen.",
       "spoilersMode": {

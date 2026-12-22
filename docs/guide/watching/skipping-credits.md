@@ -14,6 +14,10 @@ When nothing comes up next, such as at the end of a movie, the player shows **Sk
 
 ![Skip credits in the bottom corner near the end of a movie](../images/skip-credits.webp)
 
+<!-- since: v0.2.18 -->
+At the end of a movie, a **You might like** card with a few titles from your library shows above **Skip credits**. See [Picks at the end of a movie](/docs/watching/end-of-movie-picks/).
+<!-- /since -->
+
 Some films and shows have a scene after the credits. When Matinee sees one, **Skip credits** jumps to that scene instead, and Up next waits until it's over.
 
 Reaching the credits counts as having watched the episode or movie, so it leaves **Continue watching** even if you stop there.

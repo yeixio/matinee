@@ -14,8 +14,10 @@ import (
 
 // Auto-play: when an episode's credits start (or near its end), players
 // show an "Up next" card for the next episode with a countdown, or after a
-// show's last episode a similar title. Each person picks whether that
-// happens and whether to skip the countdown; see docs/autoplay.md.
+// show's last episode a similar title. When a movie's credits start (or a
+// show's last episode's), they offer a few titles from the library instead.
+// Each person picks whether that happens and whether to skip the countdown;
+// see docs/autoplay.md.
 
 type nextView struct {
 	// Next is the episode to play next, crossing into the next season.
@@ -23,6 +25,11 @@ type nextView struct {
 	// Similar is offered instead after a show's last episode. It's a movie
 	// or show, so players open its page rather than play it.
 	Similar *store.Item `json:"similar,omitempty"`
+	// Picks are up to six titles to suggest after a movie or a show's last
+	// episode, best first: the next film in its collection, then related
+	// titles the person hasn't watched. Players open a pick's page; nothing
+	// plays by itself. Left out when the person turned suggestions off.
+	Picks []store.Item `json:"picks,omitempty"`
 }
 
 func (s *Server) itemNext(w http.ResponseWriter, r *http.Request) {
@@ -54,9 +61,34 @@ func (s *Server) itemNext(w http.ResponseWriter, r *http.Request) {
 				s.serverError(w, err)
 				return
 			}
+			if v.Picks, err = s.endPicks(r, show); err != nil {
+				s.serverError(w, err)
+				return
+			}
+		}
+	case it.Kind == "movie":
+		if v.Picks, err = s.endPicks(r, it); err != nil {
+			s.serverError(w, err)
+			return
 		}
 	}
 	writeJSON(w, http.StatusOK, v)
+}
+
+// endPicks are the titles to suggest at the end of a movie or show, unless
+// the person turned that off.
+func (s *Server) endPicks(r *http.Request, it store.Item) ([]store.Item, error) {
+	p, err := s.myPlayback(r)
+	if err != nil || !p.SuggestPicks {
+		return nil, err
+	}
+	// Another version of a movie has the details and collection of the first.
+	if it.VersionOf != nil {
+		if first, err := s.Store.Item(r.Context(), currentUser(r).ID, *it.VersionOf); err == nil {
+			it = first
+		}
+	}
+	return s.Store.EndPicks(r.Context(), currentUser(r).ID, it, store.PicksLimit)
 }
 
 // showOf finds an episode's show: its season's parent.
@@ -88,6 +120,9 @@ type playbackPrefs struct {
 	// PodcastsPlayOn plays the next podcast episode when one ends (see
 	// store.NextPodcastEpisode). On by default.
 	PodcastsPlayOn bool `json:"podcastsPlayOn"`
+	// SuggestPicks offers a few titles from the library when a movie's (or a
+	// show's last episode's) credits start. On by default.
+	SuggestPicks bool `json:"suggestPicks"`
 	// Subtitles are when subtitles come on and how they look. Missing means
 	// the app's defaults (forced lines only, in the app's language).
 	Subtitles *subtitlePrefs `json:"subtitles,omitempty"`
@@ -149,7 +184,7 @@ func (p *subtitlePrefs) valid() bool {
 	return true
 }
 
-var defaultPlayback = playbackPrefs{AutoPlay: true, PodcastsPlayOn: true, VolumeBoost: "off"}
+var defaultPlayback = playbackPrefs{AutoPlay: true, PodcastsPlayOn: true, SuggestPicks: true, VolumeBoost: "off"}
 
 func userPlaybackKey(userID int64) string { return "playback:user:" + strconv.FormatInt(userID, 10) }
 

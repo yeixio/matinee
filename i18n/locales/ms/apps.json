@@ -195,6 +195,8 @@
     "bingeHint": "Terus ke episod seterusnya. Selepas tiga berturut-turut tanpa menyentuh apa-apa, kami bertanya sama ada anda masih menonton",
     "skipIntros": "Langkau intro secara automatik",
     "skipIntrosHint": "Melangkau intro rancangan dengan sendirinya, dan bukannya menunjukkan butang Langkau intro",
+    "suggestPicks": "Cadangkan sesuatu di hujung filem",
+    "suggestPicksHint": "Apabila kredit filem bermula, tunjukkan beberapa tajuk daripada pustaka anda, bermula dengan filem seterusnya dalam siri itu",
     "app": "Matinee {{version}}",
     "appBuild": "Matinee {{version}} (binaan {{build}})",
     "server": "Pelayan {{version}}",

@@ -195,6 +195,8 @@
     "bingeHint": "Siirry suoraan seuraavaan jaksoon. Kun kolme on mennyt peräkkäin koskematta mihinkään, kysymme, katsotko yhä",
     "skipIntros": "Ohita alkutunnarit",
     "skipIntrosHint": "Hyppää sarjan alkutunnarin yli itsestään sen sijaan, että näyttäisi Ohita alkutunnari -painikkeen",
+    "suggestPicks": "Ehdota jotain elokuvien lopussa",
+    "suggestPicksHint": "Kun elokuvan lopputekstit alkavat, näytä muutama nimike kirjastostasi, ensin sarjan seuraava elokuva",
     "app": "Matinee {{version}}",
     "appBuild": "Matinee {{version}} (koontiversio {{build}})",
     "server": "Palvelin {{version}}",

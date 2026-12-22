@@ -195,6 +195,8 @@
     "bingeHint": "直接进入下一集。连续三集都没有任何操作时，会询问你是否还在看",
     "skipIntros": "自动跳过片头",
     "skipIntrosHint": "自动跳过剧集片头，而不是显示“跳过片头”按钮",
+    "suggestPicks": "在电影结尾推荐内容",
+    "suggestPicksHint": "电影片尾字幕开始时，显示媒体库中的几部作品，系列的下一部排在最前",
     "app": "Matinee {{version}}",
     "appBuild": "Matinee {{version}}（版本号 {{build}}）",
     "server": "服务器 {{version}}",

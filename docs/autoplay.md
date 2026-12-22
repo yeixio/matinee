@@ -28,6 +28,13 @@ Seeking back to before that point takes the card away again.
 - `similar`: after a show's last episode, a related show the person hasn't
   finished (else any related title). Players offer to open its page; it
   never plays by itself.
+- `picks`: after a movie, or a show's last episode, up to six titles from the
+  library the person hasn't watched, best first: the next film in its
+  collection (else an earlier one not yet watched), then related titles
+  (the same scoring as `GET /items/{id}/related`). Only titles the person
+  may see count (kids ratings, a friend's libraries). Left out when the
+  person turned `suggestPicks` off. Players show them on a **You might
+  like** card; nothing plays by itself.
 
 ## The card
 
@@ -39,14 +46,19 @@ Seeking back to before that point takes the card away again.
   nobody pressing, clicking or tapping anything, the card asks instead of
   counting down: **Keep watching** or **Stop** (back to the details page).
   The video keeps going to the end and then waits.
-- **You might like:** the `similar` title with **Have a look** and **Close**.
+- **You might like:** the first of `picks` large with **Have a look** and
+  **Close**, the rest as a small row of posters that each open their page
+  (phones keep to the first). Close hides it for the rest of the credits.
+  **Skip credits** stays, under the card. Servers before `picks` send only
+  `similar`, shown the same way on its own. A sleep timer set to the end of
+  the title shows no card.
 
 Moving on marks the episode watched. Reaching the credits also counts as
 watched on the server, like passing 92% does.
 
-When no card shows at the credits (a movie, a show's last episode with
-nothing similar, auto-play off, or a closed card), players offer **Skip
-credits** instead; see [credits.md](credits.md).
+When no Up next card shows at the credits (a movie, a show's last episode,
+auto-play off, or a closed card), players offer **Skip credits**; see
+[credits.md](credits.md). It also shows under a **You might like** card.
 
 ## Settings
 
@@ -56,3 +68,5 @@ credits** instead; see [credits.md](credits.md).
   means no card; the player ends as it always did.
 - `binge` (default off): skip the countdown and go straight into the next
   episode when the credits start. "Still watching?" still applies.
+- `suggestPicks` (default on): offer `picks` at the end of a movie or a
+  show's last episode.

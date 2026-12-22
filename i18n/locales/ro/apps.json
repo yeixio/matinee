@@ -195,6 +195,8 @@
     "bingeHint": "Trece direct la episodul următor. După trei la rând fără să atingi nimic, te întrebăm dacă te mai uiți",
     "skipIntros": "Sari peste introuri",
     "skipIntrosHint": "Sare singur peste introul unui serial, în loc să afișeze butonul Sari peste intro",
+    "suggestPicks": "Sugerează ceva la finalul filmelor",
+    "suggestPicksHint": "Când încep genericele unui film, arată câteva titluri din biblioteca ta, întâi următorul film din serie",
     "app": "Matinee {{version}}",
     "appBuild": "Matinee {{version}} (versiunea {{build}})",
     "server": "Server {{version}}",
