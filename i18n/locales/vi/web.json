@@ -440,6 +440,7 @@
       "credits": "Đang tìm phần danh đề cuối trong {{title}}",
       "thumbnails": "Đang tạo ảnh xem trước cho {{title}}",
       "gapless": "Đang nghe khoảng lặng giữa các bài trong {{album}}",
+      "loudness": "Đang đo độ lớn của {{title}}",
       "working": "Đang làm việc",
       "waiting": "Đang chờ phát xong",
       "slowDisk": "Tệp đọc chậm; nghỉ vài phút",
@@ -1148,6 +1149,10 @@
       "button": "Khôi phục mặc định",
       "confirm": "Khôi phục cài đặt của bạn về mặc định? Không thể hoàn tác.",
       "confirmAdmin": "Khôi phục cài đặt máy chủ và của bạn về mặc định? Thư viện, mọi người, khóa và kết nối được giữ lại. Không thể hoàn tác."
+    },
+    "homePage": {
+      "hideWatched": "Ẩn nội dung đã xem trong Mới thêm gần đây",
+      "hideWatchedHint": "Bỏ qua phim bạn đã xem, và chương trình cho đến khi có tập bạn chưa xem. Nhạc, sách nói và podcast vẫn giữ nguyên."
     }
   },
   "language": {

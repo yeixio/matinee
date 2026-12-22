@@ -91,7 +91,7 @@ func (s *Server) resetSettings(w http.ResponseWriter, r *http.Request) {
 func (s *Server) resetMySettings(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	id := currentUser(r).ID
-	for _, k := range []string{userPlaybackKey(id), userThemeKey(id)} {
+	for _, k := range []string{userPlaybackKey(id), userThemeKey(id), userHomeKey(id)} {
 		if err := s.Store.DeleteSetting(ctx, k); err != nil {
 			s.serverError(w, err)
 			return

@@ -445,6 +445,7 @@
       "credits": "Suche nach dem Abspann in {{title}}",
       "thumbnails": "Erstelle Vorschaubilder für {{title}}",
       "gapless": "Prüft {{album}} auf Pausen zwischen den Songs",
+      "loudness": "Misst, wie laut {{title}} ist",
       "working": "Arbeitet",
       "waiting": "Wartet, bis die Wiedergabe endet",
       "slowDisk": "Dateien lesen sich langsam; Pause für ein paar Minuten",
@@ -1154,6 +1155,10 @@
       "button": "Auf Standard zurücksetzen",
       "confirm": "Deine Einstellungen auf Standard zurücksetzen? Das lässt sich nicht rückgängig machen.",
       "confirmAdmin": "Die Einstellungen des Servers und deine eigenen auf Standard zurücksetzen? Bibliotheken, Personen, Schlüssel und Verbindungen bleiben. Das lässt sich nicht rückgängig machen."
+    },
+    "homePage": {
+      "hideWatched": "Gesehenes in „Neu hinzugefügt“ ausblenden",
+      "hideWatchedHint": "Lässt Filme weg, die du gesehen hast, und Serien, bis eine Folge kommt, die du noch nicht kennst. Musik, Hörbücher und Podcasts bleiben, wie sie sind."
     }
   },
   "language": {

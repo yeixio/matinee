@@ -450,6 +450,7 @@
       "credits": "Procurando os créditos finais em {{title}}",
       "thumbnails": "Criando prévias da barra para {{title}}",
       "gapless": "Ouvindo se há intervalos entre as músicas de {{album}}",
+      "loudness": "Medindo o volume de {{title}}",
       "working": "Trabalhando",
       "waiting": "Esperando a reprodução terminar",
       "slowDisk": "Os arquivos estão lentos para ler; pausa de alguns minutos",
@@ -1160,6 +1161,10 @@
       "button": "Restaurar padrões",
       "confirm": "Restaurar suas configurações para o padrão? Isso não pode ser desfeito.",
       "confirmAdmin": "Restaurar as configurações do servidor e as suas para o padrão? Bibliotecas, pessoas, chaves e conexões continuam. Isso não pode ser desfeito."
+    },
+    "homePage": {
+      "hideWatched": "Ocultar o que já assistiu em Adicionados recentemente",
+      "hideWatchedHint": "Deixa de fora os filmes que você assistiu, e as séries até chegar um episódio que você não viu. Música, audiolivros e podcasts continuam como estão."
     }
   },
   "language": {

@@ -1,6 +1,7 @@
 package api
 
 import (
+	"cmp"
 	"encoding/json"
 	"errors"
 	"net/http"
@@ -125,6 +126,9 @@ type playbackPrefs struct {
 	// Subtitles are when subtitles come on and how they look. Missing means
 	// the app's defaults (forced lines only, in the app's language).
 	Subtitles *subtitlePrefs `json:"subtitles,omitempty"`
+	// VolumeBoost is the Volume boost videos start with: off, auto, or dB
+	// (see boost.go). Always sent, so apps know the server has it.
+	VolumeBoost string `json:"volumeBoost"`
 }
 
 // subtitlePrefs are a person's subtitle choices, the same on every app.
@@ -172,7 +176,7 @@ func (p *subtitlePrefs) valid() bool {
 	return true
 }
 
-var defaultPlayback = playbackPrefs{AutoPlay: true, PodcastsPlayOn: true, SuggestPicks: true}
+var defaultPlayback = playbackPrefs{AutoPlay: true, PodcastsPlayOn: true, SuggestPicks: true, VolumeBoost: "off"}
 
 func userPlaybackKey(userID int64) string { return "playback:user:" + strconv.FormatInt(userID, 10) }
 
@@ -213,6 +217,11 @@ func (s *Server) putMyPlayback(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, "subtitle choices aren't ones the apps know")
 		return
 	}
+	if !validBoost(p.VolumeBoost) {
+		writeError(w, http.StatusBadRequest, "volumeBoost is off, auto, or 1 to 12 dB")
+		return
+	}
+	p.VolumeBoost = cmp.Or(p.VolumeBoost, "off")
 	raw, _ := json.Marshal(p)
 	if err := s.Store.SetSetting(r.Context(), userPlaybackKey(currentUser(r).ID), string(raw)); err != nil {
 		s.serverError(w, err)

@@ -852,5 +852,14 @@
   },
   "notifications": {
     "repeated": "{{times}}×, a primeira {{first}}"
+  },
+  "volumeBoost": {
+    "title": "Reforço de volume",
+    "hint": "Deixa filmes e séries baixos mais altos, sem distorção.",
+    "off": "Desligado",
+    "auto": "Auto",
+    "autoHint": "Sobe os títulos baixos para um nível normal e deixa os altos como estão.",
+    "db": "+{{db}} dB",
+    "settingHint": "Com o que os vídeos começam. O reforço que você escolhe enquanto assiste fica salvo para aquele título ou série."
   }
 }

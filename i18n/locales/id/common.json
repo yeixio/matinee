@@ -788,5 +788,14 @@
   },
   "notifications": {
     "repeated": "{{times}}×, pertama {{first}}"
+  },
+  "volumeBoost": {
+    "title": "Penguat volume",
+    "hint": "Membuat film dan serial yang pelan jadi lebih keras, tanpa distorsi.",
+    "off": "Mati",
+    "auto": "Otomatis",
+    "autoHint": "Menaikkan judul yang pelan ke tingkat normal dan membiarkan yang keras apa adanya.",
+    "db": "+{{db}} dB",
+    "settingHint": "Pengaturan awal video. Penguatan yang kamu pilih saat menonton disimpan untuk judul atau serial itu."
   }
 }

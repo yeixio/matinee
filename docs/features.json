@@ -509,6 +509,19 @@
               }
             },
             {
+              "name": "Volume boost",
+              "doc": "/docs/watching/playing/#volume-boost",
+              "since": "v0.2.18",
+              "apps": {
+                "web": true,
+                "ios": true,
+                "android": true,
+                "appletv": true,
+                "androidtv": true,
+                "tvweb": true
+              }
+            },
+            {
               "name": "Skip intro",
               "doc": "/docs/watching/skipping-intros/",
               "since": "v0.1.10",

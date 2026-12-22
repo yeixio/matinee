@@ -440,6 +440,7 @@
       "credits": "正在尋找 {{title}} 的片尾",
       "thumbnails": "正在為 {{title}} 製作預覽圖",
       "gapless": "正在檢查 {{album}} 的歌曲間隙",
+      "loudness": "正在測量 {{title}} 的音量",
       "working": "工作中",
       "waiting": "正在等待播放結束",
       "slowDisk": "檔案讀取較慢，休息幾分鐘",
@@ -1148,6 +1149,10 @@
       "button": "恢復預設值",
       "confirm": "要將你的設定恢復為預設值嗎？此動作無法復原。",
       "confirmAdmin": "要將伺服器和你的設定恢復為預設值嗎？媒體庫、使用者、金鑰和連線會保留。此動作無法復原。"
+    },
+    "homePage": {
+      "hideWatched": "在「最近新增」中隱藏已看過的",
+      "hideWatchedHint": "不顯示你看過的電影；影集要等有你沒看過的新集才顯示。音樂、有聲書和 Podcast 不受影響。"
     }
   },
   "language": {

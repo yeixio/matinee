@@ -440,6 +440,7 @@
       "credits": "Mencari kredit akhir di {{title}}",
       "thumbnails": "Membuat pratinjau bilah untuk {{title}}",
       "gapless": "Mendengarkan jeda antar lagu di {{album}}",
+      "loudness": "Mengukur kerasnya {{title}}",
       "working": "Bekerja",
       "waiting": "Menunggu pemutaran selesai",
       "slowDisk": "File lambat dibaca; istirahat beberapa menit",
@@ -1148,6 +1149,10 @@
       "button": "Kembalikan ke bawaan",
       "confirm": "Kembalikan pengaturan Anda ke bawaan? Ini tidak bisa dibatalkan.",
       "confirmAdmin": "Kembalikan pengaturan server dan milik Anda ke bawaan? Pustaka, orang, kunci, dan koneksi tetap ada. Ini tidak bisa dibatalkan."
+    },
+    "homePage": {
+      "hideWatched": "Sembunyikan yang sudah ditonton di Baru ditambahkan",
+      "hideWatchedHint": "Film yang sudah ditonton tidak ditampilkan, begitu pula acara sampai ada episode yang belum ditonton. Musik, buku audio, dan podcast tetap seperti biasa."
     }
   },
   "language": {

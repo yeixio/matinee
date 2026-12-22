@@ -445,6 +445,7 @@
       "credits": "Etsitään lopputekstejä: {{title}}",
       "thumbnails": "Luodaan esikatselukuvia: {{title}}",
       "gapless": "Kuuntelee taukoja kappaleiden välillä: {{album}}",
+      "loudness": "Mitataan, kuinka kova {{title}} on",
       "working": "Työskennellään",
       "waiting": "Odotetaan toiston päättymistä",
       "slowDisk": "Tiedostot ovat hitaita lukea; levätään muutama minuutti",
@@ -1154,6 +1155,10 @@
       "button": "Palauta oletukset",
       "confirm": "Palautetaanko asetuksesi oletuksiin? Tätä ei voi perua.",
       "confirmAdmin": "Palautetaanko palvelimen ja omat asetuksesi oletuksiin? Kirjastot, ihmiset, avaimet ja yhteydet säilyvät. Tätä ei voi perua."
+    },
+    "homePage": {
+      "hideWatched": "Piilota katsotut Äskettäin lisätyistä",
+      "hideWatchedHint": "Jättää pois katsomasi elokuvat ja sarjat, kunnes tulee jakso, jota et ole nähnyt. Musiikki, äänikirjat ja podcastit pysyvät ennallaan."
     }
   },
   "language": {

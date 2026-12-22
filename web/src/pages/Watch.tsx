@@ -21,6 +21,7 @@ import { sleepTimer, sleepVolume, useSleep } from '../player/sleep'
 import { SleepMenu } from '../player/SleepMenu'
 import { AudioDelayMenu } from '../player/AudioDelayMenu'
 import { AudioMenu } from '../player/AudioMenu'
+import { boostDb, knownBoost } from '../player/boost'
 import { clampDelay, DELAY_STEP_MS, delayLabel, loadClearVoice, loadDelay, saveClearVoice, saveDelay, type Delay } from '../player/audioDelay'
 import { QualityMenu } from '../player/QualityMenu'
 import { LONG_STALL_MS, levelName, limitFor, overCap, Rebuffers, RESTART_EVERY_MS, startQuality, type Quality } from '../player/quality'
@@ -254,6 +255,10 @@ function Player({ id }: { id: number }) {
   // Clear voice plays through the server too, which mixes the sound.
   const [clearVoice, setClearVoice] = useState(loadClearVoice)
   const voiceNow = useRef(clearVoice)
+  // Volume boost plays through the server too, unless Auto finds the title
+  // loud enough (player/boost.ts). The server says what to start with.
+  const [boost, setBoost] = useState('off')
+  const boostNow = useRef('off')
   // Set when the browser wouldn't start playback without a click.
   const [blocked, setBlocked] = useState(false)
 
@@ -293,6 +298,7 @@ function Player({ id }: { id: number }) {
           // Always said, since the server otherwise plays its own pick.
           audioNow.current ?? fileAudio(item),
           voiceNow.current && !!item.videoCodec,
+          item.videoCodec && boostDb(boostNow.current, item.loudness) > 0 ? boostNow.current : 'off',
         )
         if (seq !== hlsSeq.current) return
         offset.current = Math.floor(at)
@@ -365,6 +371,7 @@ function Player({ id }: { id: number }) {
       (q === 'auto' || q === 'original') &&
       delayNow.current === 0 &&
       !(voiceNow.current && item.videoCodec) &&
+      !(item.videoCodec && boostDb(boostNow.current, item.loudness) > 0) &&
       audioNow.current === undefined &&
       canDirectPlay(item, el) &&
       !overCap(item, limitFor(streaming, q))
@@ -398,6 +405,8 @@ function Player({ id }: { id: number }) {
     const a = audioParam !== null ? Number(audioParam) : (serverPick?.audio ?? NaN)
     audioNow.current = item.mediaInfo?.audio.some((t) => t.index === a) && a !== fileAudio(item) ? a : undefined
     setAudioPick(audioNow.current)
+    boostNow.current = knownBoost(serverPick?.boost)
+    setBoost(boostNow.current)
     const q = startQuality(streaming)
     qualityNow.current = q
     setQuality(q)
@@ -449,6 +458,18 @@ function Player({ id }: { id: number }) {
     saveClearVoice(on)
     voiceNow.current = on
     if (!item || !mode) return
+    if (!burned.current && direct(qualityNow.current)) playDirect(position())
+    else startHls(position())
+  }
+  // A new Volume boost is kept for this title and its show, and plays
+  // again from the same spot when it changes what's added.
+  const changeBoost = (b: string) => {
+    if (!item) return
+    const before = boostDb(boostNow.current, item.loudness)
+    setBoost(b)
+    boostNow.current = b
+    api.setTracks(item.id, { boost: b }).catch(() => {})
+    if (!mode || boostDb(b, item.loudness) === before) return
     if (!burned.current && direct(qualityNow.current)) playDirect(position())
     else startHls(position())
   }
@@ -1471,6 +1492,8 @@ function Player({ id }: { id: number }) {
                   onChange={changeDelay}
                   clearVoice={clearVoice}
                   onClearVoice={changeClearVoice}
+                  boost={boost}
+                  onBoost={changeBoost}
                   onOpenChange={(open) => {
                     menuOpen.current = open
                     poke()

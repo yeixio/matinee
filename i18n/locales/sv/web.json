@@ -445,6 +445,7 @@
       "credits": "Letar efter eftertexter i {{title}}",
       "thumbnails": "Skapar förhandsbilder för {{title}}",
       "gapless": "Lyssnar efter pauser mellan låtarna på {{album}}",
+      "loudness": "Mäter hur högt {{title}} låter",
       "working": "Arbetar",
       "waiting": "Väntar på att uppspelningen ska bli klar",
       "slowDisk": "Filerna är långsamma att läsa; vilar några minuter",
@@ -1154,6 +1155,10 @@
       "button": "Återställ standard",
       "confirm": "Återställa dina inställningar till standard? Det går inte att ångra.",
       "confirmAdmin": "Återställa serverns och dina inställningar till standard? Bibliotek, personer, nycklar och anslutningar finns kvar. Det går inte att ångra."
+    },
+    "homePage": {
+      "hideWatched": "Dölj sett i Nyligen tillagt",
+      "hideWatchedHint": "Utelämnar filmer du har sett, och serier tills ett avsnitt du inte har sett kommer in. Musik, ljudböcker och poddar förblir som de är."
     }
   },
   "language": {

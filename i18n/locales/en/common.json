@@ -820,5 +820,14 @@
   },
   "notifications": {
     "repeated": "{{times}}×, first {{first}}"
+  },
+  "volumeBoost": {
+    "title": "Volume boost",
+    "hint": "Makes quiet films and shows louder, without distortion.",
+    "off": "Off",
+    "auto": "Auto",
+    "autoHint": "Brings quiet titles up to a normal level and leaves loud ones as they are.",
+    "db": "+{{db}} dB",
+    "settingHint": "What videos start with. A boost you pick while watching is kept for that title or show."
   }
 }

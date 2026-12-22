@@ -450,6 +450,7 @@
       "credits": "Recherche du générique de fin dans {{title}}",
       "thumbnails": "Création des aperçus de la barre pour {{title}}",
       "gapless": "Recherche de blancs entre les morceaux de {{album}}",
+      "loudness": "Mesure du volume de {{title}}",
       "working": "En cours",
       "waiting": "En attente de la fin de la lecture",
       "slowDisk": "Les fichiers sont lents à lire ; pause de quelques minutes",
@@ -1160,6 +1161,10 @@
       "button": "Rétablir les valeurs par défaut",
       "confirm": "Rétablir vos réglages par défaut ? C’est irréversible.",
       "confirmAdmin": "Rétablir les réglages du serveur et les vôtres par défaut ? Bibliothèques, personnes, clés et connexions restent. C’est irréversible."
+    },
+    "homePage": {
+      "hideWatched": "Masquer ce que vous avez vu dans Ajouts récents",
+      "hideWatchedHint": "Écarte les films que vous avez vus, et les séries jusqu’à l’arrivée d’un épisode que vous n’avez pas vu. La musique, les livres audio et les podcasts ne changent pas."
     }
   },
   "language": {

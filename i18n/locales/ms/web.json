@@ -440,6 +440,7 @@
       "credits": "Mencari kredit penutup dalam {{title}}",
       "thumbnails": "Membuat pratonton bar untuk {{title}}",
       "gapless": "Mendengar jeda antara lagu dalam {{album}}",
+      "loudness": "Mengukur kelantangan {{title}}",
       "working": "Sedang bekerja",
       "waiting": "Menunggu main balik selesai",
       "slowDisk": "Fail lambat dibaca; berehat beberapa minit",
@@ -1148,6 +1149,10 @@
       "button": "Set semula ke lalai",
       "confirm": "Set semula tetapan anda ke lalai? Ini tidak boleh dibuat asal.",
       "confirmAdmin": "Set semula tetapan pelayan dan tetapan anda ke lalai? Pustaka, orang, kunci dan sambungan kekal. Ini tidak boleh dibuat asal."
+    },
+    "homePage": {
+      "hideWatched": "Sembunyikan yang sudah ditonton dalam Baru ditambah",
+      "hideWatchedHint": "Tinggalkan filem yang sudah ditonton, dan rancangan sehingga ada episod yang belum ditonton. Muzik, buku audio dan podcast kekal seperti biasa."
     }
   },
   "language": {

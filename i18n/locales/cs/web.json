@@ -455,6 +455,7 @@
       "credits": "Hledají se závěrečné titulky v {{title}}",
       "thumbnails": "Vytvářím náhledy pro {{title}}",
       "gapless": "Poslouchá mezery mezi skladbami na {{album}}",
+      "loudness": "Měří se hlasitost: {{title}}",
       "working": "Pracuje",
       "waiting": "Čeká na konec přehrávání",
       "slowDisk": "Soubory se čtou pomalu; pár minut odpočívá",
@@ -1166,6 +1167,10 @@
       "button": "Obnovit výchozí",
       "confirm": "Obnovit vaše nastavení na výchozí? Nelze to vrátit zpět.",
       "confirmAdmin": "Obnovit nastavení serveru i vaše na výchozí? Knihovny, lidé, klíče a propojení zůstanou. Nelze to vrátit zpět."
+    },
+    "homePage": {
+      "hideWatched": "Skrýt zhlédnuté v Nově přidaných",
+      "hideWatchedHint": "Vynechá filmy, které jste viděli, a seriály, dokud nepřibude díl, který jste neviděli. Hudba, audioknihy a podcasty zůstanou beze změny."
     }
   },
   "language": {

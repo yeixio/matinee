@@ -440,6 +440,7 @@
       "credits": "正在查找 {{title}} 的片尾",
       "thumbnails": "正在为 {{title}} 生成预览图",
       "gapless": "正在检查 {{album}} 的歌曲间隙",
+      "loudness": "正在测量 {{title}} 的音量",
       "working": "工作中",
       "waiting": "正在等待播放结束",
       "slowDisk": "文件读取较慢，休息几分钟",
@@ -1148,6 +1149,10 @@
       "button": "恢复默认设置",
       "confirm": "要将你的设置恢复为默认吗？此操作无法撤销。",
       "confirmAdmin": "要将服务器和你的设置恢复为默认吗？媒体库、用户、密钥和连接会保留。此操作无法撤销。"
+    },
+    "homePage": {
+      "hideWatched": "在“最近添加”中隐藏已看过的",
+      "hideWatchedHint": "不显示你看过的电影；剧集要等有你没看过的新集才显示。音乐、有声书和播客不受影响。"
     }
   },
   "language": {

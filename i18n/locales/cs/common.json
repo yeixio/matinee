@@ -884,5 +884,14 @@
   },
   "notifications": {
     "repeated": "{{times}}×, poprvé {{first}}"
+  },
+  "volumeBoost": {
+    "title": "Zesílení hlasitosti",
+    "hint": "Zesílí tiché filmy a seriály bez zkreslení.",
+    "off": "Vyp.",
+    "auto": "Auto",
+    "autoHint": "Zvedne tiché tituly na běžnou úroveň a hlasité nechá být.",
+    "db": "+{{db}} dB",
+    "settingHint": "S čím videa začínají. Zesílení zvolené při sledování se zapamatuje pro daný titul nebo seriál."
   }
 }

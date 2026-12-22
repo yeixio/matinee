@@ -450,6 +450,7 @@
       "credits": "Buscando los créditos finales en {{title}}",
       "thumbnails": "Creando vistas previas de la barra para {{title}}",
       "gapless": "Escuchando si hay pausas entre canciones en {{album}}",
+      "loudness": "Midiendo el volumen de {{title}}",
       "working": "Trabajando",
       "waiting": "Esperando a que termine la reproducción",
       "slowDisk": "Los archivos tardan en leerse; descansando unos minutos",
@@ -1160,6 +1161,10 @@
       "button": "Restablecer valores predeterminados",
       "confirm": "¿Restablecer tus ajustes a los valores predeterminados? No se puede deshacer.",
       "confirmAdmin": "¿Restablecer los ajustes del servidor y los tuyos a los valores predeterminados? Bibliotecas, personas, claves y conexiones se mantienen. No se puede deshacer."
+    },
+    "homePage": {
+      "hideWatched": "Ocultar lo visto en Añadido recientemente",
+      "hideWatchedHint": "Deja fuera las películas que has visto y las series hasta que llegue un episodio que no hayas visto. La música, los audiolibros y los pódcasts no cambian."
     }
   },
   "language": {

@@ -445,6 +445,7 @@
       "credits": "Looking for end credits in {{title}}",
       "thumbnails": "Making seek bar previews for {{title}}",
       "gapless": "Listening for gaps between songs on {{album}}",
+      "loudness": "Measuring how loud {{title}} is",
       "working": "Working",
       "waiting": "Waiting for playback to finish",
       "slowDisk": "Files are slow to read; resting for a few minutes",
@@ -1154,6 +1155,10 @@
       "button": "Reset to default",
       "confirm": "Reset your settings to their defaults? This can’t be undone.",
       "confirmAdmin": "Reset the server’s settings and your own to their defaults? Libraries, people, keys and connections stay. This can’t be undone."
+    },
+    "homePage": {
+      "hideWatched": "Hide watched in Recently added",
+      "hideWatchedHint": "Leave out movies you’ve watched, and shows until an episode you haven’t seen comes in. Music, audiobooks and podcasts stay as they are."
     }
   },
   "language": {

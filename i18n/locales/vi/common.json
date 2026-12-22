@@ -788,5 +788,14 @@
   },
   "notifications": {
     "repeated": "{{times}} lần, lần đầu {{first}}"
+  },
+  "volumeBoost": {
+    "title": "Tăng âm lượng",
+    "hint": "Làm phim và chương trình nhỏ tiếng to hơn, không bị méo tiếng.",
+    "off": "Tắt",
+    "auto": "Tự động",
+    "autoHint": "Đưa các nội dung nhỏ tiếng lên mức bình thường và giữ nguyên nội dung to tiếng.",
+    "db": "+{{db}} dB",
+    "settingHint": "Mức video bắt đầu. Mức tăng bạn chọn khi xem được giữ cho phim hoặc chương trình đó."
   }
 }
