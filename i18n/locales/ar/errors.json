@@ -257,6 +257,7 @@
   "channel_not_found": "لم يُعثر على القناة",
   "iptv_org_isnt_answering_right_now": "iptv-org لا يستجيب الآن",
   "source_not_found": "لم يُعثر على المصدر",
+  "spoilers_is_off_pictures_or_all": "إخفاء ما يحرق الأحداث هو: إيقاف أو الصور أو الكل",
   "that_address_isnt_a_channel_playlist_m3u": "هذا العنوان ليس قائمة قنوات (M3U)",
   "that_link_has_expired": "انتهت صلاحية هذا الرابط",
   "that_playlist_has_no_channels_matinee_can_play": "لا تحتوي هذه القائمة على قنوات يمكن لـ Matinee تشغيلها",

@@ -257,6 +257,7 @@
   "channel_not_found": "채널을 찾을 수 없습니다",
   "iptv_org_isnt_answering_right_now": "iptv-org가 지금 응답하지 않습니다",
   "source_not_found": "소스를 찾을 수 없습니다",
+  "spoilers_is_off_pictures_or_all": "스포일러 숨기기는 끔, 사진, 전체 중 하나입니다",
   "that_address_isnt_a_channel_playlist_m3u": "그 주소는 채널 목록(M3U)이 아닙니다",
   "that_link_has_expired": "그 링크는 만료되었습니다",
   "that_playlist_has_no_channels_matinee_can_play": "그 목록에는 Matinee가 재생할 수 있는 채널이 없습니다",

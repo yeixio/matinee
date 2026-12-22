@@ -257,6 +257,7 @@
   "channel_not_found": "a csatorna nem található",
   "iptv_org_isnt_answering_right_now": "az iptv-org most nem válaszol",
   "source_not_found": "a forrás nem található",
+  "spoilers_is_off_pictures_or_all": "A spoilerek elrejtése ki, képek vagy minden lehet",
   "that_address_isnt_a_channel_playlist_m3u": "ez a cím nem csatornalista (M3U)",
   "that_link_has_expired": "a hivatkozás lejárt",
   "that_playlist_has_no_channels_matinee_can_play": "a listában nincs olyan csatorna, amelyet a Matinee le tud játszani",

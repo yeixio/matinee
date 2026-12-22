@@ -257,6 +257,7 @@
   "channel_not_found": "canalul nu a fost găsit",
   "iptv_org_isnt_answering_right_now": "iptv-org nu răspunde acum",
   "source_not_found": "sursa nu a fost găsită",
+  "spoilers_is_off_pictures_or_all": "Ascunderea spoilerelor este dezactivată, imagini sau tot",
   "that_address_isnt_a_channel_playlist_m3u": "adresa nu este o listă de canale (M3U)",
   "that_link_has_expired": "linkul a expirat",
   "that_playlist_has_no_channels_matinee_can_play": "lista nu are canale pe care Matinee le poate reda",

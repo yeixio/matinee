@@ -257,6 +257,7 @@
   "channel_not_found": "ไม่พบช่อง",
   "iptv_org_isnt_answering_right_now": "iptv-org ไม่ตอบสนองในตอนนี้",
   "source_not_found": "ไม่พบแหล่ง",
+  "spoilers_is_off_pictures_or_all": "การซ่อนสปอยล์ต้องเป็น ปิด ภาพ หรือทั้งหมด",
   "that_address_isnt_a_channel_playlist_m3u": "ที่อยู่นั้นไม่ใช่รายการช่อง (M3U)",
   "that_link_has_expired": "ลิงก์นั้นหมดอายุแล้ว",
   "that_playlist_has_no_channels_matinee_can_play": "รายการนั้นไม่มีช่องที่ Matinee เล่นได้",

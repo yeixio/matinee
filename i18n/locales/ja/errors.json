@@ -257,6 +257,7 @@
   "channel_not_found": "チャンネルが見つかりません",
   "iptv_org_isnt_answering_right_now": "iptv-orgが今応答していません",
   "source_not_found": "ソースが見つかりません",
+  "spoilers_is_off_pictures_or_all": "ネタバレを隠す設定はオフ、画像、すべてのいずれかです",
   "that_address_isnt_a_channel_playlist_m3u": "そのアドレスはチャンネルリスト (M3U) ではありません",
   "that_link_has_expired": "そのリンクは期限切れです",
   "that_playlist_has_no_channels_matinee_can_play": "そのリストにはMatineeで再生できるチャンネルがありません",

@@ -257,6 +257,7 @@
   "channel_not_found": "kanalen blev ikke fundet",
   "iptv_org_isnt_answering_right_now": "iptv-org svarer ikke lige nu",
   "source_not_found": "kilden blev ikke fundet",
+  "spoilers_is_off_pictures_or_all": "Skjul spoilere er fra, billeder eller alt",
   "that_address_isnt_a_channel_playlist_m3u": "den adresse er ikke en kanalliste (M3U)",
   "that_link_has_expired": "linket er udløbet",
   "that_playlist_has_no_channels_matinee_can_play": "listen har ingen kanaler, Matinee kan afspille",

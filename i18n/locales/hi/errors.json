@@ -257,6 +257,7 @@
   "channel_not_found": "चैनल नहीं मिला",
   "iptv_org_isnt_answering_right_now": "iptv-org अभी जवाब नहीं दे रहा",
   "source_not_found": "स्रोत नहीं मिला",
+  "spoilers_is_off_pictures_or_all": "स्पॉइलर छिपाना बंद, तस्वीरें या सब में से एक है",
   "that_address_isnt_a_channel_playlist_m3u": "वह पता चैनल सूची (M3U) नहीं है",
   "that_link_has_expired": "वह लिंक समाप्त हो गया है",
   "that_playlist_has_no_channels_matinee_can_play": "उस सूची में कोई चैनल नहीं जिसे Matinee चला सके",

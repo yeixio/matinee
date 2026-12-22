@@ -257,6 +257,7 @@
   "channel_not_found": "canal não encontrado",
   "iptv_org_isnt_answering_right_now": "o iptv-org não está respondendo agora",
   "source_not_found": "fonte não encontrada",
+  "spoilers_is_off_pictures_or_all": "Ocultar spoilers é desativado, imagens ou tudo",
   "that_address_isnt_a_channel_playlist_m3u": "esse endereço não é uma lista de canais (M3U)",
   "that_link_has_expired": "esse link expirou",
   "that_playlist_has_no_channels_matinee_can_play": "essa lista não tem canais que o Matinee consiga reproduzir",
