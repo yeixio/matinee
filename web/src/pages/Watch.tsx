@@ -27,6 +27,7 @@ import { QualityMenu } from '../player/QualityMenu'
 import { LONG_STALL_MS, levelName, limitFor, overCap, Rebuffers, RESTART_EVERY_MS, startQuality, type Quality } from '../player/quality'
 import { parseVTT, type Cue } from '../player/vtt'
 import { chapterMarks, chapterTitleAt } from '../player/chapters'
+import { useSpoiler } from '../spoilers'
 import { grabFrame, HeldFrame, preloadSheets, SeekPreview } from '../player/SeekPreview'
 import { askAgain, spotAt } from '../player/thumbnails'
 import { PluginPlayer } from '../player/PluginPlayer'
@@ -1179,6 +1180,8 @@ function Player({ id }: { id: number }) {
   const previewAt = hoverAt ?? scrub
   const frac = duration ? Math.min(1, shown / duration) : 0
   const marks = chapterMarks(item?.chapters, duration)
+  // Chapter names can give away what happens (see spoilers.ts).
+  const spoiler = useSpoiler(item)
 
   return (
     <div
@@ -1394,7 +1397,7 @@ function Player({ id }: { id: number }) {
             onPointerLeave={() => !dragging.current && setHoverAt(undefined)}
           >
             {previewAt !== undefined && (
-              <SeekPreview id={id} thumbs={thumbs} at={previewAt} duration={duration} chapter={chapterTitleAt(item?.chapters, previewAt)} />
+              <SeekPreview id={id} thumbs={thumbs} at={previewAt} duration={duration} chapter={spoiler.text ? undefined : chapterTitleAt(item?.chapters, previewAt)} />
             )}
             <div className="relative h-1 w-full rounded-full bg-white/25 transition-all group-hover:h-1.5">
               <div className="h-full rounded-full bg-accent" style={{ width: `${frac * 100}%` }} />

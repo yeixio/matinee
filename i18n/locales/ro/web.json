@@ -855,7 +855,14 @@
       "skipIntros": "Sari peste introuri",
       "skipIntrosHint": "Sare singur peste introul unui serial, în loc să afișeze butonul Sari peste intro.",
       "suggestPicks": "Sugerează ceva la finalul filmelor",
-      "suggestPicksHint": "Când încep genericele unui film, arată câteva titluri din biblioteca ta, întâi următorul film din serie."
+      "suggestPicksHint": "Când încep genericele unui film, arată câteva titluri din biblioteca ta, întâi următorul film din serie.",
+      "spoilers": "Ascunde spoilerele",
+      "spoilersHint": "Pentru episoadele pe care nu le-ai văzut încă, pe orice dispozitiv. Apasă Arată la unul ca să vezi doar acel episod.",
+      "spoilersMode": {
+        "off": "Dezactivat",
+        "pictures": "Estompează imaginile",
+        "all": "Estompează imaginile, ascunde titlurile și descrierile"
+      }
     },
     "trailers": {
       "title": "Trailere",
@@ -1931,5 +1938,11 @@
     "unavailable": "Conectează-te pentru a reda pe alt dispozitiv.",
     "sent": "Se redă pe {{name}}",
     "failed": "Nu s-a putut reda pe {{name}}"
+  },
+  "spoilers": {
+    "episodeN": "Episodul {{n}}",
+    "episode": "Episod",
+    "reveal": "Arată",
+    "revealHint": "Arată imaginea și detaliile acestui episod"
   }
 }

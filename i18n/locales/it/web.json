@@ -855,7 +855,14 @@
       "skipIntros": "Salta le intro",
       "skipIntrosHint": "Salta da solo l’intro di una serie, invece di mostrare il pulsante Salta intro.",
       "suggestPicks": "Suggerisci qualcosa alla fine dei film",
-      "suggestPicksHint": "Quando iniziano i titoli di coda di un film, mostra alcuni titoli della tua libreria, prima il film successivo della saga."
+      "suggestPicksHint": "Quando iniziano i titoli di coda di un film, mostra alcuni titoli della tua libreria, prima il film successivo della saga.",
+      "spoilers": "Nascondi spoiler",
+      "spoilersHint": "Per gli episodi che non hai ancora visto, su ogni dispositivo. Premi Mostra su uno per vedere solo quello.",
+      "spoilersMode": {
+        "off": "No",
+        "pictures": "Sfoca le immagini",
+        "all": "Sfoca le immagini, nascondi titoli e descrizioni"
+      }
     },
     "trailers": {
       "title": "Trailer",
@@ -1931,5 +1938,11 @@
     "unavailable": "Accedi per riprodurre su un altro dispositivo.",
     "sent": "In riproduzione su {{name}}",
     "failed": "Impossibile riprodurre su {{name}}"
+  },
+  "spoilers": {
+    "episodeN": "Episodio {{n}}",
+    "episode": "Episodio",
+    "reveal": "Mostra",
+    "revealHint": "Mostra immagine e dettagli di questo episodio"
   }
 }

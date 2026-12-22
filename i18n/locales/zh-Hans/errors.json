@@ -259,6 +259,7 @@
   "channel_not_found": "未找到频道",
   "iptv_org_isnt_answering_right_now": "iptv-org 现在没有响应",
   "source_not_found": "未找到来源",
+  "spoilers_is_off_pictures_or_all": "隐藏剧透只能是关闭、图片或全部",
   "that_address_isnt_a_channel_playlist_m3u": "该地址不是频道列表（M3U）",
   "that_link_has_expired": "该链接已过期",
   "that_playlist_has_no_channels_matinee_can_play": "该列表中没有 Matinee 能播放的频道",

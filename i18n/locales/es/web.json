@@ -855,7 +855,14 @@
       "skipIntros": "Saltar intros",
       "skipIntrosHint": "Salta la intro de una serie automáticamente, en lugar de mostrar el botón Saltar intro.",
       "suggestPicks": "Sugerir algo al final de las películas",
-      "suggestPicksHint": "Cuando empiezan los créditos de una película, muestra algunos títulos de tu biblioteca, primero la siguiente película de la saga."
+      "suggestPicksHint": "Cuando empiezan los créditos de una película, muestra algunos títulos de tu biblioteca, primero la siguiente película de la saga.",
+      "spoilers": "Ocultar spoilers",
+      "spoilersHint": "Para los episodios que aún no has visto, en todos tus dispositivos. Pulsa Mostrar en uno para ver solo ese.",
+      "spoilersMode": {
+        "off": "Desactivado",
+        "pictures": "Difuminar imágenes",
+        "all": "Difuminar imágenes y ocultar títulos y descripciones"
+      }
     },
     "trailers": {
       "title": "Tráileres",
@@ -1931,5 +1938,11 @@
     "unavailable": "Inicia sesión para reproducir en otro dispositivo.",
     "sent": "Reproduciendo en {{name}}",
     "failed": "No se pudo reproducir en {{name}}"
+  },
+  "spoilers": {
+    "episodeN": "Episodio {{n}}",
+    "episode": "Episodio",
+    "reveal": "Mostrar",
+    "revealHint": "Mostrar la imagen y los detalles de este episodio"
   }
 }

@@ -843,7 +843,14 @@
       "skipIntros": "自動略過片頭",
       "skipIntrosHint": "自動略過影集片頭，而不是顯示「略過片頭」按鈕。",
       "suggestPicks": "在電影結尾推薦內容",
-      "suggestPicksHint": "電影片尾字幕開始時，顯示媒體庫中的幾部作品，系列的下一部排在最前。"
+      "suggestPicksHint": "電影片尾字幕開始時，顯示媒體庫中的幾部作品，系列的下一部排在最前。",
+      "spoilers": "隱藏劇透",
+      "spoilersHint": "適用於你還沒看的集數，在所有裝置上生效。點某一集的「顯示」即可只看那一集。",
+      "spoilersMode": {
+        "off": "關閉",
+        "pictures": "模糊圖片",
+        "all": "模糊圖片，隱藏標題和簡介"
+      }
     },
     "trailers": {
       "title": "預告片",
@@ -1903,5 +1910,11 @@
     "unavailable": "登入後才能在其他裝置上播放。",
     "sent": "正在 {{name}} 上播放",
     "failed": "無法在 {{name}} 上播放"
+  },
+  "spoilers": {
+    "episodeN": "第 {{n}} 集",
+    "episode": "集數",
+    "reveal": "顯示",
+    "revealHint": "顯示這一集的圖片和詳細資料"
   }
 }

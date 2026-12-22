@@ -849,7 +849,14 @@
       "skipIntros": "Ohita alkutunnarit",
       "skipIntrosHint": "Hyppää sarjan alkutunnarin yli itsestään sen sijaan, että näyttäisi Ohita alkutunnari -painikkeen.",
       "suggestPicks": "Ehdota jotain elokuvien lopussa",
-      "suggestPicksHint": "Kun elokuvan lopputekstit alkavat, näytä muutama nimike kirjastostasi, ensin sarjan seuraava elokuva."
+      "suggestPicksHint": "Kun elokuvan lopputekstit alkavat, näytä muutama nimike kirjastostasi, ensin sarjan seuraava elokuva.",
+      "spoilers": "Piilota juonipaljastukset",
+      "spoilersHint": "Jaksoille, joita et ole vielä katsonut, kaikilla laitteilla. Paina jaksossa Näytä nähdäksesi vain sen.",
+      "spoilersMode": {
+        "off": "Pois",
+        "pictures": "Sumenna kuvat",
+        "all": "Sumenna kuvat, piilota nimet ja kuvaukset"
+      }
     },
     "trailers": {
       "title": "Trailerit",
@@ -1917,5 +1924,11 @@
     "unavailable": "Kirjaudu sisään, niin voit toistaa toisella laitteella.",
     "sent": "Toistetaan laitteella {{name}}",
     "failed": "Toisto laitteella {{name}} ei onnistunut"
+  },
+  "spoilers": {
+    "episodeN": "Jakso {{n}}",
+    "episode": "Jakso",
+    "reveal": "Näytä",
+    "revealHint": "Näytä tämän jakson kuva ja tiedot"
   }
 }

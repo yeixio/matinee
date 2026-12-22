@@ -849,7 +849,14 @@
       "skipIntros": "Hopp over introer",
       "skipIntrosHint": "Hopper over introen i en serie av seg selv, i stedet for å vise knappen Hopp over intro.",
       "suggestPicks": "Foreslå noe på slutten av filmer",
-      "suggestPicksHint": "Når rulleteksten i en film starter, vises noen titler fra biblioteket ditt, først neste film i serien."
+      "suggestPicksHint": "Når rulleteksten i en film starter, vises noen titler fra biblioteket ditt, først neste film i serien.",
+      "spoilers": "Skjul spoilere",
+      "spoilersHint": "For episoder du ikke har sett ennå, på alle enheter. Trykk Vis på én for å se bare den.",
+      "spoilersMode": {
+        "off": "Av",
+        "pictures": "Gjør bilder uskarpe",
+        "all": "Gjør bilder uskarpe, skjul titler og beskrivelser"
+      }
     },
     "trailers": {
       "title": "Trailere",
@@ -1917,5 +1924,11 @@
     "unavailable": "Logg inn for å spille av på en annen enhet.",
     "sent": "Spiller av på {{name}}",
     "failed": "Kunne ikke spille av på {{name}}"
+  },
+  "spoilers": {
+    "episodeN": "Episode {{n}}",
+    "episode": "Episode",
+    "reveal": "Vis",
+    "revealHint": "Vis bildet og detaljene for denne episoden"
   }
 }

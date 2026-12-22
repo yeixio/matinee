@@ -1020,6 +1020,7 @@ export type PlaybackPrefs = {
   podcastsPlayOn?: boolean // when a podcast episode ends, play the next one
   suggestPicks?: boolean // suggest titles from the library when a movie's credits start
   subtitles?: SubtitlePrefs // when subtitles come on and how they look
+  spoilers?: 'off' | 'pictures' | 'all' // hide what's in episodes not watched yet
   volumeBoost?: string // Volume boost videos start with: off, auto, or dB (see player/boost.ts)
 }
 

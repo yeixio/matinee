@@ -855,7 +855,14 @@
       "skipIntros": "Passer les intros",
       "skipIntrosHint": "Passe automatiquement l’intro d’une série, au lieu de proposer un bouton Passer l’intro.",
       "suggestPicks": "Suggérer quelque chose à la fin des films",
-      "suggestPicksHint": "Quand le générique d’un film commence, afficher quelques titres de ta bibliothèque, en commençant par le film suivant de la saga."
+      "suggestPicksHint": "Quand le générique d’un film commence, afficher quelques titres de ta bibliothèque, en commençant par le film suivant de la saga.",
+      "spoilers": "Masquer les spoilers",
+      "spoilersHint": "Pour les épisodes que vous n’avez pas encore vus, sur tous vos appareils. Appuyez sur Afficher sur l’un d’eux pour ne voir que celui-là.",
+      "spoilersMode": {
+        "off": "Désactivé",
+        "pictures": "Flouter les images",
+        "all": "Flouter les images, masquer titres et descriptions"
+      }
     },
     "trailers": {
       "title": "Bandes-annonces",
@@ -1931,5 +1938,11 @@
     "unavailable": "Connectez-vous pour lire sur un autre appareil.",
     "sent": "Lecture sur {{name}}",
     "failed": "Impossible de lire sur {{name}}"
+  },
+  "spoilers": {
+    "episodeN": "Épisode {{n}}",
+    "episode": "Épisode",
+    "reveal": "Afficher",
+    "revealHint": "Afficher l’image et les détails de cet épisode"
   }
 }

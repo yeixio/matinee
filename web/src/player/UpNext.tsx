@@ -4,6 +4,7 @@ import type { Item } from '../api'
 import { Artwork } from '../components/Artwork'
 import { episodeCode } from '../format'
 import { COUNTDOWN_SECONDS } from './autoplay'
+import { useSpoiler } from '../spoilers'
 
 export type UpNextMode = 'countdown' | 'still' | 'similar' | 'picks'
 
@@ -27,8 +28,9 @@ export function UpNextCard({
 }) {
   const { t } = useTranslation()
   const heading = { countdown: t('upNext.upNext'), still: t('upNext.stillWatching'), similar: t('upNext.youMightLike') }[mode]
-  const sub = item.kind === 'episode' ? `${episodeCode(item.seasonIndex, item.index)} · ${item.title}` : item.year ? String(item.year) : ''
-  const title = item.kind === 'episode' ? item.showTitle || item.title : item.title
+  const spoiler = useSpoiler(item)
+  const sub = item.kind === 'episode' ? `${episodeCode(item.seasonIndex, item.index)} · ${spoiler.title}` : item.year ? String(item.year) : ''
+  const title = item.kind === 'episode' ? item.showTitle || spoiler.title : item.title
   return (
     <div
       role="dialog"
@@ -40,7 +42,7 @@ export function UpNextCard({
     >
       {/* Phones keep to the words, so the card doesn't cover the picture. */}
       <div className="relative hidden sm:block">
-        <Artwork item={item} type={item.kind === 'episode' ? 'poster' : 'backdrop'} className="aspect-video w-full" label={false} />
+        <Artwork item={item} type={item.kind === 'episode' ? 'poster' : 'backdrop'} className="aspect-video w-full" label={false} blur={spoiler.blur(item.kind === 'episode' ? 'poster' : 'backdrop')} />
         {mode === 'countdown' && (
           <div className="absolute inset-x-0 bottom-0 h-1 bg-white/20">
             <div

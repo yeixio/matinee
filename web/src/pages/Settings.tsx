@@ -1157,7 +1157,7 @@ function Playback() {
   const qc = useQueryClient()
   const { data } = useQuery({ queryKey: ['playback'], queryFn: api.playback })
   const save = useMutation({ mutationFn: api.setPlayback, onSuccess: (p) => qc.setQueryData(['playback'], p) })
-  const prefs = data ?? { autoPlay: true, binge: false }
+  const prefs: PlaybackPrefs = data ?? { autoPlay: true, binge: false }
   const toggle = (title: string, body: string, checked: boolean, change: Partial<PlaybackPrefs>, disabled = false) => (
     <label className={`flex items-start gap-4 rounded-xl border border-line/60 bg-surface/50 p-4 ${disabled ? 'opacity-50' : 'cursor-pointer'}`}>
       <span className="min-w-0 flex-1">
@@ -1201,6 +1201,24 @@ function Playback() {
         !!prefs.skipIntros,
         { skipIntros: !prefs.skipIntros },
       )}
+      <label className="flex items-start gap-4 rounded-xl border border-line/60 bg-surface/50 p-4">
+        <span className="min-w-0 flex-1">
+          <span className="block font-medium">{t('settings.playback.spoilers')}</span>
+          <span className="mt-1 block text-sm text-muted">{t('settings.playback.spoilersHint')}</span>
+        </span>
+        <select
+          className="mt-0.5 h-9 rounded-lg border border-line bg-surface px-2 text-sm"
+          value={prefs.spoilers ?? 'off'}
+          disabled={!data || save.isPending}
+          onChange={(e) => save.mutate({ ...prefs, spoilers: e.target.value as PlaybackPrefs['spoilers'] })}
+        >
+          {(['off', 'pictures', 'all'] as const).map((m) => (
+            <option key={m} value={m}>
+              {t(`settings.playback.spoilersMode.${m}`)}
+            </option>
+          ))}
+        </select>
+      </label>
       <div className="space-y-3 rounded-xl border border-line/60 bg-surface/50 p-4">
         <span className="block">
           <span className="block font-medium">{t('common:volumeBoost.title')}</span>

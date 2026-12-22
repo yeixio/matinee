@@ -112,6 +112,28 @@ func TestNextEpisodeAndPlaybackPrefs(t *testing.T) {
 	}
 }
 
+// Hide spoilers is a playback choice like the others: kept per person,
+// left alone when other choices change, and only one the apps know.
+func TestSpoilerPrefs(t *testing.T) {
+	c, _, _ := newTestServerStore(t)
+	var login struct{ Token string }
+	c.do("POST", "/api/v1/setup", credentials{"admin", "correct horse"}, &login)
+	c.token = login.Token
+	var p playbackPrefs
+	if code := c.do("PUT", "/api/v1/me/playback", map[string]any{"spoilers": "all"}, &p); code != 200 || p.Spoilers != "all" || !p.AutoPlay {
+		t.Fatalf("put: %d %+v", code, p)
+	}
+	if code := c.do("PUT", "/api/v1/me/playback", map[string]any{"binge": true}, &p); code != 200 || p.Spoilers != "all" {
+		t.Fatalf("kept: %d %+v", code, p)
+	}
+	if code := c.do("PUT", "/api/v1/me/playback", map[string]any{"spoilers": "some"}, nil); code != 400 {
+		t.Fatalf("unknown choice: %d", code)
+	}
+	if code := c.do("PUT", "/api/v1/me/playback", map[string]any{"spoilers": "off"}, &p); code != 200 || p.Spoilers != "off" {
+		t.Fatalf("off: %d %+v", code, p)
+	}
+}
+
 func TestSubtitlePrefs(t *testing.T) {
 	c, _, _ := newTestServerStore(t)
 	var login struct{ Token string }
