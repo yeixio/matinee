@@ -445,6 +445,7 @@
       "credits": "Looking for end credits in {{title}}",
       "thumbnails": "Making seek bar previews for {{title}}",
       "gapless": "Listening for gaps between songs on {{album}}",
+      "loudness": "Measuring how loud {{title}} is",
       "working": "Working",
       "waiting": "Waiting for playback to finish",
       "slowDisk": "Files are slow to read; resting for a few minutes",

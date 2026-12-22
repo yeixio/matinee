@@ -820,5 +820,14 @@
   },
   "notifications": {
     "repeated": "{{times}}×, zuerst {{first}}"
+  },
+  "volumeBoost": {
+    "title": "Lautstärke-Boost",
+    "hint": "Macht leise Filme und Serien lauter, ohne Verzerrung.",
+    "off": "Aus",
+    "auto": "Auto",
+    "autoHint": "Hebt leise Titel auf ein normales Niveau und lässt laute, wie sie sind.",
+    "db": "+{{db}} dB",
+    "settingHint": "Womit Videos starten. Ein Boost, den du beim Schauen wählst, bleibt für diesen Titel oder diese Serie erhalten."
   }
 }

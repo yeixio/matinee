@@ -39,6 +39,11 @@ type trackPickView struct {
 	// for this title (or its show) before.
 	AudioRemembered    bool `json:"audioRemembered,omitempty"`
 	SubtitleRemembered bool `json:"subtitleRemembered,omitempty"`
+	// Boost is the Volume boost to start with: off, auto, or dB (see
+	// boost.go). BoostRemembered says the person picked it for this title
+	// (or its show); else it's their default.
+	Boost           string `json:"boost"`
+	BoostRemembered bool   `json:"boostRemembered,omitempty"`
 }
 
 // langBase is a language tag as a short code without its region: "eng",
@@ -363,11 +368,20 @@ func (s *Server) addTrackPick(r *http.Request, v *itemView) {
 			break
 		}
 	}
-	if !pick.SubtitleRemembered {
-		prefs, err := s.myPlayback(r)
-		if err != nil {
-			s.Log.Warn("playback prefs", "err", err)
+	for _, c := range choices {
+		if c.Boost != "" {
+			pick.Boost, pick.BoostRemembered = c.Boost, true
+			break
 		}
+	}
+	prefs, err := s.myPlayback(r)
+	if err != nil {
+		s.Log.Warn("playback prefs", "err", err)
+	}
+	if !pick.BoostRemembered {
+		pick.Boost = cmp.Or(prefs.VolumeBoost, "off")
+	}
+	if !pick.SubtitleRemembered {
 		if appLanguage == "" {
 			appLanguage = i18n.Source
 		}
@@ -424,6 +438,8 @@ type trackChoiceIn struct {
 	Audio *int `json:"audio"`
 	// Subtitle is the subtitle track picked, or "off".
 	Subtitle *string `json:"subtitle"`
+	// Boost is the Volume boost picked: off, auto, or dB.
+	Boost *string `json:"boost"`
 }
 
 // setTrackChoice remembers the tracks a person picked while watching, for
@@ -438,7 +454,7 @@ func (s *Server) setTrackChoice(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var in trackChoiceIn
-	if err := readJSON(r, &in); err != nil || in.Audio == nil && in.Subtitle == nil {
+	if err := readJSON(r, &in); err != nil || in.Audio == nil && in.Subtitle == nil && in.Boost == nil {
 		writeError(w, http.StatusBadRequest, "bad request")
 		return
 	}
@@ -469,6 +485,13 @@ func (s *Server) setTrackChoice(w http.ResponseWriter, r *http.Request) {
 			c.Subtitle, c.SubtitleLanguage, c.SubtitleKind = t.ID, langBase(t.Language), subtitleKind(t)
 		}
 	}
+	if in.Boost != nil {
+		if *in.Boost == "" || !validBoost(*in.Boost) {
+			writeError(w, http.StatusBadRequest, "boost is off, auto, or 1 to 12 dB")
+			return
+		}
+		c.Boost = *in.Boost
+	}
 	ctx, user := r.Context(), currentUser(r)
 	v := itemView{Item: it}
 	if it.Kind == "episode" {
@@ -477,7 +500,7 @@ func (s *Server) setTrackChoice(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	for _, id := range append([]int64{it.ID}, trackFamily(&v)...) {
-		if err := s.Store.SetTrackChoice(ctx, user.ID, id, c, in.Audio != nil, in.Subtitle != nil); err != nil {
+		if err := s.Store.SetTrackChoice(ctx, user.ID, id, c, store.TrackChoiceSet{Audio: in.Audio != nil, Subtitle: in.Subtitle != nil, Boost: in.Boost != nil}); err != nil {
 			s.serverError(w, err)
 			return
 		}

@@ -23,6 +23,7 @@ import { Appearance } from '../components/ThemePicker'
 import { LibraryIcon, useLibraries } from '../components/Shell'
 import { Button, Field, inputClass } from '../components/ui'
 import { SubtitleSettings } from '../components/SubtitleSettings'
+import { VolumeBoostPicker } from '../player/VolumeBoostPicker'
 import { Integrations } from './Integrations'
 import { ImportSettings } from '../components/ImportSettings'
 import i18n, { formatLocale } from '../i18n'
@@ -1194,6 +1195,13 @@ function Playback() {
         !!prefs.skipIntros,
         { skipIntros: !prefs.skipIntros },
       )}
+      <div className="space-y-3 rounded-xl border border-line/60 bg-surface/50 p-4">
+        <span className="block">
+          <span className="block font-medium">{t('common:volumeBoost.title')}</span>
+          <span className="mt-1 block text-sm text-muted">{t('common:volumeBoost.settingHint')}</span>
+        </span>
+        <VolumeBoostPicker value={prefs.volumeBoost ?? 'off'} disabled={!data || save.isPending} onChange={(b) => save.mutate({ ...prefs, volumeBoost: b })} />
+      </div>
       {toggle(
         t('common:podcasts.playOn'),
         t('common:podcasts.playOnHint'),

@@ -445,6 +445,7 @@
       "credits": "Zoeken naar de aftiteling in {{title}}",
       "thumbnails": "Voorbeelden voor de tijdbalk maken voor {{title}}",
       "gapless": "Luistert naar pauzes tussen nummers op {{album}}",
+      "loudness": "Meet hoe hard {{title}} is",
       "working": "Bezig",
       "waiting": "Wacht tot het afspelen klaar is",
       "slowDisk": "Bestanden lezen traag; een paar minuten pauze",

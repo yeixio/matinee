@@ -21,7 +21,10 @@ type TrackChoice struct {
 	Subtitle         string `json:"subtitle,omitempty"`
 	SubtitleLanguage string `json:"subtitleLanguage,omitempty"`
 	SubtitleKind     string `json:"subtitleKind,omitempty"` // forced, sdh
-	UpdatedAt        int64  `json:"updatedAt"`
+	// Boost is the Volume boost picked: off, auto, or dB as a number; ""
+	// when not picked.
+	Boost     string `json:"boost,omitempty"`
+	UpdatedAt int64  `json:"updatedAt"`
 }
 
 // NoTrackChoice is a choice with nothing picked.
@@ -30,21 +33,24 @@ var NoTrackChoice = TrackChoice{Audio: -1}
 // TrackChoiceFor returns a person's picks for an item, or ErrNotFound.
 func (s *Store) TrackChoiceFor(ctx context.Context, userID, itemID int64) (TrackChoice, error) {
 	c := NoTrackChoice
-	err := s.db.QueryRowContext(ctx, `SELECT audio, audio_language, audio_kind, subtitle, subtitle_language, subtitle_kind, updated_at
+	err := s.db.QueryRowContext(ctx, `SELECT audio, audio_language, audio_kind, subtitle, subtitle_language, subtitle_kind, boost, updated_at
 		FROM track_choices WHERE user_id = ? AND item_id = ?`, userID, itemID).
-		Scan(&c.Audio, &c.AudioLanguage, &c.AudioKind, &c.Subtitle, &c.SubtitleLanguage, &c.SubtitleKind, &c.UpdatedAt)
+		Scan(&c.Audio, &c.AudioLanguage, &c.AudioKind, &c.Subtitle, &c.SubtitleLanguage, &c.SubtitleKind, &c.Boost, &c.UpdatedAt)
 	if errors.Is(err, sql.ErrNoRows) {
 		return NoTrackChoice, ErrNotFound
 	}
 	return c, err
 }
 
-// SetTrackChoice keeps a person's picks for an item. setAudio and
-// setSubtitle say which of c's halves to change; the other stays.
-func (s *Store) SetTrackChoice(ctx context.Context, userID, itemID int64, c TrackChoice, setAudio, setSubtitle bool) error {
+// TrackChoiceSet says which of a TrackChoice's picks to change; the rest
+// stay as they were.
+type TrackChoiceSet struct{ Audio, Subtitle, Boost bool }
+
+// SetTrackChoice keeps a person's picks for an item: the ones set says.
+func (s *Store) SetTrackChoice(ctx context.Context, userID, itemID int64, c TrackChoice, set TrackChoiceSet) error {
 	_, err := s.db.ExecContext(ctx, `INSERT INTO track_choices
-		(user_id, item_id, audio, audio_language, audio_kind, subtitle, subtitle_language, subtitle_kind, updated_at)
-		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+		(user_id, item_id, audio, audio_language, audio_kind, subtitle, subtitle_language, subtitle_kind, boost, updated_at)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 		ON CONFLICT (user_id, item_id) DO UPDATE SET
 			audio = CASE WHEN ? = 1 THEN excluded.audio ELSE track_choices.audio END,
 			audio_language = CASE WHEN ? = 1 THEN excluded.audio_language ELSE track_choices.audio_language END,
@@ -52,9 +58,10 @@ func (s *Store) SetTrackChoice(ctx context.Context, userID, itemID int64, c Trac
 			subtitle = CASE WHEN ? = 1 THEN excluded.subtitle ELSE track_choices.subtitle END,
 			subtitle_language = CASE WHEN ? = 1 THEN excluded.subtitle_language ELSE track_choices.subtitle_language END,
 			subtitle_kind = CASE WHEN ? = 1 THEN excluded.subtitle_kind ELSE track_choices.subtitle_kind END,
+			boost = CASE WHEN ? = 1 THEN excluded.boost ELSE track_choices.boost END,
 			updated_at = excluded.updated_at`,
-		userID, itemID, c.Audio, c.AudioLanguage, c.AudioKind, c.Subtitle, c.SubtitleLanguage, c.SubtitleKind, now(),
-		b2i(setAudio), b2i(setAudio), b2i(setAudio), b2i(setSubtitle), b2i(setSubtitle), b2i(setSubtitle))
+		userID, itemID, c.Audio, c.AudioLanguage, c.AudioKind, c.Subtitle, c.SubtitleLanguage, c.SubtitleKind, c.Boost, now(),
+		b2i(set.Audio), b2i(set.Audio), b2i(set.Audio), b2i(set.Subtitle), b2i(set.Subtitle), b2i(set.Subtitle), b2i(set.Boost))
 	return err
 }
 

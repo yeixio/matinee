@@ -440,6 +440,7 @@
       "credits": "Mencari kredit akhir di {{title}}",
       "thumbnails": "Membuat pratinjau bilah untuk {{title}}",
       "gapless": "Mendengarkan jeda antar lagu di {{album}}",
+      "loudness": "Mengukur kerasnya {{title}}",
       "working": "Bekerja",
       "waiting": "Menunggu pemutaran selesai",
       "slowDisk": "File lambat dibaca; istirahat beberapa menit",

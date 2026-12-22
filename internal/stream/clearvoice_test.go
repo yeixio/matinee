@@ -15,10 +15,10 @@ import (
 )
 
 func TestAudioFilters(t *testing.T) {
-	if got := audioFilters(0, false); got != "" {
+	if got := audioFilters(0, false, 0); got != "" {
 		t.Errorf("none: %q", got)
 	}
-	if got := audioFilters(100, true); !strings.HasPrefix(got, "adelay=delays=100:all=1,aformat=channel_layouts=5.1,pan=stereo") {
+	if got := audioFilters(100, true, 0); !strings.HasPrefix(got, "adelay=delays=100:all=1,aformat=channel_layouts=5.1,pan=stereo") {
 		t.Errorf("both: %q", got)
 	}
 }

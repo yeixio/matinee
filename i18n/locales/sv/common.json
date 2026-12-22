@@ -820,5 +820,14 @@
   },
   "notifications": {
     "repeated": "{{times}}×, första gången {{first}}"
+  },
+  "volumeBoost": {
+    "title": "Volymförstärkning",
+    "hint": "Gör tysta filmer och serier högre, utan distorsion.",
+    "off": "Av",
+    "auto": "Auto",
+    "autoHint": "Höjer tysta titlar till en normal nivå och låter höga vara som de är.",
+    "db": "+{{db}} dB",
+    "settingHint": "Det videor startar med. En förstärkning du väljer när du tittar sparas för den titeln eller serien."
   }
 }
