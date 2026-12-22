@@ -39,6 +39,7 @@ const structuredData = {
   downloadUrl: new URL(`${base}download/`, Astro.site).href,
   license: 'https://www.gnu.org/licenses/agpl-3.0.html',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  publisher: { '@type': 'Organization', name: 'Yeix.io LLC', url: 'https://yeix.io' },
 }
 
 const features = [
@@ -334,6 +335,7 @@ const installs = [
 
     <footer>
       <span>Matinee is free software under the AGPL 3.0 or later.</span>
+      <span>Made by <a href="https://yeix.io">Yeix</a> in Juneau, Alaska.</span>
       <span>
         <a href={guide()}>Guide</a> · <a href={`${base}download/`}>Download</a> · <a href={`${base}roadmap/`}>Roadmap</a> · <a href={`${github}/releases`}>Releases</a> · <a href={`${github}/issues`}>Issues</a>{' '}
         · <a href={guide('help/troubleshooting/')}>Help</a> · <a href={donate}>Donate</a>
