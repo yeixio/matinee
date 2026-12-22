@@ -1930,5 +1930,30 @@
     "noMore": "Itu sahaja yang sesuai. Mula semula atau cuba tempoh lain.",
     "nothing": "Tiada apa-apa di sini yang belum anda mulakan.",
     "startOver": "Mula semula"
+  },
+  "messages": {
+    "title": "Mesej",
+    "hint": "Beritahu semua orang di pelayan tentang gangguan atau berita. Ia dipaparkan sebagai sepanduk di Laman Utama yang boleh ditutup oleh setiap orang, dan di bawah loceng.",
+    "text": "Mesej",
+    "placeholder": "Pelayan ditutup pagi Sabtu untuk penukaran cakera.",
+    "audience": "Siapa yang melihat",
+    "audiences": {
+      "everyone": "Semua orang",
+      "household": "Isi rumah",
+      "friends": "Rakan"
+    },
+    "ends": "Tamat (pilihan)",
+    "kids": "Profil kanak-kanak juga melihatnya",
+    "post": "Siarkan mesej",
+    "takeDown": "Turunkan",
+    "until": "sehingga {{when}}",
+    "untilTakenDown": "sehingga diturunkan",
+    "withKids": "kanak-kanak juga",
+    "autoTitle": "Beritahu semua orang semasa kemas kini dan mula semula",
+    "autoHint": "Menyiarkan mesej sendiri selama 15 minit semasa pelayan memasang kemas kini atau dimulakan semula.",
+    "autoUpdate": "Pelayan sedang memasang kemas kini. Ia sepatutnya kembali dalam seminit dua.",
+    "autoRestart": "Pelayan sedang dimulakan semula. Ia sepatutnya kembali dalam seminit dua.",
+    "from": "Daripada {{name}}",
+    "dismiss": "Tutup"
   }
 }

@@ -1958,5 +1958,30 @@
     "noMore": "È tutto ciò che corrisponde. Ricomincia o prova un’altra durata.",
     "nothing": "Qui non c’è niente che tu non abbia già iniziato.",
     "startOver": "Ricomincia"
+  },
+  "messages": {
+    "title": "Messaggi",
+    "hint": "Avvisa tutti sul server di interruzioni o novità. Compare come banner nella Home, che ognuno può chiudere, e sotto la campanella.",
+    "text": "Messaggio",
+    "placeholder": "Il server sarà spento sabato mattina per la sostituzione di un disco.",
+    "audience": "Chi lo vede",
+    "audiences": {
+      "everyone": "Tutti",
+      "household": "Famiglia",
+      "friends": "Amici"
+    },
+    "ends": "Termina (facoltativo)",
+    "kids": "Lo vedono anche i profili bambini",
+    "post": "Pubblica messaggio",
+    "takeDown": "Rimuovi",
+    "until": "fino al {{when}}",
+    "untilTakenDown": "finché non viene rimosso",
+    "withKids": "anche bambini",
+    "autoTitle": "Avvisa tutti durante aggiornamenti e riavvii",
+    "autoHint": "Pubblica da solo un messaggio per 15 minuti mentre il server installa un aggiornamento o si riavvia.",
+    "autoUpdate": "Il server sta installando un aggiornamento. Tornerà tra un paio di minuti.",
+    "autoRestart": "Il server si sta riavviando. Tornerà tra un paio di minuti.",
+    "from": "Da {{name}}",
+    "dismiss": "Chiudi"
   }
 }

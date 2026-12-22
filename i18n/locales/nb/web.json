@@ -1944,5 +1944,30 @@
     "noMore": "Det var alt som passer. Begynn på nytt, eller prøv en annen lengde.",
     "nothing": "Det er ingenting her du ikke har begynt på.",
     "startOver": "Begynn på nytt"
+  },
+  "messages": {
+    "title": "Meldinger",
+    "hint": "Fortell alle på serveren om nedetid eller nyheter. Det vises som et banner på Hjem som hver person kan lukke, og under bjella.",
+    "text": "Melding",
+    "placeholder": "Serveren er nede lørdag morgen for diskbytte.",
+    "audience": "Hvem ser den",
+    "audiences": {
+      "everyone": "Alle",
+      "household": "Husstanden",
+      "friends": "Venner"
+    },
+    "ends": "Slutter (valgfritt)",
+    "kids": "Barneprofiler ser den også",
+    "post": "Publiser melding",
+    "takeDown": "Fjern",
+    "until": "til {{when}}",
+    "untilTakenDown": "til den fjernes",
+    "withKids": "også barn",
+    "autoTitle": "Gi alle beskjed under oppdateringer og omstarter",
+    "autoHint": "Legger selv ut en melding i 15 minutter mens serveren installerer en oppdatering eller starter på nytt.",
+    "autoUpdate": "Serveren installerer en oppdatering. Den er tilbake om et minutt eller to.",
+    "autoRestart": "Serveren starter på nytt. Den er tilbake om et minutt eller to.",
+    "from": "Fra {{name}}",
+    "dismiss": "Lukk"
   }
 }

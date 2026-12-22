@@ -1944,5 +1944,30 @@
     "noMore": "Det var allt som passar. Börja om, eller prova en annan längd.",
     "nothing": "Det finns inget här som du inte redan har börjat på.",
     "startOver": "Börja om"
+  },
+  "messages": {
+    "title": "Meddelanden",
+    "hint": "Berätta för alla på servern om driftstopp eller nyheter. Det visas som en banner på Hem som var och en kan stänga, och under klockan.",
+    "text": "Meddelande",
+    "placeholder": "Servern är nere lördag morgon för diskbyte.",
+    "audience": "Vem ser det",
+    "audiences": {
+      "everyone": "Alla",
+      "household": "Hushållet",
+      "friends": "Vänner"
+    },
+    "ends": "Slutar (valfritt)",
+    "kids": "Barnprofiler ser det också",
+    "post": "Publicera meddelande",
+    "takeDown": "Ta bort",
+    "until": "till {{when}}",
+    "untilTakenDown": "tills det tas bort",
+    "withKids": "även barn",
+    "autoTitle": "Meddela alla vid uppdateringar och omstarter",
+    "autoHint": "Lägger själv upp ett meddelande i 15 minuter medan servern installerar en uppdatering eller startar om.",
+    "autoUpdate": "Servern installerar en uppdatering. Den är tillbaka om en minut eller två.",
+    "autoRestart": "Servern startar om. Den är tillbaka om en minut eller två.",
+    "from": "Från {{name}}",
+    "dismiss": "Stäng"
   }
 }

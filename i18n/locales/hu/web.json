@@ -1944,5 +1944,30 @@
     "noMore": "Ennyi felelt meg. Kezdd elölről, vagy próbálj más hosszt.",
     "nothing": "Nincs itt semmi, amit még ne kezdtél volna el.",
     "startOver": "Újrakezdés"
+  },
+  "messages": {
+    "title": "Üzenetek",
+    "hint": "Szólj mindenkinek a szerveren a leállásokról vagy hírekről. A Kezdőlapon sávként jelenik meg, amelyet bárki bezárhat, és a csengő alatt is.",
+    "text": "Üzenet",
+    "placeholder": "A szerver szombat reggel lemezcsere miatt nem elérhető.",
+    "audience": "Ki látja",
+    "audiences": {
+      "everyone": "Mindenki",
+      "household": "Háztartás",
+      "friends": "Barátok"
+    },
+    "ends": "Vége (nem kötelező)",
+    "kids": "A gyerekprofilok is látják",
+    "post": "Üzenet közzététele",
+    "takeDown": "Levétel",
+    "until": "eddig: {{when}}",
+    "untilTakenDown": "amíg le nem veszed",
+    "withKids": "gyerekek is",
+    "autoTitle": "Mindenki értesítése frissítéskor és újraindításkor",
+    "autoHint": "Magától kitesz egy üzenetet 15 percre, amíg a szerver frissítést telepít vagy újraindul.",
+    "autoUpdate": "A szerver frissítést telepít. Egy-két perc múlva visszatér.",
+    "autoRestart": "A szerver újraindul. Egy-két perc múlva visszatér.",
+    "from": "Feladó: {{name}}",
+    "dismiss": "Bezárás"
   }
 }

@@ -382,6 +382,7 @@ func run() (err error) {
 		return playing+transcodes > 0
 	})
 	apiServer.Updates = updates
+	updates.BeforeApply = func(ctx context.Context, v string) { apiServer.AnnounceRestart(ctx, "update", v) }
 	apiServer.Restart = newRestart(stop)
 	apiServer.Database = api.DatabaseInfo{DSN: opened.dsn, Configured: opened.configured, DataDir: cfg.DataDir, Kubernetes: os.Getenv("MATINEE_INSTALL") == "helm" || os.Getenv("KUBERNETES_SERVICE_HOST") != ""}
 	go updates.Run(ctx)

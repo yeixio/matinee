@@ -1930,5 +1930,30 @@
     "noMore": "Đó là tất cả những gì phù hợp. Bắt đầu lại hoặc thử thời lượng khác.",
     "nothing": "Ở đây không còn gì bạn chưa bắt đầu xem.",
     "startOver": "Bắt đầu lại"
+  },
+  "messages": {
+    "title": "Tin nhắn",
+    "hint": "Báo cho mọi người trên máy chủ về thời gian ngừng hoạt động hoặc tin mới. Tin nhắn hiện thành biểu ngữ ở Trang chủ mà mỗi người có thể đóng, và trong chuông.",
+    "text": "Tin nhắn",
+    "placeholder": "Máy chủ sẽ tạm dừng sáng thứ Bảy để thay ổ đĩa.",
+    "audience": "Ai thấy",
+    "audiences": {
+      "everyone": "Mọi người",
+      "household": "Gia đình",
+      "friends": "Bạn bè"
+    },
+    "ends": "Kết thúc (tùy chọn)",
+    "kids": "Hồ sơ trẻ em cũng thấy",
+    "post": "Đăng tin nhắn",
+    "takeDown": "Gỡ xuống",
+    "until": "đến {{when}}",
+    "untilTakenDown": "cho đến khi gỡ xuống",
+    "withKids": "cả trẻ em",
+    "autoTitle": "Báo cho mọi người khi cập nhật và khởi động lại",
+    "autoHint": "Tự đăng một tin nhắn trong 15 phút khi máy chủ cài bản cập nhật hoặc khởi động lại.",
+    "autoUpdate": "Máy chủ đang cài bản cập nhật. Sẽ trở lại sau một hai phút.",
+    "autoRestart": "Máy chủ đang khởi động lại. Sẽ trở lại sau một hai phút.",
+    "from": "Từ {{name}}",
+    "dismiss": "Đóng"
   }
 }

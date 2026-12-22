@@ -3,6 +3,7 @@ import { Activity, ChevronLeft, ChevronRight, Combine, Folder, FolderOpen, Gauge
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { MessageSettings } from '../components/Messages'
 import { api, type ConnectStatus, type Library, type LibraryKind, type MetadataMode, type PlaybackPrefs, type RemoteStatus, type User, type Account as AccountInfo } from '../api'
 import { Encryption } from '../components/Encryption'
 import { LanguagePicker } from '../components/LanguagePicker'
@@ -40,7 +41,7 @@ type SettingsGroup = { id: string; icon: LucideIcon; sections: [string, ReactNod
 export const settingsSections: Record<string, string> = {
   language: 'you', appearance: 'you', 'home-page': 'you', playback: 'you', 'subtitle-choices': 'you', account: 'you', devices: 'you',
   libraries: 'libraries', import: 'libraries', 'new-files': 'libraries', 'media-analysis': 'libraries',
-  people: 'people', friends: 'people', profiles: 'people',
+  people: 'people', friends: 'people', profiles: 'people', messages: 'people',
   posters: 'content', scores: 'content', 'podcast-index': 'content', subtitles: 'content', 'subtitle-sync': 'content', lyrics: 'content', trailers: 'content', 'home-rows': 'content',
   transcoding: 'streaming', games: 'streaming',
   'home-network': 'network', 'remote-access': 'network', encryption: 'network',
@@ -76,7 +77,7 @@ export default function Settings() {
       ? [
           { id: 'health', icon: Activity, sections: [['server-health', <ServerHealth />], ['updates', <UpdateSettings />], ['alerts', <AlertSettings />], ['backups', <BackupSettings />], ['database', <DatabaseMove />], ['time-zone', <TimeZoneSetting />]], wide: true },
           { id: 'libraries', icon: LibraryBig, sections: [['libraries', <Libraries />], ['import', <ImportSettings />], ['new-files', <NewFiles />], ['media-analysis', <MediaAnalysis />]] },
-          { id: 'people', icon: UsersRound, sections: [['people', <Users me={me} />], ['friends', <Friends />], ['profiles', <Profiles />]] },
+          { id: 'people', icon: UsersRound, sections: [['people', <Users me={me} />], ['friends', <Friends />], ['profiles', <Profiles />], ['messages', <MessageSettings />]] },
           { id: 'content', icon: ImageIcon, sections: [['posters', <TMDBKey />], ['scores', <ScoresKey />], ['podcast-index', <PodcastIndexKey />], ['subtitles', <OpenSubtitlesKey />], ['subtitle-sync', <SubtitleSyncSetting />], ['lyrics', <OnlineLyrics />], ['trailers', <Trailers />], ['home-rows', <HolidayRows />]] },
           { id: 'streaming', icon: Gauge, sections: [['transcoding', <Transcoding />], ['games', <GameStreamingSettings />]] },
           { id: 'network', icon: Globe, sections: [['home-network', <HomeNetwork />], ['remote-access', <RemoteAccess />], ['encryption', <Encryption />]] },

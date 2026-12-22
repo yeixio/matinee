@@ -1944,5 +1944,30 @@
     "noMore": "Siinä kaikki sopivat. Aloita alusta tai kokeile toista kestoa.",
     "nothing": "Täällä ei ole mitään, mitä et olisi jo aloittanut.",
     "startOver": "Aloita alusta"
+  },
+  "messages": {
+    "title": "Viestit",
+    "hint": "Kerro kaikille palvelimella katkoista tai uutisista. Se näkyy Etusivulla bannerina, jonka kukin voi sulkea, ja kellon alla.",
+    "text": "Viesti",
+    "placeholder": "Palvelin on poissa käytöstä lauantaiaamuna levynvaihdon vuoksi.",
+    "audience": "Kuka sen näkee",
+    "audiences": {
+      "everyone": "Kaikki",
+      "household": "Kotitalous",
+      "friends": "Ystävät"
+    },
+    "ends": "Päättyy (valinnainen)",
+    "kids": "Myös lasten profiilit näkevät sen",
+    "post": "Julkaise viesti",
+    "takeDown": "Poista",
+    "until": "{{when}} asti",
+    "untilTakenDown": "kunnes se poistetaan",
+    "withKids": "myös lapset",
+    "autoTitle": "Kerro kaikille päivitysten ja uudelleenkäynnistysten aikana",
+    "autoHint": "Julkaisee itse viestin 15 minuutiksi, kun palvelin asentaa päivitystä tai käynnistyy uudelleen.",
+    "autoUpdate": "Palvelin asentaa päivitystä. Se palaa minuutin tai parin päästä.",
+    "autoRestart": "Palvelin käynnistyy uudelleen. Se palaa minuutin tai parin päästä.",
+    "from": "Lähettäjä: {{name}}",
+    "dismiss": "Sulje"
   }
 }

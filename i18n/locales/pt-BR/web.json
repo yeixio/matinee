@@ -1958,5 +1958,30 @@
     "noMore": "Isso é tudo o que se encaixa. Recomece ou tente outra duração.",
     "nothing": "Não há nada aqui que você ainda não tenha começado.",
     "startOver": "Recomeçar"
+  },
+  "messages": {
+    "title": "Mensagens",
+    "hint": "Avise todos no servidor sobre interrupções ou novidades. Aparece como um aviso no Início que cada pessoa pode fechar, e no sino.",
+    "text": "Mensagem",
+    "placeholder": "O servidor ficará fora do ar sábado de manhã para troca de disco.",
+    "audience": "Quem vê",
+    "audiences": {
+      "everyone": "Todos",
+      "household": "Casa",
+      "friends": "Amigos"
+    },
+    "ends": "Termina (opcional)",
+    "kids": "Perfis infantis também veem",
+    "post": "Publicar mensagem",
+    "takeDown": "Retirar",
+    "until": "até {{when}}",
+    "untilTakenDown": "até ser retirada",
+    "withKids": "crianças também",
+    "autoTitle": "Avisar todos durante atualizações e reinícios",
+    "autoHint": "Publica uma mensagem sozinho por 15 minutos enquanto o servidor instala uma atualização ou reinicia.",
+    "autoUpdate": "O servidor está instalando uma atualização. Deve voltar em um ou dois minutos.",
+    "autoRestart": "O servidor está reiniciando. Deve voltar em um ou dois minutos.",
+    "from": "De {{name}}",
+    "dismiss": "Fechar"
   }
 }

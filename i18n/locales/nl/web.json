@@ -1944,5 +1944,30 @@
     "noMore": "Dat is alles wat past. Begin opnieuw of kies een andere lengte.",
     "nothing": "Er is hier niets dat je nog niet bent begonnen.",
     "startOver": "Opnieuw beginnen"
+  },
+  "messages": {
+    "title": "Berichten",
+    "hint": "Laat iedereen op de server weten van onderhoud of nieuws. Het verschijnt als banner op Start die iedereen kan sluiten, en onder de bel.",
+    "text": "Bericht",
+    "placeholder": "De server is zaterdagochtend offline voor een schijfwissel.",
+    "audience": "Wie ziet het",
+    "audiences": {
+      "everyone": "Iedereen",
+      "household": "Huishouden",
+      "friends": "Vrienden"
+    },
+    "ends": "Eindigt (optioneel)",
+    "kids": "Kinderprofielen zien het ook",
+    "post": "Bericht plaatsen",
+    "takeDown": "Weghalen",
+    "until": "tot {{when}}",
+    "untilTakenDown": "tot het wordt weggehaald",
+    "withKids": "ook kinderen",
+    "autoTitle": "Iedereen inlichten bij updates en herstarts",
+    "autoHint": "Plaatst zelf 15 minuten lang een bericht terwijl de server een update installeert of herstart.",
+    "autoUpdate": "De server installeert een update. Hij is over een minuut of twee terug.",
+    "autoRestart": "De server herstart. Hij is over een minuut of twee terug.",
+    "from": "Van {{name}}",
+    "dismiss": "Sluiten"
   }
 }

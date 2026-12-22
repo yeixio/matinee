@@ -1972,5 +1972,30 @@
     "noMore": "To wszystko, co pasuje. Zacznij od nowa albo wybierz inną długość.",
     "nothing": "Nie ma tu nic, czego jeszcze nie zaczęto.",
     "startOver": "Zacznij od nowa"
+  },
+  "messages": {
+    "title": "Wiadomości",
+    "hint": "Powiadom wszystkich na serwerze o przerwie lub nowościach. Wiadomość pojawi się jako baner na stronie głównej, który każdy może zamknąć, oraz pod dzwonkiem.",
+    "text": "Wiadomość",
+    "placeholder": "W sobotę rano serwer będzie wyłączony z powodu wymiany dysku.",
+    "audience": "Kto ją zobaczy",
+    "audiences": {
+      "everyone": "Wszyscy",
+      "household": "Domownicy",
+      "friends": "Znajomi"
+    },
+    "ends": "Koniec (opcjonalnie)",
+    "kids": "Widoczna też w profilach dzieci",
+    "post": "Opublikuj wiadomość",
+    "takeDown": "Usuń",
+    "until": "do {{when}}",
+    "untilTakenDown": "do czasu usunięcia",
+    "withKids": "także dzieci",
+    "autoTitle": "Powiadamiaj wszystkich podczas aktualizacji i restartów",
+    "autoHint": "Sam publikuje wiadomość na 15 minut, gdy serwer instaluje aktualizację lub się restartuje.",
+    "autoUpdate": "Serwer instaluje aktualizację. Powinien wrócić za minutę lub dwie.",
+    "autoRestart": "Serwer się restartuje. Powinien wrócić za minutę lub dwie.",
+    "from": "Od: {{name}}",
+    "dismiss": "Zamknij"
   }
 }
