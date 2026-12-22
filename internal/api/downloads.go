@@ -343,5 +343,8 @@ func (s *Server) syncProgress(w http.ResponseWriter, r *http.Request) {
 			skipped++
 		}
 	}
+	if applied > 0 {
+		s.traktChanged(r)
+	}
 	writeJSON(w, http.StatusOK, map[string]int{"applied": applied, "skipped": skipped})
 }

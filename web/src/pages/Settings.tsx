@@ -17,6 +17,7 @@ import { DatabaseMove } from '../components/DatabaseMove'
 import { UpdateSettings } from '../components/UpdateSettings'
 import { TimeZoneSetting } from '../components/TimeZoneSetting'
 import { Plugins } from '../components/PluginSettings'
+import { TraktAccount, TraktApp } from '../components/TraktSettings'
 import { Profiles } from '../components/ProfileSettings'
 import { FriendLibraries, Friends } from '../components/FriendSettings'
 import { Appearance } from '../components/ThemePicker'
@@ -37,13 +38,13 @@ type SettingsGroup = { id: string; icon: LucideIcon; sections: [string, ReactNod
 
 /** Which group each section lives in, so /settings#<section> links still land. */
 export const settingsSections: Record<string, string> = {
-  language: 'you', appearance: 'you', playback: 'you', 'subtitle-choices': 'you', account: 'you', devices: 'you',
+  language: 'you', appearance: 'you', playback: 'you', 'subtitle-choices': 'you', trakt: 'you', account: 'you', devices: 'you',
   libraries: 'libraries', import: 'libraries', 'new-files': 'libraries', 'media-analysis': 'libraries',
   people: 'people', friends: 'people', profiles: 'people',
   posters: 'content', scores: 'content', 'podcast-index': 'content', subtitles: 'content', 'subtitle-sync': 'content', lyrics: 'content', trailers: 'content', 'home-rows': 'content',
   transcoding: 'streaming', games: 'streaming',
   'home-network': 'network', 'remote-access': 'network', encryption: 'network',
-  arr: 'add-ons', overseerr: 'add-ons', plugins: 'add-ons',
+  arr: 'add-ons', overseerr: 'add-ons', 'trakt-app': 'add-ons', plugins: 'add-ons',
   'server-health': 'health', updates: 'health', alerts: 'health', backups: 'health', 'time-zone': 'health',
   'live-tv': 'live-tv',
 }
@@ -66,6 +67,7 @@ export default function Settings() {
         ['appearance', <Appearance me={me} />],
         ['playback', <Playback />],
         ['subtitle-choices', <SubtitleSettings />],
+        ['trakt', !me.guest && <TraktAccount admin={admin} />],
         ['account', !me.guest && <Account />],
         ['devices', <Devices />],
       ],
@@ -79,7 +81,7 @@ export default function Settings() {
           { id: 'streaming', icon: Gauge, sections: [['transcoding', <Transcoding />], ['games', <GameStreamingSettings />]] },
           { id: 'network', icon: Globe, sections: [['home-network', <HomeNetwork />], ['remote-access', <RemoteAccess />], ['encryption', <Encryption />]] },
           { id: 'live-tv', icon: Tv, sections: [['live-tv', <LiveTVSettings />]] },
-          { id: 'add-ons', icon: Puzzle, sections: [['arr', <Integrations />], ['plugins', <Plugins />]] },
+          { id: 'add-ons', icon: Puzzle, sections: [['arr', <Integrations />], ['trakt-app', <TraktApp />], ['plugins', <Plugins />]] },
         ] satisfies SettingsGroup[]
       : []),
   ]

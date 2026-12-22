@@ -52,6 +52,8 @@ import (
 	"github.com/yeixio/matinee/internal/subtitle"
 	"github.com/yeixio/matinee/internal/thumbs"
 	"github.com/yeixio/matinee/internal/together"
+	"github.com/yeixio/matinee/internal/trakt"
+	"github.com/yeixio/matinee/internal/traktsync"
 	"github.com/yeixio/matinee/internal/update"
 	"github.com/yeixio/matinee/internal/version"
 	"github.com/yeixio/matinee/internal/xboxremote"
@@ -117,6 +119,12 @@ type Server struct {
 	OMDb         *metadata.OMDb
 	OMDbFallback string
 	OnOMDbKey    func()
+	// Trakt syncs each person's watched history, ratings and watch list
+	// with their Trakt account (see trakt.go); nil offers none.
+	// TraktFallback is the app from the environment, used while none is
+	// saved in Settings.
+	Trakt         *traktsync.Syncer
+	TraktFallback trakt.App
 	// OnArr runs after an admin connects or disconnects Radarr or Sonarr.
 	OnArr func()
 	// ThemeDir holds the admin's own theme files (see themes.go); empty means
@@ -298,6 +306,12 @@ func (s *Server) routes() []route {
 		{"PUT /me/playback", reader, s.putMyPlayback},
 		{"POST /me/settings/reset", reader, s.resetMySettings},
 		{"PUT /me/password", signedIn, s.changeMyPassword},
+		{"GET /me/trakt", signedIn, s.getMyTrakt},
+		{"PUT /me/trakt", signedIn, s.putMyTrakt},
+		{"DELETE /me/trakt", signedIn, s.disconnectMyTrakt},
+		{"POST /me/trakt/sign-in", signedIn, s.startTraktSignIn},
+		{"DELETE /me/trakt/sign-in", signedIn, s.cancelTraktSignIn},
+		{"POST /me/trakt/sync", signedIn, s.syncMyTrakt},
 		{"GET /themes", public, s.listThemes},
 		{"GET /profiles", reader, s.listProfiles},
 		{"POST /profiles/select", reader, s.selectProfile},
@@ -507,6 +521,9 @@ func (s *Server) routes() []route {
 		{"GET /integrations/omdb", adminOnly, s.getOMDb},
 		{"PUT /integrations/omdb", adminOnly, s.putOMDb},
 		{"DELETE /integrations/omdb", adminOnly, s.deleteOMDb},
+		{"GET /integrations/trakt", adminOnly, s.getTraktApp},
+		{"PUT /integrations/trakt", adminOnly, s.putTraktApp},
+		{"DELETE /integrations/trakt", adminOnly, s.deleteTraktApp},
 		{"GET /integrations/podcastindex", adminOnly, s.getPodcastIndex},
 		{"PUT /integrations/podcastindex", adminOnly, s.putPodcastIndex},
 		{"DELETE /integrations/podcastindex", adminOnly, s.deletePodcastIndex},
@@ -1639,6 +1656,7 @@ func (s *Server) setProgress(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusNoContent)
 		return
 	}
+	reported := req.PositionMs
 	// Past 92% counts as watched, the way credits usually start.
 	// So does reaching the closing credits, when chapters or the credits
 	// detector say where they are.
@@ -1659,6 +1677,13 @@ func (s *Server) setProgress(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	s.Plugins.Played(currentUser(r), it, req.PositionMs, req.Played)
+	if s.Trakt != nil && (it.Kind == "movie" || it.Kind == "episode") {
+		var dur int64
+		if it.DurationMs != nil {
+			dur = *it.DurationMs
+		}
+		s.Trakt.Played(currentUser(r).ID, it.ID, reported, dur, req.Played)
+	}
 	w.WriteHeader(http.StatusNoContent)
 }
 

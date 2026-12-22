@@ -103,5 +103,6 @@ func (s *Server) setWatched(w http.ResponseWriter, r *http.Request) {
 		s.Plugins.Played(u, it, 0, req.Played)
 		items[i].Played = req.Played
 	}
+	s.traktChanged(r)
 	writeJSON(w, http.StatusOK, countWatched(items))
 }

@@ -61,6 +61,8 @@ import (
 	"github.com/yeixio/matinee/internal/theme"
 	"github.com/yeixio/matinee/internal/thumbs"
 	"github.com/yeixio/matinee/internal/together"
+	"github.com/yeixio/matinee/internal/trakt"
+	"github.com/yeixio/matinee/internal/traktsync"
 	"github.com/yeixio/matinee/internal/tz"
 	"github.com/yeixio/matinee/internal/version"
 	"github.com/yeixio/matinee/internal/xboxremote"
@@ -429,6 +431,11 @@ func run() (err error) {
 		}
 	}
 	apiServer.OMDb, apiServer.OMDbFallback = omdb, cfg.OMDbKey
+	// Each person's watched history, ratings and watch list on Trakt.
+	apiServer.TraktFallback = trakt.App{ClientID: cfg.TraktClientID, ClientSecret: cfg.TraktClientSecret}
+	apiServer.Trakt = traktsync.New(db, func(ctx context.Context) (trakt.App, error) {
+		return api.TraktApp(ctx, db, apiServer.TraktFallback)
+	}, log.With("component", "trakt"))
 	apiServer.OnOMDbKey = func() { go fetcher.ScoreAll(ctx) }
 	apiServer.OnTMDBKey = func() {
 		if cfg.Wikipedia {
@@ -518,6 +525,7 @@ func run() (err error) {
 	go alerter.Run(ctx)
 	// Box Office's notifications go on to the people they're for.
 	go apiServer.RunNotifications(ctx)
+	go apiServer.Trakt.Run(ctx)
 	log.Info("matinee started", "version", version.Version, "addr", cfg.Addr, "home_addr", cfg.HomeAddr, "remote_addr", cfg.RemoteAddr, "data", cfg.DataDir, "database", dbKind)
 
 	select {
