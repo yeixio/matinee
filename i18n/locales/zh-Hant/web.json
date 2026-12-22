@@ -841,7 +841,14 @@
       "binge": "跳過倒計時",
       "bingeHint": "片尾字幕一開始就直接進入下一集。連續三集沒有任何操作後，會詢問你是否還在看。",
       "skipIntros": "自動略過片頭",
-      "skipIntrosHint": "自動略過影集片頭，而不是顯示「略過片頭」按鈕。"
+      "skipIntrosHint": "自動略過影集片頭，而不是顯示「略過片頭」按鈕。",
+      "spoilers": "隱藏劇透",
+      "spoilersHint": "適用於你還沒看的集數，在所有裝置上生效。點某一集的「顯示」即可只看那一集。",
+      "spoilersMode": {
+        "off": "關閉",
+        "pictures": "模糊圖片",
+        "all": "模糊圖片，隱藏標題和簡介"
+      }
     },
     "trailers": {
       "title": "預告片",
@@ -1901,5 +1908,11 @@
     "unavailable": "登入後才能在其他裝置上播放。",
     "sent": "正在 {{name}} 上播放",
     "failed": "無法在 {{name}} 上播放"
+  },
+  "spoilers": {
+    "episodeN": "第 {{n}} 集",
+    "episode": "集數",
+    "reveal": "顯示",
+    "revealHint": "顯示這一集的圖片和詳細資料"
   }
 }

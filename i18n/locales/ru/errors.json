@@ -259,6 +259,7 @@
   "channel_not_found": "канал не найден",
   "iptv_org_isnt_answering_right_now": "iptv-org сейчас не отвечает",
   "source_not_found": "источник не найден",
+  "spoilers_is_off_pictures_or_all": "Скрытие спойлеров: выкл., картинки или всё",
   "that_address_isnt_a_channel_playlist_m3u": "этот адрес не является списком каналов (M3U)",
   "that_link_has_expired": "срок действия ссылки истёк",
   "that_playlist_has_no_channels_matinee_can_play": "в этом списке нет каналов, которые может воспроизвести Matinee",

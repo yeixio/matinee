@@ -859,7 +859,14 @@
       "binge": "Přeskočit odpočet",
       "bingeHint": "Při začátku titulků rovnou přejde na další díl. Po třech dílech v řadě bez jakékoli akce se tě zeptá, jestli se ještě díváš.",
       "skipIntros": "Přeskakovat úvody",
-      "skipIntrosHint": "Úvod seriálu přeskočí sám, místo aby nabízel tlačítko Přeskočit úvod."
+      "skipIntrosHint": "Úvod seriálu přeskočí sám, místo aby nabízel tlačítko Přeskočit úvod.",
+      "spoilers": "Skrýt spoilery",
+      "spoilersHint": "U dílů, které jste ještě neviděli, na všech zařízeních. Stiskněte u dílu Zobrazit a uvidíte jen ten.",
+      "spoilersMode": {
+        "off": "Vypnuto",
+        "pictures": "Rozmazat obrázky",
+        "all": "Rozmazat obrázky, skrýt názvy a popisy"
+      }
     },
     "trailers": {
       "title": "Upoutávky",
@@ -1943,5 +1950,11 @@
     "unavailable": "Pro přehrávání na jiném zařízení se přihlaste.",
     "sent": "Hraje na {{name}}",
     "failed": "Na {{name}} se nepodařilo přehrát"
+  },
+  "spoilers": {
+    "episodeN": "Díl {{n}}",
+    "episode": "Díl",
+    "reveal": "Zobrazit",
+    "revealHint": "Zobrazit obrázek a podrobnosti tohoto dílu"
   }
 }

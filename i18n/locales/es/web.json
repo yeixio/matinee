@@ -853,7 +853,14 @@
       "binge": "Saltar la cuenta atrás",
       "bingeHint": "Pasa directamente al siguiente episodio cuando empiezan los créditos. Tras tres seguidos sin tocar nada, se te pregunta si sigues viendo.",
       "skipIntros": "Saltar intros",
-      "skipIntrosHint": "Salta la intro de una serie automáticamente, en lugar de mostrar el botón Saltar intro."
+      "skipIntrosHint": "Salta la intro de una serie automáticamente, en lugar de mostrar el botón Saltar intro.",
+      "spoilers": "Ocultar spoilers",
+      "spoilersHint": "Para los episodios que aún no has visto, en todos tus dispositivos. Pulsa Mostrar en uno para ver solo ese.",
+      "spoilersMode": {
+        "off": "Desactivado",
+        "pictures": "Difuminar imágenes",
+        "all": "Difuminar imágenes y ocultar títulos y descripciones"
+      }
     },
     "trailers": {
       "title": "Tráileres",
@@ -1929,5 +1936,11 @@
     "unavailable": "Inicia sesión para reproducir en otro dispositivo.",
     "sent": "Reproduciendo en {{name}}",
     "failed": "No se pudo reproducir en {{name}}"
+  },
+  "spoilers": {
+    "episodeN": "Episodio {{n}}",
+    "episode": "Episodio",
+    "reveal": "Mostrar",
+    "revealHint": "Mostrar la imagen y los detalles de este episodio"
   }
 }

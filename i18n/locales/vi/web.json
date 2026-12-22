@@ -841,7 +841,14 @@
       "binge": "Bỏ qua đếm ngược",
       "bingeHint": "Chuyển thẳng sang tập tiếp theo khi danh đề bắt đầu. Sau ba tập liên tiếp không chạm vào gì, bạn sẽ được hỏi có còn xem không.",
       "skipIntros": "Tự bỏ qua đoạn mở đầu",
-      "skipIntrosHint": "Tự động nhảy qua đoạn mở đầu của phim bộ thay vì hiện nút Bỏ qua đoạn mở đầu."
+      "skipIntrosHint": "Tự động nhảy qua đoạn mở đầu của phim bộ thay vì hiện nút Bỏ qua đoạn mở đầu.",
+      "spoilers": "Ẩn nội dung tiết lộ",
+      "spoilersHint": "Áp dụng cho các tập bạn chưa xem, trên mọi thiết bị. Nhấn Hiện ở một tập để chỉ xem tập đó.",
+      "spoilersMode": {
+        "off": "Tắt",
+        "pictures": "Làm mờ hình ảnh",
+        "all": "Làm mờ hình ảnh, ẩn tiêu đề và mô tả"
+      }
     },
     "trailers": {
       "title": "Trailer",
@@ -1901,5 +1908,11 @@
     "unavailable": "Đăng nhập để phát trên thiết bị khác.",
     "sent": "Đang phát trên {{name}}",
     "failed": "Không thể phát trên {{name}}"
+  },
+  "spoilers": {
+    "episodeN": "Tập {{n}}",
+    "episode": "Tập",
+    "reveal": "Hiện",
+    "revealHint": "Hiện hình ảnh và chi tiết của tập này"
   }
 }

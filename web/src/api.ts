@@ -1017,6 +1017,7 @@ export type PlaybackPrefs = {
   skipIntros?: boolean // jump past intros without pressing Skip intro
   podcastsPlayOn?: boolean // when a podcast episode ends, play the next one
   subtitles?: SubtitlePrefs // when subtitles come on and how they look
+  spoilers?: 'off' | 'pictures' | 'all' // hide what's in episodes not watched yet
   volumeBoost?: string // Volume boost videos start with: off, auto, or dB (see player/boost.ts)
 }
 

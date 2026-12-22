@@ -847,7 +847,14 @@
       "binge": "Visszaszámlálás kihagyása",
       "bingeHint": "A stáblista indulásakor egyből a következő részre ugrik. Három egymást követő rész után, ha semmihez sem nyúltál, megkérdezi, nézed-e még.",
       "skipIntros": "Bevezetők átugrása",
-      "skipIntrosHint": "Magától átugorja a sorozat bevezetőjét, ahelyett hogy a Bevezető átugrása gombot mutatná."
+      "skipIntrosHint": "Magától átugorja a sorozat bevezetőjét, ahelyett hogy a Bevezető átugrása gombot mutatná.",
+      "spoilers": "Spoilerek elrejtése",
+      "spoilersHint": "A még meg nem nézett részeknél, minden eszközön. Egy részen a Megjelenítés gombbal csak azt láthatod.",
+      "spoilersMode": {
+        "off": "Ki",
+        "pictures": "Képek elmosása",
+        "all": "Képek elmosása, címek és leírások elrejtése"
+      }
     },
     "trailers": {
       "title": "Előzetesek",
@@ -1915,5 +1922,11 @@
     "unavailable": "Jelentkezz be, ha másik eszközön szeretnél lejátszani.",
     "sent": "Lejátszás itt: {{name}}",
     "failed": "Nem sikerült a lejátszás itt: {{name}}"
+  },
+  "spoilers": {
+    "episodeN": "{{n}}. rész",
+    "episode": "Rész",
+    "reveal": "Megjelenítés",
+    "revealHint": "A rész képének és adatainak megjelenítése"
   }
 }

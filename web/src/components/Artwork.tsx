@@ -11,11 +11,13 @@ export function Artwork({
   type,
   className = '',
   label = true,
+  blur = false,
 }: {
   item: Item
   type: 'poster' | 'backdrop'
   className?: string
   label?: boolean
+  blur?: boolean // hide what the picture shows (see spoilers.ts)
 }) {
   const { t } = useTranslation()
   // Seasons, tracks, episodes, book parts and podcast episodes borrow artwork from their show, album or book on the server.
@@ -34,7 +36,7 @@ export function Artwork({
       {item.pending && (!has || failed || !loaded) && (
         <div className="pending-sweep absolute inset-0" title={t('artwork.fetching')} aria-label={t('artwork.fetching')} />
       )}
-      {(!has || failed || !loaded) && label && (
+      {(!has || failed || !loaded) && label && !blur && (
         <div className="absolute inset-0 flex items-end p-3">
           <span className="line-clamp-3 text-sm leading-snug font-semibold text-white/85">{item.title}</span>
         </div>
@@ -47,7 +49,7 @@ export function Artwork({
           decoding="async"
           onLoad={() => setLoaded(true)}
           onError={() => setFailed(true)}
-          className={`absolute inset-0 size-full transition-opacity duration-300 ${item.kind === 'station' ? 'object-contain p-[14%]' : 'object-cover'} ${loaded ? 'opacity-100' : 'opacity-0'}`}
+          className={`absolute inset-0 size-full transition-opacity duration-300 ${item.kind === 'station' ? 'object-contain p-[14%]' : 'object-cover'} ${loaded ? 'opacity-100' : 'opacity-0'} ${blur ? 'scale-125 blur-2xl' : ''}`}
         />
       )}
     </div>

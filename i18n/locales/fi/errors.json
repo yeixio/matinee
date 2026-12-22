@@ -259,6 +259,7 @@
   "channel_not_found": "kanavaa ei löytynyt",
   "iptv_org_isnt_answering_right_now": "iptv-org ei vastaa juuri nyt",
   "source_not_found": "lähdettä ei löytynyt",
+  "spoilers_is_off_pictures_or_all": "Juonipaljastusten piilotus on pois, kuvat tai kaikki",
   "that_address_isnt_a_channel_playlist_m3u": "osoite ei ole kanavalista (M3U)",
   "that_link_has_expired": "linkki on vanhentunut",
   "that_playlist_has_no_channels_matinee_can_play": "listalla ei ole kanavia, joita Matinee voi toistaa",

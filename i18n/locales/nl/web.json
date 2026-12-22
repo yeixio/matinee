@@ -847,7 +847,14 @@
       "binge": "De aftelling overslaan",
       "bingeHint": "Meteen door naar de volgende aflevering als de aftiteling begint. Na drie op rij zonder iets aan te raken, wordt gevraagd of je nog kijkt.",
       "skipIntros": "Intro’s overslaan",
-      "skipIntrosHint": "Slaat de intro van een serie vanzelf over, in plaats van een knop Intro overslaan te tonen."
+      "skipIntrosHint": "Slaat de intro van een serie vanzelf over, in plaats van een knop Intro overslaan te tonen.",
+      "spoilers": "Spoilers verbergen",
+      "spoilersHint": "Voor afleveringen die je nog niet hebt gezien, op elk apparaat. Druk bij een aflevering op Tonen om alleen die te zien.",
+      "spoilersMode": {
+        "off": "Uit",
+        "pictures": "Afbeeldingen vervagen",
+        "all": "Afbeeldingen vervagen, titels en beschrijvingen verbergen"
+      }
     },
     "trailers": {
       "title": "Trailers",
@@ -1915,5 +1922,11 @@
     "unavailable": "Log in om op een ander apparaat af te spelen.",
     "sent": "Speelt af op {{name}}",
     "failed": "Afspelen op {{name}} is niet gelukt"
+  },
+  "spoilers": {
+    "episodeN": "Aflevering {{n}}",
+    "episode": "Aflevering",
+    "reveal": "Tonen",
+    "revealHint": "Afbeelding en details van deze aflevering tonen"
   }
 }

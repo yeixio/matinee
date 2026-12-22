@@ -847,7 +847,14 @@
       "binge": "Geri sayımı atla",
       "bingeHint": "Jenerik başladığında doğrudan sonraki bölüme geç. Hiçbir şeye dokunmadan art arda üç bölümden sonra hâlâ izleyip izlemediğin sorulur.",
       "skipIntros": "Girişleri atla",
-      "skipIntrosHint": "Bir dizinin girişini, Girişi atla düğmesi göstermek yerine kendiliğinden atlar."
+      "skipIntrosHint": "Bir dizinin girişini, Girişi atla düğmesi göstermek yerine kendiliğinden atlar.",
+      "spoilers": "Spoiler’ları gizle",
+      "spoilersHint": "Henüz izlemediğiniz bölümler için, her cihazda. Yalnızca birini görmek için onda Göster’e basın.",
+      "spoilersMode": {
+        "off": "Kapalı",
+        "pictures": "Resimleri bulanıklaştır",
+        "all": "Resimleri bulanıklaştır, başlıkları ve açıklamaları gizle"
+      }
     },
     "trailers": {
       "title": "Fragmanlar",
@@ -1915,5 +1922,11 @@
     "unavailable": "Başka bir cihazda oynatmak için oturum açın.",
     "sent": "{{name}} üzerinde oynatılıyor",
     "failed": "{{name}} üzerinde oynatılamadı"
+  },
+  "spoilers": {
+    "episodeN": "{{n}}. bölüm",
+    "episode": "Bölüm",
+    "reveal": "Göster",
+    "revealHint": "Bu bölümün resmini ve ayrıntılarını göster"
   }
 }
