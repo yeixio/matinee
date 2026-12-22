@@ -852,7 +852,9 @@
       "binge": "Sari peste numărătoare",
       "bingeHint": "Treci direct la episodul următor când încep genericele. După trei la rând fără să atingi nimic, ești întrebat dacă încă te uiți.",
       "skipIntros": "Sari peste introuri",
-      "skipIntrosHint": "Sare singur peste introul unui serial, în loc să afișeze butonul Sari peste intro."
+      "skipIntrosHint": "Sare singur peste introul unui serial, în loc să afișeze butonul Sari peste intro.",
+      "suggestPicks": "Sugerează ceva la finalul filmelor",
+      "suggestPicksHint": "Când încep genericele unui film, arată câteva titluri din biblioteca ta, întâi următorul film din serie."
     },
     "trailers": {
       "title": "Trailere",

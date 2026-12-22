@@ -195,6 +195,8 @@
     "bingeHint": "Rovnou pokračuje dalším dílem. Po třech za sebou bez jakékoli akce se zeptáme, jestli se ještě díváte",
     "skipIntros": "Přeskakovat úvody",
     "skipIntrosHint": "Úvod seriálu přeskočí sám, místo aby nabízel tlačítko Přeskočit úvod",
+    "suggestPicks": "Navrhnout něco na konci filmů",
+    "suggestPicksHint": "Když začnou závěrečné titulky filmu, ukázat několik titulů z vaší knihovny, nejdřív další film ze série",
     "app": "Matinee {{version}}",
     "appBuild": "Matinee {{version}} (sestavení {{build}})",
     "server": "Server {{version}}",

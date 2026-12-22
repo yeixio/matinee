@@ -13,7 +13,7 @@ import { currentPlays, playsQuery, repackages } from '../player/plays'
 import { savedPreference, savePreference, SubtitleMenu, SubtitleOverlay, syncStatus } from '../player/Subtitles'
 import { useStyledSubtitles } from '../player/StyledSubtitles'
 import { afterAuto, afterPick, audioLanguageOf, autoSubtitles, fromOldChoice, pickSubtitles, saveSubtitleTiming, subtitleTiming, type SubtitlePrefs } from '../player/subtitlePrefs'
-import { UpNextCard, type UpNextMode } from '../player/UpNext'
+import { PicksCard, UpNextCard, type UpNextMode } from '../player/UpNext'
 import { COUNTDOWN_SECONDS, stillWatching, upNextAt } from '../player/autoplay'
 import { creditsEnd, creditsOf, inCredits } from '../player/credits'
 import { inIntro, introEnd } from '../player/intro'
@@ -203,7 +203,7 @@ function Player({ id }: { id: number }) {
   const { data: upNext } = useQuery({
     queryKey: ['next', id],
     queryFn: () => api.next(id),
-    enabled: item?.kind === 'episode',
+    enabled: item?.kind === 'episode' || item?.kind === 'movie',
     retry: false,
   })
   const [card, setCard] = useState<UpNextMode>()
@@ -838,7 +838,11 @@ function Player({ id }: { id: number }) {
       if (stillWatching.shouldAsk()) setCard('still')
       else if (prefs?.binge) playNext(true)
       else setCard('countdown')
-    } else if (upNext.similar && !cardClosed.current && sleep !== 'end') {
+    } else if (cardClosed.current || sleep === 'end') {
+      // Closed for the rest of these credits, or the sleep timer stops here.
+    } else if (upNext.picks?.length) {
+      setCard('picks')
+    } else if (upNext.similar) {
       setCard('similar')
     }
   }, [item, at, upNext, time, card, autoPlay, prefs, playNext, sleep])
@@ -1139,7 +1143,8 @@ function Player({ id }: { id: number }) {
 
   // Skip credits (see player/credits.ts): when no Up next card shows at the
   // credits, a button jumps past them, to a scene after them or the end.
-  const showSkipCredits = !showSkip && inCredits(time, duration, credits) && !card && !error && !away
+  // Picks at a movie's credits leave the button there, under the card.
+  const showSkipCredits = !showSkip && inCredits(time, duration, credits) && (!card || card === 'picks') && !error && !away
   const skipCredits = () => {
     if (!credits) return
     const to = creditsEnd(credits, duration)
@@ -1201,7 +1206,23 @@ function Player({ id }: { id: number }) {
 
       {sub && !sub.burnIn && !error && (!sub.styled || styled.failed) && <SubtitleOverlay cues={cues} position={position} lifted={chrome} prefs={subPrefs} timing={subTiming} />}
 
-      {card && !error && (upNext?.next ?? upNext?.similar) && (
+      {card === 'picks' && !error && upNext?.picks?.length && (
+        <PicksCard
+          picks={upNext.picks}
+          lifted={chrome}
+          raised={showSkipCredits}
+          onOpen={(pick) => {
+            stillWatching.input()
+            navigate(`/item/${pick.id}`, { replace: true })
+          }}
+          onClose={() => {
+            cardClosed.current = true
+            setCard(undefined)
+          }}
+        />
+      )}
+
+      {card && card !== 'picks' && !error && (upNext?.next ?? upNext?.similar) && (
         <UpNextCard
           mode={card}
           item={(card === 'similar' ? upNext?.similar : upNext?.next)!}

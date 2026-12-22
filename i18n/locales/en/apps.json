@@ -195,6 +195,8 @@
     "bingeHint": "Go straight into the next episode. After three in a row untouched, you’re asked if you’re still watching",
     "skipIntros": "Skip intros",
     "skipIntrosHint": "Jump past a show’s intro by itself, instead of offering a Skip intro button",
+    "suggestPicks": "Suggest something at the end of movies",
+    "suggestPicksHint": "When a movie’s credits start, show a few titles from your library, with the next film in its series first",
     "app": "Matinee {{version}}",
     "appBuild": "Matinee {{version}} (build {{build}})",
     "server": "Server {{version}}",

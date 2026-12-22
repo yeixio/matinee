@@ -846,7 +846,9 @@
       "binge": "Geri sayımı atla",
       "bingeHint": "Jenerik başladığında doğrudan sonraki bölüme geç. Hiçbir şeye dokunmadan art arda üç bölümden sonra hâlâ izleyip izlemediğin sorulur.",
       "skipIntros": "Girişleri atla",
-      "skipIntrosHint": "Bir dizinin girişini, Girişi atla düğmesi göstermek yerine kendiliğinden atlar."
+      "skipIntrosHint": "Bir dizinin girişini, Girişi atla düğmesi göstermek yerine kendiliğinden atlar.",
+      "suggestPicks": "Filmlerin sonunda bir şey öner",
+      "suggestPicksHint": "Bir filmin jeneriği başladığında kitaplığından birkaç film gösterir, önce serinin sonraki filmini."
     },
     "trailers": {
       "title": "Fragmanlar",

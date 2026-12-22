@@ -846,7 +846,9 @@
       "binge": "Spring nedtællingen over",
       "bingeHint": "Gå direkte til næste afsnit, når rulleteksterne starter. Efter tre i træk uden at røre noget bliver du spurgt, om du stadig ser med.",
       "skipIntros": "Spring introer over",
-      "skipIntrosHint": "Springer en series intro over af sig selv i stedet for at vise knappen Spring intro over."
+      "skipIntrosHint": "Springer en series intro over af sig selv i stedet for at vise knappen Spring intro over.",
+      "suggestPicks": "Foreslå noget i slutningen af film",
+      "suggestPicksHint": "Når rulleteksterne i en film starter, vises nogle titler fra dit bibliotek, først den næste film i serien."
     },
     "trailers": {
       "title": "Trailere",

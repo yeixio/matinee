@@ -852,7 +852,9 @@
       "binge": "Pular a contagem",
       "bingeHint": "Ir direto para o próximo episódio quando os créditos começam. Depois de três seguidos sem tocar em nada, você vai ser perguntado se ainda está assistindo.",
       "skipIntros": "Pular aberturas",
-      "skipIntrosHint": "Pula a abertura de uma série sozinho, em vez de mostrar o botão Pular abertura."
+      "skipIntrosHint": "Pula a abertura de uma série sozinho, em vez de mostrar o botão Pular abertura.",
+      "suggestPicks": "Sugerir algo no fim dos filmes",
+      "suggestPicksHint": "Quando os créditos de um filme começam, mostra alguns títulos da sua biblioteca, primeiro o próximo filme da série."
     },
     "trailers": {
       "title": "Trailers",

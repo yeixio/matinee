@@ -846,7 +846,9 @@
       "binge": "Hopp over nedtellingen",
       "bingeHint": "Gå rett til neste episode når rulleteksten starter. Etter tre på rad uten at du har rørt noe, blir du spurt om du fortsatt ser på.",
       "skipIntros": "Hopp over introer",
-      "skipIntrosHint": "Hopper over introen i en serie av seg selv, i stedet for å vise knappen Hopp over intro."
+      "skipIntrosHint": "Hopper over introen i en serie av seg selv, i stedet for å vise knappen Hopp over intro.",
+      "suggestPicks": "Foreslå noe på slutten av filmer",
+      "suggestPicksHint": "Når rulleteksten i en film starter, vises noen titler fra biblioteket ditt, først neste film i serien."
     },
     "trailers": {
       "title": "Trailere",

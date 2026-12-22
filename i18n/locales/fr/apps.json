@@ -195,6 +195,8 @@
     "bingeHint": "Enchaîner directement sur l’épisode suivant. Après trois épisodes d’affilée sans rien toucher, on vous demande si vous regardez toujours",
     "skipIntros": "Passer les intros",
     "skipIntrosHint": "Passe automatiquement l’intro d’une série, au lieu de proposer un bouton Passer l’intro",
+    "suggestPicks": "Suggérer quelque chose à la fin des films",
+    "suggestPicksHint": "Quand le générique d’un film commence, afficher quelques titres de ta bibliothèque, en commençant par le film suivant de la saga",
     "app": "Matinee {{version}}",
     "appBuild": "Matinee {{version}} (build {{build}})",
     "server": "Serveur {{version}}",

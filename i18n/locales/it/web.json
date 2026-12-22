@@ -852,7 +852,9 @@
       "binge": "Salta il conto alla rovescia",
       "bingeHint": "Passa subito all’episodio successivo quando iniziano i titoli di coda. Dopo tre di fila senza toccare nulla, ti viene chiesto se stai ancora guardando.",
       "skipIntros": "Salta le intro",
-      "skipIntrosHint": "Salta da solo l’intro di una serie, invece di mostrare il pulsante Salta intro."
+      "skipIntrosHint": "Salta da solo l’intro di una serie, invece di mostrare il pulsante Salta intro.",
+      "suggestPicks": "Suggerisci qualcosa alla fine dei film",
+      "suggestPicksHint": "Quando iniziano i titoli di coda di un film, mostra alcuni titoli della tua libreria, prima il film successivo della saga."
     },
     "trailers": {
       "title": "Trailer",

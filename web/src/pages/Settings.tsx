@@ -1154,6 +1154,12 @@ function Playback() {
         !prefs.autoPlay,
       )}
       {toggle(
+        t('settings.playback.suggestPicks'),
+        t('settings.playback.suggestPicksHint'),
+        prefs.suggestPicks !== false,
+        { suggestPicks: prefs.suggestPicks === false },
+      )}
+      {toggle(
         t('settings.playback.skipIntros'),
         t('settings.playback.skipIntrosHint'),
         !!prefs.skipIntros,

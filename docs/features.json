@@ -535,6 +535,19 @@
               }
             },
             {
+              "name": "Picks at the end of a movie",
+              "doc": "/docs/watching/end-of-movie-picks/",
+              "since": "v0.2.18",
+              "apps": {
+                "web": true,
+                "ios": true,
+                "android": true,
+                "appletv": true,
+                "androidtv": true,
+                "tvweb": true
+              }
+            },
+            {
               "name": "Seek bar previews",
               "doc": "/docs/watching/seek-previews/",
               "since": "v0.1.11",
