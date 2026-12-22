@@ -93,7 +93,8 @@
     "resetPoster": "Použít automatický plakát",
     "markWatched": "Označit jako zhlédnuté",
     "markUnwatched": "Označit jako nezhlédnuté",
-    "notFound": "Titul nenalezen"
+    "notFound": "Titul nenalezen",
+    "shuffleHint": "Přehrávat díly v náhodném pořadí stále dokola. Pokračovat ve sledování a Další na řadě zůstanou beze změny."
   },
   "row": {
     "back": "Posunout zpět",
@@ -1956,5 +1957,18 @@
     "episode": "Díl",
     "reveal": "Zobrazit",
     "revealHint": "Zobrazit obrázek a podrobnosti tohoto dílu"
+  },
+  "playSomething": {
+    "button": "Pustit něco",
+    "title": "Co tohle?",
+    "length": "Délka",
+    "anyLength": "Jakákoli délka",
+    "under2h": "Do 2 hodin",
+    "under90m": "Do 90 minut",
+    "under45m": "Do 45 minut",
+    "notThisOne": "Tohle ne",
+    "noMore": "To je vše, co odpovídá. Začněte znovu nebo zkuste jinou délku.",
+    "nothing": "Není tu nic, co byste ještě nezačali.",
+    "startOver": "Začít znovu"
   }
 }

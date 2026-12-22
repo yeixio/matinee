@@ -93,7 +93,8 @@
     "resetPoster": "Użyj automatycznego plakatu",
     "markWatched": "Oznacz jako obejrzane",
     "markUnwatched": "Oznacz jako nieobejrzane",
-    "notFound": "Nie znaleziono tytułu"
+    "notFound": "Nie znaleziono tytułu",
+    "shuffleHint": "Odtwarza odcinki w losowej kolejności, bez końca. Oglądaj dalej i Następny pozostają bez zmian."
   },
   "row": {
     "back": "Przewiń wstecz",
@@ -1956,5 +1957,18 @@
     "episode": "Odcinek",
     "reveal": "Pokaż",
     "revealHint": "Pokaż obraz i szczegóły tego odcinka"
+  },
+  "playSomething": {
+    "button": "Włącz coś",
+    "title": "Może to?",
+    "length": "Długość",
+    "anyLength": "Dowolna długość",
+    "under2h": "Poniżej 2 godzin",
+    "under90m": "Poniżej 90 minut",
+    "under45m": "Poniżej 45 minut",
+    "notThisOne": "Nie to",
+    "noMore": "To wszystko, co pasuje. Zacznij od nowa albo wybierz inną długość.",
+    "nothing": "Nie ma tu nic, czego jeszcze nie zaczęto.",
+    "startOver": "Zacznij od nowa"
   }
 }

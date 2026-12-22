@@ -1,8 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Check, CheckCheck, ChevronRight, ImageOff, Info, LoaderCircle, Play } from 'lucide-react'
+import { Check, CheckCheck, ChevronRight, ImageOff, Info, LoaderCircle, Play, Shuffle } from 'lucide-react'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
+import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { api, pendingRefetch, type Item, type ItemDetail, type User } from '../api'
 import { ItemQuality, ReportProblem } from '../components/Arr'
 import { OtherCopies } from '../components/BoxOffice'
@@ -26,6 +26,7 @@ import { useSpoiler } from '../spoilers'
 import { useVersion, VersionPicker } from '../components/Versions'
 import { clock, duration, progressFraction, ratingLabel, seasonTitle } from '../format'
 import { genreName } from '../people'
+import { shuffleLink } from '../player/shuffle'
 import { AlbumPage, ArtistPage } from './MusicItem'
 import { AuthorPage, BookPage } from './BookItem'
 import { EpisodePage, PodcastPage } from './PodcastItem'
@@ -207,6 +208,7 @@ function Header({ item, kids }: { item: ItemDetail; kids?: Item[] }) {
                 </Button>
               </Link>
             )}
+            {(item.kind === 'show' || item.kind === 'season') && <ShuffleButton item={item} />}
             <VersionPicker item={item} value={version} onChange={pickVersion} />
             <TrailerButton item={item} />
             <WatchListButton item={item} />
@@ -228,6 +230,23 @@ function Header({ item, kids }: { item: ItemDetail; kids?: Item[] }) {
         </div>
       </div>
     </section>
+  )
+}
+
+// Shuffle plays a show's or season's episodes in random order, on and on,
+// without touching Continue watching or Up next (see player/shuffle.ts).
+function ShuffleButton({ item }: { item: ItemDetail }) {
+  const { t } = useTranslation()
+  const navigate = useNavigate()
+  const start = useMutation({
+    mutationFn: () => api.shuffleStart(item.id),
+    onSuccess: (ep) => navigate(shuffleLink(ep.id, item.id)),
+  })
+  if (!item.childCount) return null
+  return (
+    <Button icon={<Shuffle className="size-4" />} disabled={start.isPending} onClick={() => start.mutate()} title={t('item.shuffleHint')}>
+      {t('item.shuffle')}
+    </Button>
   )
 }
 

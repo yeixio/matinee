@@ -86,14 +86,15 @@
     "resumeFrom": "Folytatás innen: {{time}}",
     "resumeEpisode": "{{episode}}. rész folytatása",
     "playEpisode": "{{episode}}. rész lejátszása",
-    "shuffle": "Keverés",
+    "shuffle": "Véletlenszerű",
     "seasons": "Évadok",
     "albums": "Albumok",
     "episodes": "Részek",
     "resetPoster": "Automatikus plakát használata",
     "markWatched": "Megjelölés megnézettként",
     "markUnwatched": "Megjelölés nem megnézettként",
-    "notFound": "A cím nem található"
+    "notFound": "A cím nem található",
+    "shuffleHint": "A részeket véletlen sorrendben, folyamatosan játssza le. A Folytatás és a Következő nem változik."
   },
   "row": {
     "back": "Vissza",
@@ -1928,5 +1929,18 @@
     "episode": "Rész",
     "reveal": "Megjelenítés",
     "revealHint": "A rész képének és adatainak megjelenítése"
+  },
+  "playSomething": {
+    "button": "Játssz valamit",
+    "title": "Mit szólnál ehhez?",
+    "length": "Hossz",
+    "anyLength": "Bármilyen hosszú",
+    "under2h": "2 óránál rövidebb",
+    "under90m": "90 percnél rövidebb",
+    "under45m": "45 percnél rövidebb",
+    "notThisOne": "Ezt ne",
+    "noMore": "Ennyi felelt meg. Kezdd elölről, vagy próbálj más hosszt.",
+    "nothing": "Nincs itt semmi, amit még ne kezdtél volna el.",
+    "startOver": "Újrakezdés"
   }
 }

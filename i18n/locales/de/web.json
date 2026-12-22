@@ -93,7 +93,8 @@
     "resetPoster": "Automatisches Poster verwenden",
     "markWatched": "Als gesehen markieren",
     "markUnwatched": "Als ungesehen markieren",
-    "notFound": "Titel nicht gefunden"
+    "notFound": "Titel nicht gefunden",
+    "shuffleHint": "Spielt die Folgen in zufälliger Reihenfolge, immer weiter. Weiterschauen und Als Nächstes bleiben, wie sie sind."
   },
   "row": {
     "back": "Zurückblättern",
@@ -1928,5 +1929,18 @@
     "episode": "Folge",
     "reveal": "Zeigen",
     "revealHint": "Bild und Details dieser Folge zeigen"
+  },
+  "playSomething": {
+    "button": "Irgendwas abspielen",
+    "title": "Wie wäre es damit?",
+    "length": "Länge",
+    "anyLength": "Beliebig lang",
+    "under2h": "Unter 2 Stunden",
+    "under90m": "Unter 90 Minuten",
+    "under45m": "Unter 45 Minuten",
+    "notThisOne": "Nicht das",
+    "noMore": "Das war alles, was passt. Fang von vorn an oder wähle eine andere Länge.",
+    "nothing": "Hier gibt es nichts, was du noch nicht angefangen hast.",
+    "startOver": "Von vorn"
   }
 }

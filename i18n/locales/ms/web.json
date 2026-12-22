@@ -93,7 +93,8 @@
     "resetPoster": "Guna poster automatik",
     "markWatched": "Tanda sudah ditonton",
     "markUnwatched": "Tanda belum ditonton",
-    "notFound": "Tajuk tidak ditemui"
+    "notFound": "Tajuk tidak ditemui",
+    "shuffleHint": "Mainkan episod dalam susunan rawak tanpa henti. Teruskan menonton dan Seterusnya kekal seperti biasa."
   },
   "row": {
     "back": "Tatal ke belakang",
@@ -1914,5 +1915,18 @@
     "episode": "Episod",
     "reveal": "Tunjuk",
     "revealHint": "Tunjuk gambar dan butiran episod ini"
+  },
+  "playSomething": {
+    "button": "Mainkan sesuatu",
+    "title": "Bagaimana dengan ini?",
+    "length": "Tempoh",
+    "anyLength": "Apa-apa tempoh",
+    "under2h": "Kurang daripada 2 jam",
+    "under90m": "Kurang daripada 90 minit",
+    "under45m": "Kurang daripada 45 minit",
+    "notThisOne": "Bukan yang ini",
+    "noMore": "Itu sahaja yang sesuai. Mula semula atau cuba tempoh lain.",
+    "nothing": "Tiada apa-apa di sini yang belum anda mulakan.",
+    "startOver": "Mula semula"
   }
 }

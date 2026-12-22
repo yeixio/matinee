@@ -93,7 +93,8 @@
     "resetPoster": "Folosește afișul automat",
     "markWatched": "Marchează ca vizionat",
     "markUnwatched": "Marchează ca nevizionat",
-    "notFound": "Titlul nu a fost găsit"
+    "notFound": "Titlul nu a fost găsit",
+    "shuffleHint": "Redă episoadele în ordine aleatorie, la nesfârșit. Continuă vizionarea și Urmează rămân la fel."
   },
   "row": {
     "back": "Derulează înapoi",
@@ -1942,5 +1943,18 @@
     "episode": "Episod",
     "reveal": "Arată",
     "revealHint": "Arată imaginea și detaliile acestui episod"
+  },
+  "playSomething": {
+    "button": "Pune ceva",
+    "title": "Ce zici de asta?",
+    "length": "Durată",
+    "anyLength": "Orice durată",
+    "under2h": "Sub 2 ore",
+    "under90m": "Sub 90 de minute",
+    "under45m": "Sub 45 de minute",
+    "notThisOne": "Nu asta",
+    "noMore": "Asta e tot ce se potrivește. Ia-o de la capăt sau încearcă altă durată.",
+    "nothing": "Nu e nimic aici pe care să nu-l fi început deja.",
+    "startOver": "Ia-o de la capăt"
   }
 }

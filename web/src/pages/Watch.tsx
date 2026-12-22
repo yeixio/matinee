@@ -28,6 +28,7 @@ import { LONG_STALL_MS, levelName, limitFor, overCap, Rebuffers, RESTART_EVERY_M
 import { parseVTT, type Cue } from '../player/vtt'
 import { chapterMarks, chapterTitleAt } from '../player/chapters'
 import { useSpoiler } from '../spoilers'
+import { shuffleLink, shufflePlayed, shufflePlaying } from '../player/shuffle'
 import { grabFrame, HeldFrame, preloadSheets, SeekPreview } from '../player/SeekPreview'
 import { askAgain, spotAt } from '../player/thumbnails'
 import { PluginPlayer } from '../player/PluginPlayer'
@@ -202,9 +203,17 @@ function Player({ id }: { id: number }) {
   const [subTiming, setSubTiming] = useState(() => subtitleTiming(titleId))
   useEffect(() => setSubTiming(subtitleTiming(titleId)), [titleId])
   const changeTiming = (seconds: number) => setSubTiming(saveSubtitleTiming(titleId, seconds))
+  // Shuffling a show or season (?shuffle={its id}, see player/shuffle.ts):
+  // the next episode is one at random, and progress isn't saved, so
+  // Continue watching and Up next for the show stay as they were.
+  const [query] = useSearchParams()
+  const shuffleFrom = Number(query.get('shuffle')) || undefined
+  useEffect(() => {
+    if (shuffleFrom) shufflePlaying(shuffleFrom, id)
+  }, [shuffleFrom, id])
   const { data: upNext } = useQuery({
-    queryKey: ['next', id],
-    queryFn: () => api.next(id),
+    queryKey: ['next', id, shuffleFrom],
+    queryFn: () => api.next(id, shuffleFrom ? { shuffle: shuffleFrom, played: shufflePlayed(shuffleFrom) } : undefined),
     enabled: item?.kind === 'episode',
     retry: false,
   })
@@ -738,7 +747,7 @@ function Player({ id }: { id: number }) {
   useEffect(() => {
     if (!item) return
     const save = () => {
-      if (finished.current) return
+      if (finished.current || shuffleFrom) return
       const pos = position()
       if (pos > 1) api.setProgress(item.id, Math.round(pos * 1000)).catch(() => {})
     }
@@ -834,11 +843,11 @@ function Player({ id }: { id: number }) {
       finished.current = true
       if (auto) stillWatching.autoPlayed()
       sleepTimer.carryOver()
-      api.setProgress(item.id, 0, true).catch(() => {})
+      if (!shuffleFrom) api.setProgress(item.id, 0, true).catch(() => {})
       if (sessionNow.current) together.act('item', 0, next.id)
-      navigate(`/watch/${next.id}`, { replace: true })
+      navigate(shuffleFrom ? shuffleLink(next.id, shuffleFrom) : `/watch/${next.id}`, { replace: true })
     },
-    [item, upNext, navigate],
+    [item, upNext, navigate, shuffleFrom],
   )
 
   // Leave for the episode's page, as the card's Cancel does.
@@ -885,7 +894,8 @@ function Player({ id }: { id: number }) {
       return
     }
     finished.current = true
-    api.setProgress(item.id, 0, true).then(() => navigate(-1))
+    if (shuffleFrom) navigate(-1)
+    else api.setProgress(item.id, 0, true).then(() => navigate(-1))
   }
 
   const poke = useCallback(() => {

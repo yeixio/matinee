@@ -93,7 +93,8 @@
     "resetPoster": "자동 포스터 사용",
     "markWatched": "시청함으로 표시",
     "markUnwatched": "시청 안 함으로 표시",
-    "notFound": "작품을 찾을 수 없음"
+    "notFound": "작품을 찾을 수 없음",
+    "shuffleHint": "에피소드를 무작위 순서로 계속 재생합니다. 이어 보기와 다음 에피소드는 그대로입니다."
   },
   "row": {
     "back": "뒤로 스크롤",
@@ -1914,5 +1915,18 @@
     "episode": "에피소드",
     "reveal": "보기",
     "revealHint": "이 에피소드의 사진과 정보 보기"
+  },
+  "playSomething": {
+    "button": "아무거나 재생",
+    "title": "이건 어때요?",
+    "length": "길이",
+    "anyLength": "길이 무관",
+    "under2h": "2시간 미만",
+    "under90m": "90분 미만",
+    "under45m": "45분 미만",
+    "notThisOne": "이건 말고",
+    "noMore": "조건에 맞는 건 이게 전부예요. 처음부터 다시 하거나 다른 길이를 골라 보세요.",
+    "nothing": "아직 시작하지 않은 항목이 없어요.",
+    "startOver": "처음부터"
   }
 }

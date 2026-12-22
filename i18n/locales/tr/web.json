@@ -93,7 +93,8 @@
     "resetPoster": "Otomatik posteri kullan",
     "markWatched": "İzlendi olarak işaretle",
     "markUnwatched": "İzlenmedi olarak işaretle",
-    "notFound": "Başlık bulunamadı"
+    "notFound": "Başlık bulunamadı",
+    "shuffleHint": "Bölümleri rastgele sırayla, durmadan oynatır. İzlemeye devam et ve Sıradaki olduğu gibi kalır."
   },
   "row": {
     "back": "Geri kaydır",
@@ -1928,5 +1929,18 @@
     "episode": "Bölüm",
     "reveal": "Göster",
     "revealHint": "Bu bölümün resmini ve ayrıntılarını göster"
+  },
+  "playSomething": {
+    "button": "Bir şey oynat",
+    "title": "Buna ne dersiniz?",
+    "length": "Süre",
+    "anyLength": "Herhangi bir süre",
+    "under2h": "2 saatten kısa",
+    "under90m": "90 dakikadan kısa",
+    "under45m": "45 dakikadan kısa",
+    "notThisOne": "Bu olmasın",
+    "noMore": "Uyan her şey bu kadar. Baştan başlayın ya da başka bir süre deneyin.",
+    "nothing": "Burada henüz başlamadığınız bir şey yok.",
+    "startOver": "Baştan başla"
   }
 }

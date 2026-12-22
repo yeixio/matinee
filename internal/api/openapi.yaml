@@ -3129,8 +3129,20 @@ paths:
         person hasn't played, in the order they came out, else the newest
         unstarted episode of another show they follow from the last two
         weeks; players play it when the episode ends if `podcastsPlayOn`.
-      parameters: [{ $ref: "#/components/parameters/ID" }]
+
+        With `shuffle`, the episode is part of a shuffle of its show or
+        season, which plays on and on: `next` is another episode of it at
+        random (never `similar`). A show's shuffle leaves out its specials.
+        Players pass the episodes the shuffle played lately in `played`, so
+        they don't come again until the rest have, and don't save progress
+        while shuffling, so Continue watching and Up next for the show stay
+        as they were. Since v0.2.18.
+      parameters:
+        - { $ref: "#/components/parameters/ID" }
+        - { name: shuffle, in: query, schema: { type: integer }, description: The id of the episode's show or season being shuffled. }
+        - { name: played, in: query, schema: { type: string }, description: "Comma-separated ids of episodes the shuffle played lately." }
       responses:
+        "400": { $ref: "#/components/responses/Error" }
         "200":
           description: The offer.
           content:
@@ -4109,6 +4121,49 @@ paths:
               schema: { $ref: "#/components/schemas/Collection" }
         "400": { $ref: "#/components/responses/Error" }
         "403": { description: Only an admin can share a collection. }
+  /items/{id}/shuffle:
+    get:
+      summary: Where a shuffle of a show or season starts
+      description: |
+        An episode of the show (leaving out specials) or season at random,
+        to start a shuffle with. Players play the ones after it with
+        `GET /items/{episode}/next?shuffle={id}`. Since v0.2.18.
+      parameters: [{ $ref: "#/components/parameters/ID" }]
+      responses:
+        "200":
+          description: The episode.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Item" }
+        "400": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+  /pick:
+    get:
+      summary: Play something, picked for you
+      description: |
+        Picks a movie or show the person hasn't started, at random, from
+        everything they can see, one library, or one collection (smart or
+        not). Titles in genres they finish, and rate 8 or more, come up more
+        often, and so do well-rated titles; genres of titles they rated 4 or
+        less come up less. "Not this one" asks again with the titles turned
+        down in `skip`. Since v0.2.18.
+      parameters:
+        - { name: library, in: query, schema: { type: integer } }
+        - { name: collection, in: query, schema: { type: string } }
+        - { name: maxMinutes, in: query, schema: { type: integer }, description: "Only titles this long or shorter; a show's length is its average episode's." }
+        - { name: skip, in: query, schema: { type: string }, description: Comma-separated ids of titles turned down. }
+      responses:
+        "200":
+          description: The pick, and how many other titles could still come up. `item` is missing when nothing is left.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  item: { $ref: "#/components/schemas/Item" }
+                  left: { type: integer }
+        "400": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
   /collections/{id}:
     parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
     get:
