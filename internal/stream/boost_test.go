@@ -21,7 +21,7 @@ func TestBoostFilter(t *testing.T) {
 	if got := BoostFilter(30); !strings.HasPrefix(got, "volume=12.0dB,alimiter=") {
 		t.Errorf("capped: %q", got)
 	}
-	if got := audioFilters(100, true, 6); !strings.HasPrefix(got, "adelay=delays=100:all=1,aformat=") || !strings.HasSuffix(got, ",volume=6.0dB,alimiter=limit=0.75:attack=5:release=50:level=disabled") {
+	if got := audioFilters(100, true, 6); !strings.HasPrefix(got, "adelay=delays=100:all=1,aformat=") || !strings.HasSuffix(got, ",volume=6.0dB,alimiter=limit=0.71:attack=5:release=50:level=disabled") {
 		t.Errorf("chain: %q", got)
 	}
 }
@@ -59,9 +59,9 @@ func TestStartBoost(t *testing.T) {
 		}
 		return src
 	}
-	quiet := clip("quiet.mkv", "anoisesrc=c=pink:a=0.03:d=4:r=48000")
+	quiet := clip("quiet.mkv", "anoisesrc=c=pink:a=0.03:d=4:r=48000:seed=42")
 	// Already peaking at full scale, like a loud action film.
-	loud := clip("loud.mkv", "anoisesrc=c=pink:a=0.9:d=4:r=48000")
+	loud := clip("loud.mkv", "anoisesrc=c=pink:a=0.9:d=4:r=48000:seed=42")
 	tr := NewTranscoder(ffmpeg, filepath.Join(dir, "cache"), nil, slog.New(slog.NewTextHandler(io.Discard, nil)))
 	defer tr.Close()
 	play := func(user int64, path string, boost float64) string {
@@ -81,7 +81,9 @@ func TestStartBoost(t *testing.T) {
 	if peak > -1 {
 		t.Errorf("quiet clip boosted peaks at %.1f dBTP", peak)
 	}
-	if _, peak := measure(t, ffmpeg, play(3, loud, 10)); peak > -1 {
+	_, lp := measure(t, ffmpeg, play(3, loud, 10))
+	t.Logf("loud clip +10 dB peaks at %.1f dBTP", lp)
+	if peak := lp; peak > -1 {
 		t.Errorf("loud clip boosted by 10 dB peaks at %.1f dBTP; want limited below -1", peak)
 	}
 }

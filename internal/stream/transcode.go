@@ -372,7 +372,7 @@ const MaxBoostDb = 12.0
 
 // BoostFilter makes the sound db louder, "" for none. A limiter ends it so
 // peaks pushed past full scale are held below it instead of clipping: at
-// -2.5 dBFS, which leaves room for the AAC encoder's overshoot so what plays
+// -3 dBFS, which leaves room for the AAC encoder's overshoot so what plays
 // stays under -1 dBTP. Its lookahead is a few milliseconds, so playback
 // starts as fast as without it.
 func BoostFilter(db float64) string {
@@ -380,7 +380,7 @@ func BoostFilter(db float64) string {
 	if db < 0.1 {
 		return ""
 	}
-	return "volume=" + strconv.FormatFloat(db, 'f', 1, 64) + "dB,alimiter=limit=0.75:attack=5:release=50:level=disabled"
+	return "volume=" + strconv.FormatFloat(db, 'f', 1, 64) + "dB,alimiter=limit=0.71:attack=5:release=50:level=disabled"
 }
 
 // audioFilters is the -af chain for a delay, Clear voice and a boost, ""
