@@ -893,5 +893,17 @@
     "autoHint": "Zvedne tiché tituly na běžnou úroveň a hlasité nechá být.",
     "db": "+{{db}} dB",
     "settingHint": "S čím videa začínají. Zesílení zvolené při sledování se zapamatuje pro daný titul nebo seriál."
+  },
+  "spoilers": {
+    "title": "Skrýt spoilery",
+    "hint": "U epizod, které jste ještě neviděli. Kteroukoli z nich můžete zobrazit.",
+    "off": "Vypnuto",
+    "pictures": "Rozmazat obrázky",
+    "all": "Rozmazat obrázky, skrýt názvy a popisy",
+    "episode": "Epizoda {{number}}",
+    "episodeNoNumber": "Epizoda",
+    "show": "Zobrazit",
+    "showLabel": "Zobrazit tuto epizodu",
+    "hidden": "Popis je skrytý, dokud ji neuvidíte."
   }
 }

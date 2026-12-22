@@ -829,5 +829,17 @@
     "autoHint": "A halk címeket normál szintre emeli, a hangosakat úgy hagyja.",
     "db": "+{{db}} dB",
     "settingHint": "Ezzel indulnak a videók. A nézés közben választott erősítés megmarad az adott címre vagy sorozatra."
+  },
+  "spoilers": {
+    "title": "Spoilerek elrejtése",
+    "hint": "A még nem látott epizódokhoz. Bármelyiket megjelenítheted.",
+    "off": "Ki",
+    "pictures": "Képek elmosása",
+    "all": "Képek elmosása, címek és leírások elrejtése",
+    "episode": "{{number}}. epizód",
+    "episodeNoNumber": "Epizód",
+    "show": "Megjelenítés",
+    "showLabel": "Az epizód megjelenítése",
+    "hidden": "A leírás rejtve marad, amíg meg nem nézed."
   }
 }

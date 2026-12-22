@@ -6397,7 +6397,7 @@ components:
           description: |
             Hide spoilers for episodes the person hasn't watched: `pictures`
             blurs their pictures; `all` also hides their descriptions, titles
-            (shown as "Episode 7") and chapter names. Missing means off. Apps
+            (shown as "Episode 7") and chapter names. Off until changed; servers from before it leave it out. Apps
             do the hiding, on season pages, Continue watching, Up next, search
             and the seek bar, and let a person reveal one episode at a time.
             Since v0.2.18.

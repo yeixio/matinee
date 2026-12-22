@@ -829,5 +829,17 @@
     "autoHint": "Brengt zachte titels naar een normaal niveau en laat harde zoals ze zijn.",
     "db": "+{{db}} dB",
     "settingHint": "Waarmee video’s beginnen. Een versterking die je kiest tijdens het kijken, blijft voor die titel of serie."
+  },
+  "spoilers": {
+    "title": "Spoilers verbergen",
+    "hint": "Voor afleveringen die je nog niet hebt gezien. Je kunt ze nog steeds los tonen.",
+    "off": "Uit",
+    "pictures": "Afbeeldingen vervagen",
+    "all": "Afbeeldingen vervagen, titels en beschrijvingen verbergen",
+    "episode": "Aflevering {{number}}",
+    "episodeNoNumber": "Aflevering",
+    "show": "Tonen",
+    "showLabel": "Deze aflevering tonen",
+    "hidden": "Beschrijving verborgen tot je hem kijkt."
   }
 }

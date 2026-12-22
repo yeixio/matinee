@@ -829,5 +829,17 @@
     "autoHint": "Løfter stille titler til et normalt nivå og lar høye være som de er.",
     "db": "+{{db}} dB",
     "settingHint": "Det videoer starter med. En forsterkning du velger mens du ser, huskes for den tittelen eller serien."
+  },
+  "spoilers": {
+    "title": "Skjul spoilere",
+    "hint": "For episoder du ikke har sett ennå. Du kan fortsatt vise hvilken som helst av dem.",
+    "off": "Av",
+    "pictures": "Gjør bilder uskarpe",
+    "all": "Gjør bilder uskarpe, skjul titler og beskrivelser",
+    "episode": "Episode {{number}}",
+    "episodeNoNumber": "Episode",
+    "show": "Vis",
+    "showLabel": "Vis denne episoden",
+    "hidden": "Beskrivelsen er skjult til du ser den."
   }
 }

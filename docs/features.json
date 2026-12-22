@@ -535,6 +535,19 @@
               }
             },
             {
+              "name": "Hide spoilers",
+              "doc": "/docs/watching/hiding-spoilers/",
+              "since": "v0.2.18",
+              "apps": {
+                "web": true,
+                "ios": true,
+                "android": true,
+                "appletv": true,
+                "androidtv": true,
+                "tvweb": true
+              }
+            },
+            {
               "name": "Skip credits and Up next",
               "doc": "/docs/watching/skipping-credits/",
               "since": "v0.1.14",

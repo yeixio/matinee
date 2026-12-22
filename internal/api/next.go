@@ -94,8 +94,9 @@ type playbackPrefs struct {
 	// Spoilers hides what's in episodes the person hasn't watched: off
 	// (or empty), pictures (blur their pictures), or all (blur pictures
 	// and hide descriptions, titles and chapter names). The apps do the
-	// hiding; the server only keeps the choice.
-	Spoilers string `json:"spoilers,omitempty"`
+	// hiding; the server only keeps the choice. Always sent (off until
+	// changed), so apps know the server has it.
+	Spoilers string `json:"spoilers"`
 	// VolumeBoost is the Volume boost videos start with: off, auto, or dB
 	// (see boost.go). Always sent, so apps know the server has it.
 	VolumeBoost string `json:"volumeBoost"`
@@ -149,7 +150,7 @@ func (p *subtitlePrefs) valid() bool {
 	return true
 }
 
-var defaultPlayback = playbackPrefs{AutoPlay: true, PodcastsPlayOn: true, VolumeBoost: "off"}
+var defaultPlayback = playbackPrefs{AutoPlay: true, PodcastsPlayOn: true, VolumeBoost: "off", Spoilers: "off"}
 
 func userPlaybackKey(userID int64) string { return "playback:user:" + strconv.FormatInt(userID, 10) }
 
@@ -185,6 +186,9 @@ func (s *Server) putMyPlayback(w http.ResponseWriter, r *http.Request) {
 	if err := readJSON(r, &p); err != nil {
 		writeError(w, http.StatusBadRequest, "bad request")
 		return
+	}
+	if p.Spoilers == "" {
+		p.Spoilers = "off"
 	}
 	if !slices.Contains(spoilerChoices, p.Spoilers) {
 		writeError(w, http.StatusBadRequest, "spoilers is off, pictures or all")

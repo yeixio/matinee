@@ -161,6 +161,13 @@ try {
     await shot(page, 'show')
     await page.goto(`${origin}/item/${s1.id}`)
     await shot(page, 'season')
+    if (wanted('spoilers')) {
+      // Hide spoilers: episodes not watched yet, blurred and named by number.
+      await api(token, 'PUT', '/me/playback', { spoilers: 'all' })
+      await page.goto(`${origin}/item/${s1.id}`)
+      await shot(page, 'spoilers', { target: section(page, 'Episodes') })
+      await api(token, 'PUT', '/me/playback', { spoilers: 'off' })
+    }
 
     await page.goto(`${origin}/watchlist`)
     await shot(page, 'watch-list')

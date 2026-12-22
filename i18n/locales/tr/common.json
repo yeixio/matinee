@@ -829,5 +829,17 @@
     "autoHint": "Sessiz içerikleri normal seviyeye çıkarır, yüksek olanları olduğu gibi bırakır.",
     "db": "+{{db}} dB",
     "settingHint": "Videoların başladığı ayar. İzlerken seçtiğin yükseltme o içerik veya dizi için saklanır."
+  },
+  "spoilers": {
+    "title": "Spoiler’ları gizle",
+    "hint": "Henüz izlemediğiniz bölümler için. Herhangi birini yine de gösterebilirsiniz.",
+    "off": "Kapalı",
+    "pictures": "Resimleri bulanıklaştır",
+    "all": "Resimleri bulanıklaştır, başlıkları ve açıklamaları gizle",
+    "episode": "{{number}}. bölüm",
+    "episodeNoNumber": "Bölüm",
+    "show": "Göster",
+    "showLabel": "Bu bölümü göster",
+    "hidden": "İzleyene kadar açıklama gizli."
   }
 }
