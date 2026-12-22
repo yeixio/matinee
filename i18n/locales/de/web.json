@@ -1944,5 +1944,30 @@
     "noMore": "Das war alles, was passt. Fang von vorn an oder wähle eine andere Länge.",
     "nothing": "Hier gibt es nichts, was du noch nicht angefangen hast.",
     "startOver": "Von vorn"
+  },
+  "messages": {
+    "title": "Mitteilungen",
+    "hint": "Informiere alle auf dem Server über Ausfälle oder Neuigkeiten. Es erscheint als Banner auf der Startseite, das jeder schließen kann, und unter der Glocke.",
+    "text": "Mitteilung",
+    "placeholder": "Der Server ist Samstagmorgen wegen eines Plattentauschs offline.",
+    "audience": "Wer sie sieht",
+    "audiences": {
+      "everyone": "Alle",
+      "household": "Haushalt",
+      "friends": "Freunde"
+    },
+    "ends": "Endet (optional)",
+    "kids": "Auch Kinderprofile sehen sie",
+    "post": "Mitteilung senden",
+    "takeDown": "Entfernen",
+    "until": "bis {{when}}",
+    "untilTakenDown": "bis sie entfernt wird",
+    "withKids": "auch Kinder",
+    "autoTitle": "Bei Updates und Neustarts alle informieren",
+    "autoHint": "Stellt von selbst für 15 Minuten eine Mitteilung ein, während der Server ein Update installiert oder neu startet.",
+    "autoUpdate": "Der Server installiert ein Update. Er sollte in ein, zwei Minuten wieder da sein.",
+    "autoRestart": "Der Server startet neu. Er sollte in ein, zwei Minuten wieder da sein.",
+    "from": "Von {{name}}",
+    "dismiss": "Schließen"
   }
 }

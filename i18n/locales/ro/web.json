@@ -1958,5 +1958,30 @@
     "noMore": "Asta e tot ce se potrivește. Ia-o de la capăt sau încearcă altă durată.",
     "nothing": "Nu e nimic aici pe care să nu-l fi început deja.",
     "startOver": "Ia-o de la capăt"
+  },
+  "messages": {
+    "title": "Mesaje",
+    "hint": "Anunță pe toată lumea de pe server despre întreruperi sau noutăți. Apare ca banner pe Acasă, pe care fiecare îl poate închide, și sub clopoțel.",
+    "text": "Mesaj",
+    "placeholder": "Serverul va fi oprit sâmbătă dimineață pentru schimbarea unui disc.",
+    "audience": "Cine îl vede",
+    "audiences": {
+      "everyone": "Toată lumea",
+      "household": "Gospodăria",
+      "friends": "Prieteni"
+    },
+    "ends": "Se încheie (opțional)",
+    "kids": "O văd și profilurile pentru copii",
+    "post": "Publică mesajul",
+    "takeDown": "Retrage",
+    "until": "până la {{when}}",
+    "untilTakenDown": "până e retras",
+    "withKids": "și copiii",
+    "autoTitle": "Anunță pe toată lumea la actualizări și reporniri",
+    "autoHint": "Publică singur un mesaj pentru 15 minute cât serverul instalează o actualizare sau repornește.",
+    "autoUpdate": "Serverul instalează o actualizare. Ar trebui să revină în câteva minute.",
+    "autoRestart": "Serverul repornește. Ar trebui să revină în câteva minute.",
+    "from": "De la {{name}}",
+    "dismiss": "Închide"
   }
 }

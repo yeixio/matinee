@@ -24,6 +24,7 @@ func (s *Server) restartServer(w http.ResponseWriter, r *http.Request) {
 	}
 	if s.restarting.CompareAndSwap(false, true) {
 		s.Log.Info("restarting at an admin's request", "by", currentUser(r).Username)
+		s.AnnounceRestart(r.Context(), "restart", "")
 		// After this answer is on its way: shutting down waits for it.
 		go s.Restart()
 	}

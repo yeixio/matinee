@@ -2081,6 +2081,85 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Database" }
+  /messages:
+    get:
+      summary: Messages from the admin for the current person
+      description: |
+        Messages an admin put up for everyone, the household or friends, that
+        haven't ended and the person hasn't dismissed, newest first. Kids
+        profiles see only those the admin ticked for them. Apps show each as
+        a banner on Home; each also comes as a notification (event
+        `message`) under the bell. Since v0.2.18.
+      responses:
+        "200":
+          description: The messages.
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/AdminMessage" } }
+  /messages/{id}/dismiss:
+    post:
+      summary: Dismiss a message's banner, on every device
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        "204": { description: Dismissed. }
+        "404": { $ref: "#/components/responses/Error" }
+  /admin/messages:
+    get:
+      summary: Every message still up, and the choices for them
+      responses:
+        "200":
+          description: The board.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MessageBoard" }
+    post:
+      summary: Put a message up
+      description: It also goes under the bell of each account it's for, and to their open players.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [text]
+              properties:
+                text: { type: string, maxLength: 500 }
+                audience: { type: string, enum: [everyone, household, friends], default: everyone }
+                kids: { type: boolean, description: Kids profiles see it too. }
+                endsAt: { type: integer, description: When it stops showing (Unix seconds); missing to keep it up until taken down. }
+      responses:
+        "201":
+          description: Up.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AdminMessage" }
+        "400": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+  /admin/messages/settings:
+    put:
+      summary: Change the choices for messages
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                autoRestart: { type: boolean, description: Put a message up by itself while the server installs an update or restarts. }
+      responses:
+        "200":
+          description: Saved.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MessageBoard" }
+  /admin/messages/{id}:
+    delete:
+      summary: Take a message down for everyone
+      description: What's under people's bells stays until they clear it.
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        "204": { description: Taken down. }
+        "404": { $ref: "#/components/responses/Error" }
   /notifications:
     get:
       summary: Your notifications
@@ -7434,6 +7513,22 @@ components:
             transcoding: { type: boolean }
             sleepAt: { type: integer, description: When the sleep timer stops playback, in milliseconds; 0 for no timer. }
             sleepAtEnd: { type: boolean, description: The sleep timer stops at the end of this item. }
+    AdminMessage:
+      type: object
+      properties:
+        id: { type: string }
+        text: { type: string }
+        audience: { type: string, enum: [everyone, household, friends] }
+        kids: { type: boolean }
+        endsAt: { type: integer, description: Unix seconds; missing when it stays up until taken down. }
+        createdAt: { type: integer }
+        from: { type: string, description: The admin who wrote it. }
+        auto: { type: string, enum: [update, restart], description: "Set on a message the server put up by itself; apps may use their own words for it. Its text is in English." }
+    MessageBoard:
+      type: object
+      properties:
+        messages: { type: array, items: { $ref: "#/components/schemas/AdminMessage" } }
+        autoRestart: { type: boolean }
     Notification:
       type: object
       properties:

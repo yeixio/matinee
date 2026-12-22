@@ -1930,5 +1930,30 @@
     "noMore": "符合条件的都在这里了。重新开始，或者换个时长试试。",
     "nothing": "这里没有你还没开始看的内容。",
     "startOver": "重新开始"
+  },
+  "messages": {
+    "title": "消息",
+    "hint": "告诉服务器上的所有人停机或新消息。它会作为横幅显示在主页上（每个人都可以关闭），也会出现在铃铛里。",
+    "text": "消息",
+    "placeholder": "周六上午服务器停机更换硬盘。",
+    "audience": "谁能看到",
+    "audiences": {
+      "everyone": "所有人",
+      "household": "家人",
+      "friends": "朋友"
+    },
+    "ends": "结束时间（可选）",
+    "kids": "儿童资料也能看到",
+    "post": "发布消息",
+    "takeDown": "撤下",
+    "until": "至 {{when}}",
+    "untilTakenDown": "直到撤下",
+    "withKids": "包括儿童",
+    "autoTitle": "更新和重启时通知所有人",
+    "autoHint": "服务器安装更新或重启时，自动发布一条消息，持续 15 分钟。",
+    "autoUpdate": "服务器正在安装更新，一两分钟后就会恢复。",
+    "autoRestart": "服务器正在重启，一两分钟后就会恢复。",
+    "from": "来自 {{name}}",
+    "dismiss": "关闭"
   }
 }

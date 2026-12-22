@@ -1930,5 +1930,30 @@
     "noMore": "符合條件的都在這裡了。重新開始，或換個長度試試。",
     "nothing": "這裡沒有你還沒開始看的內容。",
     "startOver": "重新開始"
+  },
+  "messages": {
+    "title": "訊息",
+    "hint": "告訴伺服器上的所有人停機或新消息。它會以橫幅顯示在首頁（每個人都能關閉），也會出現在鈴鐺裡。",
+    "text": "訊息",
+    "placeholder": "週六上午伺服器停機更換硬碟。",
+    "audience": "誰能看到",
+    "audiences": {
+      "everyone": "所有人",
+      "household": "家人",
+      "friends": "朋友"
+    },
+    "ends": "結束時間（選填）",
+    "kids": "兒童設定檔也能看到",
+    "post": "發布訊息",
+    "takeDown": "撤下",
+    "until": "至 {{when}}",
+    "untilTakenDown": "直到撤下",
+    "withKids": "包含兒童",
+    "autoTitle": "更新和重新啟動時通知所有人",
+    "autoHint": "伺服器安裝更新或重新啟動時，自動發布一則訊息，持續 15 分鐘。",
+    "autoUpdate": "伺服器正在安裝更新，一兩分鐘後就會恢復。",
+    "autoRestart": "伺服器正在重新啟動，一兩分鐘後就會恢復。",
+    "from": "來自 {{name}}",
+    "dismiss": "關閉"
   }
 }

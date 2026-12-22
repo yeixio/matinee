@@ -1944,5 +1944,30 @@
     "noMore": "Uyan her şey bu kadar. Baştan başlayın ya da başka bir süre deneyin.",
     "nothing": "Burada henüz başlamadığınız bir şey yok.",
     "startOver": "Baştan başla"
+  },
+  "messages": {
+    "title": "Mesajlar",
+    "hint": "Sunucudaki herkese kesinti ya da haberleri bildirin. Ana sayfada herkesin kapatabileceği bir afiş olarak ve zil altında görünür.",
+    "text": "Mesaj",
+    "placeholder": "Sunucu cumartesi sabahı disk değişimi için kapalı olacak.",
+    "audience": "Kimler görür",
+    "audiences": {
+      "everyone": "Herkes",
+      "household": "Ev halkı",
+      "friends": "Arkadaşlar"
+    },
+    "ends": "Bitiş (isteğe bağlı)",
+    "kids": "Çocuk profilleri de görsün",
+    "post": "Mesajı yayınla",
+    "takeDown": "Kaldır",
+    "until": "{{when}} tarihine kadar",
+    "untilTakenDown": "kaldırılana kadar",
+    "withKids": "çocuklar da",
+    "autoTitle": "Güncelleme ve yeniden başlatmalarda herkese bildir",
+    "autoHint": "Sunucu güncelleme kurarken ya da yeniden başlarken kendiliğinden 15 dakikalık bir mesaj yayınlar.",
+    "autoUpdate": "Sunucu bir güncelleme kuruyor. Bir iki dakika içinde geri gelir.",
+    "autoRestart": "Sunucu yeniden başlıyor. Bir iki dakika içinde geri gelir.",
+    "from": "Gönderen: {{name}}",
+    "dismiss": "Kapat"
   }
 }

@@ -1972,5 +1972,30 @@
     "noMore": "To je vše, co odpovídá. Začněte znovu nebo zkuste jinou délku.",
     "nothing": "Není tu nic, co byste ještě nezačali.",
     "startOver": "Začít znovu"
+  },
+  "messages": {
+    "title": "Zprávy",
+    "hint": "Dejte všem na serveru vědět o odstávce nebo novinkách. Zobrazí se jako pruh na Domů, který může každý zavřít, a pod zvonkem.",
+    "text": "Zpráva",
+    "placeholder": "Server bude v sobotu ráno mimo provoz kvůli výměně disku.",
+    "audience": "Kdo ji uvidí",
+    "audiences": {
+      "everyone": "Všichni",
+      "household": "Domácnost",
+      "friends": "Přátelé"
+    },
+    "ends": "Konec (nepovinné)",
+    "kids": "Uvidí ji i dětské profily",
+    "post": "Zveřejnit zprávu",
+    "takeDown": "Stáhnout",
+    "until": "do {{when}}",
+    "untilTakenDown": "dokud ji nestáhnete",
+    "withKids": "i děti",
+    "autoTitle": "Upozornit všechny při aktualizacích a restartech",
+    "autoHint": "Sám zveřejní zprávu na 15 minut, když server instaluje aktualizaci nebo se restartuje.",
+    "autoUpdate": "Server instaluje aktualizaci. Měl by být zpět za minutu nebo dvě.",
+    "autoRestart": "Server se restartuje. Měl by být zpět za minutu nebo dvě.",
+    "from": "Od: {{name}}",
+    "dismiss": "Zavřít"
   }
 }

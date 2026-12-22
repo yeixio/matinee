@@ -1958,5 +1958,30 @@
     "noMore": "C’est tout ce qui correspond. Recommencez ou essayez une autre durée.",
     "nothing": "Il n’y a rien ici que vous n’ayez pas déjà commencé.",
     "startOver": "Recommencer"
+  },
+  "messages": {
+    "title": "Messages",
+    "hint": "Prévenez tout le monde sur le serveur d’une coupure ou d’une nouveauté. Cela s’affiche en bannière sur l’Accueil, que chacun peut fermer, et sous la cloche.",
+    "text": "Message",
+    "placeholder": "Le serveur sera coupé samedi matin pour un changement de disque.",
+    "audience": "Qui le voit",
+    "audiences": {
+      "everyone": "Tout le monde",
+      "household": "Foyer",
+      "friends": "Amis"
+    },
+    "ends": "Fin (facultatif)",
+    "kids": "Les profils enfants le voient aussi",
+    "post": "Publier le message",
+    "takeDown": "Retirer",
+    "until": "jusqu’au {{when}}",
+    "untilTakenDown": "jusqu’à son retrait",
+    "withKids": "enfants aussi",
+    "autoTitle": "Prévenir tout le monde pendant les mises à jour et redémarrages",
+    "autoHint": "Publie de lui-même un message pendant 15 minutes quand le serveur installe une mise à jour ou redémarre.",
+    "autoUpdate": "Le serveur installe une mise à jour. Il devrait revenir d’ici une ou deux minutes.",
+    "autoRestart": "Le serveur redémarre. Il devrait revenir d’ici une ou deux minutes.",
+    "from": "De {{name}}",
+    "dismiss": "Fermer"
   }
 }

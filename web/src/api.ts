@@ -1012,6 +1012,19 @@ export type Related = { collection?: { id: number; name: string; items: Item[] }
 // collection first (servers from before v0.2.18 send none).
 export type NextUp = { next?: Item; similar?: Item; picks?: Item[] }
 
+// A message from the admin (see internal/api/messages.go).
+export type AdminMessage = {
+  id: string
+  text: string
+  audience: 'everyone' | 'household' | 'friends'
+  kids: boolean
+  endsAt?: number
+  createdAt: number
+  from?: string
+  auto?: 'update' | 'restart' // put up by the server itself
+}
+export type MessageBoard = { messages: AdminMessage[]; autoRestart: boolean }
+
 // Each person's auto-play choices, on every device.
 export type PlaybackPrefs = {
   autoPlay: boolean // offer the next episode with a countdown
@@ -1844,6 +1857,13 @@ export const api = {
   myLanguage: () => request<{ language: string }>('GET', '/api/v1/me/language'),
   setMyLanguage: (language: string) => request<{ language: string }>('PUT', '/api/v1/me/language', { language }),
   playback: () => request<PlaybackPrefs>('GET', '/api/v1/me/playback'),
+  messages: () => request<AdminMessage[]>('GET', '/api/v1/messages'),
+  dismissMessage: (id: string) => request<void>('POST', `/api/v1/messages/${encodeURIComponent(id)}/dismiss`),
+  messageBoard: () => request<MessageBoard>('GET', '/api/v1/admin/messages'),
+  postMessage: (m: { text: string; audience: AdminMessage['audience']; kids: boolean; endsAt?: number }) =>
+    request<AdminMessage>('POST', '/api/v1/admin/messages', m),
+  deleteMessage: (id: string) => request<void>('DELETE', `/api/v1/admin/messages/${encodeURIComponent(id)}`),
+  setMessageSettings: (s: { autoRestart: boolean }) => request<MessageBoard>('PUT', '/api/v1/admin/messages/settings', s),
   setPlayback: (p: Partial<PlaybackPrefs>) => request<PlaybackPrefs>('PUT', '/api/v1/me/playback', p),
   homePrefs: () => request<HomePrefs>('GET', '/api/v1/me/home'),
   setHomePrefs: (p: Partial<HomePrefs>) => request<HomePrefs>('PUT', '/api/v1/me/home', p),

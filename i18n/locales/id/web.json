@@ -1930,5 +1930,30 @@
     "noMore": "Itu semua yang cocok. Mulai lagi, atau coba durasi lain.",
     "nothing": "Tidak ada yang belum Anda mulai di sini.",
     "startOver": "Mulai lagi"
+  },
+  "messages": {
+    "title": "Pesan",
+    "hint": "Beri tahu semua orang di server tentang gangguan atau kabar terbaru. Muncul sebagai banner di Beranda yang bisa ditutup masing-masing, dan di bawah lonceng.",
+    "text": "Pesan",
+    "placeholder": "Server mati Sabtu pagi untuk penggantian disk.",
+    "audience": "Siapa yang melihat",
+    "audiences": {
+      "everyone": "Semua orang",
+      "household": "Rumah tangga",
+      "friends": "Teman"
+    },
+    "ends": "Berakhir (opsional)",
+    "kids": "Profil anak juga melihatnya",
+    "post": "Kirim pesan",
+    "takeDown": "Turunkan",
+    "until": "sampai {{when}}",
+    "untilTakenDown": "sampai diturunkan",
+    "withKids": "anak-anak juga",
+    "autoTitle": "Beri tahu semua orang saat pembaruan dan mulai ulang",
+    "autoHint": "Memasang pesan sendiri selama 15 menit saat server memasang pembaruan atau memulai ulang.",
+    "autoUpdate": "Server sedang memasang pembaruan. Seharusnya kembali dalam satu atau dua menit.",
+    "autoRestart": "Server sedang dimulai ulang. Seharusnya kembali dalam satu atau dua menit.",
+    "from": "Dari {{name}}",
+    "dismiss": "Tutup"
   }
 }
