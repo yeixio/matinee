@@ -559,9 +559,29 @@ try {
       const total = film.durationMs / 1000
       await page.mouse.click(box.x + box.width * ((film.endCredits.startMs / 1000 + 20) / total), box.y + box.height / 2)
       await page.getByRole('button', { name: 'Skip credits' }).waitFor({ timeout: 20000 })
+      // Just the button: the picks card (see end-picks below) is closed.
+      const picks = page.getByTestId('picks')
+      if (await picks.isVisible()) await picks.getByRole('button', { name: 'Close' }).click()
       await page.mouse.move(700, 300) // off the seek bar, so its preview goes
       await sleep(3500) // the controls fade away; the button stays
       await shot(page, 'skip-credits')
+    }
+
+    // Picks at a movie's end credits: Last Reel's collection moves on to The
+    // Long Matinee, then films by the same director not yet watched
+    // (docs/guide/watching/end-of-movie-picks.md).
+    if (wanted('end-picks')) {
+      const film = await api(token, 'GET', `/items/${(await find('Last Reel')).id}`)
+      await page.goto(`${origin}/watch/${film.id}`)
+      await sleep(2500)
+      const bar = page.getByRole('slider', { name: 'Seek' })
+      const box = await bar.boundingBox()
+      const total = film.durationMs / 1000
+      await page.mouse.click(box.x + box.width * ((film.endCredits.startMs / 1000 + 20) / total), box.y + box.height / 2)
+      await page.getByTestId('picks').waitFor({ timeout: 20000 })
+      await page.mouse.move(700, 300)
+      await sleep(3500) // the controls fade away; the card stays
+      await shot(page, 'end-picks')
     }
     await page.context().close()
   }

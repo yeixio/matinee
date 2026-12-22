@@ -848,6 +848,8 @@
       "bingeHint": "Gleich mit der nächsten Folge weitermachen, wenn der Abspann beginnt. Nach drei Folgen am Stück ohne Eingabe wirst du gefragt, ob du noch schaust.",
       "skipIntros": "Intros überspringen",
       "skipIntrosHint": "Springt automatisch über das Intro einer Serie, statt eine Schaltfläche „Intro überspringen“ anzubieten.",
+      "suggestPicks": "Am Ende von Filmen etwas vorschlagen",
+      "suggestPicksHint": "Wenn der Abspann eines Films beginnt, ein paar Titel aus deiner Mediathek zeigen, zuerst den nächsten Film der Reihe.",
       "spoilers": "Spoiler verbergen",
       "spoilersHint": "Für Folgen, die du noch nicht gesehen hast, auf jedem Gerät. Tippe bei einer auf Zeigen, um nur diese zu sehen.",
       "spoilersMode": {

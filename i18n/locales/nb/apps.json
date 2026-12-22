@@ -195,6 +195,8 @@
     "bingeHint": "Gå rett videre til neste episode. Etter tre på rad uten at du har rørt noe, spør vi om du fortsatt ser på",
     "skipIntros": "Hopp over introer",
     "skipIntrosHint": "Hopper over introen i en serie av seg selv, i stedet for å vise knappen Hopp over intro",
+    "suggestPicks": "Foreslå noe på slutten av filmer",
+    "suggestPicksHint": "Når rulleteksten i en film starter, vises noen titler fra biblioteket ditt, først neste film i serien",
     "app": "Matinee {{version}}",
     "appBuild": "Matinee {{version}} (bygg {{build}})",
     "server": "Server {{version}}",

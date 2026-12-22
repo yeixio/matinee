@@ -860,6 +860,8 @@
       "bingeHint": "Przejdź od razu do następnego odcinka, gdy zaczynają się napisy końcowe. Po trzech z rzędu bez dotykania niczego pojawi się pytanie, czy nadal oglądasz.",
       "skipIntros": "Pomijaj czołówki",
       "skipIntrosHint": "Automatycznie przeskakuje czołówkę serialu zamiast pokazywać przycisk Pomiń czołówkę.",
+      "suggestPicks": "Proponuj coś na koniec filmów",
+      "suggestPicksHint": "Gdy zaczynają się napisy końcowe filmu, pokaż kilka tytułów z biblioteki, najpierw kolejny film z serii.",
       "spoilers": "Ukryj spoilery",
       "spoilersHint": "Dla odcinków, których jeszcze nie obejrzano, na każdym urządzeniu. Naciśnij Pokaż przy odcinku, aby zobaczyć tylko ten.",
       "spoilersMode": {

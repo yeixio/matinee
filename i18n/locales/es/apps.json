@@ -195,6 +195,8 @@
     "bingeHint": "Pasa directamente al siguiente episodio. Tras tres seguidos sin tocar nada, te preguntamos si sigues viendo",
     "skipIntros": "Saltar intros",
     "skipIntrosHint": "Salta la intro de una serie automáticamente, en lugar de mostrar el botón Saltar intro",
+    "suggestPicks": "Sugerir algo al final de las películas",
+    "suggestPicksHint": "Cuando empiezan los créditos de una película, muestra algunos títulos de tu biblioteca, primero la siguiente película de la saga",
     "app": "Matinee {{version}}",
     "appBuild": "Matinee {{version}} (compilación {{build}})",
     "server": "Servidor {{version}}",

@@ -854,6 +854,8 @@
       "bingeHint": "Pasa directamente al siguiente episodio cuando empiezan los créditos. Tras tres seguidos sin tocar nada, se te pregunta si sigues viendo.",
       "skipIntros": "Saltar intros",
       "skipIntrosHint": "Salta la intro de una serie automáticamente, en lugar de mostrar el botón Saltar intro.",
+      "suggestPicks": "Sugerir algo al final de las películas",
+      "suggestPicksHint": "Cuando empiezan los créditos de una película, muestra algunos títulos de tu biblioteca, primero la siguiente película de la saga.",
       "spoilers": "Ocultar spoilers",
       "spoilersHint": "Para los episodios que aún no has visto, en todos tus dispositivos. Pulsa Mostrar en uno para ver solo ese.",
       "spoilersMode": {

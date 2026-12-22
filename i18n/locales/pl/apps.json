@@ -195,6 +195,8 @@
     "bingeHint": "Od razu przechodzi do następnego odcinka. Po trzech z rzędu bez dotykania niczego zapytamy, czy nadal oglądasz",
     "skipIntros": "Pomijaj czołówki",
     "skipIntrosHint": "Automatycznie przeskakuje czołówkę serialu zamiast pokazywać przycisk Pomiń czołówkę",
+    "suggestPicks": "Proponuj coś na koniec filmów",
+    "suggestPicksHint": "Gdy zaczynają się napisy końcowe filmu, pokaż kilka tytułów z biblioteki, najpierw kolejny film z serii",
     "app": "Matinee {{version}}",
     "appBuild": "Matinee {{version}} (kompilacja {{build}})",
     "server": "Serwer {{version}}",

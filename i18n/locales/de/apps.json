@@ -195,6 +195,8 @@
     "bingeHint": "Direkt in die nächste Folge. Nach drei Folgen ohne Eingabe wirst du gefragt, ob du noch schaust",
     "skipIntros": "Intros überspringen",
     "skipIntrosHint": "Springt automatisch über das Intro einer Serie, statt eine Schaltfläche „Intro überspringen“ anzubieten",
+    "suggestPicks": "Am Ende von Filmen etwas vorschlagen",
+    "suggestPicksHint": "Wenn der Abspann eines Films beginnt, ein paar Titel aus deiner Mediathek zeigen, zuerst den nächsten Film der Reihe",
     "app": "Matinee {{version}}",
     "appBuild": "Matinee {{version}} (Build {{build}})",
     "server": "Server {{version}}",

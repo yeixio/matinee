@@ -195,6 +195,8 @@
     "bingeHint": "바로 다음 에피소드로 넘어갑니다. 아무것도 누르지 않고 세 편을 연달아 보면 아직 보고 있는지 묻습니다",
     "skipIntros": "인트로 자동 건너뛰기",
     "skipIntrosHint": "인트로 건너뛰기 버튼을 보여 주는 대신 시리즈의 인트로를 자동으로 건너뜁니다",
+    "suggestPicks": "영화가 끝날 때 추천하기",
+    "suggestPicksHint": "영화의 엔딩 크레딧이 시작되면 라이브러리에서 몇 편을 보여 줍니다. 시리즈의 다음 영화가 먼저 나옵니다",
     "app": "Matinee {{version}}",
     "appBuild": "Matinee {{version}}(빌드 {{build}})",
     "server": "서버 {{version}}",

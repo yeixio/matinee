@@ -195,6 +195,8 @@
     "bingeHint": "Vai direto para o próximo episódio. Depois de três seguidos sem tocar em nada, perguntamos se você ainda está assistindo",
     "skipIntros": "Pular aberturas",
     "skipIntrosHint": "Pula a abertura de uma série sozinho, em vez de mostrar o botão Pular abertura",
+    "suggestPicks": "Sugerir algo no fim dos filmes",
+    "suggestPicksHint": "Quando os créditos de um filme começam, mostra alguns títulos da sua biblioteca, primeiro o próximo filme da série",
     "app": "Matinee {{version}}",
     "appBuild": "Matinee {{version}} (build {{build}})",
     "server": "Servidor {{version}}",

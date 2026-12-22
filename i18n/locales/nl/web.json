@@ -848,6 +848,8 @@
       "bingeHint": "Meteen door naar de volgende aflevering als de aftiteling begint. Na drie op rij zonder iets aan te raken, wordt gevraagd of je nog kijkt.",
       "skipIntros": "Intro’s overslaan",
       "skipIntrosHint": "Slaat de intro van een serie vanzelf over, in plaats van een knop Intro overslaan te tonen.",
+      "suggestPicks": "Iets voorstellen aan het eind van films",
+      "suggestPicksHint": "Als de aftiteling van een film begint, een paar titels uit je bibliotheek tonen, eerst de volgende film uit de reeks.",
       "spoilers": "Spoilers verbergen",
       "spoilersHint": "Voor afleveringen die je nog niet hebt gezien, op elk apparaat. Druk bij een aflevering op Tonen om alleen die te zien.",
       "spoilersMode": {
