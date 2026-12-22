@@ -93,7 +93,8 @@
     "resetPoster": "Usar el póster automático",
     "markWatched": "Marcar como visto",
     "markUnwatched": "Marcar como no visto",
-    "notFound": "Título no encontrado"
+    "notFound": "Título no encontrado",
+    "shuffleHint": "Reproduce los episodios en orden aleatorio, sin parar. Seguir viendo y A continuación no cambian."
   },
   "row": {
     "back": "Desplazar atrás",
@@ -1944,5 +1945,18 @@
     "episode": "Episodio",
     "reveal": "Mostrar",
     "revealHint": "Mostrar la imagen y los detalles de este episodio"
+  },
+  "playSomething": {
+    "button": "Pon algo",
+    "title": "¿Qué tal esto?",
+    "length": "Duración",
+    "anyLength": "Cualquier duración",
+    "under2h": "Menos de 2 horas",
+    "under90m": "Menos de 90 minutos",
+    "under45m": "Menos de 45 minutos",
+    "notThisOne": "Esto no",
+    "noMore": "Eso es todo lo que encaja. Empieza de nuevo o prueba otra duración.",
+    "nothing": "No hay nada aquí que no hayas empezado.",
+    "startOver": "Empezar de nuevo"
   }
 }

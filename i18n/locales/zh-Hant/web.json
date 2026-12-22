@@ -93,7 +93,8 @@
     "resetPoster": "使用自動海報",
     "markWatched": "標記為已看",
     "markUnwatched": "標記為未看",
-    "notFound": "找不到此作品"
+    "notFound": "找不到此作品",
+    "shuffleHint": "依隨機順序不停播放各集。「繼續觀看」和「接下來」維持不變。"
   },
   "row": {
     "back": "向前滾動",
@@ -1916,5 +1917,18 @@
     "episode": "集數",
     "reveal": "顯示",
     "revealHint": "顯示這一集的圖片和詳細資料"
+  },
+  "playSomething": {
+    "button": "隨便播點什麼",
+    "title": "看看這個怎麼樣？",
+    "length": "長度",
+    "anyLength": "不限長度",
+    "under2h": "2 小時以內",
+    "under90m": "90 分鐘以內",
+    "under45m": "45 分鐘以內",
+    "notThisOne": "換一個",
+    "noMore": "符合條件的都在這裡了。重新開始，或換個長度試試。",
+    "nothing": "這裡沒有你還沒開始看的內容。",
+    "startOver": "重新開始"
   }
 }

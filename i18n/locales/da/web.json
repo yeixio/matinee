@@ -93,7 +93,8 @@
     "resetPoster": "Brug den automatiske plakat",
     "markWatched": "Markér som set",
     "markUnwatched": "Markér som uset",
-    "notFound": "Titlen blev ikke fundet"
+    "notFound": "Titlen blev ikke fundet",
+    "shuffleHint": "Afspil afsnittene i tilfældig rækkefølge, igen og igen. Fortsæt med at se og Næste forbliver som de er."
   },
   "row": {
     "back": "Rul tilbage",
@@ -1930,5 +1931,18 @@
     "episode": "Afsnit",
     "reveal": "Vis",
     "revealHint": "Vis afsnittets billede og detaljer"
+  },
+  "playSomething": {
+    "button": "Afspil noget",
+    "title": "Hvad med denne?",
+    "length": "Længde",
+    "anyLength": "Enhver længde",
+    "under2h": "Under 2 timer",
+    "under90m": "Under 90 minutter",
+    "under45m": "Under 45 minutter",
+    "notThisOne": "Ikke denne",
+    "noMore": "Det var alt, der passer. Start forfra, eller prøv en anden længde.",
+    "nothing": "Der er intet her, du ikke har startet på endnu.",
+    "startOver": "Start forfra"
   }
 }

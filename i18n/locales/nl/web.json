@@ -86,14 +86,15 @@
     "resumeFrom": "Hervatten vanaf {{time}}",
     "resumeEpisode": "Aflevering {{episode}} hervatten",
     "playEpisode": "Aflevering {{episode}} afspelen",
-    "shuffle": "Willekeurig",
+    "shuffle": "Shuffle",
     "seasons": "Seizoenen",
     "albums": "Albums",
     "episodes": "Afleveringen",
     "resetPoster": "Automatische poster gebruiken",
     "markWatched": "Markeren als bekeken",
     "markUnwatched": "Markeren als niet bekeken",
-    "notFound": "Titel niet gevonden"
+    "notFound": "Titel niet gevonden",
+    "shuffleHint": "Speelt de afleveringen in willekeurige volgorde af, steeds door. Verder kijken en Hierna blijven zoals ze zijn."
   },
   "row": {
     "back": "Terug scrollen",
@@ -1930,5 +1931,18 @@
     "episode": "Aflevering",
     "reveal": "Tonen",
     "revealHint": "Afbeelding en details van deze aflevering tonen"
+  },
+  "playSomething": {
+    "button": "Speel iets af",
+    "title": "Wat dacht je hiervan?",
+    "length": "Lengte",
+    "anyLength": "Elke lengte",
+    "under2h": "Korter dan 2 uur",
+    "under90m": "Korter dan 90 minuten",
+    "under45m": "Korter dan 45 minuten",
+    "notThisOne": "Niet deze",
+    "noMore": "Dat is alles wat past. Begin opnieuw of kies een andere lengte.",
+    "nothing": "Er is hier niets dat je nog niet bent begonnen.",
+    "startOver": "Opnieuw beginnen"
   }
 }

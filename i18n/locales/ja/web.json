@@ -93,7 +93,8 @@
     "resetPoster": "自動のポスターを使う",
     "markWatched": "視聴済みにする",
     "markUnwatched": "未視聴にする",
-    "notFound": "タイトルが見つかりません"
+    "notFound": "タイトルが見つかりません",
+    "shuffleHint": "エピソードをランダムな順番で続けて再生します。「視聴を続ける」と「次はこちら」はそのままです。"
   },
   "row": {
     "back": "前へスクロール",
@@ -1916,5 +1917,18 @@
     "episode": "エピソード",
     "reveal": "表示",
     "revealHint": "このエピソードの画像と詳細を表示"
+  },
+  "playSomething": {
+    "button": "何か再生",
+    "title": "これはどうですか？",
+    "length": "長さ",
+    "anyLength": "長さを問わない",
+    "under2h": "2時間未満",
+    "under90m": "90分未満",
+    "under45m": "45分未満",
+    "notThisOne": "これじゃない",
+    "noMore": "条件に合うのはこれで全部です。最初からやり直すか、別の長さを選んでください。",
+    "nothing": "まだ見始めていないものはここにありません。",
+    "startOver": "最初から"
   }
 }

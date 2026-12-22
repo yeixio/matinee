@@ -93,7 +93,8 @@
     "resetPoster": "Gunakan poster otomatis",
     "markWatched": "Tandai sudah ditonton",
     "markUnwatched": "Tandai belum ditonton",
-    "notFound": "Judul tidak ditemukan"
+    "notFound": "Judul tidak ditemukan",
+    "shuffleHint": "Putar episode dalam urutan acak, terus-menerus. Lanjutkan menonton dan Berikutnya tetap seperti biasa."
   },
   "row": {
     "back": "Gulir mundur",
@@ -1916,5 +1917,18 @@
     "episode": "Episode",
     "reveal": "Tampilkan",
     "revealHint": "Tampilkan gambar dan detail episode ini"
+  },
+  "playSomething": {
+    "button": "Putar sesuatu",
+    "title": "Bagaimana kalau ini?",
+    "length": "Durasi",
+    "anyLength": "Durasi apa saja",
+    "under2h": "Kurang dari 2 jam",
+    "under90m": "Kurang dari 90 menit",
+    "under45m": "Kurang dari 45 menit",
+    "notThisOne": "Jangan yang ini",
+    "noMore": "Itu semua yang cocok. Mulai lagi, atau coba durasi lain.",
+    "nothing": "Tidak ada yang belum Anda mulai di sini.",
+    "startOver": "Mulai lagi"
   }
 }

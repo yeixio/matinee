@@ -8,6 +8,7 @@ import (
 	"regexp"
 	"slices"
 	"strconv"
+	"strings"
 
 	"github.com/yeixio/matinee/internal/store"
 )
@@ -39,6 +40,10 @@ func (s *Server) itemNext(w http.ResponseWriter, r *http.Request) {
 	}
 	ctx, user := r.Context(), currentUser(r)
 	v := nextView{}
+	if from := r.URL.Query().Get("shuffle"); from != "" {
+		s.shuffleNext(w, r, it, from)
+		return
+	}
 	var next store.Item
 	var err error
 	if it.Kind == "podcastEpisode" {
@@ -73,6 +78,77 @@ func (s *Server) itemNext(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	writeJSON(w, http.StatusOK, v)
+}
+
+// shuffleNext answers GET /items/{id}/next?shuffle={show or season id}: a
+// shuffle of a show or season, playing on and on, picks its next episode at
+// random. played lists episodes it played lately, comma-separated, so they
+// don't come again until the rest have.
+func (s *Server) shuffleNext(w http.ResponseWriter, r *http.Request, ep store.Item, from string) {
+	ctx, user := r.Context(), currentUser(r)
+	id, err := strconv.ParseInt(from, 10, 64)
+	if err != nil || ep.Kind != "episode" || ep.ParentID == nil {
+		writeError(w, http.StatusBadRequest, "shuffle is the id of the episode's show or season")
+		return
+	}
+	container, err := s.Store.Item(ctx, user.ID, id)
+	if errors.Is(err, store.ErrNotFound) {
+		writeError(w, http.StatusNotFound, "item not found")
+		return
+	}
+	if err != nil {
+		s.serverError(w, err)
+		return
+	}
+	inIt := container.ID == *ep.ParentID
+	if !inIt && container.Kind == "show" {
+		show, ok := s.showOf(r, ep)
+		inIt = ok && show.ID == container.ID
+	}
+	if !inIt {
+		writeError(w, http.StatusBadRequest, "shuffle is the id of the episode's show or season")
+		return
+	}
+	var played []int64
+	for _, p := range strings.Split(r.URL.Query().Get("played"), ",") {
+		if n, err := strconv.ParseInt(strings.TrimSpace(p), 10, 64); err == nil {
+			played = append(played, n)
+		}
+	}
+	v := nextView{}
+	next, err := s.Store.ShuffleEpisode(ctx, user.ID, container, ep.ID, played)
+	switch {
+	case err == nil:
+		v.Next = &next
+	case !errors.Is(err, store.ErrNotFound):
+		s.serverError(w, err)
+		return
+	}
+	writeJSON(w, http.StatusOK, v)
+}
+
+// shuffleStart answers GET /items/{id}/shuffle for a show or season: the
+// episode a shuffle of it starts with, at random. Players then play it with
+// GET /items/{episode}/next?shuffle={id} for each one after.
+func (s *Server) shuffleStart(w http.ResponseWriter, r *http.Request) {
+	it, ok := s.loadItem(w, r)
+	if !ok {
+		return
+	}
+	if it.Kind != "show" && it.Kind != "season" {
+		writeError(w, http.StatusBadRequest, "only a show or a season shuffles")
+		return
+	}
+	ep, err := s.Store.ShuffleEpisode(r.Context(), currentUser(r).ID, it, 0, nil)
+	if errors.Is(err, store.ErrNotFound) {
+		writeError(w, http.StatusNotFound, "no episodes to play")
+		return
+	}
+	if err != nil {
+		s.serverError(w, err)
+		return
+	}
+	writeJSON(w, http.StatusOK, ep)
 }
 
 // endPicks are the titles to suggest at the end of a movie or show, unless

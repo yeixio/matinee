@@ -7,6 +7,7 @@ import { AlphaBar } from '../components/AlphaBar'
 import { GridSkeleton, type JumpTo, PosterGrid } from '../components/Card'
 import { PinnedCollections, SaveAsCollectionButton } from '../components/Collections'
 import { FilterBar } from '../components/FilterBar'
+import { PlaySomethingButton } from '../components/PlaySomething'
 import { SkippedFiles } from '../components/SkippedFiles'
 import { PCGames } from '../games/PCGames'
 import { PlayStation } from '../games/PlayStation'
@@ -71,11 +72,10 @@ function Titles({ id, lib }: { id: number; lib?: LibraryInfo }) {
           </span>
         )}
         {lib?.scanning && <span className="animate-pulse text-sm text-accent">{t('library.scanning')}</span>}
-        {filtered && (
-          <div className="ms-auto">
-            <SaveAsCollectionButton filter={filter} library={id} />
-          </div>
-        )}
+        <div className="ms-auto flex gap-2">
+          {filtered && <SaveAsCollectionButton filter={filter} library={id} />}
+          {(lib?.kind === 'movies' || lib?.kind === 'tv') && <PlaySomethingButton library={id} />}
+        </div>
       </div>
       <SkippedFiles skipped={lib?.skipped} />
       {/* Steam on the game host, when there is one, beside the library's own games. */}

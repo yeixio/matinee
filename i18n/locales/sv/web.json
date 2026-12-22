@@ -93,7 +93,8 @@
     "resetPoster": "Använd den automatiska affischen",
     "markWatched": "Markera som sedd",
     "markUnwatched": "Markera som osedd",
-    "notFound": "Titeln hittades inte"
+    "notFound": "Titeln hittades inte",
+    "shuffleHint": "Spelar avsnitten i slumpvis ordning, om och om igen. Fortsätt titta och Nästa förblir som de är."
   },
   "row": {
     "back": "Bläddra bakåt",
@@ -1930,5 +1931,18 @@
     "episode": "Avsnitt",
     "reveal": "Visa",
     "revealHint": "Visa avsnittets bild och detaljer"
+  },
+  "playSomething": {
+    "button": "Spela något",
+    "title": "Vad sägs om den här?",
+    "length": "Längd",
+    "anyLength": "Valfri längd",
+    "under2h": "Under 2 timmar",
+    "under90m": "Under 90 minuter",
+    "under45m": "Under 45 minuter",
+    "notThisOne": "Inte den här",
+    "noMore": "Det var allt som passar. Börja om, eller prova en annan längd.",
+    "nothing": "Det finns inget här som du inte redan har börjat på.",
+    "startOver": "Börja om"
   }
 }

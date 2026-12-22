@@ -86,14 +86,15 @@
     "resumeFrom": "Xem tiếp từ {{time}}",
     "resumeEpisode": "Xem tiếp tập {{episode}}",
     "playEpisode": "Phát tập {{episode}}",
-    "shuffle": "Phát ngẫu nhiên",
+    "shuffle": "Trộn",
     "seasons": "Các phần",
     "albums": "Album",
     "episodes": "Các tập",
     "resetPoster": "Dùng áp phích tự động",
     "markWatched": "Đánh dấu đã xem",
     "markUnwatched": "Đánh dấu chưa xem",
-    "notFound": "Không tìm thấy nội dung này"
+    "notFound": "Không tìm thấy nội dung này",
+    "shuffleHint": "Phát các tập theo thứ tự ngẫu nhiên, liên tục. Xem tiếp và Tiếp theo giữ nguyên."
   },
   "row": {
     "back": "Cuộn lùi",
@@ -1916,5 +1917,18 @@
     "episode": "Tập",
     "reveal": "Hiện",
     "revealHint": "Hiện hình ảnh và chi tiết của tập này"
+  },
+  "playSomething": {
+    "button": "Phát gì đó",
+    "title": "Xem cái này nhé?",
+    "length": "Thời lượng",
+    "anyLength": "Mọi thời lượng",
+    "under2h": "Dưới 2 giờ",
+    "under90m": "Dưới 90 phút",
+    "under45m": "Dưới 45 phút",
+    "notThisOne": "Không phải cái này",
+    "noMore": "Đó là tất cả những gì phù hợp. Bắt đầu lại hoặc thử thời lượng khác.",
+    "nothing": "Ở đây không còn gì bạn chưa bắt đầu xem.",
+    "startOver": "Bắt đầu lại"
   }
 }

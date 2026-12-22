@@ -2065,7 +2065,20 @@ export const api = {
     request<{ connected: boolean; hint?: string }>('PUT', '/api/v1/integrations/podcastindex', { key, secret }),
   deletePodcastIndex: () => request<void>('DELETE', '/api/v1/integrations/podcastindex'),
   related: (id: number) => request<Related>('GET', `/api/v1/items/${id}/related`),
-  next: (id: number) => request<NextUp>('GET', `/api/v1/items/${id}/next`),
+  next: (id: number, shuffle?: { shuffle: number; played: number[] }) =>
+    request<NextUp>(
+      'GET',
+      `/api/v1/items/${id}/next` + (shuffle ? `?${new URLSearchParams({ shuffle: String(shuffle.shuffle), played: shuffle.played.join(',') })}` : ''),
+    ),
+  shuffleStart: (id: number) => request<Item>('GET', `/api/v1/items/${id}/shuffle`),
+  pick: (opts: { library?: number; collection?: string; maxMinutes?: number; skip?: number[] }) => {
+    const q = new URLSearchParams()
+    if (opts.library) q.set('library', String(opts.library))
+    if (opts.collection) q.set('collection', opts.collection)
+    if (opts.maxMinutes) q.set('maxMinutes', String(opts.maxMinutes))
+    if (opts.skip?.length) q.set('skip', opts.skip.join(','))
+    return request<{ item?: Item; left: number }>('GET', `/api/v1/pick?${q}`)
+  },
   person: (id: number) => request<Person>('GET', `/api/v1/people/${id}`),
   collections: (q: { library?: number; item?: number } = {}) => {
     const p = new URLSearchParams()

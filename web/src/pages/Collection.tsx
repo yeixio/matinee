@@ -1,3 +1,4 @@
+import { PlaySomethingButton } from '../components/PlaySomething'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Pencil, Shuffle, Sparkles, Trash2 } from 'lucide-react'
 import { useState } from 'react'
@@ -36,19 +37,22 @@ export default function CollectionPage() {
         {c && <span className="text-sm text-muted">{c.count}</span>}
         {c?.sort === 'shuffle' && <Shuffle className="size-4 text-muted" aria-label={t('collection.shuffledDaily')} />}
         {c && <PinBadges c={c} />}
-        {c?.canEdit && (
-          <div className="ms-auto flex gap-2">
-            <Button onClick={() => setEditing(true)} icon={<Pencil className="size-4" />}>
-              {c.kind === 'smart' ? t('collection.editRules') : t('collection.edit')}
-            </Button>
-            <Button
-              variant="danger"
-              aria-label={t('collection.delete')}
-              onClick={() => confirm(t('collection.deleteConfirm', { name: collectionName(c) })) && remove.mutate()}
-              icon={<Trash2 className="size-4" />}
-            />
-          </div>
-        )}
+        <div className="ms-auto flex gap-2">
+          {c && <PlaySomethingButton collection={c.id} />}
+          {c?.canEdit && (
+            <>
+              <Button onClick={() => setEditing(true)} icon={<Pencil className="size-4" />}>
+                {c.kind === 'smart' ? t('collection.editRules') : t('collection.edit')}
+              </Button>
+              <Button
+                variant="danger"
+                aria-label={t('collection.delete')}
+                onClick={() => confirm(t('collection.deleteConfirm', { name: collectionName(c) })) && remove.mutate()}
+                icon={<Trash2 className="size-4" />}
+              />
+            </>
+          )}
+        </div>
       </div>
       {isPending || !c ? (
         <GridSkeleton />

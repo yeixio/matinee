@@ -86,14 +86,15 @@
     "resumeFrom": "Fortsett fra {{time}}",
     "resumeEpisode": "Fortsett episode {{episode}}",
     "playEpisode": "Spill av episode {{episode}}",
-    "shuffle": "Bland",
+    "shuffle": "Tilfeldig",
     "seasons": "Sesonger",
     "albums": "Album",
     "episodes": "Episoder",
     "resetPoster": "Bruk den automatiske plakaten",
     "markWatched": "Merk som sett",
     "markUnwatched": "Merk som usett",
-    "notFound": "Tittelen ble ikke funnet"
+    "notFound": "Tittelen ble ikke funnet",
+    "shuffleHint": "Spiller episodene i tilfeldig rekkefølge, igjen og igjen. Fortsett å se og Neste forblir som de er."
   },
   "row": {
     "back": "Bla tilbake",
@@ -1930,5 +1931,18 @@
     "episode": "Episode",
     "reveal": "Vis",
     "revealHint": "Vis bildet og detaljene for denne episoden"
+  },
+  "playSomething": {
+    "button": "Spill av noe",
+    "title": "Hva med denne?",
+    "length": "Lengde",
+    "anyLength": "Uansett lengde",
+    "under2h": "Under 2 timer",
+    "under90m": "Under 90 minutter",
+    "under45m": "Under 45 minutter",
+    "notThisOne": "Ikke denne",
+    "noMore": "Det var alt som passer. Begynn på nytt, eller prøv en annen lengde.",
+    "nothing": "Det er ingenting her du ikke har begynt på.",
+    "startOver": "Begynn på nytt"
   }
 }

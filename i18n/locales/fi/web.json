@@ -86,14 +86,15 @@
     "resumeFrom": "Jatka kohdasta {{time}}",
     "resumeEpisode": "Jatka jaksoa {{episode}}",
     "playEpisode": "Toista jakso {{episode}}",
-    "shuffle": "Sekoita",
+    "shuffle": "Satunnaisesti",
     "seasons": "Kaudet",
     "albums": "Albumit",
     "episodes": "Jaksot",
     "resetPoster": "Käytä automaattista julistetta",
     "markWatched": "Merkitse katsotuksi",
     "markUnwatched": "Merkitse katsomattomaksi",
-    "notFound": "Nimikettä ei löytynyt"
+    "notFound": "Nimikettä ei löytynyt",
+    "shuffleHint": "Toistaa jaksot satunnaisessa järjestyksessä yhä uudelleen. Jatka katsomista ja Seuraavaksi pysyvät ennallaan."
   },
   "row": {
     "back": "Vieritä taaksepäin",
@@ -1930,5 +1931,18 @@
     "episode": "Jakso",
     "reveal": "Näytä",
     "revealHint": "Näytä tämän jakson kuva ja tiedot"
+  },
+  "playSomething": {
+    "button": "Toista jotain",
+    "title": "Entä tämä?",
+    "length": "Kesto",
+    "anyLength": "Mikä tahansa kesto",
+    "under2h": "Alle 2 tuntia",
+    "under90m": "Alle 90 minuuttia",
+    "under45m": "Alle 45 minuuttia",
+    "notThisOne": "Ei tätä",
+    "noMore": "Siinä kaikki sopivat. Aloita alusta tai kokeile toista kestoa.",
+    "nothing": "Täällä ei ole mitään, mitä et olisi jo aloittanut.",
+    "startOver": "Aloita alusta"
   }
 }

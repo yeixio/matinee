@@ -93,7 +93,8 @@
     "resetPoster": "Use the automatic poster",
     "markWatched": "Mark as watched",
     "markUnwatched": "Mark as unwatched",
-    "notFound": "Title not found"
+    "notFound": "Title not found",
+    "shuffleHint": "Play the episodes in random order, on and on. Continue watching and Up next stay as they are."
   },
   "row": {
     "back": "Scroll back",
@@ -1930,5 +1931,18 @@
     "episode": "Episode",
     "reveal": "Show",
     "revealHint": "Show this episode’s picture and details"
+  },
+  "playSomething": {
+    "button": "Play something",
+    "title": "How about this?",
+    "length": "Length",
+    "anyLength": "Any length",
+    "under2h": "Under 2 hours",
+    "under90m": "Under 90 minutes",
+    "under45m": "Under 45 minutes",
+    "notThisOne": "Not this one",
+    "noMore": "That’s everything that fits. Start over, or try another length.",
+    "nothing": "There’s nothing here you haven’t started yet.",
+    "startOver": "Start over"
   }
 }
