@@ -1017,6 +1017,7 @@ export type PlaybackPrefs = {
   skipIntros?: boolean // jump past intros without pressing Skip intro
   podcastsPlayOn?: boolean // when a podcast episode ends, play the next one
   subtitles?: SubtitlePrefs // when subtitles come on and how they look
+  volumeBoost?: string // Volume boost videos start with: off, auto, or dB (see player/boost.ts)
 }
 
 // One file of a movie or episode with several; its id plays it.
@@ -1071,6 +1072,9 @@ export type ItemDetail = Item & {
   // Videos: the sound and subtitles to start with, for this person. Left out
   // by servers from before it.
   trackPick?: TrackPick
+  // Videos, once measured: how loud the sound is, and what Volume boost's
+  // Auto adds to it.
+  loudness?: { lufs: number; autoBoostDb: number }
   // Shows whose files are named by each episode's number from the first
   // ("Show - 0123"): the order those are put in seasons by.
   episodeOrder?: EpisodeOrder
@@ -1093,6 +1097,10 @@ export type TrackPick = {
   subtitle: string
   audioRemembered?: boolean
   subtitleRemembered?: boolean
+  // Volume boost to start with: off, auto, or dB; what the person picked for
+  // the title (or its show), else their default.
+  boost?: string
+  boostRemembered?: boolean
 }
 
 export type PodcastFeed = {
@@ -1299,7 +1307,7 @@ export type AnalysisStatus = {
   mode: AnalysisMode
   // Background jobs and scheduled rescans wait while something plays.
   pauseWhilePlaying: boolean
-  state: 'analyzing' | 'intros' | 'credits' | 'gapless' | 'thumbnails' | 'waiting' | 'slowDisk' | 'idle' | 'off'
+  state: 'analyzing' | 'intros' | 'credits' | 'gapless' | 'loudness' | 'thumbnails' | 'waiting' | 'slowDisk' | 'idle' | 'off'
   total: number
   done: number
   unreadable: number
@@ -1830,7 +1838,7 @@ export const api = {
   setPlayback: (p: Partial<PlaybackPrefs>) => request<PlaybackPrefs>('PUT', '/api/v1/me/playback', p),
   // Remembers a sound or subtitle track picked while watching ("off" for no
   // subtitles), for the next time the title (or its show) plays.
-  setTracks: (id: number, pick: { audio?: number; subtitle?: string }) => request<void>('PUT', `/api/v1/items/${id}/tracks`, pick),
+  setTracks: (id: number, pick: { audio?: number; subtitle?: string; boost?: string }) => request<void>('PUT', `/api/v1/items/${id}/tracks`, pick),
   users: () => request<Account[]>('GET', '/api/v1/users'),
   // friend: false lets the account see every library again.
   setFriend: (id: number, friend: boolean, libraries?: number[]) =>
@@ -2106,11 +2114,12 @@ export const api = {
   // plays is the query saying what the browser takes as it is (see player/plays.ts).
   // audioDelay moves the sound against the picture, in milliseconds, and
   // audio picks one of the file's audio tracks (its index in mediaInfo), and
-  // voice turns on Clear voice (dialogue forward, loud moments evened out).
-  startHls: (id: number, startSec = 0, burnSubtitle?: string, quality?: string, plays = '', audioDelay = 0, audio?: number, voice = false) =>
+  // voice turns on Clear voice (dialogue forward, loud moments evened out),
+  // and boost is Volume boost (off, auto, or dB; see player/boost.ts).
+  startHls: (id: number, startSec = 0, burnSubtitle?: string, quality?: string, plays = '', audioDelay = 0, audio?: number, voice = false, boost = 'off') =>
     request<{ url: string; startSec: number; quality?: string }>(
       'POST',
-      `/api/v1/items/${id}/hls?start=${startSec}${burnSubtitle ? `&subtitle=${encodeURIComponent(burnSubtitle)}` : ''}${quality ? `&quality=${encodeURIComponent(quality)}` : ''}${plays}${audioDelay ? `&audioDelay=${audioDelay}` : ''}${audio !== undefined ? `&audio=${audio}` : ''}${voice ? '&voice=1' : ''}${hintsQuery()}`,
+      `/api/v1/items/${id}/hls?start=${startSec}${burnSubtitle ? `&subtitle=${encodeURIComponent(burnSubtitle)}` : ''}${quality ? `&quality=${encodeURIComponent(quality)}` : ''}${plays}${audioDelay ? `&audioDelay=${audioDelay}` : ''}${audio !== undefined ? `&audio=${audio}` : ''}${voice ? '&voice=1' : ''}${boost !== 'off' ? `&boost=${encodeURIComponent(boost)}` : ''}${hintsQuery()}`,
     ),
   // One stream of an album's songs, joined without gaps, from start
   // seconds into the first; each song's startSec is on the stream's clock.

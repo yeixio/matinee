@@ -820,5 +820,14 @@
   },
   "notifications": {
     "repeated": "{{times}}×, ilk kez {{first}}"
+  },
+  "volumeBoost": {
+    "title": "Ses yükseltme",
+    "hint": "Sessiz film ve dizileri bozulma olmadan daha yüksek yapar.",
+    "off": "Kapalı",
+    "auto": "Otomatik",
+    "autoHint": "Sessiz içerikleri normal seviyeye çıkarır, yüksek olanları olduğu gibi bırakır.",
+    "db": "+{{db}} dB",
+    "settingHint": "Videoların başladığı ayar. İzlerken seçtiğin yükseltme o içerik veya dizi için saklanır."
   }
 }

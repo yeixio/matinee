@@ -820,5 +820,14 @@
   },
   "notifications": {
     "repeated": "{{times}}×, ensimmäisen kerran {{first}}"
+  },
+  "volumeBoost": {
+    "title": "Äänenvoimakkuuden vahvistus",
+    "hint": "Nostaa hiljaisten elokuvien ja sarjojen ääntä ilman säröä.",
+    "off": "Pois",
+    "auto": "Auto",
+    "autoHint": "Nostaa hiljaiset nimikkeet normaalille tasolle ja jättää kovat ennalleen.",
+    "db": "+{{db}} dB",
+    "settingHint": "Millä videot alkavat. Katsellessa valitsemasi vahvistus muistetaan sille nimikkeelle tai sarjalle."
   }
 }

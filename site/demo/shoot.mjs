@@ -411,6 +411,18 @@ try {
     await page.getByRole('button', { name: /^Sleep timer/ }).click()
     await shot(page, 'player-sleep')
     await page.getByRole('menuitemradio', { name: 'Off' }).click()
+    // Volume boost, in the sound menu with Clear voice and the audio delay.
+    if (wanted('player-volume-boost')) {
+      await page.mouse.move(700, 500)
+      await page.getByRole('button', { name: /^Audio delay/ }).click()
+      await page.getByRole('radio', { name: 'Auto' }).click()
+      await sleep(2500)
+      await page.mouse.move(720, 520)
+      if (!(await page.getByRole('radio', { name: 'Auto' }).isVisible())) await page.getByRole('button', { name: /^Audio delay/ }).click()
+      await shot(page, 'player-volume-boost')
+      await page.getByRole('radio', { name: 'Off' }).click()
+      await page.mouse.click(700, 300)
+    }
 
     // Adaptive quality: an admin turns it on, and the player offers Auto,
     // the quality steps and Original (see docs/guide/server/streaming-quality.md).

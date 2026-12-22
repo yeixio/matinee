@@ -1444,6 +1444,9 @@ type itemView struct {
 	// TrackPick is which sound and subtitles a video starts with, for this
 	// person (see trackpick.go).
 	TrackPick *trackPickView `json:"trackPick,omitempty"`
+	// Loudness is how loud the video measured, for Volume boost; absent
+	// until it's measured (see boost.go).
+	Loudness *loudnessView `json:"loudness,omitempty"`
 	// EpisodeOrder is how a show's episodes named by their number from the
 	// first ("Show - 0123") are put in seasons: aired, dvd or absolute.
 	// Absent for shows without such episodes.
@@ -1536,6 +1539,7 @@ func (s *Server) getItem(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	s.addTrackPick(r, &v)
+	s.addLoudness(r, &v)
 	writeJSON(w, http.StatusOK, v)
 }
 
@@ -1866,6 +1870,14 @@ func (s *Server) startHLS(w http.ResponseWriter, r *http.Request) {
 	}
 	// voice=1 is Clear voice: dialogue brought forward, loud moments evened out.
 	req.ClearVoice = r.URL.Query().Get("voice") == "1"
+	// boost is Volume boost: off, auto (by how loud the title measured), or
+	// dB to add. The sound ends in a limiter, so it never clips.
+	if db, ok := s.boostDb(r, it, r.URL.Query().Get("boost")); ok {
+		req.BoostDb = db
+	} else {
+		writeError(w, http.StatusBadRequest, "boost is off, auto, or 1 to 12 dB")
+		return
+	}
 	if mi, _ := s.mediaInfo(r, it); mi != nil && len(mi.Video) > 0 {
 		req.Picture = stream.Picture{Known: true, HDR: mi.Video[0].HDR, HDRBase: mi.Video[0].HDRBase, DVProfile: mi.Video[0].DVProfile}
 		if req.Picture.HDR != "" {

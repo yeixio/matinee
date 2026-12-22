@@ -788,5 +788,14 @@
   },
   "notifications": {
     "repeated": "{{times}} 次，首次 {{first}}"
+  },
+  "volumeBoost": {
+    "title": "音量增強",
+    "hint": "讓聲音小的電影和影集更大聲，且不失真。",
+    "off": "關",
+    "auto": "自動",
+    "autoHint": "把聲音小的作品提高到正常音量，聲音大的保持不變。",
+    "db": "+{{db}} dB",
+    "settingHint": "影片開始時使用的設定。觀看時選擇的增強會為該作品或影集保留。"
   }
 }

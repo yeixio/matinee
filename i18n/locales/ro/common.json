@@ -852,5 +852,14 @@
   },
   "notifications": {
     "repeated": "{{times}}×, prima dată {{first}}"
+  },
+  "volumeBoost": {
+    "title": "Amplificare volum",
+    "hint": "Face mai tari filmele și serialele încete, fără distorsiuni.",
+    "off": "Oprit",
+    "auto": "Auto",
+    "autoHint": "Ridică titlurile încete la un nivel normal și le lasă pe cele tari așa cum sunt.",
+    "db": "+{{db}} dB",
+    "settingHint": "Cu ce pornesc videoclipurile. Amplificarea aleasă în timp ce te uiți rămâne pentru acel titlu sau serial."
   }
 }

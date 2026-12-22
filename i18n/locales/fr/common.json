@@ -852,5 +852,14 @@
   },
   "notifications": {
     "repeated": "{{times}}×, la première {{first}}"
+  },
+  "volumeBoost": {
+    "title": "Amplification du volume",
+    "hint": "Rend plus forts les films et séries trop bas, sans distorsion.",
+    "off": "Non",
+    "auto": "Auto",
+    "autoHint": "Remonte les titres trop bas à un niveau normal et laisse les plus forts tels quels.",
+    "db": "+{{db}} dB",
+    "settingHint": "Ce avec quoi les vidéos démarrent. L’amplification choisie pendant la lecture est gardée pour ce titre ou cette série."
   }
 }
