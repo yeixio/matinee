@@ -857,7 +857,14 @@
       "binge": "Skip the countdown",
       "bingeHint": "Go straight into the next episode when the credits start. After three in a row without touching anything, you’re asked if you’re still watching.",
       "skipIntros": "Skip intros",
-      "skipIntrosHint": "Jump past a show’s intro by itself, instead of offering a Skip intro button."
+      "skipIntrosHint": "Jump past a show’s intro by itself, instead of offering a Skip intro button.",
+      "spoilers": "Hide spoilers",
+      "spoilersHint": "For episodes you haven’t watched yet, on every device. Press Show on one to see just that one.",
+      "spoilersMode": {
+        "off": "Off",
+        "pictures": "Blur pictures",
+        "all": "Blur pictures, hide titles and descriptions"
+      }
     },
     "trailers": {
       "title": "Trailers",
@@ -1914,5 +1921,11 @@
     "unavailable": "Sign in to play on another device.",
     "sent": "Playing on {{name}}",
     "failed": "Couldn't play on {{name}}"
+  },
+  "spoilers": {
+    "episodeN": "Episode {{n}}",
+    "episode": "Episode",
+    "reveal": "Show",
+    "revealHint": "Show this episode’s picture and details"
   }
 }

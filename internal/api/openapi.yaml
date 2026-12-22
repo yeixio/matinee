@@ -6389,6 +6389,16 @@ components:
         autoPlay: { type: boolean, description: Offer the next episode with a countdown. }
         binge: { type: boolean, description: Skip the countdown and start the next episode right away. }
         skipIntros: { type: boolean, description: Jump past an episode's intro by itself instead of offering a Skip intro button. }
+        spoilers:
+          type: string
+          enum: ["off", pictures, all]
+          description: |
+            Hide spoilers for episodes the person hasn't watched: `pictures`
+            blurs their pictures; `all` also hides their descriptions, titles
+            (shown as "Episode 7") and chapter names. Missing means off. Apps
+            do the hiding, on season pages, Continue watching, Up next, search
+            and the seek bar, and let a person reveal one episode at a time.
+            Since v0.2.18.
         podcastsPlayOn: { type: boolean, description: When a podcast episode ends, play the one GET /items/{id}/next gives. On by default. }
         subtitles:
           type: object

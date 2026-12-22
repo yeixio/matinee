@@ -90,7 +90,15 @@ type playbackPrefs struct {
 	// Subtitles are when subtitles come on and how they look. Missing means
 	// the app's defaults (forced lines only, in the app's language).
 	Subtitles *subtitlePrefs `json:"subtitles,omitempty"`
+	// Spoilers hides what's in episodes the person hasn't watched: off
+	// (or empty), pictures (blur their pictures), or all (blur pictures
+	// and hide descriptions, titles and chapter names). The apps do the
+	// hiding; the server only keeps the choice.
+	Spoilers string `json:"spoilers,omitempty"`
 }
+
+// spoilerChoices are the ways of hiding spoilers the apps know.
+var spoilerChoices = []string{"", "off", "pictures", "all"}
 
 // subtitlePrefs are a person's subtitle choices, the same on every app.
 type subtitlePrefs struct {
@@ -172,6 +180,10 @@ func (s *Server) putMyPlayback(w http.ResponseWriter, r *http.Request) {
 	}
 	if err := readJSON(r, &p); err != nil {
 		writeError(w, http.StatusBadRequest, "bad request")
+		return
+	}
+	if !slices.Contains(spoilerChoices, p.Spoilers) {
+		writeError(w, http.StatusBadRequest, "spoilers is off, pictures or all")
 		return
 	}
 	if p.Subtitles != nil && !p.Subtitles.valid() {

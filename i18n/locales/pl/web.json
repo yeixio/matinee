@@ -858,7 +858,14 @@
       "binge": "Pomiń odliczanie",
       "bingeHint": "Przejdź od razu do następnego odcinka, gdy zaczynają się napisy końcowe. Po trzech z rzędu bez dotykania niczego pojawi się pytanie, czy nadal oglądasz.",
       "skipIntros": "Pomijaj czołówki",
-      "skipIntrosHint": "Automatycznie przeskakuje czołówkę serialu zamiast pokazywać przycisk Pomiń czołówkę."
+      "skipIntrosHint": "Automatycznie przeskakuje czołówkę serialu zamiast pokazywać przycisk Pomiń czołówkę.",
+      "spoilers": "Ukryj spoilery",
+      "spoilersHint": "Dla odcinków, których jeszcze nie obejrzano, na każdym urządzeniu. Naciśnij Pokaż przy odcinku, aby zobaczyć tylko ten.",
+      "spoilersMode": {
+        "off": "Wyłączone",
+        "pictures": "Rozmyj obrazy",
+        "all": "Rozmyj obrazy, ukryj tytuły i opisy"
+      }
     },
     "trailers": {
       "title": "Zwiastuny",
@@ -1942,5 +1949,11 @@
     "unavailable": "Zaloguj się, aby odtwarzać na innym urządzeniu.",
     "sent": "Odtwarzanie na {{name}}",
     "failed": "Nie udało się odtworzyć na {{name}}"
+  },
+  "spoilers": {
+    "episodeN": "Odcinek {{n}}",
+    "episode": "Odcinek",
+    "reveal": "Pokaż",
+    "revealHint": "Pokaż obraz i szczegóły tego odcinka"
   }
 }

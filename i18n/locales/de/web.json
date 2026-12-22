@@ -846,7 +846,14 @@
       "binge": "Countdown überspringen",
       "bingeHint": "Gleich mit der nächsten Folge weitermachen, wenn der Abspann beginnt. Nach drei Folgen am Stück ohne Eingabe wirst du gefragt, ob du noch schaust.",
       "skipIntros": "Intros überspringen",
-      "skipIntrosHint": "Springt automatisch über das Intro einer Serie, statt eine Schaltfläche „Intro überspringen“ anzubieten."
+      "skipIntrosHint": "Springt automatisch über das Intro einer Serie, statt eine Schaltfläche „Intro überspringen“ anzubieten.",
+      "spoilers": "Spoiler verbergen",
+      "spoilersHint": "Für Folgen, die du noch nicht gesehen hast, auf jedem Gerät. Tippe bei einer auf Zeigen, um nur diese zu sehen.",
+      "spoilersMode": {
+        "off": "Aus",
+        "pictures": "Bilder unscharf",
+        "all": "Bilder unscharf, Titel und Beschreibungen verbergen"
+      }
     },
     "trailers": {
       "title": "Trailer",
@@ -1914,5 +1921,11 @@
     "unavailable": "Melde dich an, um auf einem anderen Gerät wiederzugeben.",
     "sent": "Wiedergabe auf {{name}}",
     "failed": "Wiedergabe auf {{name}} nicht möglich"
+  },
+  "spoilers": {
+    "episodeN": "Folge {{n}}",
+    "episode": "Folge",
+    "reveal": "Zeigen",
+    "revealHint": "Bild und Details dieser Folge zeigen"
   }
 }

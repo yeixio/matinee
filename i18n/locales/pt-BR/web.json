@@ -852,7 +852,14 @@
       "binge": "Pular a contagem",
       "bingeHint": "Ir direto para o próximo episódio quando os créditos começam. Depois de três seguidos sem tocar em nada, você vai ser perguntado se ainda está assistindo.",
       "skipIntros": "Pular aberturas",
-      "skipIntrosHint": "Pula a abertura de uma série sozinho, em vez de mostrar o botão Pular abertura."
+      "skipIntrosHint": "Pula a abertura de uma série sozinho, em vez de mostrar o botão Pular abertura.",
+      "spoilers": "Ocultar spoilers",
+      "spoilersHint": "Para episódios que você ainda não assistiu, em todos os dispositivos. Toque em Mostrar em um para ver só ele.",
+      "spoilersMode": {
+        "off": "Desativado",
+        "pictures": "Desfocar imagens",
+        "all": "Desfocar imagens e ocultar títulos e descrições"
+      }
     },
     "trailers": {
       "title": "Trailers",
@@ -1928,5 +1935,11 @@
     "unavailable": "Entre para reproduzir em outro dispositivo.",
     "sent": "Reproduzindo em {{name}}",
     "failed": "Não foi possível reproduzir em {{name}}"
+  },
+  "spoilers": {
+    "episodeN": "Episódio {{n}}",
+    "episode": "Episódio",
+    "reveal": "Mostrar",
+    "revealHint": "Mostrar a imagem e os detalhes deste episódio"
   }
 }

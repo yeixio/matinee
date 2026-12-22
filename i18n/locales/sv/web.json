@@ -846,7 +846,14 @@
       "binge": "Hoppa över nedräkningen",
       "bingeHint": "Gå direkt till nästa avsnitt när eftertexterna börjar. Efter tre i rad utan att du rört något får du frågan om du fortfarande tittar.",
       "skipIntros": "Hoppa över intron",
-      "skipIntrosHint": "Hoppar över en series intro av sig själv, i stället för att visa knappen Hoppa över intro."
+      "skipIntrosHint": "Hoppar över en series intro av sig själv, i stället för att visa knappen Hoppa över intro.",
+      "spoilers": "Dölj spoilers",
+      "spoilersHint": "För avsnitt du inte har sett ännu, på alla enheter. Tryck på Visa på ett för att se just det.",
+      "spoilersMode": {
+        "off": "Av",
+        "pictures": "Gör bilder suddiga",
+        "all": "Gör bilder suddiga, dölj titlar och beskrivningar"
+      }
     },
     "trailers": {
       "title": "Trailers",
@@ -1914,5 +1921,11 @@
     "unavailable": "Logga in för att spela på en annan enhet.",
     "sent": "Spelar på {{name}}",
     "failed": "Det gick inte att spela på {{name}}"
+  },
+  "spoilers": {
+    "episodeN": "Avsnitt {{n}}",
+    "episode": "Avsnitt",
+    "reveal": "Visa",
+    "revealHint": "Visa avsnittets bild och detaljer"
   }
 }

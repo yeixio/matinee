@@ -840,7 +840,14 @@
       "binge": "Lewati hitung mundur",
       "bingeHint": "Langsung ke episode berikutnya saat kredit dimulai. Setelah tiga berturut-turut tanpa menyentuh apa pun, kamu akan ditanya apakah masih menonton.",
       "skipIntros": "Lewati intro otomatis",
-      "skipIntrosHint": "Melewati intro serial dengan sendirinya, alih-alih menampilkan tombol Lewati intro."
+      "skipIntrosHint": "Melewati intro serial dengan sendirinya, alih-alih menampilkan tombol Lewati intro.",
+      "spoilers": "Sembunyikan spoiler",
+      "spoilersHint": "Untuk episode yang belum ditonton, di semua perangkat. Tekan Tampilkan pada satu episode untuk melihat episode itu saja.",
+      "spoilersMode": {
+        "off": "Mati",
+        "pictures": "Buramkan gambar",
+        "all": "Buramkan gambar, sembunyikan judul dan deskripsi"
+      }
     },
     "trailers": {
       "title": "Trailer",
@@ -1900,5 +1907,11 @@
     "unavailable": "Masuk untuk memutar di perangkat lain.",
     "sent": "Memutar di {{name}}",
     "failed": "Tidak dapat memutar di {{name}}"
+  },
+  "spoilers": {
+    "episodeN": "Episode {{n}}",
+    "episode": "Episode",
+    "reveal": "Tampilkan",
+    "revealHint": "Tampilkan gambar dan detail episode ini"
   }
 }
