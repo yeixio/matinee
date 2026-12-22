@@ -3202,9 +3202,10 @@ paths:
               properties:
                 audio: { type: integer, description: The audio stream's index, as in mediaInfo. }
                 subtitle: { type: string, description: A subtitle track's id, or "off". }
+                boost: { type: string, description: 'The Volume boost picked: "off", "auto", or 1 to 12 (dB).' }
       responses:
         "204": { description: Saved. }
-        "400": { description: Not a video, or no such track. }
+        "400": { description: Not a video, no such track, or a boost the apps don't know. }
   /items/{id}/watched:
     get:
       summary: How much of an item is watched
@@ -3694,6 +3695,7 @@ paths:
         - { name: audio, in: query, schema: { type: integer, minimum: 0 }, description: "Which audio stream to play: its index among the file's audio streams (mediaInfo.audio[].index). When left out, the one the item's trackPick names (the first for files not analyzed yet)." }
         - { name: audioDelay, in: query, schema: { type: integer, minimum: -2000, maximum: 2000 }, description: "Moves the sound against the picture, in milliseconds, for lip sync: later when positive, earlier when negative." }
         - { name: voice, in: query, schema: { type: string, enum: ["1"] }, description: "1 turns on Clear voice: the sound mixed to stereo with the dialogue brought forward and loud moments evened out." }
+        - { name: boost, in: query, schema: { type: string }, description: 'Volume boost: "off", "auto" (quiet titles brought up toward -16 LUFS by how loud they measured, +6 dB before they are measured, loud ones left alone), or 0 to 12 (dB). A limiter keeps it from clipping.' }
         - name: quality
           in: query
           schema: { type: string, example: auto }
@@ -6400,6 +6402,7 @@ components:
             and the seek bar, and let a person reveal one episode at a time.
             Since v0.2.18.
         podcastsPlayOn: { type: boolean, description: When a podcast episode ends, play the one GET /items/{id}/next gives. On by default. }
+        volumeBoost: { type: string, description: 'The Volume boost videos start with: "off", "auto" (quiet titles brought up by how loud they measured), or 1 to 12 (dB). Off unless set.' }
         subtitles:
           type: object
           description: When subtitles come on and how they look, the same on every app. Missing means forced lines only, in the app's language.
@@ -7078,6 +7081,17 @@ components:
                 subtitle: { type: string, description: The subtitle track's id; empty for none. }
                 audioRemembered: { type: boolean, description: The person picked this sound before. }
                 subtitleRemembered: { type: boolean, description: The person picked these subtitles before. }
+                boost: { type: string, description: 'The Volume boost to start with: "off", "auto", or dB. What the person picked for this title or its show, else their volumeBoost.' }
+                boostRemembered: { type: boolean, description: The person picked this boost for the title or its show. }
+            loudness:
+              type: object
+              description: >
+                Videos only, once the background analysis has measured them: how loud the sound is, for players
+                that make it louder themselves (Volume boost) instead of asking for a boosted stream.
+              required: [lufs, autoBoostDb]
+              properties:
+                lufs: { type: number, description: Integrated loudness of the default sound track, in LUFS. }
+                autoBoostDb: { type: number, description: "What Auto adds, in dB: up to -16 LUFS, at most 12; 0 for a title already loud enough." }
             episodeOrder:
               type: string
               enum: [aired, dvd, absolute]
@@ -7169,7 +7183,7 @@ components:
       type: object
       properties:
         mode: { $ref: "#/components/schemas/AnalysisMode" }
-        state: { type: string, enum: [analyzing, intros, gapless, thumbnails, waiting, slowDisk, idle, off], description: "intros: looking for the intros of the season in current. gapless: listening for gaps between the songs of the album in current. thumbnails: making the seek bar pictures of the video in current. waiting: for playback to end. slowDisk: files kept timing out, so it's resting." }
+        state: { type: string, enum: [analyzing, intros, gapless, loudness, thumbnails, waiting, slowDisk, idle, off], description: "intros: looking for the intros of the season in current. gapless: listening for gaps between the songs of the album in current. loudness: measuring how loud the video in current is, for Volume boost. thumbnails: making the seek bar pictures of the video in current. waiting: for playback to end. slowDisk: files kept timing out, so it's resting." }
         total: { type: integer, description: Files in all libraries. }
         done: { type: integer, description: Files analyzed as they are now. }
         unreadable: { type: integer, description: Files among those done that couldn't be read. }

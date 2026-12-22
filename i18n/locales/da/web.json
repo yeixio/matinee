@@ -445,6 +445,7 @@
       "credits": "Leder efter rulletekster i {{title}}",
       "thumbnails": "Laver forhåndsbilleder til {{title}}",
       "gapless": "Lytter efter pauser mellem sangene på {{album}}",
+      "loudness": "Måler, hvor højt {{title}} er",
       "working": "Arbejder",
       "waiting": "Venter på, at afspilningen slutter",
       "slowDisk": "Filerne er langsomme at læse; holder pause et par minutter",

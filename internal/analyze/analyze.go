@@ -21,6 +21,7 @@ import (
 	"github.com/yeixio/matinee/internal/credits"
 	"github.com/yeixio/matinee/internal/gapless"
 	"github.com/yeixio/matinee/internal/intro"
+	"github.com/yeixio/matinee/internal/loudness"
 	"github.com/yeixio/matinee/internal/probe"
 	"github.com/yeixio/matinee/internal/slowfs"
 	"github.com/yeixio/matinee/internal/store"
@@ -55,6 +56,7 @@ const (
 	StateCredits   = "credits"    // looking for the end credits of a season's episodes or a movie
 	StateThumbs    = "thumbnails" // making a video's seek bar pictures
 	StateGapless   = "gapless"    // listening for albums whose songs run into each other
+	StateLoudness  = "loudness"   // measuring how loud a video is, for Volume boost
 	StateIdle      = "idle"       // everything is analyzed
 	StateOff       = "off"
 )
@@ -97,6 +99,10 @@ type Analyzer struct {
 	// Gapless, when set, listens for albums whose songs run into each
 	// other (see internal/gapless), after the intros.
 	Gapless *gapless.Detector
+	// Loudness, when set, measures how loud each video is (see
+	// internal/loudness), after the albums and before the seek bar's
+	// pictures.
+	Loudness *loudness.Meter
 
 	mu         sync.Mutex
 	mode       Mode
@@ -419,7 +425,7 @@ func (a *Analyzer) Run(ctx context.Context) {
 			a.Log.Warn("media analysis", "err", err)
 			a.sleep(ctx, time.Minute)
 		case n == 0:
-			if a.findIntros(ctx) > 0 || a.findCredits(ctx) > 0 || a.findGapless(ctx) > 0 || a.makeThumbs(ctx) > 0 {
+			if a.findIntros(ctx) > 0 || a.findCredits(ctx) > 0 || a.findGapless(ctx) > 0 || a.measureLoudness(ctx) > 0 || a.makeThumbs(ctx) > 0 {
 				continue // files may have changed meanwhile
 			}
 			a.setState(StateIdle, "")
@@ -650,6 +656,52 @@ func (a *Analyzer) findGapless(ctx context.Context) int {
 	}
 	if n > 0 {
 		a.Log.Info("gapless detection pass done", "albums", n)
+	}
+	return n
+}
+
+// measureLoudness has the meter measure every video that needs it, one at
+// a time, pausing like the analysis does. It returns how many videos it
+// measured.
+func (a *Analyzer) measureLoudness(ctx context.Context) int {
+	if a.Loudness == nil {
+		return 0
+	}
+	first := true
+	n, err := a.Loudness.Pass(ctx, func(f store.LoudnessFile) bool {
+		mode, _ := a.Mode(ctx)
+		if mode == Off {
+			return false
+		}
+		// New files are analyzed first, and the pass picks up after.
+		if len(a.wake) > 0 {
+			return false
+		}
+		if !first && mode == Gentle {
+			a.sleep(ctx, gentlePause)
+		}
+		first = false
+		for a.Playing(ctx) {
+			a.setState(StateWaiting, "")
+			a.sleep(ctx, busyCheck)
+			if ctx.Err() != nil {
+				return false
+			}
+			if mode, _ = a.Mode(ctx); mode == Off {
+				return false
+			}
+		}
+		if !a.shareAnswers(ctx, f.Path) {
+			return false
+		}
+		a.setState(StateLoudness, f.Title)
+		return ctx.Err() == nil
+	})
+	if err != nil && ctx.Err() == nil {
+		a.Log.Warn("loudness", "err", err)
+	}
+	if n > 0 {
+		a.Log.Info("loudness pass done", "videos", n)
 	}
 	return n
 }

@@ -788,5 +788,14 @@
   },
   "notifications": {
     "repeated": "{{times}} 次，首次 {{first}}"
+  },
+  "volumeBoost": {
+    "title": "音量增强",
+    "hint": "让声音小的电影和剧集更响亮，且不失真。",
+    "off": "关",
+    "auto": "自动",
+    "autoHint": "把声音小的作品提高到正常音量，声音大的保持不变。",
+    "db": "+{{db}} dB",
+    "settingHint": "视频开始时使用的设置。观看时选择的增强会为该作品或剧集保留。"
   }
 }

@@ -820,5 +820,14 @@
   },
   "notifications": {
     "repeated": "{{times}}×, voor het eerst {{first}}"
+  },
+  "volumeBoost": {
+    "title": "Volumeversterking",
+    "hint": "Maakt zachte films en series harder, zonder vervorming.",
+    "off": "Uit",
+    "auto": "Auto",
+    "autoHint": "Brengt zachte titels naar een normaal niveau en laat harde zoals ze zijn.",
+    "db": "+{{db}} dB",
+    "settingHint": "Waarmee video’s beginnen. Een versterking die je kiest tijdens het kijken, blijft voor die titel of serie."
   }
 }

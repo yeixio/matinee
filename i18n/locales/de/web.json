@@ -445,6 +445,7 @@
       "credits": "Suche nach dem Abspann in {{title}}",
       "thumbnails": "Erstelle Vorschaubilder für {{title}}",
       "gapless": "Prüft {{album}} auf Pausen zwischen den Songs",
+      "loudness": "Misst, wie laut {{title}} ist",
       "working": "Arbeitet",
       "waiting": "Wartet, bis die Wiedergabe endet",
       "slowDisk": "Dateien lesen sich langsam; Pause für ein paar Minuten",

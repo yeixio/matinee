@@ -324,6 +324,9 @@ type Request struct {
 	AudioDelayMs int
 	// ClearVoice makes dialogue easier to hear (see ClearVoiceFilter).
 	ClearVoice bool
+	// BoostDb makes the sound louder by this many dB, for quiet films and
+	// shows (see BoostFilter); 0 for none.
+	BoostDb float64
 	// BurnFile, when set, is a picture subtitle file next to the video
 	// (VobSub .idx, Blu-ray .sup) to draw in, instead of an embedded stream.
 	BurnFile string
@@ -364,14 +367,34 @@ func AudioDelayFilter(ms int) string {
 const ClearVoiceFilter = "aformat=channel_layouts=5.1,pan=stereo|FL=0.6*FL+FC+0.4*BL|FR=0.6*FR+FC+0.4*BR," +
 	"acompressor=threshold=0.063:ratio=4:attack=5:release=150:makeup=4,alimiter=limit=0.95:level=disabled"
 
-// audioFilters is the -af chain for a delay and Clear voice, "" for none.
-func audioFilters(delayMs int, clearVoice bool) string {
+// MaxBoostDb is the most Volume boost adds.
+const MaxBoostDb = 12.0
+
+// BoostFilter makes the sound db louder, "" for none. A limiter ends it so
+// peaks pushed past full scale are held below it instead of clipping: at
+// -3 dBFS, which leaves room for the AAC encoder's overshoot so what plays
+// stays under -1 dBTP. Its lookahead is a few milliseconds, so playback
+// starts as fast as without it.
+func BoostFilter(db float64) string {
+	db = min(db, MaxBoostDb)
+	if db < 0.1 {
+		return ""
+	}
+	return "volume=" + strconv.FormatFloat(db, 'f', 1, 64) + "dB,alimiter=limit=0.71:attack=5:release=50:level=disabled"
+}
+
+// audioFilters is the -af chain for a delay, Clear voice and a boost, ""
+// for none. The boost comes last, so its limiter has the final say.
+func audioFilters(delayMs int, clearVoice bool, boostDb float64) string {
 	var f []string
 	if d := AudioDelayFilter(delayMs); d != "" {
 		f = append(f, d)
 	}
 	if clearVoice {
 		f = append(f, ClearVoiceFilter)
+	}
+	if b := BoostFilter(boostDb); b != "" {
+		f = append(f, b)
 	}
 	return strings.Join(f, ",")
 }
@@ -407,7 +430,7 @@ func (t *Transcoder) StartFor(ctx context.Context, userID int64, it store.Item, 
 	}
 	modes := t.plan(accel, it.ID, video, copyVideo)
 	for i, mode := range modes {
-		id, err := t.start(ctx, claim, userID, it, startSec, accel, mode, video, audio, audioFilters(req.AudioDelayMs, req.ClearVoice), req.BurnFile, copyVideo, why, steps, copyOutput)
+		id, err := t.start(ctx, claim, userID, it, startSec, accel, mode, video, audio, audioFilters(req.AudioDelayMs, req.ClearVoice, req.BoostDb), req.BurnFile, copyVideo, why, steps, copyOutput)
 		if err == nil || i == len(modes)-1 || errors.Is(err, ErrSuperseded) || errors.Is(err, ErrNoSpace) || ctx.Err() != nil {
 			switch {
 			case err == nil:

@@ -884,5 +884,14 @@
   },
   "notifications": {
     "repeated": "{{times}}×, pierwszy raz {{first}}"
+  },
+  "volumeBoost": {
+    "title": "Wzmocnienie głośności",
+    "hint": "Pogłaśnia ciche filmy i seriale bez zniekształceń.",
+    "off": "Wył.",
+    "auto": "Auto",
+    "autoHint": "Podnosi ciche tytuły do normalnego poziomu, a głośne zostawia bez zmian.",
+    "db": "+{{db}} dB",
+    "settingHint": "Od tego zaczynają się filmy. Wzmocnienie wybrane podczas oglądania zostaje zapamiętane dla tego tytułu lub serialu."
   }
 }

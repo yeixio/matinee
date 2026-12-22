@@ -445,6 +445,7 @@
       "credits": "Etsitään lopputekstejä: {{title}}",
       "thumbnails": "Luodaan esikatselukuvia: {{title}}",
       "gapless": "Kuuntelee taukoja kappaleiden välillä: {{album}}",
+      "loudness": "Mitataan, kuinka kova {{title}} on",
       "working": "Työskennellään",
       "waiting": "Odotetaan toiston päättymistä",
       "slowDisk": "Tiedostot ovat hitaita lukea; levätään muutama minuutti",

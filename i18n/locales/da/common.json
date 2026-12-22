@@ -820,5 +820,14 @@
   },
   "notifications": {
     "repeated": "{{times}}×, første gang {{first}}"
+  },
+  "volumeBoost": {
+    "title": "Lydforstærkning",
+    "hint": "Gør stille film og serier højere, uden forvrængning.",
+    "off": "Fra",
+    "auto": "Auto",
+    "autoHint": "Løfter stille titler til et normalt niveau og lader høje være, som de er.",
+    "db": "+{{db}} dB",
+    "settingHint": "Det, videoer starter med. En forstærkning, du vælger, mens du ser, huskes for den titel eller serie."
   }
 }

@@ -440,6 +440,7 @@
       "credits": "正在查找 {{title}} 的片尾",
       "thumbnails": "正在为 {{title}} 生成预览图",
       "gapless": "正在检查 {{album}} 的歌曲间隙",
+      "loudness": "正在测量 {{title}} 的音量",
       "working": "工作中",
       "waiting": "正在等待播放结束",
       "slowDisk": "文件读取较慢，休息几分钟",

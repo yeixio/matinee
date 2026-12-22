@@ -788,5 +788,14 @@
   },
   "notifications": {
     "repeated": "{{times}}×, kali pertama {{first}}"
+  },
+  "volumeBoost": {
+    "title": "Penguat kelantangan",
+    "hint": "Menjadikan filem dan rancangan yang perlahan lebih kuat, tanpa herotan.",
+    "off": "Mati",
+    "auto": "Auto",
+    "autoHint": "Menaikkan tajuk yang perlahan ke paras biasa dan membiarkan yang kuat seperti asal.",
+    "db": "+{{db}} dB",
+    "settingHint": "Tetapan permulaan video. Penguat yang anda pilih semasa menonton disimpan untuk tajuk atau rancangan itu."
   }
 }
