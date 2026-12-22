@@ -1,0 +1,267 @@
+---
+// Matinee next to Plex and Jellyfin, for people choosing a media server.
+// What it says about the other two comes from their own announcements, linked
+// under the table; check those again before changing a row. Keep it fair: the
+// page says where the others are the better choice.
+import '@fontsource-variable/inter'
+import '@fontsource-variable/fraunces'
+import '../styles/site.css'
+import SiteNav from '../components/SiteNav.astro'
+
+const base = import.meta.env.BASE_URL
+const github = 'https://github.com/yeixio/matinee'
+// Every release's build has this page; only the one at the root is for search.
+const url = new URL('/compare/', Astro.site).href
+const description =
+  'How Matinee compares with Plex and Jellyfin: cost, accounts, watching away from home, apps, and which media server fits which household.'
+const checked = 'December 2026'
+
+const rows = [
+  ['The server', 'Free', 'Free, with paid features', 'Free'],
+  ['Source code', 'Open source (AGPL 3.0 or later)', 'Closed', 'Open source (GPL 2.0)'],
+  ['Account with the maker', 'None. Accounts live on your server.', 'A Plex account', 'None. Accounts live on your server.'],
+  [
+    'Watching away from home',
+    'Free. Matinee Connect, a paid extra, keeps the apps able to find a server whose address changes.',
+    'Needs a Plex Pass, or a Remote Watch Pass for the person watching',
+    'Free. You set up the way in yourself.',
+  ],
+  ['Phone and TV apps', 'A one-time purchase, which funds the project', 'Free to install', 'Free'],
+  ['How long it has been around', 'New. Early, and moving fast.', 'Since 2009', 'Since 2018, built on older code'],
+]
+
+const fits = [
+  {
+    name: 'Matinee fits when',
+    points: [
+      'You want a server that is free and open source, and still looks and feels finished out of the box.',
+      'You’d rather not make an account on someone else’s service to watch your own files.',
+      'The household is the point: profiles, kids mode, Watch together, requests and Coming soon are built in.',
+      'You want one project behind the server and the apps, so they change together.',
+    ],
+  },
+  {
+    name: 'Plex fits when',
+    points: [
+      'You need an app on a device Matinee doesn’t have one for yet, such as Roku or a games console.',
+      'You want free, ad-supported films and live channels beside your own library.',
+      'You want the longest track record and don’t mind the account or the subscription.',
+    ],
+  },
+  {
+    name: 'Jellyfin fits when',
+    points: [
+      'You want everything free, apps included.',
+      'You like to tune and extend your server with community plugins.',
+      'You want a large community that has already met most problems.',
+    ],
+  },
+]
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: 'Matinee, Plex and Jellyfin compared',
+  description,
+  url,
+  publisher: { '@type': 'Organization', name: 'Yeix.io LLC', url: 'https://yeix.io' },
+}
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Matinee vs Plex vs Jellyfin: which media server fits you | Matinee</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    {base !== '/' && <meta name="robots" content="noindex, follow" />}
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Matinee" />
+    <meta property="og:title" content="Matinee, Plex and Jellyfin compared" />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta name="theme-color" content="#100d12" />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body>
+    <SiteNav />
+
+    <main>
+      <section class="hero compare-hero">
+        <p class="eyebrow">Choosing a media server</p>
+        <h1>Matinee, Plex and Jellyfin compared</h1>
+        <p class="lede">
+          All three turn the folders on your own server into a library you can watch on any screen. They differ in what
+          they cost, whose account you sign in with, and how much is ready on day one. We make Matinee, so read this as
+          our view, and we've tried to be fair about where the others are the better choice.
+        </p>
+      </section>
+
+      <section class="compare">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col"><span class="sr-only">What</span></th>
+                <th scope="col">Matinee</th>
+                <th scope="col">Plex</th>
+                <th scope="col">Jellyfin</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                rows.map(([what, ...cells]) => (
+                  <tr>
+                    <th scope="row">{what}</th>
+                    {cells.map((c) => (
+                      <td>{c}</td>
+                    ))}
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+        <p class="sources">
+          Checked {checked}. Plex's rule for watching away from home is from{' '}
+          <a href="https://www.plex.tv/blog/important-2025-plex-updates/">Plex's own announcement</a>, and Jellyfin's
+          state is from <a href="https://jellyfin.org/posts/state-of-the-fin-2026-01-06">the Jellyfin project's update</a>.
+          Prices and plans change, so check each project's site before you decide. Plex and Jellyfin are trademarks of
+          their owners, who have nothing to do with Matinee.
+        </p>
+      </section>
+
+      <section class="fits">
+        {
+          fits.map((f) => (
+            <div>
+              <h2>{f.name}</h2>
+              <ul>
+                {f.points.map((p) => (
+                  <li>{p}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </section>
+
+      <section class="moving">
+        <h2>Moving from Plex</h2>
+        <p>
+          You don't have to start again. Matinee reads the other server's data folder and
+          {' '}<a href={`${base}docs/getting-started/switching/`}>brings your history over</a>: watched marks, places to
+          resume from, ratings, collections and the posters you uploaded. Your files stay where they are, and the other
+          server isn't changed, so you can run both while you decide.
+        </p>
+        <div class="ctas">
+          <a class="button primary" href={`${base}download/`}>Download Matinee</a>
+          <a class="button" href={`${base}docs/`}>Read the guide</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Matinee is free software under the AGPL 3.0 or later.</span>
+      <span>Made by <a href="https://yeix.io">Yeix</a> in Juneau, Alaska.</span>
+      <span>
+        <a href={`${base}docs/`}>Guide</a> · <a href={`${base}download/`}>Download</a> · <a href={`${github}/releases`}>Releases</a> · <a href={`${github}/issues`}>Issues</a>
+      </span>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .compare-hero h1 {
+    font-size: clamp(2.1rem, 5vw, 3.4rem);
+  }
+  .compare,
+  .fits,
+  .moving {
+    max-width: 1040px !important;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--bg-2);
+  }
+  table {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    font-size: 0.98rem;
+  }
+  th,
+  td {
+    padding: 14px 16px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--line);
+  }
+  tbody tr:last-child th,
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  thead th {
+    font: 650 1.05rem var(--serif);
+  }
+  thead th:nth-child(2) {
+    color: var(--accent);
+  }
+  tbody th {
+    width: 22%;
+    font-weight: 600;
+  }
+  td {
+    color: var(--muted);
+  }
+  td:nth-child(2) {
+    color: var(--text);
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .sources {
+    margin-top: 16px;
+    font-size: 0.88rem;
+  }
+  .fits {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    padding-top: 64px !important;
+  }
+  .fits h2 {
+    font-size: 1.4rem;
+  }
+  .fits ul {
+    margin: 0;
+    padding-left: 1.1em;
+    color: var(--muted);
+  }
+  .fits li {
+    margin-bottom: 0.6em;
+  }
+  .moving {
+    text-align: center;
+    padding-top: 64px !important;
+    padding-bottom: 80px !important;
+  }
+  .moving p {
+    max-width: 720px;
+    margin: 0 auto 1.6em;
+  }
+  @media (max-width: 800px) {
+    .fits {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
