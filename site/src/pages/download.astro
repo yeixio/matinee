@@ -63,7 +63,8 @@ const helm = `helm install matinee oci://ghcr.io/yeixio/charts/matinee \\
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Download | Matinee media server</title>
     <meta name="description" content="Download Matinee, the free, open source, self-hosted media server: the Mac app, the Windows installer, Debian, Ubuntu and Fedora packages, Docker, Homebrew and Helm." />
-    <link rel="canonical" href={new URL(`${base}download/`, Astro.site).href} />
+    <link rel="canonical" href={new URL('/download/', Astro.site).href} />
+    {base !== '/' && <meta name="robots" content="noindex, follow" />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Matinee" />
     <meta property="og:title" content="Download Matinee" />
