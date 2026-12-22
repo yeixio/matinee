@@ -111,6 +111,8 @@ Some films, shows and home videos are mastered much quieter than everything else
 - **Auto** brings a quiet title up to a normal listening level (about -16 LUFS) and leaves titles that are already loud enough alone, so you can leave it on for everything. It adds at most 12 dB, so a nearly silent file doesn't turn into hiss.
 - **+3 dB**, **+6 dB** and **+10 dB** add that much, whatever the title.
 
+![The sound menu with Volume boost set to Auto, under Clear voice and above the audio delay](../images/player-volume-boost.webp)
+
 A boost never distorts: the sound ends in a limiter that holds peaks just under full volume instead of letting them clip. It works together with Clear voice and the audio delay.
 
 Auto knows how loud each video is because [media analysis](/docs/server/media-analysis/) measures it in the background, listening to a few minutes spread through each film rather than reading the whole file. Until a video is measured, Auto adds 6 dB.
