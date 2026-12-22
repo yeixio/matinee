@@ -7,13 +7,15 @@ import { api, type Item } from '../api'
 import { episodeCode, progressFraction, seasonTitle } from '../format'
 import i18n from '../i18n'
 import { Artwork } from './Artwork'
+import { RevealButton } from './Spoiler'
+import { useSpoiler } from '../spoilers'
 
 export const itemLink = (item: Item) => `/item/${item.id}`
 
-function subtitle(item: Item): string {
+function subtitle(item: Item, title = item.title): string {
   switch (item.kind) {
     case 'episode':
-      return item.showTitle ? `${episodeCode(item.seasonIndex, item.index)} · ${item.title}` : ''
+      return item.showTitle ? `${episodeCode(item.seasonIndex, item.index)} · ${title}` : ''
     case 'season':
       return item.childCount ? i18n.t('common:count.episodes', { count: item.childCount }) : ''
     case 'show':
@@ -45,12 +47,14 @@ export function PosterCard({ item, wide = false }: { item: Item; wide?: boolean 
   }
   const square = ['album', 'artist', 'book', 'author', 'podcast', 'podcastEpisode'].includes(item.kind)
   const frac = progressFraction(item.positionMs, item.durationMs)
+  const spoiler = useSpoiler(item)
   return (
     <Link to={itemLink(item)} onMouseEnter={prefetch} onFocus={prefetch} className="group block animate-fade">
       <div className="relative">
         <Artwork
           item={item}
           type={wide ? 'backdrop' : 'poster'}
+          blur={spoiler.blur(wide ? 'backdrop' : 'poster')}
           className={`${wide ? 'aspect-video' : square ? 'aspect-square' : 'aspect-[2/3]'} rounded-xl ring-1 ring-text/5 transition duration-200 group-hover:ring-accent/70 group-hover:brightness-110`}
         />
         {item.playable && (
@@ -70,10 +74,11 @@ export function PosterCard({ item, wide = false }: { item: Item; wide?: boolean 
             <div className="h-full bg-accent" style={{ width: `${frac * 100}%` }} />
           </div>
         )}
+        {(spoiler.blur(wide ? 'backdrop' : 'poster') || spoiler.text) && <RevealButton onReveal={spoiler.reveal} className="absolute start-2 top-2" />}
       </div>
       <div className="mt-2 px-0.5">
-        <div className="truncate text-sm font-medium text-text group-hover:text-accent-strong">{item.showTitle || seasonTitle(item)}</div>
-        <div className="truncate text-xs text-muted">{subtitle(item)}</div>
+        <div className="truncate text-sm font-medium text-text group-hover:text-accent-strong">{item.showTitle || (spoiler.text ? spoiler.title : seasonTitle(item))}</div>
+        <div className="truncate text-xs text-muted">{subtitle(item, spoiler.title)}</div>
       </div>
     </Link>
   )

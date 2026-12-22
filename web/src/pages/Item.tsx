@@ -1,8 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Check, CheckCheck, ChevronRight, ImageOff, Info, LoaderCircle, Play } from 'lucide-react'
+import { Check, CheckCheck, ChevronRight, ImageOff, Info, LoaderCircle, Play, Shuffle } from 'lucide-react'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom'
+import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { api, pendingRefetch, type Item, type ItemDetail, type User } from '../api'
 import { ItemQuality, ReportProblem } from '../components/Arr'
 import { OtherCopies } from '../components/BoxOffice'
@@ -21,9 +21,12 @@ import { StarRating } from '../components/StarRating'
 import { TrailerButton } from '../components/Trailer'
 import { Button, EmptyState, Spinner } from '../components/ui'
 import { WatchListButton } from '../components/WatchListButton'
+import { RevealButton } from '../components/Spoiler'
+import { useSpoiler } from '../spoilers'
 import { useVersion, VersionPicker } from '../components/Versions'
 import { clock, duration, progressFraction, ratingLabel, seasonTitle } from '../format'
 import { genreName } from '../people'
+import { shuffleLink } from '../player/shuffle'
 import { AlbumPage, ArtistPage } from './MusicItem'
 import { AuthorPage, BookPage } from './BookItem'
 import { EpisodePage, PodcastPage } from './PodcastItem'
@@ -119,6 +122,7 @@ function Header({ item, kids }: { item: ItemDetail; kids?: Item[] }) {
   const firstUnwatched =
     kids?.find((c) => c.playable && !c.played && !!c.positionMs) ?? kids?.find((c) => c.playable && !c.played)
 
+  const spoiler = useSpoiler(item)
   const d = item.details
   const facts = [
     item.year,
@@ -132,7 +136,7 @@ function Header({ item, kids }: { item: ItemDetail; kids?: Item[] }) {
     <section className="relative -mx-4 -mt-4 md:-mx-8 md:-mt-8">
       {item.hasBackdrop || item.kind === 'episode' || item.kind === 'season' ? (
         <div className="absolute inset-x-0 top-0 h-[70vh] max-h-[640px] overflow-hidden">
-          <Artwork item={item} type="backdrop" label={false} className="size-full opacity-50" />
+          <Artwork item={item} type="backdrop" label={false} blur={spoiler.blur('backdrop')} className="size-full opacity-50" />
           <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/70 to-ink/20" />
         </div>
       ) : (
@@ -143,13 +147,15 @@ function Header({ item, kids }: { item: ItemDetail; kids?: Item[] }) {
         <Artwork
           item={item}
           type="poster"
+          blur={spoiler.blur('poster')}
           className={`w-40 shrink-0 rounded-xl shadow-2xl shadow-black/60 ring-1 ring-text/10 md:w-56 ${
             item.kind === 'episode' ? 'aspect-video w-64 md:w-96' : 'aspect-[2/3]'
           }`}
         />
         <div className="min-w-0 flex-1 space-y-4 pb-1">
           <Breadcrumbs parents={item.parents} />
-          <h1 className="text-3xl font-semibold md:text-5xl">{seasonTitle(item)}</h1>
+          <h1 className="text-3xl font-semibold md:text-5xl">{spoiler.text ? spoiler.title : seasonTitle(item)}</h1>
+          {(spoiler.blur('poster') || spoiler.text) && <RevealButton onReveal={spoiler.reveal} className="w-fit" />}
           {facts.length > 0 && (
             <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
               {facts.map((f, i) => (
@@ -167,7 +173,7 @@ function Header({ item, kids }: { item: ItemDetail; kids?: Item[] }) {
           <Languages item={item} />
           {d?.tagline && item.overview && <p className="max-w-3xl text-text/70 italic">{d.tagline}</p>}
           {item.overview ? (
-            <p className="max-w-3xl leading-relaxed text-text/85">{item.overview}</p>
+            !spoiler.text && <p className="max-w-3xl leading-relaxed text-text/85">{item.overview}</p>
           ) : (
             item.pending && (
               <p className="flex items-center gap-2 text-sm text-muted">
@@ -202,6 +208,7 @@ function Header({ item, kids }: { item: ItemDetail; kids?: Item[] }) {
                 </Button>
               </Link>
             )}
+            {(item.kind === 'show' || item.kind === 'season') && <ShuffleButton item={item} />}
             <VersionPicker item={item} value={version} onChange={pickVersion} />
             <TrailerButton item={item} />
             <WatchListButton item={item} />
@@ -223,6 +230,23 @@ function Header({ item, kids }: { item: ItemDetail; kids?: Item[] }) {
         </div>
       </div>
     </section>
+  )
+}
+
+// Shuffle plays a show's or season's episodes in random order, on and on,
+// without touching Continue watching or Up next (see player/shuffle.ts).
+function ShuffleButton({ item }: { item: ItemDetail }) {
+  const { t } = useTranslation()
+  const navigate = useNavigate()
+  const start = useMutation({
+    mutationFn: () => api.shuffleStart(item.id),
+    onSuccess: (ep) => navigate(shuffleLink(ep.id, item.id)),
+  })
+  if (!item.childCount) return null
+  return (
+    <Button icon={<Shuffle className="size-4" />} disabled={start.isPending} onClick={() => start.mutate()} title={t('item.shuffleHint')}>
+      {t('item.shuffle')}
+    </Button>
   )
 }
 
@@ -291,34 +315,45 @@ function EpisodeList({ items }: { items: Item[] }) {
     <section className="space-y-2">
       <h2 className="mb-4 text-lg font-semibold">{t('item.episodes')}</h2>
       {items.map((ep) => (
-        // The picture and the title play the episode; the overview, cut to
-        // two lines, opens in place with Read more (Mike, 2026-12-11).
-        <div key={ep.id} className="group flex gap-4 rounded-xl p-2 transition-colors hover:bg-text/5 md:p-3">
-          <Link to={`/watch/${ep.id}`} aria-label={ep.title} className="relative w-36 shrink-0 md:w-56">
-            <Artwork item={ep} type="poster" label={false} className="aspect-video rounded-lg ring-1 ring-text/5" />
-            <div className="absolute inset-0 grid place-items-center opacity-0 transition-opacity group-hover:opacity-100">
-              <span className="grid size-10 place-items-center rounded-full bg-black/60 backdrop-blur">
-                <Play className="size-4 translate-x-0.5 fill-white text-white" />
-              </span>
-            </div>
-            {!!ep.positionMs && !ep.played && (
-              <div className="absolute inset-x-2 bottom-2 h-1 overflow-hidden rounded-full bg-black/60">
-                <div className="h-full bg-accent" style={{ width: `${progressFraction(ep.positionMs, ep.durationMs) * 100}%` }} />
-              </div>
-            )}
-          </Link>
-          <div className="min-w-0 flex-1 py-1">
-            <Link to={`/watch/${ep.id}`} className="flex items-baseline gap-2">
-              <span className="text-sm text-faint tabular-nums">{ep.index ?? '–'}</span>
-              <span className="truncate font-medium hover:text-accent-strong">{ep.title}</span>
-              {ep.played && <Check className="size-4 shrink-0 text-accent" />}
-            </Link>
-            <div className="mt-0.5 text-xs text-muted">{duration(ep.durationMs)}</div>
-            {ep.overview && <EpisodeOverview text={ep.overview} />}
-          </div>
-        </div>
+        <EpisodeRow key={ep.id} ep={ep} />
       ))}
     </section>
+  )
+}
+
+// EpisodeRow is one episode of a season. The picture and the title play
+// the episode; the overview, cut to two lines, opens in place with Read
+// more (Mike, 2026-12-11). With spoilers hidden, an episode not watched yet
+// has its picture blurred, and maybe its title and overview hidden, until
+// it's revealed.
+function EpisodeRow({ ep }: { ep: Item }) {
+  const spoiler = useSpoiler(ep)
+  return (
+    <div className="group flex gap-4 rounded-xl p-2 transition-colors hover:bg-text/5 md:p-3">
+      <Link to={`/watch/${ep.id}`} aria-label={spoiler.title} className="relative w-36 shrink-0 md:w-56">
+        <Artwork item={ep} type="poster" label={false} blur={spoiler.blur('poster')} className="aspect-video rounded-lg ring-1 ring-text/5" />
+        <div className="absolute inset-0 grid place-items-center opacity-0 transition-opacity group-hover:opacity-100">
+          <span className="grid size-10 place-items-center rounded-full bg-black/60 backdrop-blur">
+            <Play className="size-4 translate-x-0.5 fill-white text-white" />
+          </span>
+        </div>
+        {!!ep.positionMs && !ep.played && (
+          <div className="absolute inset-x-2 bottom-2 h-1 overflow-hidden rounded-full bg-black/60">
+            <div className="h-full bg-accent" style={{ width: `${progressFraction(ep.positionMs, ep.durationMs) * 100}%` }} />
+          </div>
+        )}
+        {(spoiler.blur('poster') || spoiler.text) && <RevealButton onReveal={spoiler.reveal} className="absolute start-2 top-2" />}
+      </Link>
+      <div className="min-w-0 flex-1 py-1">
+        <Link to={`/watch/${ep.id}`} className="flex items-baseline gap-2">
+          <span className="text-sm text-faint tabular-nums">{ep.index ?? '–'}</span>
+          <span className="truncate font-medium hover:text-accent-strong">{spoiler.title}</span>
+          {ep.played && <Check className="size-4 shrink-0 text-accent" />}
+        </Link>
+        <div className="mt-0.5 text-xs text-muted">{duration(ep.durationMs)}</div>
+        {ep.overview && !spoiler.text && <EpisodeOverview text={ep.overview} />}
+      </div>
+    </div>
   )
 }
 

@@ -86,14 +86,15 @@
     "resumeFrom": "Xem tiếp từ {{time}}",
     "resumeEpisode": "Xem tiếp tập {{episode}}",
     "playEpisode": "Phát tập {{episode}}",
-    "shuffle": "Phát ngẫu nhiên",
+    "shuffle": "Trộn",
     "seasons": "Các phần",
     "albums": "Album",
     "episodes": "Các tập",
     "resetPoster": "Dùng áp phích tự động",
     "markWatched": "Đánh dấu đã xem",
     "markUnwatched": "Đánh dấu chưa xem",
-    "notFound": "Không tìm thấy nội dung này"
+    "notFound": "Không tìm thấy nội dung này",
+    "shuffleHint": "Phát các tập theo thứ tự ngẫu nhiên, liên tục. Xem tiếp và Tiếp theo giữ nguyên."
   },
   "row": {
     "back": "Cuộn lùi",
@@ -440,6 +441,7 @@
       "credits": "Đang tìm phần danh đề cuối trong {{title}}",
       "thumbnails": "Đang tạo ảnh xem trước cho {{title}}",
       "gapless": "Đang nghe khoảng lặng giữa các bài trong {{album}}",
+      "loudness": "Đang đo độ lớn của {{title}}",
       "working": "Đang làm việc",
       "waiting": "Đang chờ phát xong",
       "slowDisk": "Tệp đọc chậm; nghỉ vài phút",
@@ -840,7 +842,16 @@
       "binge": "Bỏ qua đếm ngược",
       "bingeHint": "Chuyển thẳng sang tập tiếp theo khi danh đề bắt đầu. Sau ba tập liên tiếp không chạm vào gì, bạn sẽ được hỏi có còn xem không.",
       "skipIntros": "Tự bỏ qua đoạn mở đầu",
-      "skipIntrosHint": "Tự động nhảy qua đoạn mở đầu của phim bộ thay vì hiện nút Bỏ qua đoạn mở đầu."
+      "skipIntrosHint": "Tự động nhảy qua đoạn mở đầu của phim bộ thay vì hiện nút Bỏ qua đoạn mở đầu.",
+      "suggestPicks": "Gợi ý gì đó khi phim kết thúc",
+      "suggestPicksHint": "Khi phần danh đề cuối phim bắt đầu, hiện vài tựa trong thư viện của bạn, phim tiếp theo trong loạt phim đứng đầu.",
+      "spoilers": "Ẩn nội dung tiết lộ",
+      "spoilersHint": "Áp dụng cho các tập bạn chưa xem, trên mọi thiết bị. Nhấn Hiện ở một tập để chỉ xem tập đó.",
+      "spoilersMode": {
+        "off": "Tắt",
+        "pictures": "Làm mờ hình ảnh",
+        "all": "Làm mờ hình ảnh, ẩn tiêu đề và mô tả"
+      }
     },
     "trailers": {
       "title": "Trailer",
@@ -1197,6 +1208,10 @@
       "button": "Khôi phục mặc định",
       "confirm": "Khôi phục cài đặt của bạn về mặc định? Không thể hoàn tác.",
       "confirmAdmin": "Khôi phục cài đặt máy chủ và của bạn về mặc định? Thư viện, mọi người, khóa và kết nối được giữ lại. Không thể hoàn tác."
+    },
+    "homePage": {
+      "hideWatched": "Ẩn nội dung đã xem trong Mới thêm gần đây",
+      "hideWatchedHint": "Bỏ qua phim bạn đã xem, và chương trình cho đến khi có tập bạn chưa xem. Nhạc, sách nói và podcast vẫn giữ nguyên."
     }
   },
   "language": {
@@ -1947,5 +1962,49 @@
     "unavailable": "Đăng nhập để phát trên thiết bị khác.",
     "sent": "Đang phát trên {{name}}",
     "failed": "Không thể phát trên {{name}}"
+  },
+  "spoilers": {
+    "episodeN": "Tập {{n}}",
+    "episode": "Tập",
+    "reveal": "Hiện",
+    "revealHint": "Hiện hình ảnh và chi tiết của tập này"
+  },
+  "playSomething": {
+    "button": "Phát gì đó",
+    "title": "Xem cái này nhé?",
+    "length": "Thời lượng",
+    "anyLength": "Mọi thời lượng",
+    "under2h": "Dưới 2 giờ",
+    "under90m": "Dưới 90 phút",
+    "under45m": "Dưới 45 phút",
+    "notThisOne": "Không phải cái này",
+    "noMore": "Đó là tất cả những gì phù hợp. Bắt đầu lại hoặc thử thời lượng khác.",
+    "nothing": "Ở đây không còn gì bạn chưa bắt đầu xem.",
+    "startOver": "Bắt đầu lại"
+  },
+  "messages": {
+    "title": "Tin nhắn",
+    "hint": "Báo cho mọi người trên máy chủ về thời gian ngừng hoạt động hoặc tin mới. Tin nhắn hiện thành biểu ngữ ở Trang chủ mà mỗi người có thể đóng, và trong chuông.",
+    "text": "Tin nhắn",
+    "placeholder": "Máy chủ sẽ tạm dừng sáng thứ Bảy để thay ổ đĩa.",
+    "audience": "Ai thấy",
+    "audiences": {
+      "everyone": "Mọi người",
+      "household": "Gia đình",
+      "friends": "Bạn bè"
+    },
+    "ends": "Kết thúc (tùy chọn)",
+    "kids": "Hồ sơ trẻ em cũng thấy",
+    "post": "Đăng tin nhắn",
+    "takeDown": "Gỡ xuống",
+    "until": "đến {{when}}",
+    "untilTakenDown": "cho đến khi gỡ xuống",
+    "withKids": "cả trẻ em",
+    "autoTitle": "Báo cho mọi người khi cập nhật và khởi động lại",
+    "autoHint": "Tự đăng một tin nhắn trong 15 phút khi máy chủ cài bản cập nhật hoặc khởi động lại.",
+    "autoUpdate": "Máy chủ đang cài bản cập nhật. Sẽ trở lại sau một hai phút.",
+    "autoRestart": "Máy chủ đang khởi động lại. Sẽ trở lại sau một hai phút.",
+    "from": "Từ {{name}}",
+    "dismiss": "Đóng"
   }
 }

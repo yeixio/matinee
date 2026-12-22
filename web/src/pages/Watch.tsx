@@ -13,7 +13,7 @@ import { currentPlays, playsQuery, repackages } from '../player/plays'
 import { savedPreference, savePreference, SubtitleMenu, SubtitleOverlay, syncStatus } from '../player/Subtitles'
 import { useStyledSubtitles } from '../player/StyledSubtitles'
 import { afterAuto, afterPick, audioLanguageOf, autoSubtitles, fromOldChoice, pickSubtitles, saveSubtitleTiming, subtitleTiming, type SubtitlePrefs } from '../player/subtitlePrefs'
-import { UpNextCard, type UpNextMode } from '../player/UpNext'
+import { PicksCard, UpNextCard, type UpNextMode } from '../player/UpNext'
 import { COUNTDOWN_SECONDS, stillWatching, upNextAt } from '../player/autoplay'
 import { creditsEnd, creditsOf, inCredits } from '../player/credits'
 import { inIntro, introEnd } from '../player/intro'
@@ -21,11 +21,14 @@ import { sleepTimer, sleepVolume, useSleep } from '../player/sleep'
 import { SleepMenu } from '../player/SleepMenu'
 import { AudioDelayMenu } from '../player/AudioDelayMenu'
 import { AudioMenu } from '../player/AudioMenu'
+import { boostDb, knownBoost } from '../player/boost'
 import { clampDelay, DELAY_STEP_MS, delayLabel, loadClearVoice, loadDelay, saveClearVoice, saveDelay, type Delay } from '../player/audioDelay'
 import { QualityMenu } from '../player/QualityMenu'
 import { LONG_STALL_MS, levelName, limitFor, overCap, Rebuffers, RESTART_EVERY_MS, startQuality, type Quality } from '../player/quality'
 import { parseVTT, type Cue } from '../player/vtt'
 import { chapterMarks, chapterTitleAt } from '../player/chapters'
+import { useSpoiler } from '../spoilers'
+import { shuffleLink, shufflePlayed, shufflePlaying } from '../player/shuffle'
 import { grabFrame, HeldFrame, preloadSheets, SeekPreview } from '../player/SeekPreview'
 import { askAgain, spotAt } from '../player/thumbnails'
 import { PluginPlayer } from '../player/PluginPlayer'
@@ -200,10 +203,18 @@ function Player({ id }: { id: number }) {
   const [subTiming, setSubTiming] = useState(() => subtitleTiming(titleId))
   useEffect(() => setSubTiming(subtitleTiming(titleId)), [titleId])
   const changeTiming = (seconds: number) => setSubTiming(saveSubtitleTiming(titleId, seconds))
+  // Shuffling a show or season (?shuffle={its id}, see player/shuffle.ts):
+  // the next episode is one at random, and progress isn't saved, so
+  // Continue watching and Up next for the show stay as they were.
+  const [query] = useSearchParams()
+  const shuffleFrom = Number(query.get('shuffle')) || undefined
+  useEffect(() => {
+    if (shuffleFrom) shufflePlaying(shuffleFrom, id)
+  }, [shuffleFrom, id])
   const { data: upNext } = useQuery({
-    queryKey: ['next', id],
-    queryFn: () => api.next(id),
-    enabled: item?.kind === 'episode',
+    queryKey: ['next', id, shuffleFrom],
+    queryFn: () => api.next(id, shuffleFrom ? { shuffle: shuffleFrom, played: shufflePlayed(shuffleFrom) } : undefined),
+    enabled: item?.kind === 'episode' || item?.kind === 'movie',
     retry: false,
   })
   const [card, setCard] = useState<UpNextMode>()
@@ -254,6 +265,10 @@ function Player({ id }: { id: number }) {
   // Clear voice plays through the server too, which mixes the sound.
   const [clearVoice, setClearVoice] = useState(loadClearVoice)
   const voiceNow = useRef(clearVoice)
+  // Volume boost plays through the server too, unless Auto finds the title
+  // loud enough (player/boost.ts). The server says what to start with.
+  const [boost, setBoost] = useState('off')
+  const boostNow = useRef('off')
   // Set when the browser wouldn't start playback without a click.
   const [blocked, setBlocked] = useState(false)
 
@@ -293,6 +308,7 @@ function Player({ id }: { id: number }) {
           // Always said, since the server otherwise plays its own pick.
           audioNow.current ?? fileAudio(item),
           voiceNow.current && !!item.videoCodec,
+          item.videoCodec && boostDb(boostNow.current, item.loudness) > 0 ? boostNow.current : 'off',
         )
         if (seq !== hlsSeq.current) return
         offset.current = Math.floor(at)
@@ -365,6 +381,7 @@ function Player({ id }: { id: number }) {
       (q === 'auto' || q === 'original') &&
       delayNow.current === 0 &&
       !(voiceNow.current && item.videoCodec) &&
+      !(item.videoCodec && boostDb(boostNow.current, item.loudness) > 0) &&
       audioNow.current === undefined &&
       canDirectPlay(item, el) &&
       !overCap(item, limitFor(streaming, q))
@@ -398,6 +415,8 @@ function Player({ id }: { id: number }) {
     const a = audioParam !== null ? Number(audioParam) : (serverPick?.audio ?? NaN)
     audioNow.current = item.mediaInfo?.audio.some((t) => t.index === a) && a !== fileAudio(item) ? a : undefined
     setAudioPick(audioNow.current)
+    boostNow.current = knownBoost(serverPick?.boost)
+    setBoost(boostNow.current)
     const q = startQuality(streaming)
     qualityNow.current = q
     setQuality(q)
@@ -449,6 +468,18 @@ function Player({ id }: { id: number }) {
     saveClearVoice(on)
     voiceNow.current = on
     if (!item || !mode) return
+    if (!burned.current && direct(qualityNow.current)) playDirect(position())
+    else startHls(position())
+  }
+  // A new Volume boost is kept for this title and its show, and plays
+  // again from the same spot when it changes what's added.
+  const changeBoost = (b: string) => {
+    if (!item) return
+    const before = boostDb(boostNow.current, item.loudness)
+    setBoost(b)
+    boostNow.current = b
+    api.setTracks(item.id, { boost: b }).catch(() => {})
+    if (!mode || boostDb(b, item.loudness) === before) return
     if (!burned.current && direct(qualityNow.current)) playDirect(position())
     else startHls(position())
   }
@@ -716,7 +747,7 @@ function Player({ id }: { id: number }) {
   useEffect(() => {
     if (!item) return
     const save = () => {
-      if (finished.current) return
+      if (finished.current || shuffleFrom) return
       const pos = position()
       if (pos > 1) api.setProgress(item.id, Math.round(pos * 1000)).catch(() => {})
     }
@@ -812,11 +843,11 @@ function Player({ id }: { id: number }) {
       finished.current = true
       if (auto) stillWatching.autoPlayed()
       sleepTimer.carryOver()
-      api.setProgress(item.id, 0, true).catch(() => {})
+      if (!shuffleFrom) api.setProgress(item.id, 0, true).catch(() => {})
       if (sessionNow.current) together.act('item', 0, next.id)
-      navigate(`/watch/${next.id}`, { replace: true })
+      navigate(shuffleFrom ? shuffleLink(next.id, shuffleFrom) : `/watch/${next.id}`, { replace: true })
     },
-    [item, upNext, navigate],
+    [item, upNext, navigate, shuffleFrom],
   )
 
   // Leave for the episode's page, as the card's Cancel does.
@@ -838,7 +869,11 @@ function Player({ id }: { id: number }) {
       if (stillWatching.shouldAsk()) setCard('still')
       else if (prefs?.binge) playNext(true)
       else setCard('countdown')
-    } else if (upNext.similar && !cardClosed.current && sleep !== 'end') {
+    } else if (cardClosed.current || sleep === 'end') {
+      // Closed for the rest of these credits, or the sleep timer stops here.
+    } else if (upNext.picks?.length) {
+      setCard('picks')
+    } else if (upNext.similar) {
       setCard('similar')
     }
   }, [item, at, upNext, time, card, autoPlay, prefs, playNext, sleep])
@@ -863,7 +898,8 @@ function Player({ id }: { id: number }) {
       return
     }
     finished.current = true
-    api.setProgress(item.id, 0, true).then(() => navigate(-1))
+    if (shuffleFrom) navigate(-1)
+    else api.setProgress(item.id, 0, true).then(() => navigate(-1))
   }
 
   const poke = useCallback(() => {
@@ -1139,7 +1175,8 @@ function Player({ id }: { id: number }) {
 
   // Skip credits (see player/credits.ts): when no Up next card shows at the
   // credits, a button jumps past them, to a scene after them or the end.
-  const showSkipCredits = !showSkip && inCredits(time, duration, credits) && !card && !error && !away
+  // Picks at a movie's credits leave the button there, under the card.
+  const showSkipCredits = !showSkip && inCredits(time, duration, credits) && (!card || card === 'picks') && !error && !away
   const skipCredits = () => {
     if (!credits) return
     const to = creditsEnd(credits, duration)
@@ -1153,6 +1190,8 @@ function Player({ id }: { id: number }) {
   const previewAt = hoverAt ?? scrub
   const frac = duration ? Math.min(1, shown / duration) : 0
   const marks = chapterMarks(item?.chapters, duration)
+  // Chapter names can give away what happens (see spoilers.ts).
+  const spoiler = useSpoiler(item)
 
   return (
     <div
@@ -1201,7 +1240,23 @@ function Player({ id }: { id: number }) {
 
       {sub && !sub.burnIn && !error && (!sub.styled || styled.failed) && <SubtitleOverlay cues={cues} position={position} lifted={chrome} prefs={subPrefs} timing={subTiming} />}
 
-      {card && !error && (upNext?.next ?? upNext?.similar) && (
+      {card === 'picks' && !error && upNext?.picks?.length && (
+        <PicksCard
+          picks={upNext.picks}
+          lifted={chrome}
+          raised={showSkipCredits}
+          onOpen={(pick) => {
+            stillWatching.input()
+            navigate(`/item/${pick.id}`, { replace: true })
+          }}
+          onClose={() => {
+            cardClosed.current = true
+            setCard(undefined)
+          }}
+        />
+      )}
+
+      {card && card !== 'picks' && !error && (upNext?.next ?? upNext?.similar) && (
         <UpNextCard
           mode={card}
           item={(card === 'similar' ? upNext?.similar : upNext?.next)!}
@@ -1352,7 +1407,7 @@ function Player({ id }: { id: number }) {
             onPointerLeave={() => !dragging.current && setHoverAt(undefined)}
           >
             {previewAt !== undefined && (
-              <SeekPreview id={id} thumbs={thumbs} at={previewAt} duration={duration} chapter={chapterTitleAt(item?.chapters, previewAt)} />
+              <SeekPreview id={id} thumbs={thumbs} at={previewAt} duration={duration} chapter={spoiler.text ? undefined : chapterTitleAt(item?.chapters, previewAt)} />
             )}
             <div className="relative h-1 w-full rounded-full bg-white/25 transition-all group-hover:h-1.5">
               <div className="h-full rounded-full bg-accent" style={{ width: `${frac * 100}%` }} />
@@ -1450,6 +1505,8 @@ function Player({ id }: { id: number }) {
                   onChange={changeDelay}
                   clearVoice={clearVoice}
                   onClearVoice={changeClearVoice}
+                  boost={boost}
+                  onBoost={changeBoost}
                   onOpenChange={(open) => {
                     menuOpen.current = open
                     poke()

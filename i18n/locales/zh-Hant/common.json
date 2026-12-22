@@ -788,5 +788,26 @@
   },
   "notifications": {
     "repeated": "{{times}} 次，首次 {{first}}"
+  },
+  "volumeBoost": {
+    "title": "音量增強",
+    "hint": "讓聲音小的電影和影集更大聲，且不失真。",
+    "off": "關",
+    "auto": "自動",
+    "autoHint": "把聲音小的作品提高到正常音量，聲音大的保持不變。",
+    "db": "+{{db}} dB",
+    "settingHint": "影片開始時使用的設定。觀看時選擇的增強會為該作品或影集保留。"
+  },
+  "spoilers": {
+    "title": "隱藏劇透",
+    "hint": "適用於你尚未觀看的集數。你仍可單獨顯示任一集。",
+    "off": "關",
+    "pictures": "模糊圖片",
+    "all": "模糊圖片，隱藏標題和簡介",
+    "episode": "第 {{number}} 集",
+    "episodeNoNumber": "集數",
+    "show": "顯示",
+    "showLabel": "顯示這一集",
+    "hidden": "觀看前簡介已隱藏。"
   }
 }

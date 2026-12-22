@@ -86,14 +86,15 @@
     "resumeFrom": "Folytatás innen: {{time}}",
     "resumeEpisode": "{{episode}}. rész folytatása",
     "playEpisode": "{{episode}}. rész lejátszása",
-    "shuffle": "Keverés",
+    "shuffle": "Véletlenszerű",
     "seasons": "Évadok",
     "albums": "Albumok",
     "episodes": "Részek",
     "resetPoster": "Automatikus plakát használata",
     "markWatched": "Megjelölés megnézettként",
     "markUnwatched": "Megjelölés nem megnézettként",
-    "notFound": "A cím nem található"
+    "notFound": "A cím nem található",
+    "shuffleHint": "A részeket véletlen sorrendben, folyamatosan játssza le. A Folytatás és a Következő nem változik."
   },
   "row": {
     "back": "Vissza",
@@ -445,6 +446,7 @@
       "credits": "Stáblista keresése: {{title}}",
       "thumbnails": "Előnézetek készítése: {{title}}",
       "gapless": "Szüneteket keres a dalok között: {{album}}",
+      "loudness": "Hangerő mérése: {{title}}",
       "working": "Dolgozik",
       "waiting": "Vár, amíg a lejátszás véget ér",
       "slowDisk": "A fájlok lassan olvashatók; néhány perc pihenő",
@@ -846,7 +848,16 @@
       "binge": "Visszaszámlálás kihagyása",
       "bingeHint": "A stáblista indulásakor egyből a következő részre ugrik. Három egymást követő rész után, ha semmihez sem nyúltál, megkérdezi, nézed-e még.",
       "skipIntros": "Bevezetők átugrása",
-      "skipIntrosHint": "Magától átugorja a sorozat bevezetőjét, ahelyett hogy a Bevezető átugrása gombot mutatná."
+      "skipIntrosHint": "Magától átugorja a sorozat bevezetőjét, ahelyett hogy a Bevezető átugrása gombot mutatná.",
+      "suggestPicks": "Ajánlás a filmek végén",
+      "suggestPicksHint": "Amikor egy film stáblistája elindul, néhány cím megjelenik a könyvtáradból, elöl a sorozat következő filmjével.",
+      "spoilers": "Spoilerek elrejtése",
+      "spoilersHint": "A még meg nem nézett részeknél, minden eszközön. Egy részen a Megjelenítés gombbal csak azt láthatod.",
+      "spoilersMode": {
+        "off": "Ki",
+        "pictures": "Képek elmosása",
+        "all": "Képek elmosása, címek és leírások elrejtése"
+      }
     },
     "trailers": {
       "title": "Előzetesek",
@@ -1203,6 +1214,10 @@
       "button": "Alapértelmezések visszaállítása",
       "confirm": "Visszaállítod a beállításaidat alapértelmezettre? Ez nem vonható vissza.",
       "confirmAdmin": "Visszaállítod a szerver és a saját beállításaidat alapértelmezettre? Könyvtárak, személyek, kulcsok és kapcsolatok maradnak. Ez nem vonható vissza."
+    },
+    "homePage": {
+      "hideWatched": "A megnézettek elrejtése a Nemrég hozzáadottak közül",
+      "hideWatchedHint": "Kihagyja a megnézett filmeket, és a sorozatokat, amíg nem érkezik olyan rész, amelyet még nem láttál. A zene, a hangoskönyvek és a podcastok maradnak."
     }
   },
   "language": {
@@ -1961,5 +1976,49 @@
     "unavailable": "Jelentkezz be, ha másik eszközön szeretnél lejátszani.",
     "sent": "Lejátszás itt: {{name}}",
     "failed": "Nem sikerült a lejátszás itt: {{name}}"
+  },
+  "spoilers": {
+    "episodeN": "{{n}}. rész",
+    "episode": "Rész",
+    "reveal": "Megjelenítés",
+    "revealHint": "A rész képének és adatainak megjelenítése"
+  },
+  "playSomething": {
+    "button": "Játssz valamit",
+    "title": "Mit szólnál ehhez?",
+    "length": "Hossz",
+    "anyLength": "Bármilyen hosszú",
+    "under2h": "2 óránál rövidebb",
+    "under90m": "90 percnél rövidebb",
+    "under45m": "45 percnél rövidebb",
+    "notThisOne": "Ezt ne",
+    "noMore": "Ennyi felelt meg. Kezdd elölről, vagy próbálj más hosszt.",
+    "nothing": "Nincs itt semmi, amit még ne kezdtél volna el.",
+    "startOver": "Újrakezdés"
+  },
+  "messages": {
+    "title": "Üzenetek",
+    "hint": "Szólj mindenkinek a szerveren a leállásokról vagy hírekről. A Kezdőlapon sávként jelenik meg, amelyet bárki bezárhat, és a csengő alatt is.",
+    "text": "Üzenet",
+    "placeholder": "A szerver szombat reggel lemezcsere miatt nem elérhető.",
+    "audience": "Ki látja",
+    "audiences": {
+      "everyone": "Mindenki",
+      "household": "Háztartás",
+      "friends": "Barátok"
+    },
+    "ends": "Vége (nem kötelező)",
+    "kids": "A gyerekprofilok is látják",
+    "post": "Üzenet közzététele",
+    "takeDown": "Levétel",
+    "until": "eddig: {{when}}",
+    "untilTakenDown": "amíg le nem veszed",
+    "withKids": "gyerekek is",
+    "autoTitle": "Mindenki értesítése frissítéskor és újraindításkor",
+    "autoHint": "Magától kitesz egy üzenetet 15 percre, amíg a szerver frissítést telepít vagy újraindul.",
+    "autoUpdate": "A szerver frissítést telepít. Egy-két perc múlva visszatér.",
+    "autoRestart": "A szerver újraindul. Egy-két perc múlva visszatér.",
+    "from": "Feladó: {{name}}",
+    "dismiss": "Bezárás"
   }
 }

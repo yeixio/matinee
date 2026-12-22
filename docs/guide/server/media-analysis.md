@@ -19,6 +19,10 @@ Then it finds where the end credits of episodes and movies start, by listening f
 It also listens to where the songs of each album meet, to find the albums that should play without a gap between songs, such as DJ mixes and live albums. See [Albums without gaps](/docs/watching/music/#albums-without-gaps).
 <!-- /since -->
 
+<!-- since: v0.2.18 -->
+It also measures how loud each video's sound is, so [Volume boost](/docs/watching/playing/#volume-boost)'s Auto can bring quiet titles up. It listens to eight stretches of 45 seconds spread through a film instead of reading the whole file, which keeps it quick on network shares, and measures again only when a file changes.
+<!-- /since -->
+
 <!-- since: v0.1.11 -->
 After that, it makes the small pictures players show above the seek bar while you scrub, at the same pace. The **Seek bar previews** card shows how far it is, and can make them only when a video is played, or not at all. See [Seek bar previews](/docs/watching/seek-previews/).
 <!-- /since -->
@@ -51,7 +55,7 @@ On a big library the first pass on Gentle takes a while; switch to Normal to hur
 <!-- since: v0.2.4 -->
 ## Pause while something plays
 
-**Pause while something plays**, on by default, has the analysis, intro and credits detection, gapless listening, seek bar pictures and the scheduled [full rescans](/docs/server/new-files/#full-rescans) wait while anyone is watching or listening, whether the server converts the stream or plays the file as it is. Playback then has the disks and the network to itself, which matters most with big files on a network share. Work carries on when nothing is playing; a paused player doesn't count. Scans you start with **Scan**, and new files found by watching library folders, still go ahead.
+**Pause while something plays**, on by default, has the analysis, intro and credits detection, gapless listening,<!-- since: v0.2.18 --> loudness measuring,<!-- /since --> seek bar pictures and the scheduled [full rescans](/docs/server/new-files/#full-rescans) wait while anyone is watching or listening, whether the server converts the stream or plays the file as it is. Playback then has the disks and the network to itself, which matters most with big files on a network share. Work carries on when nothing is playing; a paused player doesn't count. Scans you start with **Scan**, and new files found by watching library folders, still go ahead.
 
 Turn it off under **Settings → Libraries → Media analysis** to have the background work keep going during playback, at the speed you picked above.
 <!-- /since -->

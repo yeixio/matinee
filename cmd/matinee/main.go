@@ -42,6 +42,7 @@ import (
 	"github.com/yeixio/matinee/internal/kube"
 	"github.com/yeixio/matinee/internal/live"
 	"github.com/yeixio/matinee/internal/livetv"
+	"github.com/yeixio/matinee/internal/loudness"
 	"github.com/yeixio/matinee/internal/lyrics"
 	"github.com/yeixio/matinee/internal/metadata"
 	"github.com/yeixio/matinee/internal/netstate"
@@ -257,6 +258,8 @@ func run() (err error) {
 		// play without gaps (see internal/gapless).
 		Gapless: &gapless.Detector{Store: db, FFmpeg: cfg.FFmpegPath, Log: log, LowPriority: probe.LowerPriority,
 			Prober: probe.Prober{Path: cfg.FFprobePath, Timeout: time.Minute, LowPriority: true}},
+		// And how loud each video is, for Volume boost (see internal/loudness).
+		Loudness: &loudness.Meter{Store: db, FFmpeg: cfg.FFmpegPath, Log: log, LowPriority: probe.LowerPriority},
 		// And the seek bar's pictures of every video (see internal/thumbs).
 		Thumbs: thumbnails,
 	}
@@ -381,6 +384,7 @@ func run() (err error) {
 		return playing+transcodes > 0
 	})
 	apiServer.Updates = updates
+	updates.BeforeApply = func(ctx context.Context, v string) { apiServer.AnnounceRestart(ctx, "update", v) }
 	apiServer.Restart = newRestart(stop)
 	apiServer.Database = api.DatabaseInfo{DSN: opened.dsn, Configured: opened.configured, DataDir: cfg.DataDir, Kubernetes: os.Getenv("MATINEE_INSTALL") == "helm" || os.Getenv("KUBERNETES_SERVICE_HOST") != ""}
 	go updates.Run(ctx)

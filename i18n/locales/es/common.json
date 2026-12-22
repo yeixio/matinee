@@ -852,5 +852,26 @@
   },
   "notifications": {
     "repeated": "{{times}}×, la primera {{first}}"
+  },
+  "volumeBoost": {
+    "title": "Aumento de volumen",
+    "hint": "Sube el volumen de películas y series bajas, sin distorsión.",
+    "off": "No",
+    "auto": "Auto",
+    "autoHint": "Sube los títulos bajos a un nivel normal y deja los fuertes como están.",
+    "db": "+{{db}} dB",
+    "settingHint": "Con lo que empiezan los vídeos. El aumento que elijas mientras ves algo se guarda para ese título o serie."
+  },
+  "spoilers": {
+    "title": "Ocultar spoilers",
+    "hint": "Para episodios que aún no has visto. Puedes mostrar cualquiera de ellos.",
+    "off": "No",
+    "pictures": "Difuminar imágenes",
+    "all": "Difuminar imágenes y ocultar títulos y descripciones",
+    "episode": "Episodio {{number}}",
+    "episodeNoNumber": "Episodio",
+    "show": "Mostrar",
+    "showLabel": "Mostrar este episodio",
+    "hidden": "Descripción oculta hasta que lo veas."
   }
 }

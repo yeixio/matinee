@@ -93,7 +93,8 @@
     "resetPoster": "Folosește afișul automat",
     "markWatched": "Marchează ca vizionat",
     "markUnwatched": "Marchează ca nevizionat",
-    "notFound": "Titlul nu a fost găsit"
+    "notFound": "Titlul nu a fost găsit",
+    "shuffleHint": "Redă episoadele în ordine aleatorie, la nesfârșit. Continuă vizionarea și Urmează rămân la fel."
   },
   "row": {
     "back": "Derulează înapoi",
@@ -450,6 +451,7 @@
       "credits": "Se caută genericul de final în {{title}}",
       "thumbnails": "Se creează previzualizări pentru {{title}}",
       "gapless": "Ascultă pauzele dintre melodii pe {{album}}",
+      "loudness": "Se măsoară volumul pentru {{title}}",
       "working": "Lucrează",
       "waiting": "Așteaptă terminarea redării",
       "slowDisk": "Fișierele se citesc greu; pauză câteva minute",
@@ -852,7 +854,16 @@
       "binge": "Sari peste numărătoare",
       "bingeHint": "Treci direct la episodul următor când încep genericele. După trei la rând fără să atingi nimic, ești întrebat dacă încă te uiți.",
       "skipIntros": "Sari peste introuri",
-      "skipIntrosHint": "Sare singur peste introul unui serial, în loc să afișeze butonul Sari peste intro."
+      "skipIntrosHint": "Sare singur peste introul unui serial, în loc să afișeze butonul Sari peste intro.",
+      "suggestPicks": "Sugerează ceva la finalul filmelor",
+      "suggestPicksHint": "Când încep genericele unui film, arată câteva titluri din biblioteca ta, întâi următorul film din serie.",
+      "spoilers": "Ascunde spoilerele",
+      "spoilersHint": "Pentru episoadele pe care nu le-ai văzut încă, pe orice dispozitiv. Apasă Arată la unul ca să vezi doar acel episod.",
+      "spoilersMode": {
+        "off": "Dezactivat",
+        "pictures": "Estompează imaginile",
+        "all": "Estompează imaginile, ascunde titlurile și descrierile"
+      }
     },
     "trailers": {
       "title": "Trailere",
@@ -1209,6 +1220,10 @@
       "button": "Revino la valorile implicite",
       "confirm": "Readuci setările tale la valorile implicite? Acțiunea nu poate fi anulată.",
       "confirmAdmin": "Readuci setările serverului și pe ale tale la valorile implicite? Bibliotecile, persoanele, cheile și conexiunile rămân. Acțiunea nu poate fi anulată."
+    },
+    "homePage": {
+      "hideWatched": "Ascunde ce ai văzut din Adăugate recent",
+      "hideWatchedHint": "Lasă deoparte filmele pe care le-ai văzut și serialele până apare un episod pe care nu l-ai văzut. Muzica, cărțile audio și podcasturile rămân la fel."
     }
   },
   "language": {
@@ -1975,5 +1990,49 @@
     "unavailable": "Conectează-te pentru a reda pe alt dispozitiv.",
     "sent": "Se redă pe {{name}}",
     "failed": "Nu s-a putut reda pe {{name}}"
+  },
+  "spoilers": {
+    "episodeN": "Episodul {{n}}",
+    "episode": "Episod",
+    "reveal": "Arată",
+    "revealHint": "Arată imaginea și detaliile acestui episod"
+  },
+  "playSomething": {
+    "button": "Pune ceva",
+    "title": "Ce zici de asta?",
+    "length": "Durată",
+    "anyLength": "Orice durată",
+    "under2h": "Sub 2 ore",
+    "under90m": "Sub 90 de minute",
+    "under45m": "Sub 45 de minute",
+    "notThisOne": "Nu asta",
+    "noMore": "Asta e tot ce se potrivește. Ia-o de la capăt sau încearcă altă durată.",
+    "nothing": "Nu e nimic aici pe care să nu-l fi început deja.",
+    "startOver": "Ia-o de la capăt"
+  },
+  "messages": {
+    "title": "Mesaje",
+    "hint": "Anunță pe toată lumea de pe server despre întreruperi sau noutăți. Apare ca banner pe Acasă, pe care fiecare îl poate închide, și sub clopoțel.",
+    "text": "Mesaj",
+    "placeholder": "Serverul va fi oprit sâmbătă dimineață pentru schimbarea unui disc.",
+    "audience": "Cine îl vede",
+    "audiences": {
+      "everyone": "Toată lumea",
+      "household": "Gospodăria",
+      "friends": "Prieteni"
+    },
+    "ends": "Se încheie (opțional)",
+    "kids": "O văd și profilurile pentru copii",
+    "post": "Publică mesajul",
+    "takeDown": "Retrage",
+    "until": "până la {{when}}",
+    "untilTakenDown": "până e retras",
+    "withKids": "și copiii",
+    "autoTitle": "Anunță pe toată lumea la actualizări și reporniri",
+    "autoHint": "Publică singur un mesaj pentru 15 minute cât serverul instalează o actualizare sau repornește.",
+    "autoUpdate": "Serverul instalează o actualizare. Ar trebui să revină în câteva minute.",
+    "autoRestart": "Serverul repornește. Ar trebui să revină în câteva minute.",
+    "from": "De la {{name}}",
+    "dismiss": "Închide"
   }
 }

@@ -93,7 +93,8 @@
     "resetPoster": "Brug den automatiske plakat",
     "markWatched": "Markér som set",
     "markUnwatched": "Markér som uset",
-    "notFound": "Titlen blev ikke fundet"
+    "notFound": "Titlen blev ikke fundet",
+    "shuffleHint": "Afspil afsnittene i tilfældig rækkefølge, igen og igen. Fortsæt med at se og Næste forbliver som de er."
   },
   "row": {
     "back": "Rul tilbage",
@@ -445,6 +446,7 @@
       "credits": "Leder efter rulletekster i {{title}}",
       "thumbnails": "Laver forhåndsbilleder til {{title}}",
       "gapless": "Lytter efter pauser mellem sangene på {{album}}",
+      "loudness": "Måler, hvor højt {{title}} er",
       "working": "Arbejder",
       "waiting": "Venter på, at afspilningen slutter",
       "slowDisk": "Filerne er langsomme at læse; holder pause et par minutter",
@@ -846,7 +848,16 @@
       "binge": "Spring nedtællingen over",
       "bingeHint": "Gå direkte til næste afsnit, når rulleteksterne starter. Efter tre i træk uden at røre noget bliver du spurgt, om du stadig ser med.",
       "skipIntros": "Spring introer over",
-      "skipIntrosHint": "Springer en series intro over af sig selv i stedet for at vise knappen Spring intro over."
+      "skipIntrosHint": "Springer en series intro over af sig selv i stedet for at vise knappen Spring intro over.",
+      "suggestPicks": "Foreslå noget i slutningen af film",
+      "suggestPicksHint": "Når rulleteksterne i en film starter, vises nogle titler fra dit bibliotek, først den næste film i serien.",
+      "spoilers": "Skjul spoilere",
+      "spoilersHint": "For afsnit, du ikke har set endnu, på alle enheder. Tryk på Vis på et afsnit for at se netop det.",
+      "spoilersMode": {
+        "off": "Fra",
+        "pictures": "Slør billeder",
+        "all": "Slør billeder, skjul titler og beskrivelser"
+      }
     },
     "trailers": {
       "title": "Trailere",
@@ -1203,6 +1214,10 @@
       "button": "Nulstil til standard",
       "confirm": "Nulstil dine indstillinger til standard? Det kan ikke fortrydes.",
       "confirmAdmin": "Nulstil serverens og dine indstillinger til standard? Biblioteker, personer, nøgler og forbindelser bliver. Det kan ikke fortrydes."
+    },
+    "homePage": {
+      "hideWatched": "Skjul sete i Nyligt tilføjet",
+      "hideWatchedHint": "Udelad film, du har set, og serier, indtil der kommer et afsnit, du ikke har set. Musik, lydbøger og podcasts forbliver som de er."
     }
   },
   "language": {
@@ -1961,5 +1976,49 @@
     "unavailable": "Log ind for at afspille på en anden enhed.",
     "sent": "Afspiller på {{name}}",
     "failed": "Kunne ikke afspille på {{name}}"
+  },
+  "spoilers": {
+    "episodeN": "Afsnit {{n}}",
+    "episode": "Afsnit",
+    "reveal": "Vis",
+    "revealHint": "Vis afsnittets billede og detaljer"
+  },
+  "playSomething": {
+    "button": "Afspil noget",
+    "title": "Hvad med denne?",
+    "length": "Længde",
+    "anyLength": "Enhver længde",
+    "under2h": "Under 2 timer",
+    "under90m": "Under 90 minutter",
+    "under45m": "Under 45 minutter",
+    "notThisOne": "Ikke denne",
+    "noMore": "Det var alt, der passer. Start forfra, eller prøv en anden længde.",
+    "nothing": "Der er intet her, du ikke har startet på endnu.",
+    "startOver": "Start forfra"
+  },
+  "messages": {
+    "title": "Beskeder",
+    "hint": "Fortæl alle på serveren om nedetid eller nyheder. Det vises som et banner på Hjem, som hver person kan lukke, og under klokken.",
+    "text": "Besked",
+    "placeholder": "Serveren er nede lørdag morgen på grund af diskskift.",
+    "audience": "Hvem ser den",
+    "audiences": {
+      "everyone": "Alle",
+      "household": "Husstanden",
+      "friends": "Venner"
+    },
+    "ends": "Slutter (valgfrit)",
+    "kids": "Børneprofiler ser den også",
+    "post": "Send besked",
+    "takeDown": "Fjern",
+    "until": "indtil {{when}}",
+    "untilTakenDown": "indtil den fjernes",
+    "withKids": "også børn",
+    "autoTitle": "Giv alle besked under opdateringer og genstarter",
+    "autoHint": "Sætter selv en besked op i 15 minutter, mens serveren installerer en opdatering eller genstarter.",
+    "autoUpdate": "Serveren installerer en opdatering. Den er tilbage om et minut eller to.",
+    "autoRestart": "Serveren genstarter. Den er tilbage om et minut eller to.",
+    "from": "Fra {{name}}",
+    "dismiss": "Luk"
   }
 }

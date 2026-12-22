@@ -3,6 +3,7 @@ import { Activity, ChevronLeft, ChevronRight, Combine, Folder, FolderOpen, Gauge
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
+import { MessageSettings } from '../components/Messages'
 import { api, type ConnectStatus, type Library, type LibraryKind, type MetadataMode, type PlaybackPrefs, type RemoteStatus, type User, type Account as AccountInfo } from '../api'
 import { Encryption } from '../components/Encryption'
 import { LanguagePicker } from '../components/LanguagePicker'
@@ -24,6 +25,7 @@ import { Appearance } from '../components/ThemePicker'
 import { LibraryIcon, useLibraries } from '../components/Shell'
 import { Button, Field, inputClass } from '../components/ui'
 import { SubtitleSettings } from '../components/SubtitleSettings'
+import { VolumeBoostPicker } from '../player/VolumeBoostPicker'
 import { Integrations } from './Integrations'
 import { ImportSettings } from '../components/ImportSettings'
 import i18n, { formatLocale } from '../i18n'
@@ -38,9 +40,9 @@ type SettingsGroup = { id: string; icon: LucideIcon; sections: [string, ReactNod
 
 /** Which group each section lives in, so /settings#<section> links still land. */
 export const settingsSections: Record<string, string> = {
-  language: 'you', appearance: 'you', playback: 'you', 'subtitle-choices': 'you', trakt: 'you', account: 'you', devices: 'you',
+  language: 'you', appearance: 'you', 'home-page': 'you', playback: 'you', 'subtitle-choices': 'you', trakt: 'you', account: 'you', devices: 'you',
   libraries: 'libraries', import: 'libraries', 'new-files': 'libraries', 'media-analysis': 'libraries',
-  people: 'people', friends: 'people', profiles: 'people',
+  people: 'people', friends: 'people', profiles: 'people', messages: 'people',
   posters: 'content', scores: 'content', 'podcast-index': 'content', subtitles: 'content', 'subtitle-sync': 'content', lyrics: 'content', trailers: 'content', 'home-rows': 'content',
   transcoding: 'streaming', games: 'streaming',
   'home-network': 'network', 'remote-access': 'network', encryption: 'network',
@@ -65,6 +67,7 @@ export default function Settings() {
       sections: [
         ['language', <LanguagePicker me={me} />],
         ['appearance', <Appearance me={me} />],
+        ['home-page', <HomePage />],
         ['playback', <Playback />],
         ['subtitle-choices', <SubtitleSettings />],
         ['trakt', !me.guest && <TraktAccount admin={admin} />],
@@ -76,7 +79,7 @@ export default function Settings() {
       ? [
           { id: 'health', icon: Activity, sections: [['server-health', <ServerHealth />], ['updates', <UpdateSettings />], ['alerts', <AlertSettings />], ['backups', <BackupSettings />], ['database', <DatabaseMove />], ['time-zone', <TimeZoneSetting />]], wide: true },
           { id: 'libraries', icon: LibraryBig, sections: [['libraries', <Libraries />], ['import', <ImportSettings />], ['new-files', <NewFiles />], ['media-analysis', <MediaAnalysis />]] },
-          { id: 'people', icon: UsersRound, sections: [['people', <Users me={me} />], ['friends', <Friends />], ['profiles', <Profiles />]] },
+          { id: 'people', icon: UsersRound, sections: [['people', <Users me={me} />], ['friends', <Friends />], ['profiles', <Profiles />], ['messages', <MessageSettings />]] },
           { id: 'content', icon: ImageIcon, sections: [['posters', <TMDBKey />], ['scores', <ScoresKey />], ['podcast-index', <PodcastIndexKey />], ['subtitles', <OpenSubtitlesKey />], ['subtitle-sync', <SubtitleSyncSetting />], ['lyrics', <OnlineLyrics />], ['trailers', <Trailers />], ['home-rows', <HolidayRows />]] },
           { id: 'streaming', icon: Gauge, sections: [['transcoding', <Transcoding />], ['games', <GameStreamingSettings />]] },
           { id: 'network', icon: Globe, sections: [['home-network', <HomeNetwork />], ['remote-access', <RemoteAccess />], ['encryption', <Encryption />]] },
@@ -1117,13 +1120,47 @@ function RemoteState({ status }: { status?: RemoteStatus }) {
   )
 }
 
+// Each person's own choices for Home, which follow them to every device.
+function HomePage() {
+  const { t } = useTranslation()
+  const qc = useQueryClient()
+  const { data } = useQuery({ queryKey: ['home-prefs'], queryFn: api.homePrefs })
+  const save = useMutation({
+    mutationFn: api.setHomePrefs,
+    onSuccess: (p) => {
+      qc.setQueryData(['home-prefs'], p)
+      qc.invalidateQueries({ queryKey: ['home'] })
+      qc.invalidateQueries({ queryKey: ['row'] })
+    },
+  })
+  const hide = !!data?.hideWatchedRecent
+  return (
+    <section className="space-y-4">
+      <h2 className="text-lg font-semibold">{t('nav.home')}</h2>
+      <label className="flex cursor-pointer items-start gap-4 rounded-xl border border-line/60 bg-surface/50 p-4">
+        <span className="min-w-0 flex-1">
+          <span className="block font-medium">{t('settings.homePage.hideWatched')}</span>
+          <span className="mt-1 block text-sm text-muted">{t('settings.homePage.hideWatchedHint')}</span>
+        </span>
+        <input
+          type="checkbox"
+          className="mt-1 size-5 accent-[var(--color-accent)]"
+          checked={hide}
+          disabled={!data || save.isPending}
+          onChange={(e) => save.mutate({ hideWatchedRecent: e.target.checked })}
+        />
+      </label>
+    </section>
+  )
+}
+
 // Each person's own auto-play choices, which follow them to every device.
 function Playback() {
   const { t } = useTranslation()
   const qc = useQueryClient()
   const { data } = useQuery({ queryKey: ['playback'], queryFn: api.playback })
   const save = useMutation({ mutationFn: api.setPlayback, onSuccess: (p) => qc.setQueryData(['playback'], p) })
-  const prefs = data ?? { autoPlay: true, binge: false }
+  const prefs: PlaybackPrefs = data ?? { autoPlay: true, binge: false }
   const toggle = (title: string, body: string, checked: boolean, change: Partial<PlaybackPrefs>, disabled = false) => (
     <label className={`flex items-start gap-4 rounded-xl border border-line/60 bg-surface/50 p-4 ${disabled ? 'opacity-50' : 'cursor-pointer'}`}>
       <span className="min-w-0 flex-1">
@@ -1156,11 +1193,42 @@ function Playback() {
         !prefs.autoPlay,
       )}
       {toggle(
+        t('settings.playback.suggestPicks'),
+        t('settings.playback.suggestPicksHint'),
+        prefs.suggestPicks !== false,
+        { suggestPicks: prefs.suggestPicks === false },
+      )}
+      {toggle(
         t('settings.playback.skipIntros'),
         t('settings.playback.skipIntrosHint'),
         !!prefs.skipIntros,
         { skipIntros: !prefs.skipIntros },
       )}
+      <label className="flex items-start gap-4 rounded-xl border border-line/60 bg-surface/50 p-4">
+        <span className="min-w-0 flex-1">
+          <span className="block font-medium">{t('settings.playback.spoilers')}</span>
+          <span className="mt-1 block text-sm text-muted">{t('settings.playback.spoilersHint')}</span>
+        </span>
+        <select
+          className="mt-0.5 h-9 rounded-lg border border-line bg-surface px-2 text-sm"
+          value={prefs.spoilers ?? 'off'}
+          disabled={!data || save.isPending}
+          onChange={(e) => save.mutate({ ...prefs, spoilers: e.target.value as PlaybackPrefs['spoilers'] })}
+        >
+          {(['off', 'pictures', 'all'] as const).map((m) => (
+            <option key={m} value={m}>
+              {t(`settings.playback.spoilersMode.${m}`)}
+            </option>
+          ))}
+        </select>
+      </label>
+      <div className="space-y-3 rounded-xl border border-line/60 bg-surface/50 p-4">
+        <span className="block">
+          <span className="block font-medium">{t('common:volumeBoost.title')}</span>
+          <span className="mt-1 block text-sm text-muted">{t('common:volumeBoost.settingHint')}</span>
+        </span>
+        <VolumeBoostPicker value={prefs.volumeBoost ?? 'off'} disabled={!data || save.isPending} onChange={(b) => save.mutate({ ...prefs, volumeBoost: b })} />
+      </div>
       {toggle(
         t('common:podcasts.playOn'),
         t('common:podcasts.playOnHint'),

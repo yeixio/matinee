@@ -820,5 +820,26 @@
   },
   "notifications": {
     "repeated": "{{times}}×, zuerst {{first}}"
+  },
+  "volumeBoost": {
+    "title": "Lautstärke-Boost",
+    "hint": "Macht leise Filme und Serien lauter, ohne Verzerrung.",
+    "off": "Aus",
+    "auto": "Auto",
+    "autoHint": "Hebt leise Titel auf ein normales Niveau und lässt laute, wie sie sind.",
+    "db": "+{{db}} dB",
+    "settingHint": "Womit Videos starten. Ein Boost, den du beim Schauen wählst, bleibt für diesen Titel oder diese Serie erhalten."
+  },
+  "spoilers": {
+    "title": "Spoiler ausblenden",
+    "hint": "Für Folgen, die du noch nicht gesehen hast. Du kannst jede einzeln anzeigen.",
+    "off": "Aus",
+    "pictures": "Bilder verschwimmen",
+    "all": "Bilder verschwimmen, Titel und Beschreibungen ausblenden",
+    "episode": "Folge {{number}}",
+    "episodeNoNumber": "Folge",
+    "show": "Anzeigen",
+    "showLabel": "Diese Folge anzeigen",
+    "hidden": "Beschreibung ausgeblendet, bis du sie siehst."
   }
 }

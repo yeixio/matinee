@@ -93,7 +93,8 @@
     "resetPoster": "Guna poster automatik",
     "markWatched": "Tanda sudah ditonton",
     "markUnwatched": "Tanda belum ditonton",
-    "notFound": "Tajuk tidak ditemui"
+    "notFound": "Tajuk tidak ditemui",
+    "shuffleHint": "Mainkan episod dalam susunan rawak tanpa henti. Teruskan menonton dan Seterusnya kekal seperti biasa."
   },
   "row": {
     "back": "Tatal ke belakang",
@@ -440,6 +441,7 @@
       "credits": "Mencari kredit penutup dalam {{title}}",
       "thumbnails": "Membuat pratonton bar untuk {{title}}",
       "gapless": "Mendengar jeda antara lagu dalam {{album}}",
+      "loudness": "Mengukur kelantangan {{title}}",
       "working": "Sedang bekerja",
       "waiting": "Menunggu main balik selesai",
       "slowDisk": "Fail lambat dibaca; berehat beberapa minit",
@@ -840,7 +842,16 @@
       "binge": "Langkau kira detik",
       "bingeHint": "Terus ke episod seterusnya apabila kredit bermula. Selepas tiga berturut-turut tanpa menyentuh apa-apa, anda akan ditanya sama ada masih menonton.",
       "skipIntros": "Langkau intro secara automatik",
-      "skipIntrosHint": "Melangkau intro rancangan dengan sendirinya, dan bukannya menunjukkan butang Langkau intro."
+      "skipIntrosHint": "Melangkau intro rancangan dengan sendirinya, dan bukannya menunjukkan butang Langkau intro.",
+      "suggestPicks": "Cadangkan sesuatu di hujung filem",
+      "suggestPicksHint": "Apabila kredit filem bermula, tunjukkan beberapa tajuk daripada pustaka anda, bermula dengan filem seterusnya dalam siri itu.",
+      "spoilers": "Sembunyikan spoiler",
+      "spoilersHint": "Untuk episod yang belum ditonton, pada setiap peranti. Tekan Tunjuk pada satu untuk melihat episod itu sahaja.",
+      "spoilersMode": {
+        "off": "Mati",
+        "pictures": "Kaburkan gambar",
+        "all": "Kaburkan gambar, sembunyikan tajuk dan penerangan"
+      }
     },
     "trailers": {
       "title": "Treler",
@@ -1197,6 +1208,10 @@
       "button": "Set semula ke lalai",
       "confirm": "Set semula tetapan anda ke lalai? Ini tidak boleh dibuat asal.",
       "confirmAdmin": "Set semula tetapan pelayan dan tetapan anda ke lalai? Pustaka, orang, kunci dan sambungan kekal. Ini tidak boleh dibuat asal."
+    },
+    "homePage": {
+      "hideWatched": "Sembunyikan yang sudah ditonton dalam Baru ditambah",
+      "hideWatchedHint": "Tinggalkan filem yang sudah ditonton, dan rancangan sehingga ada episod yang belum ditonton. Muzik, buku audio dan podcast kekal seperti biasa."
     }
   },
   "language": {
@@ -1947,5 +1962,49 @@
     "unavailable": "Log masuk untuk main pada peranti lain.",
     "sent": "Dimainkan pada {{name}}",
     "failed": "Tidak dapat main pada {{name}}"
+  },
+  "spoilers": {
+    "episodeN": "Episod {{n}}",
+    "episode": "Episod",
+    "reveal": "Tunjuk",
+    "revealHint": "Tunjuk gambar dan butiran episod ini"
+  },
+  "playSomething": {
+    "button": "Mainkan sesuatu",
+    "title": "Bagaimana dengan ini?",
+    "length": "Tempoh",
+    "anyLength": "Apa-apa tempoh",
+    "under2h": "Kurang daripada 2 jam",
+    "under90m": "Kurang daripada 90 minit",
+    "under45m": "Kurang daripada 45 minit",
+    "notThisOne": "Bukan yang ini",
+    "noMore": "Itu sahaja yang sesuai. Mula semula atau cuba tempoh lain.",
+    "nothing": "Tiada apa-apa di sini yang belum anda mulakan.",
+    "startOver": "Mula semula"
+  },
+  "messages": {
+    "title": "Mesej",
+    "hint": "Beritahu semua orang di pelayan tentang gangguan atau berita. Ia dipaparkan sebagai sepanduk di Laman Utama yang boleh ditutup oleh setiap orang, dan di bawah loceng.",
+    "text": "Mesej",
+    "placeholder": "Pelayan ditutup pagi Sabtu untuk penukaran cakera.",
+    "audience": "Siapa yang melihat",
+    "audiences": {
+      "everyone": "Semua orang",
+      "household": "Isi rumah",
+      "friends": "Rakan"
+    },
+    "ends": "Tamat (pilihan)",
+    "kids": "Profil kanak-kanak juga melihatnya",
+    "post": "Siarkan mesej",
+    "takeDown": "Turunkan",
+    "until": "sehingga {{when}}",
+    "untilTakenDown": "sehingga diturunkan",
+    "withKids": "kanak-kanak juga",
+    "autoTitle": "Beritahu semua orang semasa kemas kini dan mula semula",
+    "autoHint": "Menyiarkan mesej sendiri selama 15 minit semasa pelayan memasang kemas kini atau dimulakan semula.",
+    "autoUpdate": "Pelayan sedang memasang kemas kini. Ia sepatutnya kembali dalam seminit dua.",
+    "autoRestart": "Pelayan sedang dimulakan semula. Ia sepatutnya kembali dalam seminit dua.",
+    "from": "Daripada {{name}}",
+    "dismiss": "Tutup"
   }
 }

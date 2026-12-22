@@ -86,14 +86,15 @@
     "resumeFrom": "Jatka kohdasta {{time}}",
     "resumeEpisode": "Jatka jaksoa {{episode}}",
     "playEpisode": "Toista jakso {{episode}}",
-    "shuffle": "Sekoita",
+    "shuffle": "Satunnaisesti",
     "seasons": "Kaudet",
     "albums": "Albumit",
     "episodes": "Jaksot",
     "resetPoster": "Käytä automaattista julistetta",
     "markWatched": "Merkitse katsotuksi",
     "markUnwatched": "Merkitse katsomattomaksi",
-    "notFound": "Nimikettä ei löytynyt"
+    "notFound": "Nimikettä ei löytynyt",
+    "shuffleHint": "Toistaa jaksot satunnaisessa järjestyksessä yhä uudelleen. Jatka katsomista ja Seuraavaksi pysyvät ennallaan."
   },
   "row": {
     "back": "Vieritä taaksepäin",
@@ -445,6 +446,7 @@
       "credits": "Etsitään lopputekstejä: {{title}}",
       "thumbnails": "Luodaan esikatselukuvia: {{title}}",
       "gapless": "Kuuntelee taukoja kappaleiden välillä: {{album}}",
+      "loudness": "Mitataan, kuinka kova {{title}} on",
       "working": "Työskennellään",
       "waiting": "Odotetaan toiston päättymistä",
       "slowDisk": "Tiedostot ovat hitaita lukea; levätään muutama minuutti",
@@ -846,7 +848,16 @@
       "binge": "Ohita lähtölaskenta",
       "bingeHint": "Siirry suoraan seuraavaan jaksoon, kun lopputekstit alkavat. Kun kolme jaksoa on mennyt peräkkäin koskematta mihinkään, sinulta kysytään, katsotko vielä.",
       "skipIntros": "Ohita alkutunnarit",
-      "skipIntrosHint": "Hyppää sarjan alkutunnarin yli itsestään sen sijaan, että näyttäisi Ohita alkutunnari -painikkeen."
+      "skipIntrosHint": "Hyppää sarjan alkutunnarin yli itsestään sen sijaan, että näyttäisi Ohita alkutunnari -painikkeen.",
+      "suggestPicks": "Ehdota jotain elokuvien lopussa",
+      "suggestPicksHint": "Kun elokuvan lopputekstit alkavat, näytä muutama nimike kirjastostasi, ensin sarjan seuraava elokuva.",
+      "spoilers": "Piilota juonipaljastukset",
+      "spoilersHint": "Jaksoille, joita et ole vielä katsonut, kaikilla laitteilla. Paina jaksossa Näytä nähdäksesi vain sen.",
+      "spoilersMode": {
+        "off": "Pois",
+        "pictures": "Sumenna kuvat",
+        "all": "Sumenna kuvat, piilota nimet ja kuvaukset"
+      }
     },
     "trailers": {
       "title": "Trailerit",
@@ -1203,6 +1214,10 @@
       "button": "Palauta oletukset",
       "confirm": "Palautetaanko asetuksesi oletuksiin? Tätä ei voi perua.",
       "confirmAdmin": "Palautetaanko palvelimen ja omat asetuksesi oletuksiin? Kirjastot, ihmiset, avaimet ja yhteydet säilyvät. Tätä ei voi perua."
+    },
+    "homePage": {
+      "hideWatched": "Piilota katsotut Äskettäin lisätyistä",
+      "hideWatchedHint": "Jättää pois katsomasi elokuvat ja sarjat, kunnes tulee jakso, jota et ole nähnyt. Musiikki, äänikirjat ja podcastit pysyvät ennallaan."
     }
   },
   "language": {
@@ -1961,5 +1976,49 @@
     "unavailable": "Kirjaudu sisään, niin voit toistaa toisella laitteella.",
     "sent": "Toistetaan laitteella {{name}}",
     "failed": "Toisto laitteella {{name}} ei onnistunut"
+  },
+  "spoilers": {
+    "episodeN": "Jakso {{n}}",
+    "episode": "Jakso",
+    "reveal": "Näytä",
+    "revealHint": "Näytä tämän jakson kuva ja tiedot"
+  },
+  "playSomething": {
+    "button": "Toista jotain",
+    "title": "Entä tämä?",
+    "length": "Kesto",
+    "anyLength": "Mikä tahansa kesto",
+    "under2h": "Alle 2 tuntia",
+    "under90m": "Alle 90 minuuttia",
+    "under45m": "Alle 45 minuuttia",
+    "notThisOne": "Ei tätä",
+    "noMore": "Siinä kaikki sopivat. Aloita alusta tai kokeile toista kestoa.",
+    "nothing": "Täällä ei ole mitään, mitä et olisi jo aloittanut.",
+    "startOver": "Aloita alusta"
+  },
+  "messages": {
+    "title": "Viestit",
+    "hint": "Kerro kaikille palvelimella katkoista tai uutisista. Se näkyy Etusivulla bannerina, jonka kukin voi sulkea, ja kellon alla.",
+    "text": "Viesti",
+    "placeholder": "Palvelin on poissa käytöstä lauantaiaamuna levynvaihdon vuoksi.",
+    "audience": "Kuka sen näkee",
+    "audiences": {
+      "everyone": "Kaikki",
+      "household": "Kotitalous",
+      "friends": "Ystävät"
+    },
+    "ends": "Päättyy (valinnainen)",
+    "kids": "Myös lasten profiilit näkevät sen",
+    "post": "Julkaise viesti",
+    "takeDown": "Poista",
+    "until": "{{when}} asti",
+    "untilTakenDown": "kunnes se poistetaan",
+    "withKids": "myös lapset",
+    "autoTitle": "Kerro kaikille päivitysten ja uudelleenkäynnistysten aikana",
+    "autoHint": "Julkaisee itse viestin 15 minuutiksi, kun palvelin asentaa päivitystä tai käynnistyy uudelleen.",
+    "autoUpdate": "Palvelin asentaa päivitystä. Se palaa minuutin tai parin päästä.",
+    "autoRestart": "Palvelin käynnistyy uudelleen. Se palaa minuutin tai parin päästä.",
+    "from": "Lähettäjä: {{name}}",
+    "dismiss": "Sulje"
   }
 }

@@ -93,7 +93,8 @@
     "resetPoster": "Utiliser l'affiche automatique",
     "markWatched": "Marquer comme vu",
     "markUnwatched": "Marquer comme non vu",
-    "notFound": "Titre introuvable"
+    "notFound": "Titre introuvable",
+    "shuffleHint": "Lit les épisodes dans un ordre aléatoire, sans fin. Reprendre la lecture et À suivre ne changent pas."
   },
   "row": {
     "back": "Faire défiler vers l’arrière",
@@ -450,6 +451,7 @@
       "credits": "Recherche du générique de fin dans {{title}}",
       "thumbnails": "Création des aperçus de la barre pour {{title}}",
       "gapless": "Recherche de blancs entre les morceaux de {{album}}",
+      "loudness": "Mesure du volume de {{title}}",
       "working": "En cours",
       "waiting": "En attente de la fin de la lecture",
       "slowDisk": "Les fichiers sont lents à lire ; pause de quelques minutes",
@@ -852,7 +854,16 @@
       "binge": "Passer le compte à rebours",
       "bingeHint": "Enchaîner directement sur l’épisode suivant au début du générique. Après trois épisodes d’affilée sans rien toucher, on vous demande si vous regardez toujours.",
       "skipIntros": "Passer les intros",
-      "skipIntrosHint": "Passe automatiquement l’intro d’une série, au lieu de proposer un bouton Passer l’intro."
+      "skipIntrosHint": "Passe automatiquement l’intro d’une série, au lieu de proposer un bouton Passer l’intro.",
+      "suggestPicks": "Suggérer quelque chose à la fin des films",
+      "suggestPicksHint": "Quand le générique d’un film commence, afficher quelques titres de ta bibliothèque, en commençant par le film suivant de la saga.",
+      "spoilers": "Masquer les spoilers",
+      "spoilersHint": "Pour les épisodes que vous n’avez pas encore vus, sur tous vos appareils. Appuyez sur Afficher sur l’un d’eux pour ne voir que celui-là.",
+      "spoilersMode": {
+        "off": "Désactivé",
+        "pictures": "Flouter les images",
+        "all": "Flouter les images, masquer titres et descriptions"
+      }
     },
     "trailers": {
       "title": "Bandes-annonces",
@@ -1209,6 +1220,10 @@
       "button": "Rétablir les valeurs par défaut",
       "confirm": "Rétablir vos réglages par défaut ? C’est irréversible.",
       "confirmAdmin": "Rétablir les réglages du serveur et les vôtres par défaut ? Bibliothèques, personnes, clés et connexions restent. C’est irréversible."
+    },
+    "homePage": {
+      "hideWatched": "Masquer ce que vous avez vu dans Ajouts récents",
+      "hideWatchedHint": "Écarte les films que vous avez vus, et les séries jusqu’à l’arrivée d’un épisode que vous n’avez pas vu. La musique, les livres audio et les podcasts ne changent pas."
     }
   },
   "language": {
@@ -1975,5 +1990,49 @@
     "unavailable": "Connectez-vous pour lire sur un autre appareil.",
     "sent": "Lecture sur {{name}}",
     "failed": "Impossible de lire sur {{name}}"
+  },
+  "spoilers": {
+    "episodeN": "Épisode {{n}}",
+    "episode": "Épisode",
+    "reveal": "Afficher",
+    "revealHint": "Afficher l’image et les détails de cet épisode"
+  },
+  "playSomething": {
+    "button": "Lancer quelque chose",
+    "title": "Et pourquoi pas ça ?",
+    "length": "Durée",
+    "anyLength": "Toute durée",
+    "under2h": "Moins de 2 heures",
+    "under90m": "Moins de 90 minutes",
+    "under45m": "Moins de 45 minutes",
+    "notThisOne": "Pas celui-là",
+    "noMore": "C’est tout ce qui correspond. Recommencez ou essayez une autre durée.",
+    "nothing": "Il n’y a rien ici que vous n’ayez pas déjà commencé.",
+    "startOver": "Recommencer"
+  },
+  "messages": {
+    "title": "Messages",
+    "hint": "Prévenez tout le monde sur le serveur d’une coupure ou d’une nouveauté. Cela s’affiche en bannière sur l’Accueil, que chacun peut fermer, et sous la cloche.",
+    "text": "Message",
+    "placeholder": "Le serveur sera coupé samedi matin pour un changement de disque.",
+    "audience": "Qui le voit",
+    "audiences": {
+      "everyone": "Tout le monde",
+      "household": "Foyer",
+      "friends": "Amis"
+    },
+    "ends": "Fin (facultatif)",
+    "kids": "Les profils enfants le voient aussi",
+    "post": "Publier le message",
+    "takeDown": "Retirer",
+    "until": "jusqu’au {{when}}",
+    "untilTakenDown": "jusqu’à son retrait",
+    "withKids": "enfants aussi",
+    "autoTitle": "Prévenir tout le monde pendant les mises à jour et redémarrages",
+    "autoHint": "Publie de lui-même un message pendant 15 minutes quand le serveur installe une mise à jour ou redémarre.",
+    "autoUpdate": "Le serveur installe une mise à jour. Il devrait revenir d’ici une ou deux minutes.",
+    "autoRestart": "Le serveur redémarre. Il devrait revenir d’ici une ou deux minutes.",
+    "from": "De {{name}}",
+    "dismiss": "Fermer"
   }
 }

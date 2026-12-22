@@ -788,5 +788,26 @@
   },
   "notifications": {
     "repeated": "{{times}}×, kali pertama {{first}}"
+  },
+  "volumeBoost": {
+    "title": "Penguat kelantangan",
+    "hint": "Menjadikan filem dan rancangan yang perlahan lebih kuat, tanpa herotan.",
+    "off": "Mati",
+    "auto": "Auto",
+    "autoHint": "Menaikkan tajuk yang perlahan ke paras biasa dan membiarkan yang kuat seperti asal.",
+    "db": "+{{db}} dB",
+    "settingHint": "Tetapan permulaan video. Penguat yang anda pilih semasa menonton disimpan untuk tajuk atau rancangan itu."
+  },
+  "spoilers": {
+    "title": "Sembunyikan spoiler",
+    "hint": "Untuk episod yang belum anda tonton. Anda masih boleh menunjukkan mana-mana satu.",
+    "off": "Mati",
+    "pictures": "Kaburkan gambar",
+    "all": "Kaburkan gambar, sembunyikan tajuk dan penerangan",
+    "episode": "Episod {{number}}",
+    "episodeNoNumber": "Episod",
+    "show": "Tunjuk",
+    "showLabel": "Tunjukkan episod ini",
+    "hidden": "Penerangan disembunyikan sehingga anda menontonnya."
   }
 }

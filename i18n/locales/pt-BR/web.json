@@ -93,7 +93,8 @@
     "resetPoster": "Usar o pôster automático",
     "markWatched": "Marcar como assistido",
     "markUnwatched": "Marcar como não assistido",
-    "notFound": "Título não encontrado"
+    "notFound": "Título não encontrado",
+    "shuffleHint": "Reproduz os episódios em ordem aleatória, sem parar. Continuar assistindo e A seguir continuam como estão."
   },
   "row": {
     "back": "Rolar para trás",
@@ -450,6 +451,7 @@
       "credits": "Procurando os créditos finais em {{title}}",
       "thumbnails": "Criando prévias da barra para {{title}}",
       "gapless": "Ouvindo se há intervalos entre as músicas de {{album}}",
+      "loudness": "Medindo o volume de {{title}}",
       "working": "Trabalhando",
       "waiting": "Esperando a reprodução terminar",
       "slowDisk": "Os arquivos estão lentos para ler; pausa de alguns minutos",
@@ -852,7 +854,16 @@
       "binge": "Pular a contagem",
       "bingeHint": "Ir direto para o próximo episódio quando os créditos começam. Depois de três seguidos sem tocar em nada, você vai ser perguntado se ainda está assistindo.",
       "skipIntros": "Pular aberturas",
-      "skipIntrosHint": "Pula a abertura de uma série sozinho, em vez de mostrar o botão Pular abertura."
+      "skipIntrosHint": "Pula a abertura de uma série sozinho, em vez de mostrar o botão Pular abertura.",
+      "suggestPicks": "Sugerir algo no fim dos filmes",
+      "suggestPicksHint": "Quando os créditos de um filme começam, mostra alguns títulos da sua biblioteca, primeiro o próximo filme da série.",
+      "spoilers": "Ocultar spoilers",
+      "spoilersHint": "Para episódios que você ainda não assistiu, em todos os dispositivos. Toque em Mostrar em um para ver só ele.",
+      "spoilersMode": {
+        "off": "Desativado",
+        "pictures": "Desfocar imagens",
+        "all": "Desfocar imagens e ocultar títulos e descrições"
+      }
     },
     "trailers": {
       "title": "Trailers",
@@ -1209,6 +1220,10 @@
       "button": "Restaurar padrões",
       "confirm": "Restaurar suas configurações para o padrão? Isso não pode ser desfeito.",
       "confirmAdmin": "Restaurar as configurações do servidor e as suas para o padrão? Bibliotecas, pessoas, chaves e conexões continuam. Isso não pode ser desfeito."
+    },
+    "homePage": {
+      "hideWatched": "Ocultar o que já assistiu em Adicionados recentemente",
+      "hideWatchedHint": "Deixa de fora os filmes que você assistiu, e as séries até chegar um episódio que você não viu. Música, audiolivros e podcasts continuam como estão."
     }
   },
   "language": {
@@ -1975,5 +1990,49 @@
     "unavailable": "Entre para reproduzir em outro dispositivo.",
     "sent": "Reproduzindo em {{name}}",
     "failed": "Não foi possível reproduzir em {{name}}"
+  },
+  "spoilers": {
+    "episodeN": "Episódio {{n}}",
+    "episode": "Episódio",
+    "reveal": "Mostrar",
+    "revealHint": "Mostrar a imagem e os detalhes deste episódio"
+  },
+  "playSomething": {
+    "button": "Tocar algo",
+    "title": "Que tal este?",
+    "length": "Duração",
+    "anyLength": "Qualquer duração",
+    "under2h": "Menos de 2 horas",
+    "under90m": "Menos de 90 minutos",
+    "under45m": "Menos de 45 minutos",
+    "notThisOne": "Este não",
+    "noMore": "Isso é tudo o que se encaixa. Recomece ou tente outra duração.",
+    "nothing": "Não há nada aqui que você ainda não tenha começado.",
+    "startOver": "Recomeçar"
+  },
+  "messages": {
+    "title": "Mensagens",
+    "hint": "Avise todos no servidor sobre interrupções ou novidades. Aparece como um aviso no Início que cada pessoa pode fechar, e no sino.",
+    "text": "Mensagem",
+    "placeholder": "O servidor ficará fora do ar sábado de manhã para troca de disco.",
+    "audience": "Quem vê",
+    "audiences": {
+      "everyone": "Todos",
+      "household": "Casa",
+      "friends": "Amigos"
+    },
+    "ends": "Termina (opcional)",
+    "kids": "Perfis infantis também veem",
+    "post": "Publicar mensagem",
+    "takeDown": "Retirar",
+    "until": "até {{when}}",
+    "untilTakenDown": "até ser retirada",
+    "withKids": "crianças também",
+    "autoTitle": "Avisar todos durante atualizações e reinícios",
+    "autoHint": "Publica uma mensagem sozinho por 15 minutos enquanto o servidor instala uma atualização ou reinicia.",
+    "autoUpdate": "O servidor está instalando uma atualização. Deve voltar em um ou dois minutos.",
+    "autoRestart": "O servidor está reiniciando. Deve voltar em um ou dois minutos.",
+    "from": "De {{name}}",
+    "dismiss": "Fechar"
   }
 }

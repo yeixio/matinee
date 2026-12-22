@@ -86,14 +86,15 @@
     "resumeFrom": "Hervatten vanaf {{time}}",
     "resumeEpisode": "Aflevering {{episode}} hervatten",
     "playEpisode": "Aflevering {{episode}} afspelen",
-    "shuffle": "Willekeurig",
+    "shuffle": "Shuffle",
     "seasons": "Seizoenen",
     "albums": "Albums",
     "episodes": "Afleveringen",
     "resetPoster": "Automatische poster gebruiken",
     "markWatched": "Markeren als bekeken",
     "markUnwatched": "Markeren als niet bekeken",
-    "notFound": "Titel niet gevonden"
+    "notFound": "Titel niet gevonden",
+    "shuffleHint": "Speelt de afleveringen in willekeurige volgorde af, steeds door. Verder kijken en Hierna blijven zoals ze zijn."
   },
   "row": {
     "back": "Terug scrollen",
@@ -445,6 +446,7 @@
       "credits": "Zoeken naar de aftiteling in {{title}}",
       "thumbnails": "Voorbeelden voor de tijdbalk maken voor {{title}}",
       "gapless": "Luistert naar pauzes tussen nummers op {{album}}",
+      "loudness": "Meet hoe hard {{title}} is",
       "working": "Bezig",
       "waiting": "Wacht tot het afspelen klaar is",
       "slowDisk": "Bestanden lezen traag; een paar minuten pauze",
@@ -846,7 +848,16 @@
       "binge": "De aftelling overslaan",
       "bingeHint": "Meteen door naar de volgende aflevering als de aftiteling begint. Na drie op rij zonder iets aan te raken, wordt gevraagd of je nog kijkt.",
       "skipIntros": "Intro’s overslaan",
-      "skipIntrosHint": "Slaat de intro van een serie vanzelf over, in plaats van een knop Intro overslaan te tonen."
+      "skipIntrosHint": "Slaat de intro van een serie vanzelf over, in plaats van een knop Intro overslaan te tonen.",
+      "suggestPicks": "Iets voorstellen aan het eind van films",
+      "suggestPicksHint": "Als de aftiteling van een film begint, een paar titels uit je bibliotheek tonen, eerst de volgende film uit de reeks.",
+      "spoilers": "Spoilers verbergen",
+      "spoilersHint": "Voor afleveringen die je nog niet hebt gezien, op elk apparaat. Druk bij een aflevering op Tonen om alleen die te zien.",
+      "spoilersMode": {
+        "off": "Uit",
+        "pictures": "Afbeeldingen vervagen",
+        "all": "Afbeeldingen vervagen, titels en beschrijvingen verbergen"
+      }
     },
     "trailers": {
       "title": "Trailers",
@@ -1203,6 +1214,10 @@
       "button": "Standaardinstellingen herstellen",
       "confirm": "Je instellingen terugzetten naar de standaard? Dit kan niet ongedaan worden gemaakt.",
       "confirmAdmin": "De instellingen van de server en die van jou terugzetten naar de standaard? Bibliotheken, mensen, sleutels en koppelingen blijven. Dit kan niet ongedaan worden gemaakt."
+    },
+    "homePage": {
+      "hideWatched": "Bekeken titels verbergen in Onlangs toegevoegd",
+      "hideWatchedHint": "Laat films weg die je hebt gezien, en series tot er een aflevering binnenkomt die je nog niet hebt gezien. Muziek, luisterboeken en podcasts blijven zoals ze zijn."
     }
   },
   "language": {
@@ -1961,5 +1976,49 @@
     "unavailable": "Log in om op een ander apparaat af te spelen.",
     "sent": "Speelt af op {{name}}",
     "failed": "Afspelen op {{name}} is niet gelukt"
+  },
+  "spoilers": {
+    "episodeN": "Aflevering {{n}}",
+    "episode": "Aflevering",
+    "reveal": "Tonen",
+    "revealHint": "Afbeelding en details van deze aflevering tonen"
+  },
+  "playSomething": {
+    "button": "Speel iets af",
+    "title": "Wat dacht je hiervan?",
+    "length": "Lengte",
+    "anyLength": "Elke lengte",
+    "under2h": "Korter dan 2 uur",
+    "under90m": "Korter dan 90 minuten",
+    "under45m": "Korter dan 45 minuten",
+    "notThisOne": "Niet deze",
+    "noMore": "Dat is alles wat past. Begin opnieuw of kies een andere lengte.",
+    "nothing": "Er is hier niets dat je nog niet bent begonnen.",
+    "startOver": "Opnieuw beginnen"
+  },
+  "messages": {
+    "title": "Berichten",
+    "hint": "Laat iedereen op de server weten van onderhoud of nieuws. Het verschijnt als banner op Start die iedereen kan sluiten, en onder de bel.",
+    "text": "Bericht",
+    "placeholder": "De server is zaterdagochtend offline voor een schijfwissel.",
+    "audience": "Wie ziet het",
+    "audiences": {
+      "everyone": "Iedereen",
+      "household": "Huishouden",
+      "friends": "Vrienden"
+    },
+    "ends": "Eindigt (optioneel)",
+    "kids": "Kinderprofielen zien het ook",
+    "post": "Bericht plaatsen",
+    "takeDown": "Weghalen",
+    "until": "tot {{when}}",
+    "untilTakenDown": "tot het wordt weggehaald",
+    "withKids": "ook kinderen",
+    "autoTitle": "Iedereen inlichten bij updates en herstarts",
+    "autoHint": "Plaatst zelf 15 minuten lang een bericht terwijl de server een update installeert of herstart.",
+    "autoUpdate": "De server installeert een update. Hij is over een minuut of twee terug.",
+    "autoRestart": "De server herstart. Hij is over een minuut of twee terug.",
+    "from": "Van {{name}}",
+    "dismiss": "Sluiten"
   }
 }

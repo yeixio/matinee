@@ -86,14 +86,15 @@
     "resumeFrom": "Fortsett fra {{time}}",
     "resumeEpisode": "Fortsett episode {{episode}}",
     "playEpisode": "Spill av episode {{episode}}",
-    "shuffle": "Bland",
+    "shuffle": "Tilfeldig",
     "seasons": "Sesonger",
     "albums": "Album",
     "episodes": "Episoder",
     "resetPoster": "Bruk den automatiske plakaten",
     "markWatched": "Merk som sett",
     "markUnwatched": "Merk som usett",
-    "notFound": "Tittelen ble ikke funnet"
+    "notFound": "Tittelen ble ikke funnet",
+    "shuffleHint": "Spiller episodene i tilfeldig rekkefølge, igjen og igjen. Fortsett å se og Neste forblir som de er."
   },
   "row": {
     "back": "Bla tilbake",
@@ -445,6 +446,7 @@
       "credits": "Ser etter rulletekster i {{title}}",
       "thumbnails": "Lager forhåndsbilder for {{title}}",
       "gapless": "Lytter etter pauser mellom sangene på {{album}}",
+      "loudness": "Måler hvor høyt {{title}} er",
       "working": "Arbeider",
       "waiting": "Venter på at avspillingen blir ferdig",
       "slowDisk": "Filene er trege å lese; hviler noen minutter",
@@ -846,7 +848,16 @@
       "binge": "Hopp over nedtellingen",
       "bingeHint": "Gå rett til neste episode når rulleteksten starter. Etter tre på rad uten at du har rørt noe, blir du spurt om du fortsatt ser på.",
       "skipIntros": "Hopp over introer",
-      "skipIntrosHint": "Hopper over introen i en serie av seg selv, i stedet for å vise knappen Hopp over intro."
+      "skipIntrosHint": "Hopper over introen i en serie av seg selv, i stedet for å vise knappen Hopp over intro.",
+      "suggestPicks": "Foreslå noe på slutten av filmer",
+      "suggestPicksHint": "Når rulleteksten i en film starter, vises noen titler fra biblioteket ditt, først neste film i serien.",
+      "spoilers": "Skjul spoilere",
+      "spoilersHint": "For episoder du ikke har sett ennå, på alle enheter. Trykk Vis på én for å se bare den.",
+      "spoilersMode": {
+        "off": "Av",
+        "pictures": "Gjør bilder uskarpe",
+        "all": "Gjør bilder uskarpe, skjul titler og beskrivelser"
+      }
     },
     "trailers": {
       "title": "Trailere",
@@ -1203,6 +1214,10 @@
       "button": "Tilbakestill til standard",
       "confirm": "Tilbakestille innstillingene dine til standard? Dette kan ikke angres.",
       "confirmAdmin": "Tilbakestille serverens og dine innstillinger til standard? Biblioteker, personer, nøkler og tilkoblinger blir værende. Dette kan ikke angres."
+    },
+    "homePage": {
+      "hideWatched": "Skjul det du har sett i Nylig lagt til",
+      "hideWatchedHint": "Utelater filmer du har sett, og serier til det kommer en episode du ikke har sett. Musikk, lydbøker og podkaster forblir som de er."
     }
   },
   "language": {
@@ -1961,5 +1976,49 @@
     "unavailable": "Logg inn for å spille av på en annen enhet.",
     "sent": "Spiller av på {{name}}",
     "failed": "Kunne ikke spille av på {{name}}"
+  },
+  "spoilers": {
+    "episodeN": "Episode {{n}}",
+    "episode": "Episode",
+    "reveal": "Vis",
+    "revealHint": "Vis bildet og detaljene for denne episoden"
+  },
+  "playSomething": {
+    "button": "Spill av noe",
+    "title": "Hva med denne?",
+    "length": "Lengde",
+    "anyLength": "Uansett lengde",
+    "under2h": "Under 2 timer",
+    "under90m": "Under 90 minutter",
+    "under45m": "Under 45 minutter",
+    "notThisOne": "Ikke denne",
+    "noMore": "Det var alt som passer. Begynn på nytt, eller prøv en annen lengde.",
+    "nothing": "Det er ingenting her du ikke har begynt på.",
+    "startOver": "Begynn på nytt"
+  },
+  "messages": {
+    "title": "Meldinger",
+    "hint": "Fortell alle på serveren om nedetid eller nyheter. Det vises som et banner på Hjem som hver person kan lukke, og under bjella.",
+    "text": "Melding",
+    "placeholder": "Serveren er nede lørdag morgen for diskbytte.",
+    "audience": "Hvem ser den",
+    "audiences": {
+      "everyone": "Alle",
+      "household": "Husstanden",
+      "friends": "Venner"
+    },
+    "ends": "Slutter (valgfritt)",
+    "kids": "Barneprofiler ser den også",
+    "post": "Publiser melding",
+    "takeDown": "Fjern",
+    "until": "til {{when}}",
+    "untilTakenDown": "til den fjernes",
+    "withKids": "også barn",
+    "autoTitle": "Gi alle beskjed under oppdateringer og omstarter",
+    "autoHint": "Legger selv ut en melding i 15 minutter mens serveren installerer en oppdatering eller starter på nytt.",
+    "autoUpdate": "Serveren installerer en oppdatering. Den er tilbake om et minutt eller to.",
+    "autoRestart": "Serveren starter på nytt. Den er tilbake om et minutt eller to.",
+    "from": "Fra {{name}}",
+    "dismiss": "Lukk"
   }
 }

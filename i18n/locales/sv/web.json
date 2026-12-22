@@ -93,7 +93,8 @@
     "resetPoster": "Använd den automatiska affischen",
     "markWatched": "Markera som sedd",
     "markUnwatched": "Markera som osedd",
-    "notFound": "Titeln hittades inte"
+    "notFound": "Titeln hittades inte",
+    "shuffleHint": "Spelar avsnitten i slumpvis ordning, om och om igen. Fortsätt titta och Nästa förblir som de är."
   },
   "row": {
     "back": "Bläddra bakåt",
@@ -445,6 +446,7 @@
       "credits": "Letar efter eftertexter i {{title}}",
       "thumbnails": "Skapar förhandsbilder för {{title}}",
       "gapless": "Lyssnar efter pauser mellan låtarna på {{album}}",
+      "loudness": "Mäter hur högt {{title}} låter",
       "working": "Arbetar",
       "waiting": "Väntar på att uppspelningen ska bli klar",
       "slowDisk": "Filerna är långsamma att läsa; vilar några minuter",
@@ -846,7 +848,16 @@
       "binge": "Hoppa över nedräkningen",
       "bingeHint": "Gå direkt till nästa avsnitt när eftertexterna börjar. Efter tre i rad utan att du rört något får du frågan om du fortfarande tittar.",
       "skipIntros": "Hoppa över intron",
-      "skipIntrosHint": "Hoppar över en series intro av sig själv, i stället för att visa knappen Hoppa över intro."
+      "skipIntrosHint": "Hoppar över en series intro av sig själv, i stället för att visa knappen Hoppa över intro.",
+      "suggestPicks": "Föreslå något i slutet av filmer",
+      "suggestPicksHint": "När eftertexterna i en film börjar visas några titlar från ditt bibliotek, först nästa film i serien.",
+      "spoilers": "Dölj spoilers",
+      "spoilersHint": "För avsnitt du inte har sett ännu, på alla enheter. Tryck på Visa på ett för att se just det.",
+      "spoilersMode": {
+        "off": "Av",
+        "pictures": "Gör bilder suddiga",
+        "all": "Gör bilder suddiga, dölj titlar och beskrivningar"
+      }
     },
     "trailers": {
       "title": "Trailers",
@@ -1203,6 +1214,10 @@
       "button": "Återställ standard",
       "confirm": "Återställa dina inställningar till standard? Det går inte att ångra.",
       "confirmAdmin": "Återställa serverns och dina inställningar till standard? Bibliotek, personer, nycklar och anslutningar finns kvar. Det går inte att ångra."
+    },
+    "homePage": {
+      "hideWatched": "Dölj sett i Nyligen tillagt",
+      "hideWatchedHint": "Utelämnar filmer du har sett, och serier tills ett avsnitt du inte har sett kommer in. Musik, ljudböcker och poddar förblir som de är."
     }
   },
   "language": {
@@ -1961,5 +1976,49 @@
     "unavailable": "Logga in för att spela på en annan enhet.",
     "sent": "Spelar på {{name}}",
     "failed": "Det gick inte att spela på {{name}}"
+  },
+  "spoilers": {
+    "episodeN": "Avsnitt {{n}}",
+    "episode": "Avsnitt",
+    "reveal": "Visa",
+    "revealHint": "Visa avsnittets bild och detaljer"
+  },
+  "playSomething": {
+    "button": "Spela något",
+    "title": "Vad sägs om den här?",
+    "length": "Längd",
+    "anyLength": "Valfri längd",
+    "under2h": "Under 2 timmar",
+    "under90m": "Under 90 minuter",
+    "under45m": "Under 45 minuter",
+    "notThisOne": "Inte den här",
+    "noMore": "Det var allt som passar. Börja om, eller prova en annan längd.",
+    "nothing": "Det finns inget här som du inte redan har börjat på.",
+    "startOver": "Börja om"
+  },
+  "messages": {
+    "title": "Meddelanden",
+    "hint": "Berätta för alla på servern om driftstopp eller nyheter. Det visas som en banner på Hem som var och en kan stänga, och under klockan.",
+    "text": "Meddelande",
+    "placeholder": "Servern är nere lördag morgon för diskbyte.",
+    "audience": "Vem ser det",
+    "audiences": {
+      "everyone": "Alla",
+      "household": "Hushållet",
+      "friends": "Vänner"
+    },
+    "ends": "Slutar (valfritt)",
+    "kids": "Barnprofiler ser det också",
+    "post": "Publicera meddelande",
+    "takeDown": "Ta bort",
+    "until": "till {{when}}",
+    "untilTakenDown": "tills det tas bort",
+    "withKids": "även barn",
+    "autoTitle": "Meddela alla vid uppdateringar och omstarter",
+    "autoHint": "Lägger själv upp ett meddelande i 15 minuter medan servern installerar en uppdatering eller startar om.",
+    "autoUpdate": "Servern installerar en uppdatering. Den är tillbaka om en minut eller två.",
+    "autoRestart": "Servern startar om. Den är tillbaka om en minut eller två.",
+    "from": "Från {{name}}",
+    "dismiss": "Stäng"
   }
 }

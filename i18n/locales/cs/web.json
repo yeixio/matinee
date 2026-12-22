@@ -93,7 +93,8 @@
     "resetPoster": "Použít automatický plakát",
     "markWatched": "Označit jako zhlédnuté",
     "markUnwatched": "Označit jako nezhlédnuté",
-    "notFound": "Titul nenalezen"
+    "notFound": "Titul nenalezen",
+    "shuffleHint": "Přehrávat díly v náhodném pořadí stále dokola. Pokračovat ve sledování a Další na řadě zůstanou beze změny."
   },
   "row": {
     "back": "Posunout zpět",
@@ -455,6 +456,7 @@
       "credits": "Hledají se závěrečné titulky v {{title}}",
       "thumbnails": "Vytvářím náhledy pro {{title}}",
       "gapless": "Poslouchá mezery mezi skladbami na {{album}}",
+      "loudness": "Měří se hlasitost: {{title}}",
       "working": "Pracuje",
       "waiting": "Čeká na konec přehrávání",
       "slowDisk": "Soubory se čtou pomalu; pár minut odpočívá",
@@ -858,7 +860,16 @@
       "binge": "Přeskočit odpočet",
       "bingeHint": "Při začátku titulků rovnou přejde na další díl. Po třech dílech v řadě bez jakékoli akce se tě zeptá, jestli se ještě díváš.",
       "skipIntros": "Přeskakovat úvody",
-      "skipIntrosHint": "Úvod seriálu přeskočí sám, místo aby nabízel tlačítko Přeskočit úvod."
+      "skipIntrosHint": "Úvod seriálu přeskočí sám, místo aby nabízel tlačítko Přeskočit úvod.",
+      "suggestPicks": "Navrhnout něco na konci filmů",
+      "suggestPicksHint": "Když začnou závěrečné titulky filmu, ukázat několik titulů z vaší knihovny, nejdřív další film ze série.",
+      "spoilers": "Skrýt spoilery",
+      "spoilersHint": "U dílů, které jste ještě neviděli, na všech zařízeních. Stiskněte u dílu Zobrazit a uvidíte jen ten.",
+      "spoilersMode": {
+        "off": "Vypnuto",
+        "pictures": "Rozmazat obrázky",
+        "all": "Rozmazat obrázky, skrýt názvy a popisy"
+      }
     },
     "trailers": {
       "title": "Upoutávky",
@@ -1215,6 +1226,10 @@
       "button": "Obnovit výchozí",
       "confirm": "Obnovit vaše nastavení na výchozí? Nelze to vrátit zpět.",
       "confirmAdmin": "Obnovit nastavení serveru i vaše na výchozí? Knihovny, lidé, klíče a propojení zůstanou. Nelze to vrátit zpět."
+    },
+    "homePage": {
+      "hideWatched": "Skrýt zhlédnuté v Nově přidaných",
+      "hideWatchedHint": "Vynechá filmy, které jste viděli, a seriály, dokud nepřibude díl, který jste neviděli. Hudba, audioknihy a podcasty zůstanou beze změny."
     }
   },
   "language": {
@@ -1989,5 +2004,49 @@
     "unavailable": "Pro přehrávání na jiném zařízení se přihlaste.",
     "sent": "Hraje na {{name}}",
     "failed": "Na {{name}} se nepodařilo přehrát"
+  },
+  "spoilers": {
+    "episodeN": "Díl {{n}}",
+    "episode": "Díl",
+    "reveal": "Zobrazit",
+    "revealHint": "Zobrazit obrázek a podrobnosti tohoto dílu"
+  },
+  "playSomething": {
+    "button": "Pustit něco",
+    "title": "Co tohle?",
+    "length": "Délka",
+    "anyLength": "Jakákoli délka",
+    "under2h": "Do 2 hodin",
+    "under90m": "Do 90 minut",
+    "under45m": "Do 45 minut",
+    "notThisOne": "Tohle ne",
+    "noMore": "To je vše, co odpovídá. Začněte znovu nebo zkuste jinou délku.",
+    "nothing": "Není tu nic, co byste ještě nezačali.",
+    "startOver": "Začít znovu"
+  },
+  "messages": {
+    "title": "Zprávy",
+    "hint": "Dejte všem na serveru vědět o odstávce nebo novinkách. Zobrazí se jako pruh na Domů, který může každý zavřít, a pod zvonkem.",
+    "text": "Zpráva",
+    "placeholder": "Server bude v sobotu ráno mimo provoz kvůli výměně disku.",
+    "audience": "Kdo ji uvidí",
+    "audiences": {
+      "everyone": "Všichni",
+      "household": "Domácnost",
+      "friends": "Přátelé"
+    },
+    "ends": "Konec (nepovinné)",
+    "kids": "Uvidí ji i dětské profily",
+    "post": "Zveřejnit zprávu",
+    "takeDown": "Stáhnout",
+    "until": "do {{when}}",
+    "untilTakenDown": "dokud ji nestáhnete",
+    "withKids": "i děti",
+    "autoTitle": "Upozornit všechny při aktualizacích a restartech",
+    "autoHint": "Sám zveřejní zprávu na 15 minut, když server instaluje aktualizaci nebo se restartuje.",
+    "autoUpdate": "Server instaluje aktualizaci. Měl by být zpět za minutu nebo dvě.",
+    "autoRestart": "Server se restartuje. Měl by být zpět za minutu nebo dvě.",
+    "from": "Od: {{name}}",
+    "dismiss": "Zavřít"
   }
 }

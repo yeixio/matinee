@@ -852,5 +852,26 @@
   },
   "notifications": {
     "repeated": "{{times}}×, la prima {{first}}"
+  },
+  "volumeBoost": {
+    "title": "Aumento volume",
+    "hint": "Rende più forti film e serie troppo bassi, senza distorsione.",
+    "off": "No",
+    "auto": "Auto",
+    "autoHint": "Porta i titoli bassi a un livello normale e lascia quelli forti come sono.",
+    "db": "+{{db}} dB",
+    "settingHint": "Con cosa partono i video. L’aumento che scegli durante la visione resta per quel titolo o quella serie."
+  },
+  "spoilers": {
+    "title": "Nascondi spoiler",
+    "hint": "Per gli episodi che non hai ancora visto. Puoi comunque mostrarne uno.",
+    "off": "No",
+    "pictures": "Sfoca le immagini",
+    "all": "Sfoca le immagini, nascondi titoli e descrizioni",
+    "episode": "Episodio {{number}}",
+    "episodeNoNumber": "Episodio",
+    "show": "Mostra",
+    "showLabel": "Mostra questo episodio",
+    "hidden": "Descrizione nascosta finché non lo guardi."
   }
 }

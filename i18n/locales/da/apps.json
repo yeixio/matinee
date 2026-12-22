@@ -195,6 +195,8 @@
     "bingeHint": "Gå direkte videre til næste afsnit. Efter tre i træk uden at røre noget spørger vi, om du stadig ser med",
     "skipIntros": "Spring introer over",
     "skipIntrosHint": "Springer en series intro over af sig selv i stedet for at vise knappen Spring intro over",
+    "suggestPicks": "Foreslå noget i slutningen af film",
+    "suggestPicksHint": "Når rulleteksterne i en film starter, vises nogle titler fra dit bibliotek, først den næste film i serien",
     "app": "Matinee {{version}}",
     "appBuild": "Matinee {{version}} (build {{build}})",
     "server": "Server {{version}}",

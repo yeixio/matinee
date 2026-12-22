@@ -851,7 +851,17 @@ var migrations = []string{
 		metacritic      INTEGER, -- Metascore, out of 100
 		looked_at       BIGINT NOT NULL
 	)`,
-	// 149–150: each person's Trakt sign-in, and what Matinee last knew was
+	// 149–150: how loud each video is, measured in the background so Volume
+	// boost's Auto can bring quiet ones up (see loudness.go), and the boost
+	// each person picked for a title, played again next time.
+	`CREATE TABLE loudness (
+		item_id     BIGINT PRIMARY KEY REFERENCES items(id) ON DELETE CASCADE,
+		file_key    TEXT NOT NULL, -- the file and meter version measured, see MediaKey
+		lufs        DOUBLE PRECISION, -- integrated loudness; NULL when the sound couldn't be measured
+		measured_at BIGINT NOT NULL
+	)`,
+	"ALTER TABLE track_choices ADD COLUMN boost TEXT NOT NULL DEFAULT ''",
+	// 151–152: each person's Trakt sign-in, and what Matinee last knew was
 	// on their Trakt account, so sync can tell which side changed (see
 	// trakt.go).
 	`CREATE TABLE trakt_accounts (

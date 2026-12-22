@@ -93,7 +93,8 @@
     "resetPoster": "Otomatik posteri kullan",
     "markWatched": "İzlendi olarak işaretle",
     "markUnwatched": "İzlenmedi olarak işaretle",
-    "notFound": "Başlık bulunamadı"
+    "notFound": "Başlık bulunamadı",
+    "shuffleHint": "Bölümleri rastgele sırayla, durmadan oynatır. İzlemeye devam et ve Sıradaki olduğu gibi kalır."
   },
   "row": {
     "back": "Geri kaydır",
@@ -445,6 +446,7 @@
       "credits": "{{title}} içinde jenerik aranıyor",
       "thumbnails": "{{title}} için önizlemeler hazırlanıyor",
       "gapless": "{{album}} albümünde şarkı arası boşluklar dinleniyor",
+      "loudness": "{{title}} ses seviyesi ölçülüyor",
       "working": "Çalışıyor",
       "waiting": "Oynatmanın bitmesi bekleniyor",
       "slowDisk": "Dosyalar yavaş okunuyor; birkaç dakika dinleniyor",
@@ -846,7 +848,16 @@
       "binge": "Geri sayımı atla",
       "bingeHint": "Jenerik başladığında doğrudan sonraki bölüme geç. Hiçbir şeye dokunmadan art arda üç bölümden sonra hâlâ izleyip izlemediğin sorulur.",
       "skipIntros": "Girişleri atla",
-      "skipIntrosHint": "Bir dizinin girişini, Girişi atla düğmesi göstermek yerine kendiliğinden atlar."
+      "skipIntrosHint": "Bir dizinin girişini, Girişi atla düğmesi göstermek yerine kendiliğinden atlar.",
+      "suggestPicks": "Filmlerin sonunda bir şey öner",
+      "suggestPicksHint": "Bir filmin jeneriği başladığında kitaplığından birkaç film gösterir, önce serinin sonraki filmini.",
+      "spoilers": "Spoiler’ları gizle",
+      "spoilersHint": "Henüz izlemediğiniz bölümler için, her cihazda. Yalnızca birini görmek için onda Göster’e basın.",
+      "spoilersMode": {
+        "off": "Kapalı",
+        "pictures": "Resimleri bulanıklaştır",
+        "all": "Resimleri bulanıklaştır, başlıkları ve açıklamaları gizle"
+      }
     },
     "trailers": {
       "title": "Fragmanlar",
@@ -1203,6 +1214,10 @@
       "button": "Varsayılana sıfırla",
       "confirm": "Ayarlarınız varsayılana sıfırlansın mı? Bu geri alınamaz.",
       "confirmAdmin": "Sunucunun ve sizin ayarlarınız varsayılana sıfırlansın mı? Kitaplıklar, kişiler, anahtarlar ve bağlantılar kalır. Bu geri alınamaz."
+    },
+    "homePage": {
+      "hideWatched": "Son eklenenlerde izlediklerimi gizle",
+      "hideWatchedHint": "İzlediğiniz filmleri ve izlemediğiniz bir bölüm gelene kadar dizileri göstermez. Müzik, sesli kitaplar ve podcast’ler olduğu gibi kalır."
     }
   },
   "language": {
@@ -1961,5 +1976,49 @@
     "unavailable": "Başka bir cihazda oynatmak için oturum açın.",
     "sent": "{{name}} üzerinde oynatılıyor",
     "failed": "{{name}} üzerinde oynatılamadı"
+  },
+  "spoilers": {
+    "episodeN": "{{n}}. bölüm",
+    "episode": "Bölüm",
+    "reveal": "Göster",
+    "revealHint": "Bu bölümün resmini ve ayrıntılarını göster"
+  },
+  "playSomething": {
+    "button": "Bir şey oynat",
+    "title": "Buna ne dersiniz?",
+    "length": "Süre",
+    "anyLength": "Herhangi bir süre",
+    "under2h": "2 saatten kısa",
+    "under90m": "90 dakikadan kısa",
+    "under45m": "45 dakikadan kısa",
+    "notThisOne": "Bu olmasın",
+    "noMore": "Uyan her şey bu kadar. Baştan başlayın ya da başka bir süre deneyin.",
+    "nothing": "Burada henüz başlamadığınız bir şey yok.",
+    "startOver": "Baştan başla"
+  },
+  "messages": {
+    "title": "Mesajlar",
+    "hint": "Sunucudaki herkese kesinti ya da haberleri bildirin. Ana sayfada herkesin kapatabileceği bir afiş olarak ve zil altında görünür.",
+    "text": "Mesaj",
+    "placeholder": "Sunucu cumartesi sabahı disk değişimi için kapalı olacak.",
+    "audience": "Kimler görür",
+    "audiences": {
+      "everyone": "Herkes",
+      "household": "Ev halkı",
+      "friends": "Arkadaşlar"
+    },
+    "ends": "Bitiş (isteğe bağlı)",
+    "kids": "Çocuk profilleri de görsün",
+    "post": "Mesajı yayınla",
+    "takeDown": "Kaldır",
+    "until": "{{when}} tarihine kadar",
+    "untilTakenDown": "kaldırılana kadar",
+    "withKids": "çocuklar da",
+    "autoTitle": "Güncelleme ve yeniden başlatmalarda herkese bildir",
+    "autoHint": "Sunucu güncelleme kurarken ya da yeniden başlarken kendiliğinden 15 dakikalık bir mesaj yayınlar.",
+    "autoUpdate": "Sunucu bir güncelleme kuruyor. Bir iki dakika içinde geri gelir.",
+    "autoRestart": "Sunucu yeniden başlıyor. Bir iki dakika içinde geri gelir.",
+    "from": "Gönderen: {{name}}",
+    "dismiss": "Kapat"
   }
 }

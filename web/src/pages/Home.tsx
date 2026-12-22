@@ -7,6 +7,8 @@ import { ComingSoonRow } from '../components/Arr'
 import { OnItsWayRow } from '../components/BoxOffice'
 import { PosterCard } from '../components/Card'
 import { Hero } from '../components/Hero'
+import { PlaySomethingButton } from '../components/PlaySomething'
+import { MessageBanners } from '../components/Messages'
 import { Row, RowItem } from '../components/Row'
 import { useLibraries } from '../components/Shell'
 import { Button, EmptyState } from '../components/ui'
@@ -47,8 +49,14 @@ export default function Home() {
 
   return (
     <div className="space-y-10">
+      <MessageBanners />
       {featured && (
         <Hero item={featured} onRemove={featured === data.continueWatching[0] ? () => hide.mutate(featured.id) : undefined} />
+      )}
+      {data.recentlyAdded.some((i) => i.kind === 'movie' || i.kind === 'show') && (
+        <div className={featured ? '-mt-6' : ''}>
+          <PlaySomethingButton />
+        </div>
       )}
       {data.continueWatching.length > 0 && (
         <Row title={t('home.continueWatching')} more={rowLink('continueWatching')} hasMore={data.more?.continueWatching} wide>

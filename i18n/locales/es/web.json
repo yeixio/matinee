@@ -93,7 +93,8 @@
     "resetPoster": "Usar el póster automático",
     "markWatched": "Marcar como visto",
     "markUnwatched": "Marcar como no visto",
-    "notFound": "Título no encontrado"
+    "notFound": "Título no encontrado",
+    "shuffleHint": "Reproduce los episodios en orden aleatorio, sin parar. Seguir viendo y A continuación no cambian."
   },
   "row": {
     "back": "Desplazar atrás",
@@ -450,6 +451,7 @@
       "credits": "Buscando los créditos finales en {{title}}",
       "thumbnails": "Creando vistas previas de la barra para {{title}}",
       "gapless": "Escuchando si hay pausas entre canciones en {{album}}",
+      "loudness": "Midiendo el volumen de {{title}}",
       "working": "Trabajando",
       "waiting": "Esperando a que termine la reproducción",
       "slowDisk": "Los archivos tardan en leerse; descansando unos minutos",
@@ -852,7 +854,16 @@
       "binge": "Saltar la cuenta atrás",
       "bingeHint": "Pasa directamente al siguiente episodio cuando empiezan los créditos. Tras tres seguidos sin tocar nada, se te pregunta si sigues viendo.",
       "skipIntros": "Saltar intros",
-      "skipIntrosHint": "Salta la intro de una serie automáticamente, en lugar de mostrar el botón Saltar intro."
+      "skipIntrosHint": "Salta la intro de una serie automáticamente, en lugar de mostrar el botón Saltar intro.",
+      "suggestPicks": "Sugerir algo al final de las películas",
+      "suggestPicksHint": "Cuando empiezan los créditos de una película, muestra algunos títulos de tu biblioteca, primero la siguiente película de la saga.",
+      "spoilers": "Ocultar spoilers",
+      "spoilersHint": "Para los episodios que aún no has visto, en todos tus dispositivos. Pulsa Mostrar en uno para ver solo ese.",
+      "spoilersMode": {
+        "off": "Desactivado",
+        "pictures": "Difuminar imágenes",
+        "all": "Difuminar imágenes y ocultar títulos y descripciones"
+      }
     },
     "trailers": {
       "title": "Tráileres",
@@ -1209,6 +1220,10 @@
       "button": "Restablecer valores predeterminados",
       "confirm": "¿Restablecer tus ajustes a los valores predeterminados? No se puede deshacer.",
       "confirmAdmin": "¿Restablecer los ajustes del servidor y los tuyos a los valores predeterminados? Bibliotecas, personas, claves y conexiones se mantienen. No se puede deshacer."
+    },
+    "homePage": {
+      "hideWatched": "Ocultar lo visto en Añadido recientemente",
+      "hideWatchedHint": "Deja fuera las películas que has visto y las series hasta que llegue un episodio que no hayas visto. La música, los audiolibros y los pódcasts no cambian."
     }
   },
   "language": {
@@ -1975,5 +1990,49 @@
     "unavailable": "Inicia sesión para reproducir en otro dispositivo.",
     "sent": "Reproduciendo en {{name}}",
     "failed": "No se pudo reproducir en {{name}}"
+  },
+  "spoilers": {
+    "episodeN": "Episodio {{n}}",
+    "episode": "Episodio",
+    "reveal": "Mostrar",
+    "revealHint": "Mostrar la imagen y los detalles de este episodio"
+  },
+  "playSomething": {
+    "button": "Pon algo",
+    "title": "¿Qué tal esto?",
+    "length": "Duración",
+    "anyLength": "Cualquier duración",
+    "under2h": "Menos de 2 horas",
+    "under90m": "Menos de 90 minutos",
+    "under45m": "Menos de 45 minutos",
+    "notThisOne": "Esto no",
+    "noMore": "Eso es todo lo que encaja. Empieza de nuevo o prueba otra duración.",
+    "nothing": "No hay nada aquí que no hayas empezado.",
+    "startOver": "Empezar de nuevo"
+  },
+  "messages": {
+    "title": "Mensajes",
+    "hint": "Avisa a todos en el servidor de cortes o novedades. Aparece como un aviso en Inicio que cada persona puede cerrar, y en la campana.",
+    "text": "Mensaje",
+    "placeholder": "El servidor estará caído el sábado por la mañana por un cambio de disco.",
+    "audience": "Quién lo ve",
+    "audiences": {
+      "everyone": "Todos",
+      "household": "Hogar",
+      "friends": "Amigos"
+    },
+    "ends": "Termina (opcional)",
+    "kids": "Los perfiles infantiles también lo ven",
+    "post": "Publicar mensaje",
+    "takeDown": "Retirar",
+    "until": "hasta el {{when}}",
+    "untilTakenDown": "hasta que se retire",
+    "withKids": "también niños",
+    "autoTitle": "Avisar a todos durante actualizaciones y reinicios",
+    "autoHint": "Publica un mensaje por sí solo durante 15 minutos mientras el servidor instala una actualización o se reinicia.",
+    "autoUpdate": "El servidor está instalando una actualización. Volverá en un par de minutos.",
+    "autoRestart": "El servidor se está reiniciando. Volverá en un par de minutos.",
+    "from": "De {{name}}",
+    "dismiss": "Cerrar"
   }
 }

@@ -15,6 +15,7 @@ func TestMigrateFromVersion1(t *testing.T) {
 	}
 	ctx := context.Background()
 	for _, q := range []string{
+		"DROP TABLE loudness",
 		"DROP TABLE end_credits",
 		"DROP TABLE item_scores",
 		"DROP TABLE trakt_accounts",

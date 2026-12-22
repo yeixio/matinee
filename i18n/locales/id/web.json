@@ -93,7 +93,8 @@
     "resetPoster": "Gunakan poster otomatis",
     "markWatched": "Tandai sudah ditonton",
     "markUnwatched": "Tandai belum ditonton",
-    "notFound": "Judul tidak ditemukan"
+    "notFound": "Judul tidak ditemukan",
+    "shuffleHint": "Putar episode dalam urutan acak, terus-menerus. Lanjutkan menonton dan Berikutnya tetap seperti biasa."
   },
   "row": {
     "back": "Gulir mundur",
@@ -440,6 +441,7 @@
       "credits": "Mencari kredit akhir di {{title}}",
       "thumbnails": "Membuat pratinjau bilah untuk {{title}}",
       "gapless": "Mendengarkan jeda antar lagu di {{album}}",
+      "loudness": "Mengukur kerasnya {{title}}",
       "working": "Bekerja",
       "waiting": "Menunggu pemutaran selesai",
       "slowDisk": "File lambat dibaca; istirahat beberapa menit",
@@ -840,7 +842,16 @@
       "binge": "Lewati hitung mundur",
       "bingeHint": "Langsung ke episode berikutnya saat kredit dimulai. Setelah tiga berturut-turut tanpa menyentuh apa pun, kamu akan ditanya apakah masih menonton.",
       "skipIntros": "Lewati intro otomatis",
-      "skipIntrosHint": "Melewati intro serial dengan sendirinya, alih-alih menampilkan tombol Lewati intro."
+      "skipIntrosHint": "Melewati intro serial dengan sendirinya, alih-alih menampilkan tombol Lewati intro.",
+      "suggestPicks": "Sarankan sesuatu di akhir film",
+      "suggestPicksHint": "Saat kredit film dimulai, tampilkan beberapa judul dari pustakamu, dimulai dari film berikutnya dalam serinya.",
+      "spoilers": "Sembunyikan spoiler",
+      "spoilersHint": "Untuk episode yang belum ditonton, di semua perangkat. Tekan Tampilkan pada satu episode untuk melihat episode itu saja.",
+      "spoilersMode": {
+        "off": "Mati",
+        "pictures": "Buramkan gambar",
+        "all": "Buramkan gambar, sembunyikan judul dan deskripsi"
+      }
     },
     "trailers": {
       "title": "Trailer",
@@ -1197,6 +1208,10 @@
       "button": "Kembalikan ke bawaan",
       "confirm": "Kembalikan pengaturan Anda ke bawaan? Ini tidak bisa dibatalkan.",
       "confirmAdmin": "Kembalikan pengaturan server dan milik Anda ke bawaan? Pustaka, orang, kunci, dan koneksi tetap ada. Ini tidak bisa dibatalkan."
+    },
+    "homePage": {
+      "hideWatched": "Sembunyikan yang sudah ditonton di Baru ditambahkan",
+      "hideWatchedHint": "Film yang sudah ditonton tidak ditampilkan, begitu pula acara sampai ada episode yang belum ditonton. Musik, buku audio, dan podcast tetap seperti biasa."
     }
   },
   "language": {
@@ -1947,5 +1962,49 @@
     "unavailable": "Masuk untuk memutar di perangkat lain.",
     "sent": "Memutar di {{name}}",
     "failed": "Tidak dapat memutar di {{name}}"
+  },
+  "spoilers": {
+    "episodeN": "Episode {{n}}",
+    "episode": "Episode",
+    "reveal": "Tampilkan",
+    "revealHint": "Tampilkan gambar dan detail episode ini"
+  },
+  "playSomething": {
+    "button": "Putar sesuatu",
+    "title": "Bagaimana kalau ini?",
+    "length": "Durasi",
+    "anyLength": "Durasi apa saja",
+    "under2h": "Kurang dari 2 jam",
+    "under90m": "Kurang dari 90 menit",
+    "under45m": "Kurang dari 45 menit",
+    "notThisOne": "Jangan yang ini",
+    "noMore": "Itu semua yang cocok. Mulai lagi, atau coba durasi lain.",
+    "nothing": "Tidak ada yang belum Anda mulai di sini.",
+    "startOver": "Mulai lagi"
+  },
+  "messages": {
+    "title": "Pesan",
+    "hint": "Beri tahu semua orang di server tentang gangguan atau kabar terbaru. Muncul sebagai banner di Beranda yang bisa ditutup masing-masing, dan di bawah lonceng.",
+    "text": "Pesan",
+    "placeholder": "Server mati Sabtu pagi untuk penggantian disk.",
+    "audience": "Siapa yang melihat",
+    "audiences": {
+      "everyone": "Semua orang",
+      "household": "Rumah tangga",
+      "friends": "Teman"
+    },
+    "ends": "Berakhir (opsional)",
+    "kids": "Profil anak juga melihatnya",
+    "post": "Kirim pesan",
+    "takeDown": "Turunkan",
+    "until": "sampai {{when}}",
+    "untilTakenDown": "sampai diturunkan",
+    "withKids": "anak-anak juga",
+    "autoTitle": "Beri tahu semua orang saat pembaruan dan mulai ulang",
+    "autoHint": "Memasang pesan sendiri selama 15 menit saat server memasang pembaruan atau memulai ulang.",
+    "autoUpdate": "Server sedang memasang pembaruan. Seharusnya kembali dalam satu atau dua menit.",
+    "autoRestart": "Server sedang dimulai ulang. Seharusnya kembali dalam satu atau dua menit.",
+    "from": "Dari {{name}}",
+    "dismiss": "Tutup"
   }
 }

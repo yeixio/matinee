@@ -88,13 +88,17 @@ func (s *Server) fullRow(ctx context.Context, u store.User, id string) (HomeRow,
 		row.Title = "New episodes"
 		row.Items, err = s.Store.NewEpisodes(ctx, u.ID, today().AddDate(0, 0, -newEpisodeDays).Unix(), rowAllItems)
 	case rowRecent:
+		var choices homePrefs
+		if choices, err = s.homeChoices(ctx, u.ID); err != nil {
+			break
+		}
 		if arg == "" {
 			row.Title = "Recently added"
-			row.Items, err = s.Store.RecentlyAdded(ctx, u.ID, rowAllItems)
+			row.Items, err = s.Store.RecentlyAdded(ctx, u.ID, rowAllItems, choices.HideWatchedRecent)
 			break
 		}
 		row.Title, row.Kind = recentRowTitles[arg], arg
-		row.Items, err = s.Store.RecentlyAddedOf(ctx, u.ID, arg, rowAllItems)
+		row.Items, err = s.Store.RecentlyAddedOf(ctx, u.ID, arg, rowAllItems, choices.HideWatchedRecent)
 	case rowReleases:
 		row.Title = "New releases"
 		row.Items, err = s.Store.NewReleases(ctx, u.ID, today().Year()-newReleaseYrs+1, rowAllItems)

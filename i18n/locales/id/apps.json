@@ -195,6 +195,8 @@
     "bingeHint": "Langsung lanjut ke episode berikutnya. Setelah tiga berturut-turut tanpa menyentuh apa pun, kami bertanya apakah Anda masih menonton",
     "skipIntros": "Lewati intro otomatis",
     "skipIntrosHint": "Melewati intro serial dengan sendirinya, alih-alih menampilkan tombol Lewati intro",
+    "suggestPicks": "Sarankan sesuatu di akhir film",
+    "suggestPicksHint": "Saat kredit film dimulai, tampilkan beberapa judul dari pustakamu, dimulai dari film berikutnya dalam serinya",
     "app": "Matinee {{version}}",
     "appBuild": "Matinee {{version}} (build {{build}})",
     "server": "Server {{version}}",

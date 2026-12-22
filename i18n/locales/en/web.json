@@ -93,7 +93,8 @@
     "resetPoster": "Use the automatic poster",
     "markWatched": "Mark as watched",
     "markUnwatched": "Mark as unwatched",
-    "notFound": "Title not found"
+    "notFound": "Title not found",
+    "shuffleHint": "Play the episodes in random order, on and on. Continue watching and Up next stay as they are."
   },
   "row": {
     "back": "Scroll back",
@@ -445,6 +446,7 @@
       "credits": "Looking for end credits in {{title}}",
       "thumbnails": "Making seek bar previews for {{title}}",
       "gapless": "Listening for gaps between songs on {{album}}",
+      "loudness": "Measuring how loud {{title}} is",
       "working": "Working",
       "waiting": "Waiting for playback to finish",
       "slowDisk": "Files are slow to read; resting for a few minutes",
@@ -857,7 +859,16 @@
       "binge": "Skip the countdown",
       "bingeHint": "Go straight into the next episode when the credits start. After three in a row without touching anything, you’re asked if you’re still watching.",
       "skipIntros": "Skip intros",
-      "skipIntrosHint": "Jump past a show’s intro by itself, instead of offering a Skip intro button."
+      "skipIntrosHint": "Jump past a show’s intro by itself, instead of offering a Skip intro button.",
+      "suggestPicks": "Suggest something at the end of movies",
+      "suggestPicksHint": "When a movie’s credits start, show a few titles from your library, with the next film in its series first.",
+      "spoilers": "Hide spoilers",
+      "spoilersHint": "For episodes you haven’t watched yet, on every device. Press Show on one to see just that one.",
+      "spoilersMode": {
+        "off": "Off",
+        "pictures": "Blur pictures",
+        "all": "Blur pictures, hide titles and descriptions"
+      }
     },
     "trailers": {
       "title": "Trailers",
@@ -1203,6 +1214,10 @@
       "button": "Reset to default",
       "confirm": "Reset your settings to their defaults? This can’t be undone.",
       "confirmAdmin": "Reset the server’s settings and your own to their defaults? Libraries, people, keys and connections stay. This can’t be undone."
+    },
+    "homePage": {
+      "hideWatched": "Hide watched in Recently added",
+      "hideWatchedHint": "Leave out movies you’ve watched, and shows until an episode you haven’t seen comes in. Music, audiobooks and podcasts stay as they are."
     }
   },
   "language": {
@@ -1961,5 +1976,49 @@
     "unavailable": "Sign in to play on another device.",
     "sent": "Playing on {{name}}",
     "failed": "Couldn't play on {{name}}"
+  },
+  "spoilers": {
+    "episodeN": "Episode {{n}}",
+    "episode": "Episode",
+    "reveal": "Show",
+    "revealHint": "Show this episode’s picture and details"
+  },
+  "playSomething": {
+    "button": "Play something",
+    "title": "How about this?",
+    "length": "Length",
+    "anyLength": "Any length",
+    "under2h": "Under 2 hours",
+    "under90m": "Under 90 minutes",
+    "under45m": "Under 45 minutes",
+    "notThisOne": "Not this one",
+    "noMore": "That’s everything that fits. Start over, or try another length.",
+    "nothing": "There’s nothing here you haven’t started yet.",
+    "startOver": "Start over"
+  },
+  "messages": {
+    "title": "Messages",
+    "hint": "Tell everyone on the server about downtime or news. It shows as a banner on Home that each person can dismiss, and under the bell.",
+    "text": "Message",
+    "placeholder": "The server is down Saturday morning for a disk swap.",
+    "audience": "Who sees it",
+    "audiences": {
+      "everyone": "Everyone",
+      "household": "Household",
+      "friends": "Friends"
+    },
+    "ends": "Ends (optional)",
+    "kids": "Kids profiles see it too",
+    "post": "Post message",
+    "takeDown": "Take down",
+    "until": "until {{when}}",
+    "untilTakenDown": "until taken down",
+    "withKids": "kids too",
+    "autoTitle": "Tell everyone during updates and restarts",
+    "autoHint": "Puts up a message by itself while the server installs an update or restarts, for 15 minutes.",
+    "autoUpdate": "The server is installing an update. It should be back in a minute or two.",
+    "autoRestart": "The server is restarting. It should be back in a minute or two.",
+    "from": "From {{name}}",
+    "dismiss": "Dismiss"
   }
 }

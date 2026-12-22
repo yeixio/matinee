@@ -788,5 +788,26 @@
   },
   "notifications": {
     "repeated": "{{times}}×, pertama {{first}}"
+  },
+  "volumeBoost": {
+    "title": "Penguat volume",
+    "hint": "Membuat film dan serial yang pelan jadi lebih keras, tanpa distorsi.",
+    "off": "Mati",
+    "auto": "Otomatis",
+    "autoHint": "Menaikkan judul yang pelan ke tingkat normal dan membiarkan yang keras apa adanya.",
+    "db": "+{{db}} dB",
+    "settingHint": "Pengaturan awal video. Penguatan yang kamu pilih saat menonton disimpan untuk judul atau serial itu."
+  },
+  "spoilers": {
+    "title": "Sembunyikan spoiler",
+    "hint": "Untuk episode yang belum Anda tonton. Anda tetap bisa menampilkan salah satunya.",
+    "off": "Mati",
+    "pictures": "Buramkan gambar",
+    "all": "Buramkan gambar, sembunyikan judul dan deskripsi",
+    "episode": "Episode {{number}}",
+    "episodeNoNumber": "Episode",
+    "show": "Tampilkan",
+    "showLabel": "Tampilkan episode ini",
+    "hidden": "Deskripsi disembunyikan sampai Anda menontonnya."
   }
 }

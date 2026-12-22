@@ -93,7 +93,8 @@
     "resetPoster": "Użyj automatycznego plakatu",
     "markWatched": "Oznacz jako obejrzane",
     "markUnwatched": "Oznacz jako nieobejrzane",
-    "notFound": "Nie znaleziono tytułu"
+    "notFound": "Nie znaleziono tytułu",
+    "shuffleHint": "Odtwarza odcinki w losowej kolejności, bez końca. Oglądaj dalej i Następny pozostają bez zmian."
   },
   "row": {
     "back": "Przewiń wstecz",
@@ -455,6 +456,7 @@
       "credits": "Szukanie napisów końcowych w {{title}}",
       "thumbnails": "Tworzenie podglądów paska dla {{title}}",
       "gapless": "Sprawdza przerwy między utworami na {{album}}",
+      "loudness": "Mierzenie głośności: {{title}}",
       "working": "Pracuje",
       "waiting": "Czeka na koniec odtwarzania",
       "slowDisk": "Pliki czytają się wolno; przerwa na kilka minut",
@@ -858,7 +860,16 @@
       "binge": "Pomiń odliczanie",
       "bingeHint": "Przejdź od razu do następnego odcinka, gdy zaczynają się napisy końcowe. Po trzech z rzędu bez dotykania niczego pojawi się pytanie, czy nadal oglądasz.",
       "skipIntros": "Pomijaj czołówki",
-      "skipIntrosHint": "Automatycznie przeskakuje czołówkę serialu zamiast pokazywać przycisk Pomiń czołówkę."
+      "skipIntrosHint": "Automatycznie przeskakuje czołówkę serialu zamiast pokazywać przycisk Pomiń czołówkę.",
+      "suggestPicks": "Proponuj coś na koniec filmów",
+      "suggestPicksHint": "Gdy zaczynają się napisy końcowe filmu, pokaż kilka tytułów z biblioteki, najpierw kolejny film z serii.",
+      "spoilers": "Ukryj spoilery",
+      "spoilersHint": "Dla odcinków, których jeszcze nie obejrzano, na każdym urządzeniu. Naciśnij Pokaż przy odcinku, aby zobaczyć tylko ten.",
+      "spoilersMode": {
+        "off": "Wyłączone",
+        "pictures": "Rozmyj obrazy",
+        "all": "Rozmyj obrazy, ukryj tytuły i opisy"
+      }
     },
     "trailers": {
       "title": "Zwiastuny",
@@ -1215,6 +1226,10 @@
       "button": "Przywróć domyślne",
       "confirm": "Przywrócić twoje ustawienia domyślne? Tego nie można cofnąć.",
       "confirmAdmin": "Przywrócić domyślne ustawienia serwera i twoje? Biblioteki, osoby, klucze i połączenia zostaną. Tego nie można cofnąć."
+    },
+    "homePage": {
+      "hideWatched": "Ukryj obejrzane w Ostatnio dodanych",
+      "hideWatchedHint": "Pomija obejrzane filmy, a seriale do czasu pojawienia się nieobejrzanego odcinka. Muzyka, audiobooki i podcasty pozostają bez zmian."
     }
   },
   "language": {
@@ -1989,5 +2004,49 @@
     "unavailable": "Zaloguj się, aby odtwarzać na innym urządzeniu.",
     "sent": "Odtwarzanie na {{name}}",
     "failed": "Nie udało się odtworzyć na {{name}}"
+  },
+  "spoilers": {
+    "episodeN": "Odcinek {{n}}",
+    "episode": "Odcinek",
+    "reveal": "Pokaż",
+    "revealHint": "Pokaż obraz i szczegóły tego odcinka"
+  },
+  "playSomething": {
+    "button": "Włącz coś",
+    "title": "Może to?",
+    "length": "Długość",
+    "anyLength": "Dowolna długość",
+    "under2h": "Poniżej 2 godzin",
+    "under90m": "Poniżej 90 minut",
+    "under45m": "Poniżej 45 minut",
+    "notThisOne": "Nie to",
+    "noMore": "To wszystko, co pasuje. Zacznij od nowa albo wybierz inną długość.",
+    "nothing": "Nie ma tu nic, czego jeszcze nie zaczęto.",
+    "startOver": "Zacznij od nowa"
+  },
+  "messages": {
+    "title": "Wiadomości",
+    "hint": "Powiadom wszystkich na serwerze o przerwie lub nowościach. Wiadomość pojawi się jako baner na stronie głównej, który każdy może zamknąć, oraz pod dzwonkiem.",
+    "text": "Wiadomość",
+    "placeholder": "W sobotę rano serwer będzie wyłączony z powodu wymiany dysku.",
+    "audience": "Kto ją zobaczy",
+    "audiences": {
+      "everyone": "Wszyscy",
+      "household": "Domownicy",
+      "friends": "Znajomi"
+    },
+    "ends": "Koniec (opcjonalnie)",
+    "kids": "Widoczna też w profilach dzieci",
+    "post": "Opublikuj wiadomość",
+    "takeDown": "Usuń",
+    "until": "do {{when}}",
+    "untilTakenDown": "do czasu usunięcia",
+    "withKids": "także dzieci",
+    "autoTitle": "Powiadamiaj wszystkich podczas aktualizacji i restartów",
+    "autoHint": "Sam publikuje wiadomość na 15 minut, gdy serwer instaluje aktualizację lub się restartuje.",
+    "autoUpdate": "Serwer instaluje aktualizację. Powinien wrócić za minutę lub dwie.",
+    "autoRestart": "Serwer się restartuje. Powinien wrócić za minutę lub dwie.",
+    "from": "Od: {{name}}",
+    "dismiss": "Zamknij"
   }
 }

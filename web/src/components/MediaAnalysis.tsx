@@ -12,7 +12,7 @@ export function MediaAnalysis() {
   const { data: st } = useQuery({
     queryKey: ['analysis'],
     queryFn: api.analysis,
-    refetchInterval: (q) => (['analyzing', 'intros', 'credits', 'gapless', 'thumbnails', 'waiting'].includes(q.state.data?.state ?? '') ? 3000 : 30_000),
+    refetchInterval: (q) => (['analyzing', 'intros', 'credits', 'gapless', 'loudness', 'thumbnails', 'waiting'].includes(q.state.data?.state ?? '') ? 3000 : 30_000),
   })
   const setMode = useMutation({
     mutationFn: api.setAnalysisMode,
@@ -41,6 +41,7 @@ export function MediaAnalysis() {
     intros: t('analysis.state.intros', { season: st.current ?? '' }),
     credits: t('analysis.state.credits', { title: st.current ?? '' }),
     gapless: t('analysis.state.gapless', { album: st.current ?? '' }),
+    loudness: t('analysis.state.loudness', { title: st.current ?? '' }),
     thumbnails: t('analysis.state.thumbnails', { title: st.current ?? '' }),
     waiting: t('analysis.state.waiting'),
     slowDisk: t('analysis.state.slowDisk'),

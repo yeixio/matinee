@@ -195,6 +195,8 @@
     "bingeHint": "Rögtön a következő epizód indul. Három egymás utáni után, ha semmihez sem nyúltál, megkérdezzük, nézed-e még",
     "skipIntros": "Bevezetők átugrása",
     "skipIntrosHint": "Magától átugorja a sorozat bevezetőjét, ahelyett hogy a Bevezető átugrása gombot mutatná",
+    "suggestPicks": "Ajánlás a filmek végén",
+    "suggestPicksHint": "Amikor egy film stáblistája elindul, néhány cím megjelenik a könyvtáradból, elöl a sorozat következő filmjével",
     "app": "Matinee {{version}}",
     "appBuild": "Matinee {{version}} ({{build}}. build)",
     "server": "Szerver {{version}}",

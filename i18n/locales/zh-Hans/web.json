@@ -93,7 +93,8 @@
     "resetPoster": "使用自动海报",
     "markWatched": "标记为已看",
     "markUnwatched": "标记为未看",
-    "notFound": "找不到此作品"
+    "notFound": "找不到此作品",
+    "shuffleHint": "按随机顺序不停播放各集。“继续观看”和“接下来”保持不变。"
   },
   "row": {
     "back": "向前滚动",
@@ -440,6 +441,7 @@
       "credits": "正在查找 {{title}} 的片尾",
       "thumbnails": "正在为 {{title}} 生成预览图",
       "gapless": "正在检查 {{album}} 的歌曲间隙",
+      "loudness": "正在测量 {{title}} 的音量",
       "working": "工作中",
       "waiting": "正在等待播放结束",
       "slowDisk": "文件读取较慢，休息几分钟",
@@ -840,7 +842,16 @@
       "binge": "跳过倒计时",
       "bingeHint": "片尾字幕一开始就直接进入下一集。连续三集没有任何操作后，会询问你是否还在看。",
       "skipIntros": "自动跳过片头",
-      "skipIntrosHint": "自动跳过剧集片头，而不是显示“跳过片头”按钮。"
+      "skipIntrosHint": "自动跳过剧集片头，而不是显示“跳过片头”按钮。",
+      "suggestPicks": "在电影结尾推荐内容",
+      "suggestPicksHint": "电影片尾字幕开始时，显示媒体库中的几部作品，系列的下一部排在最前。",
+      "spoilers": "隐藏剧透",
+      "spoilersHint": "适用于你还没看的剧集，在所有设备上生效。点某一集的“显示”即可只看那一集。",
+      "spoilersMode": {
+        "off": "关闭",
+        "pictures": "模糊图片",
+        "all": "模糊图片，隐藏标题和简介"
+      }
     },
     "trailers": {
       "title": "预告片",
@@ -1197,6 +1208,10 @@
       "button": "恢复默认设置",
       "confirm": "要将你的设置恢复为默认吗？此操作无法撤销。",
       "confirmAdmin": "要将服务器和你的设置恢复为默认吗？媒体库、用户、密钥和连接会保留。此操作无法撤销。"
+    },
+    "homePage": {
+      "hideWatched": "在“最近添加”中隐藏已看过的",
+      "hideWatchedHint": "不显示你看过的电影；剧集要等有你没看过的新集才显示。音乐、有声书和播客不受影响。"
     }
   },
   "language": {
@@ -1947,5 +1962,49 @@
     "unavailable": "登录后才能在其他设备上播放。",
     "sent": "正在 {{name}} 上播放",
     "failed": "无法在 {{name}} 上播放"
+  },
+  "spoilers": {
+    "episodeN": "第 {{n}} 集",
+    "episode": "剧集",
+    "reveal": "显示",
+    "revealHint": "显示这一集的图片和详情"
+  },
+  "playSomething": {
+    "button": "随便放点什么",
+    "title": "看看这个怎么样？",
+    "length": "时长",
+    "anyLength": "不限时长",
+    "under2h": "2 小时以内",
+    "under90m": "90 分钟以内",
+    "under45m": "45 分钟以内",
+    "notThisOne": "换一个",
+    "noMore": "符合条件的都在这里了。重新开始，或者换个时长试试。",
+    "nothing": "这里没有你还没开始看的内容。",
+    "startOver": "重新开始"
+  },
+  "messages": {
+    "title": "消息",
+    "hint": "告诉服务器上的所有人停机或新消息。它会作为横幅显示在主页上（每个人都可以关闭），也会出现在铃铛里。",
+    "text": "消息",
+    "placeholder": "周六上午服务器停机更换硬盘。",
+    "audience": "谁能看到",
+    "audiences": {
+      "everyone": "所有人",
+      "household": "家人",
+      "friends": "朋友"
+    },
+    "ends": "结束时间（可选）",
+    "kids": "儿童资料也能看到",
+    "post": "发布消息",
+    "takeDown": "撤下",
+    "until": "至 {{when}}",
+    "untilTakenDown": "直到撤下",
+    "withKids": "包括儿童",
+    "autoTitle": "更新和重启时通知所有人",
+    "autoHint": "服务器安装更新或重启时，自动发布一条消息，持续 15 分钟。",
+    "autoUpdate": "服务器正在安装更新，一两分钟后就会恢复。",
+    "autoRestart": "服务器正在重启，一两分钟后就会恢复。",
+    "from": "来自 {{name}}",
+    "dismiss": "关闭"
   }
 }

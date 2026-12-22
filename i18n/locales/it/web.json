@@ -93,7 +93,8 @@
     "resetPoster": "Usa la locandina automatica",
     "markWatched": "Segna come visto",
     "markUnwatched": "Segna come non visto",
-    "notFound": "Titolo non trovato"
+    "notFound": "Titolo non trovato",
+    "shuffleHint": "Riproduce gli episodi in ordine casuale, di continuo. Continua a guardare e Prossimo restano come sono."
   },
   "row": {
     "back": "Scorri indietro",
@@ -450,6 +451,7 @@
       "credits": "Ricerca dei titoli di coda in {{title}}",
       "thumbnails": "Creazione delle anteprime della barra per {{title}}",
       "gapless": "Ascolta se ci sono pause tra i brani di {{album}}",
+      "loudness": "Misurazione del volume di {{title}}",
       "working": "Al lavoro",
       "waiting": "In attesa della fine della riproduzione",
       "slowDisk": "I file sono lenti da leggere; pausa di qualche minuto",
@@ -852,7 +854,16 @@
       "binge": "Salta il conto alla rovescia",
       "bingeHint": "Passa subito all’episodio successivo quando iniziano i titoli di coda. Dopo tre di fila senza toccare nulla, ti viene chiesto se stai ancora guardando.",
       "skipIntros": "Salta le intro",
-      "skipIntrosHint": "Salta da solo l’intro di una serie, invece di mostrare il pulsante Salta intro."
+      "skipIntrosHint": "Salta da solo l’intro di una serie, invece di mostrare il pulsante Salta intro.",
+      "suggestPicks": "Suggerisci qualcosa alla fine dei film",
+      "suggestPicksHint": "Quando iniziano i titoli di coda di un film, mostra alcuni titoli della tua libreria, prima il film successivo della saga.",
+      "spoilers": "Nascondi spoiler",
+      "spoilersHint": "Per gli episodi che non hai ancora visto, su ogni dispositivo. Premi Mostra su uno per vedere solo quello.",
+      "spoilersMode": {
+        "off": "No",
+        "pictures": "Sfoca le immagini",
+        "all": "Sfoca le immagini, nascondi titoli e descrizioni"
+      }
     },
     "trailers": {
       "title": "Trailer",
@@ -1209,6 +1220,10 @@
       "button": "Ripristina predefiniti",
       "confirm": "Ripristinare le tue impostazioni predefinite? Non si può annullare.",
       "confirmAdmin": "Ripristinare le impostazioni del server e le tue? Librerie, persone, chiavi e connessioni restano. Non si può annullare."
+    },
+    "homePage": {
+      "hideWatched": "Nascondi i titoli visti in Aggiunti di recente",
+      "hideWatchedHint": "Esclude i film che hai visto e le serie finché non arriva un episodio che non hai visto. Musica, audiolibri e podcast restano come sono."
     }
   },
   "language": {
@@ -1975,5 +1990,49 @@
     "unavailable": "Accedi per riprodurre su un altro dispositivo.",
     "sent": "In riproduzione su {{name}}",
     "failed": "Impossibile riprodurre su {{name}}"
+  },
+  "spoilers": {
+    "episodeN": "Episodio {{n}}",
+    "episode": "Episodio",
+    "reveal": "Mostra",
+    "revealHint": "Mostra immagine e dettagli di questo episodio"
+  },
+  "playSomething": {
+    "button": "Guarda qualcosa",
+    "title": "Che ne dici di questo?",
+    "length": "Durata",
+    "anyLength": "Qualsiasi durata",
+    "under2h": "Meno di 2 ore",
+    "under90m": "Meno di 90 minuti",
+    "under45m": "Meno di 45 minuti",
+    "notThisOne": "Non questo",
+    "noMore": "È tutto ciò che corrisponde. Ricomincia o prova un’altra durata.",
+    "nothing": "Qui non c’è niente che tu non abbia già iniziato.",
+    "startOver": "Ricomincia"
+  },
+  "messages": {
+    "title": "Messaggi",
+    "hint": "Avvisa tutti sul server di interruzioni o novità. Compare come banner nella Home, che ognuno può chiudere, e sotto la campanella.",
+    "text": "Messaggio",
+    "placeholder": "Il server sarà spento sabato mattina per la sostituzione di un disco.",
+    "audience": "Chi lo vede",
+    "audiences": {
+      "everyone": "Tutti",
+      "household": "Famiglia",
+      "friends": "Amici"
+    },
+    "ends": "Termina (facoltativo)",
+    "kids": "Lo vedono anche i profili bambini",
+    "post": "Pubblica messaggio",
+    "takeDown": "Rimuovi",
+    "until": "fino al {{when}}",
+    "untilTakenDown": "finché non viene rimosso",
+    "withKids": "anche bambini",
+    "autoTitle": "Avvisa tutti durante aggiornamenti e riavvii",
+    "autoHint": "Pubblica da solo un messaggio per 15 minuti mentre il server installa un aggiornamento o si riavvia.",
+    "autoUpdate": "Il server sta installando un aggiornamento. Tornerà tra un paio di minuti.",
+    "autoRestart": "Il server si sta riavviando. Tornerà tra un paio di minuti.",
+    "from": "Da {{name}}",
+    "dismiss": "Chiudi"
   }
 }

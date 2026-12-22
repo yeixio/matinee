@@ -93,7 +93,8 @@
     "resetPoster": "使用自動海報",
     "markWatched": "標記為已看",
     "markUnwatched": "標記為未看",
-    "notFound": "找不到此作品"
+    "notFound": "找不到此作品",
+    "shuffleHint": "依隨機順序不停播放各集。「繼續觀看」和「接下來」維持不變。"
   },
   "row": {
     "back": "向前滾動",
@@ -440,6 +441,7 @@
       "credits": "正在尋找 {{title}} 的片尾",
       "thumbnails": "正在為 {{title}} 製作預覽圖",
       "gapless": "正在檢查 {{album}} 的歌曲間隙",
+      "loudness": "正在測量 {{title}} 的音量",
       "working": "工作中",
       "waiting": "正在等待播放結束",
       "slowDisk": "檔案讀取較慢，休息幾分鐘",
@@ -840,7 +842,16 @@
       "binge": "跳過倒計時",
       "bingeHint": "片尾字幕一開始就直接進入下一集。連續三集沒有任何操作後，會詢問你是否還在看。",
       "skipIntros": "自動略過片頭",
-      "skipIntrosHint": "自動略過影集片頭，而不是顯示「略過片頭」按鈕。"
+      "skipIntrosHint": "自動略過影集片頭，而不是顯示「略過片頭」按鈕。",
+      "suggestPicks": "在電影結尾推薦內容",
+      "suggestPicksHint": "電影片尾字幕開始時，顯示媒體庫中的幾部作品，系列的下一部排在最前。",
+      "spoilers": "隱藏劇透",
+      "spoilersHint": "適用於你還沒看的集數，在所有裝置上生效。點某一集的「顯示」即可只看那一集。",
+      "spoilersMode": {
+        "off": "關閉",
+        "pictures": "模糊圖片",
+        "all": "模糊圖片，隱藏標題和簡介"
+      }
     },
     "trailers": {
       "title": "預告片",
@@ -1197,6 +1208,10 @@
       "button": "恢復預設值",
       "confirm": "要將你的設定恢復為預設值嗎？此動作無法復原。",
       "confirmAdmin": "要將伺服器和你的設定恢復為預設值嗎？媒體庫、使用者、金鑰和連線會保留。此動作無法復原。"
+    },
+    "homePage": {
+      "hideWatched": "在「最近新增」中隱藏已看過的",
+      "hideWatchedHint": "不顯示你看過的電影；影集要等有你沒看過的新集才顯示。音樂、有聲書和 Podcast 不受影響。"
     }
   },
   "language": {
@@ -1947,5 +1962,49 @@
     "unavailable": "登入後才能在其他裝置上播放。",
     "sent": "正在 {{name}} 上播放",
     "failed": "無法在 {{name}} 上播放"
+  },
+  "spoilers": {
+    "episodeN": "第 {{n}} 集",
+    "episode": "集數",
+    "reveal": "顯示",
+    "revealHint": "顯示這一集的圖片和詳細資料"
+  },
+  "playSomething": {
+    "button": "隨便播點什麼",
+    "title": "看看這個怎麼樣？",
+    "length": "長度",
+    "anyLength": "不限長度",
+    "under2h": "2 小時以內",
+    "under90m": "90 分鐘以內",
+    "under45m": "45 分鐘以內",
+    "notThisOne": "換一個",
+    "noMore": "符合條件的都在這裡了。重新開始，或換個長度試試。",
+    "nothing": "這裡沒有你還沒開始看的內容。",
+    "startOver": "重新開始"
+  },
+  "messages": {
+    "title": "訊息",
+    "hint": "告訴伺服器上的所有人停機或新消息。它會以橫幅顯示在首頁（每個人都能關閉），也會出現在鈴鐺裡。",
+    "text": "訊息",
+    "placeholder": "週六上午伺服器停機更換硬碟。",
+    "audience": "誰能看到",
+    "audiences": {
+      "everyone": "所有人",
+      "household": "家人",
+      "friends": "朋友"
+    },
+    "ends": "結束時間（選填）",
+    "kids": "兒童設定檔也能看到",
+    "post": "發布訊息",
+    "takeDown": "撤下",
+    "until": "至 {{when}}",
+    "untilTakenDown": "直到撤下",
+    "withKids": "包含兒童",
+    "autoTitle": "更新和重新啟動時通知所有人",
+    "autoHint": "伺服器安裝更新或重新啟動時，自動發布一則訊息，持續 15 分鐘。",
+    "autoUpdate": "伺服器正在安裝更新，一兩分鐘後就會恢復。",
+    "autoRestart": "伺服器正在重新啟動，一兩分鐘後就會恢復。",
+    "from": "來自 {{name}}",
+    "dismiss": "關閉"
   }
 }

@@ -64,7 +64,10 @@ type Manager struct {
 	// Busy is whether anyone is watching or listening, which holds off an
 	// automatic update until they're done.
 	Busy func() bool
-	HTTP *http.Client
+	// BeforeApply, when set, is told the version about to be installed,
+	// such as to tell people the server is about to restart.
+	BeforeApply func(ctx context.Context, version string)
+	HTTP        *http.Client
 	// Every is how often it looks; an hour by default.
 	Every time.Duration
 	Now   func() time.Time
@@ -280,6 +283,9 @@ func (m *Manager) Apply(ctx context.Context) error {
 	m.applying, m.since = c.Version, m.now()
 	m.lastError = ""
 	m.mu.Unlock()
+	if m.BeforeApply != nil {
+		m.BeforeApply(ctx, c.Version)
+	}
 
 	var err error
 	switch m.Install.Kind {

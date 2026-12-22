@@ -501,6 +501,31 @@ paths:
             application/json:
               schema: { $ref: "#/components/schemas/PlaybackPrefs" }
         "400": { $ref: "#/components/responses/Error" }
+  /me/home:
+    get:
+      summary: The current user's choices for Home
+      description: Since v0.2.18.
+      responses:
+        "200":
+          description: Their choices; everything is off until they change it.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/HomePrefs" }
+    put:
+      summary: Change the current user's choices for Home, on every device
+      description: Choices left out of the body keep their saved value. Since v0.2.18.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/HomePrefs" }
+      responses:
+        "200":
+          description: Saved.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/HomePrefs" }
+        "400": { $ref: "#/components/responses/Error" }
   /streaming:
     get:
       summary: The streaming qualities this device may offer
@@ -2133,6 +2158,85 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Database" }
+  /messages:
+    get:
+      summary: Messages from the admin for the current person
+      description: |
+        Messages an admin put up for everyone, the household or friends, that
+        haven't ended and the person hasn't dismissed, newest first. Kids
+        profiles see only those the admin ticked for them. Apps show each as
+        a banner on Home; each also comes as a notification (event
+        `message`) under the bell. Since v0.2.18.
+      responses:
+        "200":
+          description: The messages.
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/AdminMessage" } }
+  /messages/{id}/dismiss:
+    post:
+      summary: Dismiss a message's banner, on every device
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        "204": { description: Dismissed. }
+        "404": { $ref: "#/components/responses/Error" }
+  /admin/messages:
+    get:
+      summary: Every message still up, and the choices for them
+      responses:
+        "200":
+          description: The board.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MessageBoard" }
+    post:
+      summary: Put a message up
+      description: It also goes under the bell of each account it's for, and to their open players.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [text]
+              properties:
+                text: { type: string, maxLength: 500 }
+                audience: { type: string, enum: [everyone, household, friends], default: everyone }
+                kids: { type: boolean, description: Kids profiles see it too. }
+                endsAt: { type: integer, description: When it stops showing (Unix seconds); missing to keep it up until taken down. }
+      responses:
+        "201":
+          description: Up.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/AdminMessage" }
+        "400": { $ref: "#/components/responses/Error" }
+        "409": { $ref: "#/components/responses/Error" }
+  /admin/messages/settings:
+    put:
+      summary: Change the choices for messages
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                autoRestart: { type: boolean, description: Put a message up by itself while the server installs an update or restarts. }
+      responses:
+        "200":
+          description: Saved.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MessageBoard" }
+  /admin/messages/{id}:
+    delete:
+      summary: Take a message down for everyone
+      description: What's under people's bells stays until they clear it.
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses:
+        "204": { description: Taken down. }
+        "404": { $ref: "#/components/responses/Error" }
   /notifications:
     get:
       summary: Your notifications
@@ -3181,8 +3285,20 @@ paths:
         person hasn't played, in the order they came out, else the newest
         unstarted episode of another show they follow from the last two
         weeks; players play it when the episode ends if `podcastsPlayOn`.
-      parameters: [{ $ref: "#/components/parameters/ID" }]
+
+        With `shuffle`, the episode is part of a shuffle of its show or
+        season, which plays on and on: `next` is another episode of it at
+        random (never `similar`). A show's shuffle leaves out its specials.
+        Players pass the episodes the shuffle played lately in `played`, so
+        they don't come again until the rest have, and don't save progress
+        while shuffling, so Continue watching and Up next for the show stay
+        as they were. Since v0.2.18.
+      parameters:
+        - { $ref: "#/components/parameters/ID" }
+        - { name: shuffle, in: query, schema: { type: integer }, description: The id of the episode's show or season being shuffled. }
+        - { name: played, in: query, schema: { type: string }, description: "Comma-separated ids of episodes the shuffle played lately." }
       responses:
+        "400": { $ref: "#/components/responses/Error" }
         "200":
           description: The offer.
           content:
@@ -3254,9 +3370,10 @@ paths:
               properties:
                 audio: { type: integer, description: The audio stream's index, as in mediaInfo. }
                 subtitle: { type: string, description: A subtitle track's id, or "off". }
+                boost: { type: string, description: 'The Volume boost picked: "off", "auto", or 1 to 12 (dB).' }
       responses:
         "204": { description: Saved. }
-        "400": { description: Not a video, or no such track. }
+        "400": { description: Not a video, no such track, or a boost the apps don't know. }
   /items/{id}/watched:
     get:
       summary: How much of an item is watched
@@ -3746,6 +3863,7 @@ paths:
         - { name: audio, in: query, schema: { type: integer, minimum: 0 }, description: "Which audio stream to play: its index among the file's audio streams (mediaInfo.audio[].index). When left out, the one the item's trackPick names (the first for files not analyzed yet)." }
         - { name: audioDelay, in: query, schema: { type: integer, minimum: -2000, maximum: 2000 }, description: "Moves the sound against the picture, in milliseconds, for lip sync: later when positive, earlier when negative." }
         - { name: voice, in: query, schema: { type: string, enum: ["1"] }, description: "1 turns on Clear voice: the sound mixed to stereo with the dialogue brought forward and loud moments evened out." }
+        - { name: boost, in: query, schema: { type: string }, description: 'Volume boost: "off", "auto" (quiet titles brought up toward -16 LUFS by how loud they measured, +6 dB before they are measured, loud ones left alone), or 0 to 12 (dB). A limiter keeps it from clipping.' }
         - name: quality
           in: query
           schema: { type: string, example: auto }
@@ -4159,6 +4277,49 @@ paths:
               schema: { $ref: "#/components/schemas/Collection" }
         "400": { $ref: "#/components/responses/Error" }
         "403": { description: Only an admin can share a collection. }
+  /items/{id}/shuffle:
+    get:
+      summary: Where a shuffle of a show or season starts
+      description: |
+        An episode of the show (leaving out specials) or season at random,
+        to start a shuffle with. Players play the ones after it with
+        `GET /items/{episode}/next?shuffle={id}`. Since v0.2.18.
+      parameters: [{ $ref: "#/components/parameters/ID" }]
+      responses:
+        "200":
+          description: The episode.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Item" }
+        "400": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+  /pick:
+    get:
+      summary: Play something, picked for you
+      description: |
+        Picks a movie or show the person hasn't started, at random, from
+        everything they can see, one library, or one collection (smart or
+        not). Titles in genres they finish, and rate 8 or more, come up more
+        often, and so do well-rated titles; genres of titles they rated 4 or
+        less come up less. "Not this one" asks again with the titles turned
+        down in `skip`. Since v0.2.18.
+      parameters:
+        - { name: library, in: query, schema: { type: integer } }
+        - { name: collection, in: query, schema: { type: string } }
+        - { name: maxMinutes, in: query, schema: { type: integer }, description: "Only titles this long or shorter; a show's length is its average episode's." }
+        - { name: skip, in: query, schema: { type: string }, description: Comma-separated ids of titles turned down. }
+      responses:
+        "200":
+          description: The pick, and how many other titles could still come up. `item` is missing when nothing is left.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  item: { $ref: "#/components/schemas/Item" }
+                  left: { type: integer }
+        "400": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
   /collections/{id}:
     parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
     get:
@@ -6464,13 +6625,35 @@ components:
         tip: { type: string, enum: [gpu, lowerQuality, adaptive, disk], description: What an admin could change. Only admins get it. }
         converted: { type: string, enum: [codec, hdr, subtitle, quality], description: Why the server converts this video at all. }
         at: { type: integer, description: When, in milliseconds. }
+    HomePrefs:
+      type: object
+      properties:
+        hideWatchedRecent:
+          type: boolean
+          description: |
+            Leave watched titles out of the Recently added rows (in `GET /home`
+            and `GET /rows/recentlyAdded...`): movies they've watched, and shows
+            whose newly added episodes (those that came within two weeks of the
+            show's newest) they've all seen. Music, audiobooks and podcasts are
+            left alone.
     PlaybackPrefs:
       type: object
       properties:
         autoPlay: { type: boolean, description: Offer the next episode with a countdown. }
         binge: { type: boolean, description: Skip the countdown and start the next episode right away. }
         skipIntros: { type: boolean, description: Jump past an episode's intro by itself instead of offering a Skip intro button. }
+        spoilers:
+          type: string
+          enum: ["off", pictures, all]
+          description: |
+            Hide spoilers for episodes the person hasn't watched: `pictures`
+            blurs their pictures; `all` also hides their descriptions, titles
+            (shown as "Episode 7") and chapter names. Off until changed; servers from before it leave it out. Apps
+            do the hiding, on season pages, Continue watching, Up next, search
+            and the seek bar, and let a person reveal one episode at a time.
+            Since v0.2.18.
         podcastsPlayOn: { type: boolean, description: When a podcast episode ends, play the one GET /items/{id}/next gives. On by default. }
+        volumeBoost: { type: string, description: 'The Volume boost videos start with: "off", "auto" (quiet titles brought up by how loud they measured), or 1 to 12 (dB). Off unless set.' }
         subtitles:
           type: object
           description: When subtitles come on and how they look, the same on every app. Missing means forced lines only, in the app's language.
@@ -7174,6 +7357,17 @@ components:
                 subtitle: { type: string, description: The subtitle track's id; empty for none. }
                 audioRemembered: { type: boolean, description: The person picked this sound before. }
                 subtitleRemembered: { type: boolean, description: The person picked these subtitles before. }
+                boost: { type: string, description: 'The Volume boost to start with: "off", "auto", or dB. What the person picked for this title or its show, else their volumeBoost.' }
+                boostRemembered: { type: boolean, description: The person picked this boost for the title or its show. }
+            loudness:
+              type: object
+              description: >
+                Videos only, once the background analysis has measured them: how loud the sound is, for players
+                that make it louder themselves (Volume boost) instead of asking for a boosted stream.
+              required: [lufs, autoBoostDb]
+              properties:
+                lufs: { type: number, description: Integrated loudness of the default sound track, in LUFS. }
+                autoBoostDb: { type: number, description: "What Auto adds, in dB: up to -16 LUFS, at most 12; 0 for a title already loud enough." }
             episodeOrder:
               type: string
               enum: [aired, dvd, absolute]
@@ -7265,7 +7459,7 @@ components:
       type: object
       properties:
         mode: { $ref: "#/components/schemas/AnalysisMode" }
-        state: { type: string, enum: [analyzing, intros, gapless, thumbnails, waiting, slowDisk, idle, off], description: "intros: looking for the intros of the season in current. gapless: listening for gaps between the songs of the album in current. thumbnails: making the seek bar pictures of the video in current. waiting: for playback to end. slowDisk: files kept timing out, so it's resting." }
+        state: { type: string, enum: [analyzing, intros, gapless, loudness, thumbnails, waiting, slowDisk, idle, off], description: "intros: looking for the intros of the season in current. gapless: listening for gaps between the songs of the album in current. loudness: measuring how loud the video in current is, for Volume boost. thumbnails: making the seek bar pictures of the video in current. waiting: for playback to end. slowDisk: files kept timing out, so it's resting." }
         total: { type: integer, description: Files in all libraries. }
         done: { type: integer, description: Files analyzed as they are now. }
         unreadable: { type: integer, description: Files among those done that couldn't be read. }
@@ -7461,6 +7655,22 @@ components:
             transcoding: { type: boolean }
             sleepAt: { type: integer, description: When the sleep timer stops playback, in milliseconds; 0 for no timer. }
             sleepAtEnd: { type: boolean, description: The sleep timer stops at the end of this item. }
+    AdminMessage:
+      type: object
+      properties:
+        id: { type: string }
+        text: { type: string }
+        audience: { type: string, enum: [everyone, household, friends] }
+        kids: { type: boolean }
+        endsAt: { type: integer, description: Unix seconds; missing when it stays up until taken down. }
+        createdAt: { type: integer }
+        from: { type: string, description: The admin who wrote it. }
+        auto: { type: string, enum: [update, restart], description: "Set on a message the server put up by itself; apps may use their own words for it. Its text is in English." }
+    MessageBoard:
+      type: object
+      properties:
+        messages: { type: array, items: { $ref: "#/components/schemas/AdminMessage" } }
+        autoRestart: { type: boolean }
     Notification:
       type: object
       properties:

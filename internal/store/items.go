@@ -480,12 +480,31 @@ func (s *Store) SearchPeople(ctx context.Context, userID int64, q string, limit 
 
 // RecentlyAdded lists the newest movies, albums, books and shows. A show counts as
 // new when an episode is, so a fresh season doesn't fill the row with episodes.
-func (s *Store) RecentlyAdded(ctx context.Context, userID int64, limit int) ([]Item, error) {
-	return s.queryItems(ctx, "i.kind IN ('movie', 'show', 'album', 'book')", `
+// With hideWatched, movies the user has watched are left out, and so are shows
+// with no newly added episode they haven't seen (see unseenRecent).
+func (s *Store) RecentlyAdded(ctx context.Context, userID int64, limit int, hideWatched bool) ([]Item, error) {
+	where := "i.kind IN ('movie', 'show', 'album', 'book')"
+	if hideWatched {
+		where += unseenRecent
+	}
+	return s.queryItems(ctx, where, `
 		CASE WHEN i.kind = 'show' THEN (
 			SELECT MAX(e.added_at) FROM items se JOIN items e ON e.parent_id = se.id WHERE se.parent_id = i.id
 		) ELSE i.added_at END DESC, i.id DESC LIMIT ?`, userID, limit)
 }
+
+// unseenRecent leaves watched titles out of Recently added: a movie the
+// user has watched, and a show whose newly added episodes (those that came
+// within two weeks of its newest, so a season that arrived over a few days
+// is new as a whole) they've all watched. Albums, books
+// and podcasts are left alone.
+const unseenRecent = ` AND NOT (i.kind = 'movie' AND COALESCE(p.played, 0) = 1)
+	AND NOT (i.kind = 'show' AND NOT EXISTS (
+		SELECT 1 FROM items ns JOIN items ne ON ne.parent_id = ns.id
+		LEFT JOIN progress np ON np.item_id = ne.id AND np.user_id = me.id
+		WHERE ns.parent_id = i.id AND ne.kind = 'episode' AND ne.version_of IS NULL AND ne.file_part_of IS NULL
+			AND COALESCE(np.played, 0) = 0
+			AND ne.added_at >= (SELECT MAX(le.added_at) FROM items ls JOIN items le ON le.parent_id = ls.id WHERE ls.parent_id = i.id) - 1209600))`
 
 // RecentlyAddedKinds are the kinds Home splits Recently added into, in the
 // order its rows come: movies, TV shows, albums, audiobooks and podcasts.
@@ -493,16 +512,21 @@ var RecentlyAddedKinds = []string{"movie", "show", "album", "book", "podcast"}
 
 // RecentlyAddedOf lists the newest titles of one kind (see
 // RecentlyAddedKinds). Shows count as new when an episode is, as in
-// RecentlyAdded.
-func (s *Store) RecentlyAddedOf(ctx context.Context, userID int64, kind string, limit int) ([]Item, error) {
+// RecentlyAdded, and hideWatched leaves out what the user has watched the
+// same way.
+func (s *Store) RecentlyAddedOf(ctx context.Context, userID int64, kind string, limit int, hideWatched bool) ([]Item, error) {
 	if !slices.Contains(RecentlyAddedKinds, kind) {
 		return nil, ErrNotFound
+	}
+	where := "i.kind = ?"
+	if hideWatched {
+		where += unseenRecent
 	}
 	order := "i.added_at DESC, i.id DESC LIMIT ?"
 	if kind == "show" {
 		order = `(SELECT MAX(e.added_at) FROM items se JOIN items e ON e.parent_id = se.id WHERE se.parent_id = i.id) DESC, i.id DESC LIMIT ?`
 	}
-	return s.queryItems(ctx, "i.kind = ?", order, userID, kind, limit)
+	return s.queryItems(ctx, where, order, userID, kind, limit)
 }
 
 // ContinueWatching lists videos the user started but didn't finish, leaving

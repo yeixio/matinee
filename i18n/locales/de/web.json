@@ -93,7 +93,8 @@
     "resetPoster": "Automatisches Poster verwenden",
     "markWatched": "Als gesehen markieren",
     "markUnwatched": "Als ungesehen markieren",
-    "notFound": "Titel nicht gefunden"
+    "notFound": "Titel nicht gefunden",
+    "shuffleHint": "Spielt die Folgen in zufälliger Reihenfolge, immer weiter. Weiterschauen und Als Nächstes bleiben, wie sie sind."
   },
   "row": {
     "back": "Zurückblättern",
@@ -445,6 +446,7 @@
       "credits": "Suche nach dem Abspann in {{title}}",
       "thumbnails": "Erstelle Vorschaubilder für {{title}}",
       "gapless": "Prüft {{album}} auf Pausen zwischen den Songs",
+      "loudness": "Misst, wie laut {{title}} ist",
       "working": "Arbeitet",
       "waiting": "Wartet, bis die Wiedergabe endet",
       "slowDisk": "Dateien lesen sich langsam; Pause für ein paar Minuten",
@@ -846,7 +848,16 @@
       "binge": "Countdown überspringen",
       "bingeHint": "Gleich mit der nächsten Folge weitermachen, wenn der Abspann beginnt. Nach drei Folgen am Stück ohne Eingabe wirst du gefragt, ob du noch schaust.",
       "skipIntros": "Intros überspringen",
-      "skipIntrosHint": "Springt automatisch über das Intro einer Serie, statt eine Schaltfläche „Intro überspringen“ anzubieten."
+      "skipIntrosHint": "Springt automatisch über das Intro einer Serie, statt eine Schaltfläche „Intro überspringen“ anzubieten.",
+      "suggestPicks": "Am Ende von Filmen etwas vorschlagen",
+      "suggestPicksHint": "Wenn der Abspann eines Films beginnt, ein paar Titel aus deiner Mediathek zeigen, zuerst den nächsten Film der Reihe.",
+      "spoilers": "Spoiler verbergen",
+      "spoilersHint": "Für Folgen, die du noch nicht gesehen hast, auf jedem Gerät. Tippe bei einer auf Zeigen, um nur diese zu sehen.",
+      "spoilersMode": {
+        "off": "Aus",
+        "pictures": "Bilder unscharf",
+        "all": "Bilder unscharf, Titel und Beschreibungen verbergen"
+      }
     },
     "trailers": {
       "title": "Trailer",
@@ -1203,6 +1214,10 @@
       "button": "Auf Standard zurücksetzen",
       "confirm": "Deine Einstellungen auf Standard zurücksetzen? Das lässt sich nicht rückgängig machen.",
       "confirmAdmin": "Die Einstellungen des Servers und deine eigenen auf Standard zurücksetzen? Bibliotheken, Personen, Schlüssel und Verbindungen bleiben. Das lässt sich nicht rückgängig machen."
+    },
+    "homePage": {
+      "hideWatched": "Gesehenes in „Neu hinzugefügt“ ausblenden",
+      "hideWatchedHint": "Lässt Filme weg, die du gesehen hast, und Serien, bis eine Folge kommt, die du noch nicht kennst. Musik, Hörbücher und Podcasts bleiben, wie sie sind."
     }
   },
   "language": {
@@ -1961,5 +1976,49 @@
     "unavailable": "Melde dich an, um auf einem anderen Gerät wiederzugeben.",
     "sent": "Wiedergabe auf {{name}}",
     "failed": "Wiedergabe auf {{name}} nicht möglich"
+  },
+  "spoilers": {
+    "episodeN": "Folge {{n}}",
+    "episode": "Folge",
+    "reveal": "Zeigen",
+    "revealHint": "Bild und Details dieser Folge zeigen"
+  },
+  "playSomething": {
+    "button": "Irgendwas abspielen",
+    "title": "Wie wäre es damit?",
+    "length": "Länge",
+    "anyLength": "Beliebig lang",
+    "under2h": "Unter 2 Stunden",
+    "under90m": "Unter 90 Minuten",
+    "under45m": "Unter 45 Minuten",
+    "notThisOne": "Nicht das",
+    "noMore": "Das war alles, was passt. Fang von vorn an oder wähle eine andere Länge.",
+    "nothing": "Hier gibt es nichts, was du noch nicht angefangen hast.",
+    "startOver": "Von vorn"
+  },
+  "messages": {
+    "title": "Mitteilungen",
+    "hint": "Informiere alle auf dem Server über Ausfälle oder Neuigkeiten. Es erscheint als Banner auf der Startseite, das jeder schließen kann, und unter der Glocke.",
+    "text": "Mitteilung",
+    "placeholder": "Der Server ist Samstagmorgen wegen eines Plattentauschs offline.",
+    "audience": "Wer sie sieht",
+    "audiences": {
+      "everyone": "Alle",
+      "household": "Haushalt",
+      "friends": "Freunde"
+    },
+    "ends": "Endet (optional)",
+    "kids": "Auch Kinderprofile sehen sie",
+    "post": "Mitteilung senden",
+    "takeDown": "Entfernen",
+    "until": "bis {{when}}",
+    "untilTakenDown": "bis sie entfernt wird",
+    "withKids": "auch Kinder",
+    "autoTitle": "Bei Updates und Neustarts alle informieren",
+    "autoHint": "Stellt von selbst für 15 Minuten eine Mitteilung ein, während der Server ein Update installiert oder neu startet.",
+    "autoUpdate": "Der Server installiert ein Update. Er sollte in ein, zwei Minuten wieder da sein.",
+    "autoRestart": "Der Server startet neu. Er sollte in ein, zwei Minuten wieder da sein.",
+    "from": "Von {{name}}",
+    "dismiss": "Schließen"
   }
 }

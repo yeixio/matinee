@@ -102,6 +102,26 @@ Clear voice belongs to the browser, phone or TV you turn it on in, so every film
 
 <!-- /since -->
 
+<!-- since: v0.2.18 -->
+## Volume boost
+
+Some films, shows and home videos are mastered much quieter than everything else, so even with the TV or phone turned all the way up you strain to hear them. **Volume boost**, in the same sound menu as Clear voice, makes them louder:
+
+- **Off** plays the sound as it is.
+- **Auto** brings a quiet title up to a normal listening level (about -16 LUFS) and leaves titles that are already loud enough alone, so you can leave it on for everything. It adds at most 12 dB, so a nearly silent file doesn't turn into hiss.
+- **+3 dB**, **+6 dB** and **+10 dB** add that much, whatever the title.
+
+![The sound menu with Volume boost set to Auto, under Clear voice and above the audio delay](../images/player-volume-boost.webp)
+
+A boost never distorts: the sound ends in a limiter that holds peaks just under full volume instead of letting them clip. It works together with Clear voice and the audio delay.
+
+Auto knows how loud each video is because [media analysis](/docs/server/media-analysis/) measures it in the background, listening to a few minutes spread through each film rather than reading the whole file. Until a video is measured, Auto adds 6 dB.
+
+**What you pick while watching is kept** for that title, for your profile, on every device, and in a show it carries on to the next episodes, so a quiet series stays boosted. Everything else starts with your default, under **Settings → Playback → Volume boost**, which is Off until you change it.
+
+A browser, phone or TV can't play louder than its own full volume, so a boosted title plays through the server, which raises the sound and leaves the picture as it is when your device plays it. When Auto finds a title loud enough, nothing is added and it plays as it is. The phone and TV apps have Volume boost from version 1.0.58, in the audio delay menu.
+<!-- /since -->
+
 <!-- since: v0.2.1 -->
 ## Audio tracks
 
@@ -146,6 +166,10 @@ Matinee finds where the credits start from the file's chapters (a chapter called
 
 <!-- since: v0.1.14 -->
 Matinee finds where the credits start by itself: from the file's chapters, by listening for the music a season's episodes share at their end, or by looking for the picture going dark. When it can't tell, the card shows 30 seconds before the end. At the end of a movie, or when nothing comes next, **Skip credits** jumps past them instead. See [Skipping credits](/docs/watching/skipping-credits/).
+<!-- /since -->
+
+<!-- since: v0.2.18 -->
+At the end of a movie, a **You might like** card suggests a few titles from your library instead, with the next film in its series first. See [Picks at the end of a movie](/docs/watching/end-of-movie-picks/).
 <!-- /since -->
 
 You choose how this works for you under **Settings → You → Playback**: turn off **Play the next episode**, or turn on **Skip the countdown** to go straight on when the credits start. Your choice follows you to the apps.<!-- since: v0.1.14 --> Podcasts have their own choice there, **Keep playing podcasts**: see [Playing on to the next episode](/docs/watching/podcasts/#playing-on-to-the-next-episode).<!-- /since -->

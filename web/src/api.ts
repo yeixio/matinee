@@ -1021,8 +1021,23 @@ export type Person = {
 export type Related = { collection?: { id: number; name: string; items: Item[] }; items: Item[]; more?: boolean }
 
 // What to offer when an episode ends: the next episode, or after a show's
-// last one a similar title to open.
-export type NextUp = { next?: Item; similar?: Item }
+// last one a similar title to open. picks: after a movie or a show's last
+// episode, up to six titles from the library, the next film in its
+// collection first (servers from before v0.2.18 send none).
+export type NextUp = { next?: Item; similar?: Item; picks?: Item[] }
+
+// A message from the admin (see internal/api/messages.go).
+export type AdminMessage = {
+  id: string
+  text: string
+  audience: 'everyone' | 'household' | 'friends'
+  kids: boolean
+  endsAt?: number
+  createdAt: number
+  from?: string
+  auto?: 'update' | 'restart' // put up by the server itself
+}
+export type MessageBoard = { messages: AdminMessage[]; autoRestart: boolean }
 
 // Each person's auto-play choices, on every device.
 export type PlaybackPrefs = {
@@ -1030,7 +1045,15 @@ export type PlaybackPrefs = {
   binge: boolean // skip the countdown
   skipIntros?: boolean // jump past intros without pressing Skip intro
   podcastsPlayOn?: boolean // when a podcast episode ends, play the next one
+  suggestPicks?: boolean // suggest titles from the library when a movie's credits start
   subtitles?: SubtitlePrefs // when subtitles come on and how they look
+  spoilers?: 'off' | 'pictures' | 'all' // hide what's in episodes not watched yet
+  volumeBoost?: string // Volume boost videos start with: off, auto, or dB (see player/boost.ts)
+}
+
+// Each person's choices for Home, on every device.
+export type HomePrefs = {
+  hideWatchedRecent?: boolean // leave watched titles out of Recently added
 }
 
 // One file of a movie or episode with several; its id plays it.
@@ -1085,6 +1108,9 @@ export type ItemDetail = Item & {
   // Videos: the sound and subtitles to start with, for this person. Left out
   // by servers from before it.
   trackPick?: TrackPick
+  // Videos, once measured: how loud the sound is, and what Volume boost's
+  // Auto adds to it.
+  loudness?: { lufs: number; autoBoostDb: number }
   // Shows whose files are named by each episode's number from the first
   // ("Show - 0123"): the order those are put in seasons by.
   episodeOrder?: EpisodeOrder
@@ -1107,6 +1133,10 @@ export type TrackPick = {
   subtitle: string
   audioRemembered?: boolean
   subtitleRemembered?: boolean
+  // Volume boost to start with: off, auto, or dB; what the person picked for
+  // the title (or its show), else their default.
+  boost?: string
+  boostRemembered?: boolean
 }
 
 export type PodcastFeed = {
@@ -1313,7 +1343,7 @@ export type AnalysisStatus = {
   mode: AnalysisMode
   // Background jobs and scheduled rescans wait while something plays.
   pauseWhilePlaying: boolean
-  state: 'analyzing' | 'intros' | 'credits' | 'gapless' | 'thumbnails' | 'waiting' | 'slowDisk' | 'idle' | 'off'
+  state: 'analyzing' | 'intros' | 'credits' | 'gapless' | 'loudness' | 'thumbnails' | 'waiting' | 'slowDisk' | 'idle' | 'off'
   total: number
   done: number
   unreadable: number
@@ -1841,10 +1871,19 @@ export const api = {
   myLanguage: () => request<{ language: string }>('GET', '/api/v1/me/language'),
   setMyLanguage: (language: string) => request<{ language: string }>('PUT', '/api/v1/me/language', { language }),
   playback: () => request<PlaybackPrefs>('GET', '/api/v1/me/playback'),
+  messages: () => request<AdminMessage[]>('GET', '/api/v1/messages'),
+  dismissMessage: (id: string) => request<void>('POST', `/api/v1/messages/${encodeURIComponent(id)}/dismiss`),
+  messageBoard: () => request<MessageBoard>('GET', '/api/v1/admin/messages'),
+  postMessage: (m: { text: string; audience: AdminMessage['audience']; kids: boolean; endsAt?: number }) =>
+    request<AdminMessage>('POST', '/api/v1/admin/messages', m),
+  deleteMessage: (id: string) => request<void>('DELETE', `/api/v1/admin/messages/${encodeURIComponent(id)}`),
+  setMessageSettings: (s: { autoRestart: boolean }) => request<MessageBoard>('PUT', '/api/v1/admin/messages/settings', s),
   setPlayback: (p: Partial<PlaybackPrefs>) => request<PlaybackPrefs>('PUT', '/api/v1/me/playback', p),
+  homePrefs: () => request<HomePrefs>('GET', '/api/v1/me/home'),
+  setHomePrefs: (p: Partial<HomePrefs>) => request<HomePrefs>('PUT', '/api/v1/me/home', p),
   // Remembers a sound or subtitle track picked while watching ("off" for no
   // subtitles), for the next time the title (or its show) plays.
-  setTracks: (id: number, pick: { audio?: number; subtitle?: string }) => request<void>('PUT', `/api/v1/items/${id}/tracks`, pick),
+  setTracks: (id: number, pick: { audio?: number; subtitle?: string; boost?: string }) => request<void>('PUT', `/api/v1/items/${id}/tracks`, pick),
   users: () => request<Account[]>('GET', '/api/v1/users'),
   // friend: false lets the account see every library again.
   setFriend: (id: number, friend: boolean, libraries?: number[]) =>
@@ -2069,7 +2108,20 @@ export const api = {
     request<{ connected: boolean; hint?: string }>('PUT', '/api/v1/integrations/podcastindex', { key, secret }),
   deletePodcastIndex: () => request<void>('DELETE', '/api/v1/integrations/podcastindex'),
   related: (id: number) => request<Related>('GET', `/api/v1/items/${id}/related`),
-  next: (id: number) => request<NextUp>('GET', `/api/v1/items/${id}/next`),
+  next: (id: number, shuffle?: { shuffle: number; played: number[] }) =>
+    request<NextUp>(
+      'GET',
+      `/api/v1/items/${id}/next` + (shuffle ? `?${new URLSearchParams({ shuffle: String(shuffle.shuffle), played: shuffle.played.join(',') })}` : ''),
+    ),
+  shuffleStart: (id: number) => request<Item>('GET', `/api/v1/items/${id}/shuffle`),
+  pick: (opts: { library?: number; collection?: string; maxMinutes?: number; skip?: number[] }) => {
+    const q = new URLSearchParams()
+    if (opts.library) q.set('library', String(opts.library))
+    if (opts.collection) q.set('collection', opts.collection)
+    if (opts.maxMinutes) q.set('maxMinutes', String(opts.maxMinutes))
+    if (opts.skip?.length) q.set('skip', opts.skip.join(','))
+    return request<{ item?: Item; left: number }>('GET', `/api/v1/pick?${q}`)
+  },
   person: (id: number) => request<Person>('GET', `/api/v1/people/${id}`),
   collections: (q: { library?: number; item?: number } = {}) => {
     const p = new URLSearchParams()
@@ -2129,11 +2181,12 @@ export const api = {
   // plays is the query saying what the browser takes as it is (see player/plays.ts).
   // audioDelay moves the sound against the picture, in milliseconds, and
   // audio picks one of the file's audio tracks (its index in mediaInfo), and
-  // voice turns on Clear voice (dialogue forward, loud moments evened out).
-  startHls: (id: number, startSec = 0, burnSubtitle?: string, quality?: string, plays = '', audioDelay = 0, audio?: number, voice = false) =>
+  // voice turns on Clear voice (dialogue forward, loud moments evened out),
+  // and boost is Volume boost (off, auto, or dB; see player/boost.ts).
+  startHls: (id: number, startSec = 0, burnSubtitle?: string, quality?: string, plays = '', audioDelay = 0, audio?: number, voice = false, boost = 'off') =>
     request<{ url: string; startSec: number; quality?: string }>(
       'POST',
-      `/api/v1/items/${id}/hls?start=${startSec}${burnSubtitle ? `&subtitle=${encodeURIComponent(burnSubtitle)}` : ''}${quality ? `&quality=${encodeURIComponent(quality)}` : ''}${plays}${audioDelay ? `&audioDelay=${audioDelay}` : ''}${audio !== undefined ? `&audio=${audio}` : ''}${voice ? '&voice=1' : ''}${hintsQuery()}`,
+      `/api/v1/items/${id}/hls?start=${startSec}${burnSubtitle ? `&subtitle=${encodeURIComponent(burnSubtitle)}` : ''}${quality ? `&quality=${encodeURIComponent(quality)}` : ''}${plays}${audioDelay ? `&audioDelay=${audioDelay}` : ''}${audio !== undefined ? `&audio=${audio}` : ''}${voice ? '&voice=1' : ''}${boost !== 'off' ? `&boost=${encodeURIComponent(boost)}` : ''}${hintsQuery()}`,
     ),
   // One stream of an album's songs, joined without gaps, from start
   // seconds into the first; each song's startSec is on the stream's clock.

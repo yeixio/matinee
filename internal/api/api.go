@@ -304,6 +304,8 @@ func (s *Server) routes() []route {
 		{"GET /me/playback", reader, s.getMyPlayback},
 		{"GET /streaming", reader, s.getStreaming},
 		{"PUT /me/playback", reader, s.putMyPlayback},
+		{"GET /me/home", reader, s.getMyHome},
+		{"PUT /me/home", reader, s.putMyHome},
 		{"POST /me/settings/reset", reader, s.resetMySettings},
 		{"PUT /me/password", signedIn, s.changeMyPassword},
 		{"GET /me/trakt", signedIn, s.getMyTrakt},
@@ -381,6 +383,12 @@ func (s *Server) routes() []route {
 		{"POST /admin/database/move", adminOnly, s.moveDatabase},
 		{"DELETE /admin/database/move", adminOnly, s.cancelDatabaseMove},
 		{"GET /notifications", signedIn, grownUps(s.listNotifications)},
+		{"GET /messages", reader, s.listMyMessages},
+		{"POST /messages/{id}/dismiss", reader, s.dismissMessage},
+		{"GET /admin/messages", adminOnly, s.getMessageBoard},
+		{"POST /admin/messages", adminOnly, s.postMessage},
+		{"PUT /admin/messages/settings", adminOnly, s.putMessageSettings},
+		{"DELETE /admin/messages/{id}", adminOnly, s.deleteMessage},
 		{"POST /notifications/read", signedIn, grownUps(s.readNotifications)},
 		{"POST /notifications/clear", signedIn, grownUps(s.clearNotifications)},
 		{"GET /admin/updates", adminOnly, s.getUpdates},
@@ -431,6 +439,7 @@ func (s *Server) routes() []route {
 		{"POST /libraries/{id}/opml", signedIn, grownUps(s.importPodcasts)},
 		{"GET /items/{id}/related", reader, s.itemRelated},
 		{"GET /items/{id}/next", reader, s.itemNext},
+		{"GET /items/{id}/shuffle", reader, s.shuffleStart},
 		{"GET /people/{id}", reader, s.getPerson},
 		{"GET /people/{id}/image", reader, s.personImage},
 		{"PUT /items/{id}/progress", reader, s.setProgress},
@@ -478,6 +487,7 @@ func (s *Server) routes() []route {
 		{"GET /collections", reader, s.listCollections},
 		{"POST /collections", signedIn, s.createCollection},
 		{"GET /collections/{id}", reader, s.getCollection},
+		{"GET /pick", reader, s.pickSomething},
 		{"PUT /collections/{id}", signedIn, s.updateCollection},
 		{"DELETE /collections/{id}", signedIn, s.deleteCollection},
 		{"PUT /collections/{id}/items/{item}", signedIn, s.addToCollection},
@@ -1279,7 +1289,12 @@ func (s *Server) home(w http.ResponseWriter, r *http.Request) {
 		s.serverError(w, err)
 		return
 	}
-	recent, err := s.Store.RecentlyAdded(ctx, uid, homeRowItems+1)
+	homeChoices, err := s.myHome(r)
+	if err != nil {
+		s.serverError(w, err)
+		return
+	}
+	recent, err := s.Store.RecentlyAdded(ctx, uid, homeRowItems+1, homeChoices.HideWatchedRecent)
 	if err != nil {
 		s.serverError(w, err)
 		return
@@ -1309,7 +1324,7 @@ func (s *Server) home(w http.ResponseWriter, r *http.Request) {
 	// show them instead of the mixed recentlyAdded list.
 	recentRows := []HomeRow{}
 	for _, kind := range store.RecentlyAddedKinds {
-		items, err := s.Store.RecentlyAddedOf(ctx, uid, kind, homeRowItems+1)
+		items, err := s.Store.RecentlyAddedOf(ctx, uid, kind, homeRowItems+1, homeChoices.HideWatchedRecent)
 		if err != nil {
 			s.serverError(w, err)
 			return
@@ -1461,6 +1476,9 @@ type itemView struct {
 	// TrackPick is which sound and subtitles a video starts with, for this
 	// person (see trackpick.go).
 	TrackPick *trackPickView `json:"trackPick,omitempty"`
+	// Loudness is how loud the video measured, for Volume boost; absent
+	// until it's measured (see boost.go).
+	Loudness *loudnessView `json:"loudness,omitempty"`
 	// EpisodeOrder is how a show's episodes named by their number from the
 	// first ("Show - 0123") are put in seasons: aired, dvd or absolute.
 	// Absent for shows without such episodes.
@@ -1553,6 +1571,7 @@ func (s *Server) getItem(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	s.addTrackPick(r, &v)
+	s.addLoudness(r, &v)
 	writeJSON(w, http.StatusOK, v)
 }
 
@@ -1891,6 +1910,14 @@ func (s *Server) startHLS(w http.ResponseWriter, r *http.Request) {
 	}
 	// voice=1 is Clear voice: dialogue brought forward, loud moments evened out.
 	req.ClearVoice = r.URL.Query().Get("voice") == "1"
+	// boost is Volume boost: off, auto (by how loud the title measured), or
+	// dB to add. The sound ends in a limiter, so it never clips.
+	if db, ok := s.boostDb(r, it, r.URL.Query().Get("boost")); ok {
+		req.BoostDb = db
+	} else {
+		writeError(w, http.StatusBadRequest, "boost is off, auto, or 1 to 12 dB")
+		return
+	}
 	if mi, _ := s.mediaInfo(r, it); mi != nil && len(mi.Video) > 0 {
 		req.Picture = stream.Picture{Known: true, HDR: mi.Video[0].HDR, HDRBase: mi.Video[0].HDRBase, DVProfile: mi.Video[0].DVProfile}
 		if req.Picture.HDR != "" {

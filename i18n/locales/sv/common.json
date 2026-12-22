@@ -820,5 +820,26 @@
   },
   "notifications": {
     "repeated": "{{times}}×, första gången {{first}}"
+  },
+  "volumeBoost": {
+    "title": "Volymförstärkning",
+    "hint": "Gör tysta filmer och serier högre, utan distorsion.",
+    "off": "Av",
+    "auto": "Auto",
+    "autoHint": "Höjer tysta titlar till en normal nivå och låter höga vara som de är.",
+    "db": "+{{db}} dB",
+    "settingHint": "Det videor startar med. En förstärkning du väljer när du tittar sparas för den titeln eller serien."
+  },
+  "spoilers": {
+    "title": "Dölj spoilers",
+    "hint": "För avsnitt du inte har sett än. Du kan fortfarande visa vilket som helst av dem.",
+    "off": "Av",
+    "pictures": "Gör bilder suddiga",
+    "all": "Gör bilder suddiga, dölj titlar och beskrivningar",
+    "episode": "Avsnitt {{number}}",
+    "episodeNoNumber": "Avsnitt",
+    "show": "Visa",
+    "showLabel": "Visa det här avsnittet",
+    "hidden": "Beskrivningen är dold tills du ser det."
   }
 }
