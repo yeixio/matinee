@@ -1,8 +1,8 @@
 ---
-// The top bar on the landing page, the Download page and the Roadmap page. `current` marks the
+// The top bar on the landing page and the Download, Roadmap and Box Office pages. `current` marks the
 // tab for the page you're on. On phones the links fold into a menu button.
 interface Props {
-  current?: 'roadmap' | 'download'
+  current?: 'roadmap' | 'download' | 'boxoffice'
 }
 const { current } = Astro.props
 const base = import.meta.env.BASE_URL
@@ -28,6 +28,7 @@ const home = current ? base : ''
     <a class="nav-apps" href={`${home}#apps`}>Apps</a>
     <a class="nav-install" href={`${base}download/`} aria-current={current === 'download' ? 'page' : undefined}>Download</a>
     <a class="nav-roadmap" href={`${base}roadmap/`} aria-current={current === 'roadmap' ? 'page' : undefined}>Roadmap</a>
+    <a class="nav-boxoffice" href={`${base}boxoffice/`} aria-current={current === 'boxoffice' ? 'page' : undefined}>Box Office</a>
     <a class="github" href={github}>GitHub</a>
     <a class="donate" href={donate}>Donate</a>
   </nav>

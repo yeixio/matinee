@@ -36,7 +36,8 @@ const updated = roadmap.updated
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Roadmap | Matinee media server</title>
     <meta name="description" content="What's coming next in Matinee, the free, open source, self-hosted media server: the next releases and the ideas after them." />
-    <link rel="canonical" href={new URL(`${base}roadmap/`, Astro.site).href} />
+    <link rel="canonical" href={new URL('/roadmap/', Astro.site).href} />
+    {base !== '/' && <meta name="robots" content="noindex, follow" />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Matinee" />
     <meta property="og:title" content="Matinee roadmap" />

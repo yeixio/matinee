@@ -1,0 +1,203 @@
+---
+// The Box Office page: what Box Office (github.com/yeixio/boxoffice) is and how
+// it works with Matinee. Box Office has no website of its own, so this is the
+// page search engines and Matinee's visitors find it by. Keep it in step with
+// Box Office's README; the screenshots are copied from its docs/images.
+import '@fontsource-variable/inter'
+import '@fontsource-variable/fraunces'
+import '../styles/site.css'
+import SiteNav from '../components/SiteNav.astro'
+import { Image } from 'astro:assets'
+import discover from '../assets/boxoffice/discover.webp'
+import show from '../assets/boxoffice/show.webp'
+import moveIn from '../assets/boxoffice/move-in.webp'
+import requests from '../assets/boxoffice/requests.webp'
+
+const base = import.meta.env.BASE_URL
+const github = 'https://github.com/yeixio/boxoffice'
+const matinee = 'https://github.com/yeixio/matinee'
+// Every release's build has this page; only the one at the root is for search.
+const url = new URL('/boxoffice/', Astro.site).href
+const description =
+  'Box Office is a free, open source, self-hosted manager for your movie and TV library: one app in place of Radarr, Sonarr and NZBGet, made to work with Matinee.'
+
+const features = [
+  {
+    title: 'One app in place of three',
+    body: 'Box Office keeps the list of movies and shows you want, searches the Usenet services you connect it to, and downloads with its own built-in downloader. There is no Radarr, Sonarr, NZBGet or SABnzbd to set up and keep in step.',
+    image: discover,
+    alt: 'Discover in Box Office, with recommendations, what’s trending and which titles are already on disk',
+  },
+  {
+    title: 'Checks what it downloaded',
+    body: 'Before anything reaches your library, Box Office looks inside. Programs and other malware risks, files whose contents don’t match their names, and videos much shorter than they should be go to quarantine, and it looks for another copy.',
+    image: show,
+    alt: 'A show in Box Office with its seasons, episodes and the quality of each file',
+  },
+  {
+    title: 'Move in from Radarr and Sonarr',
+    body: 'Move in brings your titles, settings and history over from Radarr, Sonarr, Lidarr, Readarr and NZBGet step by step. It only ever reads from the old apps, so nothing in them changes until you decide to turn them off.',
+    image: moveIn,
+    alt: 'Moving in from Radarr, Sonarr, Lidarr, Readarr or NZBGet, step by step',
+  },
+  {
+    title: 'Requests from family and friends',
+    body: 'Box Office has its own request site, in place of Overseerr. People sign in with their Matinee account, ask for a movie or show, and follow it from waiting for approval to ready to watch.',
+    image: requests,
+    alt: 'Requests from the request site waiting for approval in Box Office',
+  },
+]
+
+const together = [
+  ['One connection', 'In Matinee, open Settings, then Add-ons, and connect Box Office. Matinee finds it on your network by itself in most setups.'],
+  ['Requests and coming soon', 'People ask for movies and shows in Matinee’s web player and apps, an admin approves, and Box Office finds them.'],
+  ['Problems fix themselves', 'When someone reports a wrong movie, the wrong language, or broken picture or sound in Matinee, Box Office blocks that copy and gets another.'],
+  ['Notifications', 'Matinee tells the person who asked when their title is found and when it’s ready to watch.'],
+]
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Box Office',
+  description,
+  url,
+  applicationCategory: 'MultimediaApplication',
+  operatingSystem: 'Linux, macOS, Windows',
+  license: 'https://www.gnu.org/licenses/agpl-3.0.html',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  publisher: { '@type': 'Organization', name: 'Yeix.io LLC', url: 'https://yeix.io' },
+}
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Box Office: one app in place of Radarr, Sonarr and NZBGet | Matinee</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    {base !== '/' && <meta name="robots" content="noindex, follow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Matinee" />
+    <meta property="og:title" content="Box Office: a self-hosted manager for your movie and TV library" />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta name="theme-color" content="#100d12" />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body>
+    <SiteNav current="boxoffice" />
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">Free, open source, self-hosted</p>
+        <h1>Box Office gets them.<br /><em>Matinee plays them.</em></h1>
+        <p class="lede">
+          Box Office is a manager for your own movie and TV library: one app in place of Radarr, Sonarr and NZBGet. It
+          keeps track of what you have and what you're waiting for, downloads from the Usenet services you connect it
+          to, checks each file, and files it into tidy folders that Matinee, Plex or Jellyfin can play.
+        </p>
+        <div class="ctas">
+          <a class="button primary" href={`${github}#try-it-in-one-line`}>Try Box Office</a>
+          <a class="button" href={github}>See it on GitHub</a>
+        </div>
+      </section>
+
+      <section class="features">
+        {
+          features.map((f, i) => (
+            <article class:list={['feature', { flip: i % 2 === 1 }]}>
+              <div class="copy">
+                <h2>{f.title}</h2>
+                <p>{f.body}</p>
+              </div>
+              <div class="shot">
+                <Image src={f.image} alt={f.alt} widths={[700, 1200]} sizes="(max-width: 900px) 100vw, 700px" />
+              </div>
+            </article>
+          ))
+        }
+      </section>
+
+      <section class="together">
+        <h2>Better with Matinee</h2>
+        <p class="lede">
+          Box Office works on its own, and it's built to sit next to Matinee. The guide has{' '}
+          <a href={`${base}docs/server/radarr-and-sonarr/#box-office`}>how to connect them</a>.
+        </p>
+        <div class="pairs">
+          {
+            together.map(([title, body]) => (
+              <div>
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="note">
+        <h2>Early, and moving fast</h2>
+        <p>
+          Movies, TV, the built-in Usenet downloader and moving in from Radarr, Sonarr and NZBGet work end to end. There
+          are no tagged releases yet: the image is built from every change that passes its tests. The{' '}
+          <a href={`${github}/blob/main/ROADMAP.md`}>roadmap</a> says what's next.
+        </p>
+        <h2>Responsible use</h2>
+        <p>
+          Box Office is a library manager. It doesn't come with any content, indexers or news servers, and it doesn't
+          link to, recommend or bypass the protections of any service. You connect it to services you have an account
+          with, and you're responsible for having the right to download and keep what you add.
+        </p>
+        <p class="credit">
+          The screenshots use public-domain and Creative Commons films. Artwork from Wikimedia Commons; see{' '}
+          <a href={`${github}/blob/main/docs/images/CREDITS.md`}>the credits</a>.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <span>Box Office and Matinee are free software under the AGPL 3.0 or later.</span>
+      <span>Made by <a href="https://yeix.io">Yeix</a> in Juneau, Alaska.</span>
+      <span>
+        <a href={`${base}docs/`}>Guide</a> · <a href={`${base}download/`}>Download</a> · <a href={github}>Box Office on GitHub</a> · <a href={matinee}>Matinee on GitHub</a>
+      </span>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .together,
+  .note {
+    max-width: 960px !important;
+    padding-top: 40px !important;
+    padding-bottom: 40px !important;
+  }
+  .together {
+    text-align: center;
+  }
+  .pairs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 40px;
+    text-align: left;
+  }
+  .note {
+    padding-bottom: 72px !important;
+  }
+  .note h2 {
+    font-size: 1.4rem;
+    margin-top: 1.4em;
+  }
+  .credit {
+    font-size: 0.88rem;
+  }
+  @media (max-width: 640px) {
+    .pairs {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
