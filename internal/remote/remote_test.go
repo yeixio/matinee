@@ -441,6 +441,13 @@ func TestChallengePort(t *testing.T) {
 	got := l.Addr().(*net.TCPAddr).Port
 	l.Close()
 	if got != m.port+1 {
+		// Another test package running alongside may hold the next port;
+		// then falling back to any free port was right.
+		if probe, err := net.Listen("tcp", "127.0.0.1:"+strconv.Itoa(m.port+1)); err != nil {
+			t.Skip("port after the listener is taken by something else:", err)
+		} else {
+			probe.Close()
+		}
 		t.Errorf("challenge port %d, want %d", got, m.port+1)
 	}
 	// When it's taken, any free port does.
