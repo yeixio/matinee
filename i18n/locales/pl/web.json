@@ -1164,6 +1164,10 @@
       "button": "Przywróć domyślne",
       "confirm": "Przywrócić twoje ustawienia domyślne? Tego nie można cofnąć.",
       "confirmAdmin": "Przywrócić domyślne ustawienia serwera i twoje? Biblioteki, osoby, klucze i połączenia zostaną. Tego nie można cofnąć."
+    },
+    "homePage": {
+      "hideWatched": "Ukryj obejrzane w Ostatnio dodanych",
+      "hideWatchedHint": "Pomija obejrzane filmy, a seriale do czasu pojawienia się nieobejrzanego odcinka. Muzyka, audiobooki i podcasty pozostają bez zmian."
     }
   },
   "language": {

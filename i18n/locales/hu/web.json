@@ -1152,6 +1152,10 @@
       "button": "Alapértelmezések visszaállítása",
       "confirm": "Visszaállítod a beállításaidat alapértelmezettre? Ez nem vonható vissza.",
       "confirmAdmin": "Visszaállítod a szerver és a saját beállításaidat alapértelmezettre? Könyvtárak, személyek, kulcsok és kapcsolatok maradnak. Ez nem vonható vissza."
+    },
+    "homePage": {
+      "hideWatched": "A megnézettek elrejtése a Nemrég hozzáadottak közül",
+      "hideWatchedHint": "Kihagyja a megnézett filmeket, és a sorozatokat, amíg nem érkezik olyan rész, amelyet még nem láttál. A zene, a hangoskönyvek és a podcastok maradnak."
     }
   },
   "language": {

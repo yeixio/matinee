@@ -1152,6 +1152,10 @@
       "button": "Standaardinstellingen herstellen",
       "confirm": "Je instellingen terugzetten naar de standaard? Dit kan niet ongedaan worden gemaakt.",
       "confirmAdmin": "De instellingen van de server en die van jou terugzetten naar de standaard? Bibliotheken, mensen, sleutels en koppelingen blijven. Dit kan niet ongedaan worden gemaakt."
+    },
+    "homePage": {
+      "hideWatched": "Bekeken titels verbergen in Onlangs toegevoegd",
+      "hideWatchedHint": "Laat films weg die je hebt gezien, en series tot er een aflevering binnenkomt die je nog niet hebt gezien. Muziek, luisterboeken en podcasts blijven zoals ze zijn."
     }
   },
   "language": {

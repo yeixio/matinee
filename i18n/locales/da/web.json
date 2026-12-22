@@ -1152,6 +1152,10 @@
       "button": "Nulstil til standard",
       "confirm": "Nulstil dine indstillinger til standard? Det kan ikke fortrydes.",
       "confirmAdmin": "Nulstil serverens og dine indstillinger til standard? Biblioteker, personer, nøgler og forbindelser bliver. Det kan ikke fortrydes."
+    },
+    "homePage": {
+      "hideWatched": "Skjul sete i Nyligt tilføjet",
+      "hideWatchedHint": "Udelad film, du har set, og serier, indtil der kommer et afsnit, du ikke har set. Musik, lydbøger og podcasts forbliver som de er."
     }
   },
   "language": {
