@@ -843,6 +843,8 @@
       "bingeHint": "Terus ke episod seterusnya apabila kredit bermula. Selepas tiga berturut-turut tanpa menyentuh apa-apa, anda akan ditanya sama ada masih menonton.",
       "skipIntros": "Langkau intro secara automatik",
       "skipIntrosHint": "Melangkau intro rancangan dengan sendirinya, dan bukannya menunjukkan butang Langkau intro.",
+      "suggestPicks": "Cadangkan sesuatu di hujung filem",
+      "suggestPicksHint": "Apabila kredit filem bermula, tunjukkan beberapa tajuk daripada pustaka anda, bermula dengan filem seterusnya dalam siri itu.",
       "spoilers": "Sembunyikan spoiler",
       "spoilersHint": "Untuk episod yang belum ditonton, pada setiap peranti. Tekan Tunjuk pada satu untuk melihat episod itu sahaja.",
       "spoilersMode": {

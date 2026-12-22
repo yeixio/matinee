@@ -843,6 +843,8 @@
       "bingeHint": "Chuyển thẳng sang tập tiếp theo khi danh đề bắt đầu. Sau ba tập liên tiếp không chạm vào gì, bạn sẽ được hỏi có còn xem không.",
       "skipIntros": "Tự bỏ qua đoạn mở đầu",
       "skipIntrosHint": "Tự động nhảy qua đoạn mở đầu của phim bộ thay vì hiện nút Bỏ qua đoạn mở đầu.",
+      "suggestPicks": "Gợi ý gì đó khi phim kết thúc",
+      "suggestPicksHint": "Khi phần danh đề cuối phim bắt đầu, hiện vài tựa trong thư viện của bạn, phim tiếp theo trong loạt phim đứng đầu.",
       "spoilers": "Ẩn nội dung tiết lộ",
       "spoilersHint": "Áp dụng cho các tập bạn chưa xem, trên mọi thiết bị. Nhấn Hiện ở một tập để chỉ xem tập đó.",
       "spoilersMode": {

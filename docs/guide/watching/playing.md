@@ -168,6 +168,10 @@ Matinee finds where the credits start from the file's chapters (a chapter called
 Matinee finds where the credits start by itself: from the file's chapters, by listening for the music a season's episodes share at their end, or by looking for the picture going dark. When it can't tell, the card shows 30 seconds before the end. At the end of a movie, or when nothing comes next, **Skip credits** jumps past them instead. See [Skipping credits](/docs/watching/skipping-credits/).
 <!-- /since -->
 
+<!-- since: v0.2.18 -->
+At the end of a movie, a **You might like** card suggests a few titles from your library instead, with the next film in its series first. See [Picks at the end of a movie](/docs/watching/end-of-movie-picks/).
+<!-- /since -->
+
 You choose how this works for you under **Settings → You → Playback**: turn off **Play the next episode**, or turn on **Skip the countdown** to go straight on when the credits start. Your choice follows you to the apps.<!-- since: v0.1.14 --> Podcasts have their own choice there, **Keep playing podcasts**: see [Playing on to the next episode](/docs/watching/podcasts/#playing-on-to-the-next-episode).<!-- /since -->
 
 ![The Playback settings](../images/playback.webp)

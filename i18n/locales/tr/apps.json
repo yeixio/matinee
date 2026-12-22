@@ -195,6 +195,8 @@
     "bingeHint": "Doğrudan sonraki bölüme geçer. Hiçbir şeye dokunmadan üst üste üç bölümden sonra hâlâ izleyip izlemediğiniz sorulur",
     "skipIntros": "Girişleri atla",
     "skipIntrosHint": "Bir dizinin girişini, Girişi atla düğmesi göstermek yerine kendiliğinden atlar",
+    "suggestPicks": "Filmlerin sonunda bir şey öner",
+    "suggestPicksHint": "Bir filmin jeneriği başladığında kitaplığından birkaç film gösterir, önce serinin sonraki filmini",
     "app": "Matinee {{version}}",
     "appBuild": "Matinee {{version}} (derleme {{build}})",
     "server": "Sunucu {{version}}",

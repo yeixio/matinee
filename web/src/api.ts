@@ -1007,8 +1007,10 @@ export type Person = {
 export type Related = { collection?: { id: number; name: string; items: Item[] }; items: Item[]; more?: boolean }
 
 // What to offer when an episode ends: the next episode, or after a show's
-// last one a similar title to open.
-export type NextUp = { next?: Item; similar?: Item }
+// last one a similar title to open. picks: after a movie or a show's last
+// episode, up to six titles from the library, the next film in its
+// collection first (servers from before v0.2.18 send none).
+export type NextUp = { next?: Item; similar?: Item; picks?: Item[] }
 
 // Each person's auto-play choices, on every device.
 export type PlaybackPrefs = {
@@ -1016,6 +1018,7 @@ export type PlaybackPrefs = {
   binge: boolean // skip the countdown
   skipIntros?: boolean // jump past intros without pressing Skip intro
   podcastsPlayOn?: boolean // when a podcast episode ends, play the next one
+  suggestPicks?: boolean // suggest titles from the library when a movie's credits start
   subtitles?: SubtitlePrefs // when subtitles come on and how they look
   spoilers?: 'off' | 'pictures' | 'all' // hide what's in episodes not watched yet
   volumeBoost?: string // Volume boost videos start with: off, auto, or dB (see player/boost.ts)

@@ -849,6 +849,8 @@
       "bingeHint": "A stáblista indulásakor egyből a következő részre ugrik. Három egymást követő rész után, ha semmihez sem nyúltál, megkérdezi, nézed-e még.",
       "skipIntros": "Bevezetők átugrása",
       "skipIntrosHint": "Magától átugorja a sorozat bevezetőjét, ahelyett hogy a Bevezető átugrása gombot mutatná.",
+      "suggestPicks": "Ajánlás a filmek végén",
+      "suggestPicksHint": "Amikor egy film stáblistája elindul, néhány cím megjelenik a könyvtáradból, elöl a sorozat következő filmjével.",
       "spoilers": "Spoilerek elrejtése",
       "spoilersHint": "A még meg nem nézett részeknél, minden eszközön. Egy részen a Megjelenítés gombbal csak azt láthatod.",
       "spoilersMode": {

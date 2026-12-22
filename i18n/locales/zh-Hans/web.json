@@ -843,6 +843,8 @@
       "bingeHint": "片尾字幕一开始就直接进入下一集。连续三集没有任何操作后，会询问你是否还在看。",
       "skipIntros": "自动跳过片头",
       "skipIntrosHint": "自动跳过剧集片头，而不是显示“跳过片头”按钮。",
+      "suggestPicks": "在电影结尾推荐内容",
+      "suggestPicksHint": "电影片尾字幕开始时，显示媒体库中的几部作品，系列的下一部排在最前。",
       "spoilers": "隐藏剧透",
       "spoilersHint": "适用于你还没看的剧集，在所有设备上生效。点某一集的“显示”即可只看那一集。",
       "spoilersMode": {

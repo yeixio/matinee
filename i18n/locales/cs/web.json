@@ -861,6 +861,8 @@
       "bingeHint": "Při začátku titulků rovnou přejde na další díl. Po třech dílech v řadě bez jakékoli akce se tě zeptá, jestli se ještě díváš.",
       "skipIntros": "Přeskakovat úvody",
       "skipIntrosHint": "Úvod seriálu přeskočí sám, místo aby nabízel tlačítko Přeskočit úvod.",
+      "suggestPicks": "Navrhnout něco na konci filmů",
+      "suggestPicksHint": "Když začnou závěrečné titulky filmu, ukázat několik titulů z vaší knihovny, nejdřív další film ze série.",
       "spoilers": "Skrýt spoilery",
       "spoilersHint": "U dílů, které jste ještě neviděli, na všech zařízeních. Stiskněte u dílu Zobrazit a uvidíte jen ten.",
       "spoilersMode": {

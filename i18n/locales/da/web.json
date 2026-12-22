@@ -849,6 +849,8 @@
       "bingeHint": "Gå direkte til næste afsnit, når rulleteksterne starter. Efter tre i træk uden at røre noget bliver du spurgt, om du stadig ser med.",
       "skipIntros": "Spring introer over",
       "skipIntrosHint": "Springer en series intro over af sig selv i stedet for at vise knappen Spring intro over.",
+      "suggestPicks": "Foreslå noget i slutningen af film",
+      "suggestPicksHint": "Når rulleteksterne i en film starter, vises nogle titler fra dit bibliotek, først den næste film i serien.",
       "spoilers": "Skjul spoilere",
       "spoilersHint": "For afsnit, du ikke har set endnu, på alle enheder. Tryk på Vis på et afsnit for at se netop det.",
       "spoilersMode": {
