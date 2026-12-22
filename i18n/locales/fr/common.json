@@ -861,5 +861,17 @@
     "autoHint": "Remonte les titres trop bas à un niveau normal et laisse les plus forts tels quels.",
     "db": "+{{db}} dB",
     "settingHint": "Ce avec quoi les vidéos démarrent. L’amplification choisie pendant la lecture est gardée pour ce titre ou cette série."
+  },
+  "spoilers": {
+    "title": "Masquer les spoilers",
+    "hint": "Pour les épisodes que vous n’avez pas encore vus. Vous pouvez toujours en afficher un.",
+    "off": "Désactivé",
+    "pictures": "Flouter les images",
+    "all": "Flouter les images, masquer titres et descriptions",
+    "episode": "Épisode {{number}}",
+    "episodeNoNumber": "Épisode",
+    "show": "Afficher",
+    "showLabel": "Afficher cet épisode",
+    "hidden": "Description masquée jusqu’à ce que vous le regardiez."
   }
 }

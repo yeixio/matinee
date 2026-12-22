@@ -829,5 +829,17 @@
     "autoHint": "Nostaa hiljaiset nimikkeet normaalille tasolle ja jättää kovat ennalleen.",
     "db": "+{{db}} dB",
     "settingHint": "Millä videot alkavat. Katsellessa valitsemasi vahvistus muistetaan sille nimikkeelle tai sarjalle."
+  },
+  "spoilers": {
+    "title": "Piilota juonipaljastukset",
+    "hint": "Jaksoille, joita et ole vielä katsonut. Voit silti näyttää minkä tahansa niistä.",
+    "off": "Pois",
+    "pictures": "Sumenna kuvat",
+    "all": "Sumenna kuvat, piilota nimet ja kuvaukset",
+    "episode": "Jakso {{number}}",
+    "episodeNoNumber": "Jakso",
+    "show": "Näytä",
+    "showLabel": "Näytä tämä jakso",
+    "hidden": "Kuvaus on piilotettu, kunnes katsot jakson."
   }
 }

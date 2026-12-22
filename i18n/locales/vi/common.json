@@ -797,5 +797,17 @@
     "autoHint": "Đưa các nội dung nhỏ tiếng lên mức bình thường và giữ nguyên nội dung to tiếng.",
     "db": "+{{db}} dB",
     "settingHint": "Mức video bắt đầu. Mức tăng bạn chọn khi xem được giữ cho phim hoặc chương trình đó."
+  },
+  "spoilers": {
+    "title": "Ẩn nội dung tiết lộ",
+    "hint": "Cho các tập bạn chưa xem. Bạn vẫn có thể hiện bất kỳ tập nào.",
+    "off": "Tắt",
+    "pictures": "Làm mờ hình ảnh",
+    "all": "Làm mờ hình ảnh, ẩn tiêu đề và mô tả",
+    "episode": "Tập {{number}}",
+    "episodeNoNumber": "Tập",
+    "show": "Hiện",
+    "showLabel": "Hiện tập này",
+    "hidden": "Mô tả được ẩn cho đến khi bạn xem."
   }
 }

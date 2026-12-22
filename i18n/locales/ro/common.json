@@ -861,5 +861,17 @@
     "autoHint": "Ridică titlurile încete la un nivel normal și le lasă pe cele tari așa cum sunt.",
     "db": "+{{db}} dB",
     "settingHint": "Cu ce pornesc videoclipurile. Amplificarea aleasă în timp ce te uiți rămâne pentru acel titlu sau serial."
+  },
+  "spoilers": {
+    "title": "Ascunde spoilerele",
+    "hint": "Pentru episoadele pe care nu le-ai văzut încă. Poți afișa oricare dintre ele.",
+    "off": "Oprit",
+    "pictures": "Estompează imaginile",
+    "all": "Estompează imaginile, ascunde titlurile și descrierile",
+    "episode": "Episodul {{number}}",
+    "episodeNoNumber": "Episod",
+    "show": "Arată",
+    "showLabel": "Arată acest episod",
+    "hidden": "Descriere ascunsă până îl vezi."
   }
 }

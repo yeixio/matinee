@@ -829,5 +829,17 @@
     "autoHint": "Brings quiet titles up to a normal level and leaves loud ones as they are.",
     "db": "+{{db}} dB",
     "settingHint": "What videos start with. A boost you pick while watching is kept for that title or show."
+  },
+  "spoilers": {
+    "title": "Hide spoilers",
+    "hint": "For episodes you haven’t watched yet. You can still show any one of them.",
+    "off": "Off",
+    "pictures": "Blur pictures",
+    "all": "Blur pictures, hide titles and descriptions",
+    "episode": "Episode {{number}}",
+    "episodeNoNumber": "Episode",
+    "show": "Show",
+    "showLabel": "Show this episode",
+    "hidden": "Description hidden until you watch it."
   }
 }

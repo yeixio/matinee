@@ -120,6 +120,10 @@ func TestSpoilerPrefs(t *testing.T) {
 	c.do("POST", "/api/v1/setup", credentials{"admin", "correct horse"}, &login)
 	c.token = login.Token
 	var p playbackPrefs
+	// Always sent, off until changed, so apps can tell the server has it.
+	if c.do("GET", "/api/v1/me/playback", nil, &p); p.Spoilers != "off" {
+		t.Fatalf("default: %q", p.Spoilers)
+	}
 	if code := c.do("PUT", "/api/v1/me/playback", map[string]any{"spoilers": "all"}, &p); code != 200 || p.Spoilers != "all" || !p.AutoPlay {
 		t.Fatalf("put: %d %+v", code, p)
 	}
