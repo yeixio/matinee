@@ -424,6 +424,31 @@ paths:
             application/json:
               schema: { $ref: "#/components/schemas/PlaybackPrefs" }
         "400": { $ref: "#/components/responses/Error" }
+  /me/home:
+    get:
+      summary: The current user's choices for Home
+      description: Since v0.2.18.
+      responses:
+        "200":
+          description: Their choices; everything is off until they change it.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/HomePrefs" }
+    put:
+      summary: Change the current user's choices for Home, on every device
+      description: Choices left out of the body keep their saved value. Since v0.2.18.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/HomePrefs" }
+      responses:
+        "200":
+          description: Saved.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/HomePrefs" }
+        "400": { $ref: "#/components/responses/Error" }
   /streaming:
     get:
       summary: The streaming qualities this device may offer
@@ -6347,6 +6372,17 @@ components:
         tip: { type: string, enum: [gpu, lowerQuality, adaptive, disk], description: What an admin could change. Only admins get it. }
         converted: { type: string, enum: [codec, hdr, subtitle, quality], description: Why the server converts this video at all. }
         at: { type: integer, description: When, in milliseconds. }
+    HomePrefs:
+      type: object
+      properties:
+        hideWatchedRecent:
+          type: boolean
+          description: |
+            Leave watched titles out of the Recently added rows (in `GET /home`
+            and `GET /rows/recentlyAdded...`): movies they've watched, and shows
+            whose newly added episodes (those that came within two weeks of the
+            show's newest) they've all seen. Music, audiobooks and podcasts are
+            left alone.
     PlaybackPrefs:
       type: object
       properties:

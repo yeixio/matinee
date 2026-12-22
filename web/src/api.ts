@@ -1019,6 +1019,11 @@ export type PlaybackPrefs = {
   subtitles?: SubtitlePrefs // when subtitles come on and how they look
 }
 
+// Each person's choices for Home, on every device.
+export type HomePrefs = {
+  hideWatchedRecent?: boolean // leave watched titles out of Recently added
+}
+
 // One file of a movie or episode with several; its id plays it.
 export type Version = {
   id: number
@@ -1828,6 +1833,8 @@ export const api = {
   setMyLanguage: (language: string) => request<{ language: string }>('PUT', '/api/v1/me/language', { language }),
   playback: () => request<PlaybackPrefs>('GET', '/api/v1/me/playback'),
   setPlayback: (p: Partial<PlaybackPrefs>) => request<PlaybackPrefs>('PUT', '/api/v1/me/playback', p),
+  homePrefs: () => request<HomePrefs>('GET', '/api/v1/me/home'),
+  setHomePrefs: (p: Partial<HomePrefs>) => request<HomePrefs>('PUT', '/api/v1/me/home', p),
   // Remembers a sound or subtitle track picked while watching ("off" for no
   // subtitles), for the next time the title (or its show) plays.
   setTracks: (id: number, pick: { audio?: number; subtitle?: string }) => request<void>('PUT', `/api/v1/items/${id}/tracks`, pick),

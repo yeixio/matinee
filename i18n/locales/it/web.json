@@ -1158,6 +1158,10 @@
       "button": "Ripristina predefiniti",
       "confirm": "Ripristinare le tue impostazioni predefinite? Non si può annullare.",
       "confirmAdmin": "Ripristinare le impostazioni del server e le tue? Librerie, persone, chiavi e connessioni restano. Non si può annullare."
+    },
+    "homePage": {
+      "hideWatched": "Nascondi i titoli visti in Aggiunti di recente",
+      "hideWatchedHint": "Esclude i film che hai visto e le serie finché non arriva un episodio che non hai visto. Musica, audiolibri e podcast restano come sono."
     }
   },
   "language": {

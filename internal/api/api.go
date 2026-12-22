@@ -296,6 +296,8 @@ func (s *Server) routes() []route {
 		{"GET /me/playback", reader, s.getMyPlayback},
 		{"GET /streaming", reader, s.getStreaming},
 		{"PUT /me/playback", reader, s.putMyPlayback},
+		{"GET /me/home", reader, s.getMyHome},
+		{"PUT /me/home", reader, s.putMyHome},
 		{"POST /me/settings/reset", reader, s.resetMySettings},
 		{"PUT /me/password", signedIn, s.changeMyPassword},
 		{"GET /themes", public, s.listThemes},
@@ -1262,7 +1264,12 @@ func (s *Server) home(w http.ResponseWriter, r *http.Request) {
 		s.serverError(w, err)
 		return
 	}
-	recent, err := s.Store.RecentlyAdded(ctx, uid, homeRowItems+1)
+	homeChoices, err := s.myHome(r)
+	if err != nil {
+		s.serverError(w, err)
+		return
+	}
+	recent, err := s.Store.RecentlyAdded(ctx, uid, homeRowItems+1, homeChoices.HideWatchedRecent)
 	if err != nil {
 		s.serverError(w, err)
 		return
@@ -1292,7 +1299,7 @@ func (s *Server) home(w http.ResponseWriter, r *http.Request) {
 	// show them instead of the mixed recentlyAdded list.
 	recentRows := []HomeRow{}
 	for _, kind := range store.RecentlyAddedKinds {
-		items, err := s.Store.RecentlyAddedOf(ctx, uid, kind, homeRowItems+1)
+		items, err := s.Store.RecentlyAddedOf(ctx, uid, kind, homeRowItems+1, homeChoices.HideWatchedRecent)
 		if err != nil {
 			s.serverError(w, err)
 			return

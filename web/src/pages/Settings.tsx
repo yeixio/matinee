@@ -37,7 +37,7 @@ type SettingsGroup = { id: string; icon: LucideIcon; sections: [string, ReactNod
 
 /** Which group each section lives in, so /settings#<section> links still land. */
 export const settingsSections: Record<string, string> = {
-  language: 'you', appearance: 'you', playback: 'you', 'subtitle-choices': 'you', account: 'you', devices: 'you',
+  language: 'you', appearance: 'you', 'home-page': 'you', playback: 'you', 'subtitle-choices': 'you', account: 'you', devices: 'you',
   libraries: 'libraries', import: 'libraries', 'new-files': 'libraries', 'media-analysis': 'libraries',
   people: 'people', friends: 'people', profiles: 'people',
   posters: 'content', scores: 'content', 'podcast-index': 'content', subtitles: 'content', 'subtitle-sync': 'content', lyrics: 'content', trailers: 'content', 'home-rows': 'content',
@@ -64,6 +64,7 @@ export default function Settings() {
       sections: [
         ['language', <LanguagePicker me={me} />],
         ['appearance', <Appearance me={me} />],
+        ['home-page', <HomePage />],
         ['playback', <Playback />],
         ['subtitle-choices', <SubtitleSettings />],
         ['account', !me.guest && <Account />],
@@ -1112,6 +1113,40 @@ function RemoteState({ status }: { status?: RemoteStatus }) {
       <span className="block text-danger">{status.problem}</span>{' '}
       {status.sharedAddress ? t('settings.remote.direct') : t('settings.remote.retry')}
     </>
+  )
+}
+
+// Each person's own choices for Home, which follow them to every device.
+function HomePage() {
+  const { t } = useTranslation()
+  const qc = useQueryClient()
+  const { data } = useQuery({ queryKey: ['home-prefs'], queryFn: api.homePrefs })
+  const save = useMutation({
+    mutationFn: api.setHomePrefs,
+    onSuccess: (p) => {
+      qc.setQueryData(['home-prefs'], p)
+      qc.invalidateQueries({ queryKey: ['home'] })
+      qc.invalidateQueries({ queryKey: ['row'] })
+    },
+  })
+  const hide = !!data?.hideWatchedRecent
+  return (
+    <section className="space-y-4">
+      <h2 className="text-lg font-semibold">{t('nav.home')}</h2>
+      <label className="flex cursor-pointer items-start gap-4 rounded-xl border border-line/60 bg-surface/50 p-4">
+        <span className="min-w-0 flex-1">
+          <span className="block font-medium">{t('settings.homePage.hideWatched')}</span>
+          <span className="mt-1 block text-sm text-muted">{t('settings.homePage.hideWatchedHint')}</span>
+        </span>
+        <input
+          type="checkbox"
+          className="mt-1 size-5 accent-[var(--color-accent)]"
+          checked={hide}
+          disabled={!data || save.isPending}
+          onChange={(e) => save.mutate({ hideWatchedRecent: e.target.checked })}
+        />
+      </label>
+    </section>
   )
 }
 

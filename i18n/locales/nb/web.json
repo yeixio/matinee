@@ -1152,6 +1152,10 @@
       "button": "Tilbakestill til standard",
       "confirm": "Tilbakestille innstillingene dine til standard? Dette kan ikke angres.",
       "confirmAdmin": "Tilbakestille serverens og dine innstillinger til standard? Biblioteker, personer, nøkler og tilkoblinger blir værende. Dette kan ikke angres."
+    },
+    "homePage": {
+      "hideWatched": "Skjul det du har sett i Nylig lagt til",
+      "hideWatchedHint": "Utelater filmer du har sett, og serier til det kommer en episode du ikke har sett. Musikk, lydbøker og podkaster forblir som de er."
     }
   },
   "language": {

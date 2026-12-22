@@ -1152,6 +1152,10 @@
       "button": "Återställ standard",
       "confirm": "Återställa dina inställningar till standard? Det går inte att ångra.",
       "confirmAdmin": "Återställa serverns och dina inställningar till standard? Bibliotek, personer, nycklar och anslutningar finns kvar. Det går inte att ångra."
+    },
+    "homePage": {
+      "hideWatched": "Dölj sett i Nyligen tillagt",
+      "hideWatchedHint": "Utelämnar filmer du har sett, och serier tills ett avsnitt du inte har sett kommer in. Musik, ljudböcker och poddar förblir som de är."
     }
   },
   "language": {

@@ -1158,6 +1158,10 @@
       "button": "Revino la valorile implicite",
       "confirm": "Readuci setările tale la valorile implicite? Acțiunea nu poate fi anulată.",
       "confirmAdmin": "Readuci setările serverului și pe ale tale la valorile implicite? Bibliotecile, persoanele, cheile și conexiunile rămân. Acțiunea nu poate fi anulată."
+    },
+    "homePage": {
+      "hideWatched": "Ascunde ce ai văzut din Adăugate recent",
+      "hideWatchedHint": "Lasă deoparte filmele pe care le-ai văzut și serialele până apare un episod pe care nu l-ai văzut. Muzica, cărțile audio și podcasturile rămân la fel."
     }
   },
   "language": {

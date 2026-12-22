@@ -1152,6 +1152,10 @@
       "button": "Reset to default",
       "confirm": "Reset your settings to their defaults? This can’t be undone.",
       "confirmAdmin": "Reset the server’s settings and your own to their defaults? Libraries, people, keys and connections stay. This can’t be undone."
+    },
+    "homePage": {
+      "hideWatched": "Hide watched in Recently added",
+      "hideWatchedHint": "Leave out movies you’ve watched, and shows until an episode you haven’t seen comes in. Music, audiobooks and podcasts stay as they are."
     }
   },
   "language": {

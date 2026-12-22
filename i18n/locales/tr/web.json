@@ -1152,6 +1152,10 @@
       "button": "Varsayılana sıfırla",
       "confirm": "Ayarlarınız varsayılana sıfırlansın mı? Bu geri alınamaz.",
       "confirmAdmin": "Sunucunun ve sizin ayarlarınız varsayılana sıfırlansın mı? Kitaplıklar, kişiler, anahtarlar ve bağlantılar kalır. Bu geri alınamaz."
+    },
+    "homePage": {
+      "hideWatched": "Son eklenenlerde izlediklerimi gizle",
+      "hideWatchedHint": "İzlediğiniz filmleri ve izlemediğiniz bir bölüm gelene kadar dizileri göstermez. Müzik, sesli kitaplar ve podcast’ler olduğu gibi kalır."
     }
   },
   "language": {
