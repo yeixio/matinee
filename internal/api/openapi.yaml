@@ -343,6 +343,83 @@ paths:
         "204": { description: Changed. }
         "400": { $ref: "#/components/responses/Error" }
         "403": { $ref: "#/components/responses/Error" }
+  /me/trakt:
+    get:
+      summary: Your Trakt connection
+      description: |
+        Whether an admin set up Trakt on this server (`available`), and your
+        own connection: the Trakt account, what's synced, when it last
+        synced and why it last failed, and a sign-in you started on this
+        server. Sync sends plays (scrobbling as they happen), watched
+        marks, ratings and the watch list to Trakt, and, with
+        `importHistory` and `syncWatchList` on, brings plays, ratings and
+        the watch list back. Titles are matched by TMDB id.
+      responses:
+        "200":
+          description: Your connection.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MyTrakt" }
+        "403": { $ref: "#/components/responses/Error" }
+    put:
+      summary: Change what's synced with Trakt
+      description: Leave a field out to keep it. Turning either on compares both sides afresh at the next sync, which starts straight away.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                importHistory: { type: boolean, description: Bring plays and ratings made elsewhere from Trakt. }
+                syncWatchList: { type: boolean, description: Keep the watch list the same here and on Trakt. }
+      responses:
+        "200":
+          description: Changed.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MyTrakt" }
+        "404": { $ref: "#/components/responses/Error" }
+    delete:
+      summary: Disconnect Trakt
+      description: Signs this server out of your Trakt account. What was synced stays on both sides.
+      responses:
+        "200":
+          description: Disconnected.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MyTrakt" }
+  /me/trakt/sign-in:
+    post:
+      summary: Start connecting Trakt
+      description: |
+        Gets a code to enter at `signIn.verificationUrl` (trakt.tv/activate).
+        The server waits for it and connects the account once it's entered;
+        poll GET /me/trakt until `connected`, or `signIn.state` says it
+        expired or was turned down.
+      responses:
+        "200":
+          description: The code to enter.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MyTrakt" }
+        "409": { $ref: "#/components/responses/Error" }
+        "502": { $ref: "#/components/responses/Error" }
+    delete:
+      summary: Stop waiting for the Trakt code
+      responses:
+        "200":
+          description: Stopped.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MyTrakt" }
+  /me/trakt/sync:
+    post:
+      summary: Sync with Trakt now
+      description: Starts a sync in the background. It also runs every 20 minutes, and soon after you watch, rate or list something.
+      responses:
+        "202": { description: Started. }
+        "404": { $ref: "#/components/responses/Error" }
   /me/theme:
     get:
       summary: The theme the current user picked
@@ -4565,6 +4642,46 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/OMDbConnection" }
+  /integrations/trakt:
+    get:
+      summary: The Trakt app (admins only)
+      description: The app on trakt.tv that people connect their Trakt accounts through. The secret is never returned; `hint` is the client ID's last four characters.
+      responses:
+        "200":
+          description: Whether an app is set, where it comes from, and how many people connected.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TraktApp" }
+    put:
+      summary: Set the Trakt app (admins only)
+      description: The client ID and secret of an app made at trakt.tv/oauth/applications. The client ID is checked with Trakt first.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [clientId, clientSecret]
+              properties:
+                clientId: { type: string }
+                clientSecret: { type: string }
+      responses:
+        "200":
+          description: Set.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TraktApp" }
+        "400": { $ref: "#/components/responses/Error" }
+        "502": { $ref: "#/components/responses/Error" }
+    delete:
+      summary: Forget the saved Trakt app (admins only)
+      description: Goes back to MATINEE_TRAKT_CLIENT_ID and MATINEE_TRAKT_CLIENT_SECRET, if they're set.
+      responses:
+        "200":
+          description: Forgotten.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/TraktApp" }
   /integrations/podcastindex:
     get:
       summary: The Podcast Index key (admins only)
@@ -7004,6 +7121,31 @@ components:
         connected: { type: boolean }
         source: { type: string, enum: [settings, environment, none] }
         hint: { type: string }
+    TraktApp:
+      type: object
+      properties:
+        connected: { type: boolean }
+        source: { type: string, enum: [settings, environment, none] }
+        hint: { type: string }
+        people: { type: integer, description: How many people connected their Trakt account. }
+    MyTrakt:
+      type: object
+      properties:
+        available: { type: boolean, description: An admin set up Trakt on this server. }
+        connected: { type: boolean }
+        username: { type: string }
+        importHistory: { type: boolean }
+        syncWatchList: { type: boolean }
+        syncedAt: { type: string, format: date-time }
+        syncing: { type: boolean }
+        error: { type: string, description: "Why the last sync failed: signed-out (connect again), watchlist-full (a free Trakt account's watch list is full), or another message." }
+        signIn:
+          type: object
+          properties:
+            userCode: { type: string }
+            verificationUrl: { type: string }
+            expiresAt: { type: string, format: date-time }
+            state: { type: string, enum: [waiting, connected, expired, denied, bad-app] }
     Scores:
       type: object
       description: What a movie or show scored on other sites, looked up through OMDb. A site with no score is left out.

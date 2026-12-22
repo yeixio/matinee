@@ -18,6 +18,8 @@ func TestMigrateFromVersion1(t *testing.T) {
 		"DROP TABLE loudness",
 		"DROP TABLE end_credits",
 		"DROP TABLE item_scores",
+		"DROP TABLE trakt_accounts",
+		"DROP TABLE trakt_state",
 		"ALTER TABLE items DROP COLUMN subtitle_streams",
 		"ALTER TABLE items DROP COLUMN mbid",
 		"ALTER TABLE sessions DROP COLUMN device_name",

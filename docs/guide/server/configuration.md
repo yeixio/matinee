@@ -78,6 +78,10 @@ Most of Matinee is set up in the web player under **Settings**. A few things abo
 <!-- since: v0.2.17 -->
 | `MATINEE_OMDB_KEY` | empty | OMDb API key, for [IMDb, Rotten Tomatoes and Metacritic scores](/docs/getting-started/scores/). A key saved in Settings wins |
 <!-- /since -->
+<!-- since: v0.2.18 -->
+| `MATINEE_TRAKT_CLIENT_ID` | empty | Client ID of this server's Trakt app, for [Trakt sync](/docs/household/trakt/). An app saved in Settings wins |
+| `MATINEE_TRAKT_CLIENT_SECRET` | empty | That app's client secret |
+<!-- /since -->
 | `MATINEE_RATING_COUNTRY` | `US` | Whose age ratings [kids profiles](/docs/household/profiles/) use, such as `GB`, `CA`, `AU` or `DE` |
 | `MATINEE_MEDIA_ROOT` | `/` | Folder the library picker opens in |
 | `MATINEE_MUSICBRAINZ` | `true` | Look up artists and albums on MusicBrainz, with covers and artist photos. Set `false` to use only local artwork |

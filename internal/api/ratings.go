@@ -34,6 +34,7 @@ func (s *Server) setRating(w http.ResponseWriter, r *http.Request) {
 		s.serverError(w, err)
 		return
 	}
+	s.traktChanged(r)
 	w.WriteHeader(http.StatusNoContent)
 }
 
@@ -48,5 +49,6 @@ func (s *Server) clearRating(w http.ResponseWriter, r *http.Request) {
 		s.serverError(w, err)
 		return
 	}
+	s.traktChanged(r)
 	w.WriteHeader(http.StatusNoContent)
 }

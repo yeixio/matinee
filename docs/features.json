@@ -1217,6 +1217,19 @@
               }
             },
             {
+              "name": "Trakt sync",
+              "doc": "/docs/household/trakt/",
+              "since": "v0.2.18",
+              "apps": {
+                "web": true,
+                "ios": true,
+                "android": true,
+                "appletv": true,
+                "androidtv": true,
+                "tvweb": true
+              }
+            },
+            {
               "name": "Post-quantum encryption away from home",
               "doc": "/docs/server/post-quantum/",
               "since": "v0.2.15",

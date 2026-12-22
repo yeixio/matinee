@@ -984,6 +984,20 @@ export type Scores = {
 }
 // The OMDb key: where the one in use comes from, and its last four characters.
 export type OMDbConnection = { connected: boolean; source: 'settings' | 'environment' | 'none'; hint?: string }
+// The Trakt app people connect their accounts through (admins only).
+export type TraktApp = { connected: boolean; source: 'settings' | 'environment' | 'none'; hint?: string; people: number }
+// Someone's own Trakt connection. error is signed-out, watchlist-full or a message.
+export type MyTrakt = {
+  available: boolean
+  connected: boolean
+  username?: string
+  importHistory: boolean
+  syncWatchList: boolean
+  syncedAt?: string
+  syncing?: boolean
+  error?: string
+  signIn?: { userCode: string; verificationUrl: string; expiresAt: string; state: 'waiting' | 'connected' | 'expired' | 'denied' | 'bad-app' }
+}
 
 // role is the character, or a job such as Director.
 export type Credit = { personId: number; name: string; role?: string; department?: string; episodes?: number; hasPhoto: boolean }
@@ -2080,6 +2094,15 @@ export const api = {
   omdb: () => request<OMDbConnection>('GET', '/api/v1/integrations/omdb'),
   saveOMDb: (key: string) => request<OMDbConnection>('PUT', '/api/v1/integrations/omdb', { key }),
   deleteOMDb: () => request<OMDbConnection>('DELETE', '/api/v1/integrations/omdb'),
+  traktApp: () => request<TraktApp>('GET', '/api/v1/integrations/trakt'),
+  saveTraktApp: (clientId: string, clientSecret: string) => request<TraktApp>('PUT', '/api/v1/integrations/trakt', { clientId, clientSecret }),
+  deleteTraktApp: () => request<TraktApp>('DELETE', '/api/v1/integrations/trakt'),
+  myTrakt: () => request<MyTrakt>('GET', '/api/v1/me/trakt'),
+  setMyTrakt: (o: { importHistory?: boolean; syncWatchList?: boolean }) => request<MyTrakt>('PUT', '/api/v1/me/trakt', o),
+  connectTrakt: () => request<MyTrakt>('POST', '/api/v1/me/trakt/sign-in'),
+  cancelTraktSignIn: () => request<MyTrakt>('DELETE', '/api/v1/me/trakt/sign-in'),
+  syncTrakt: () => request<void>('POST', '/api/v1/me/trakt/sync'),
+  disconnectTrakt: () => request<MyTrakt>('DELETE', '/api/v1/me/trakt'),
   podcastIndex: () => request<{ connected: boolean; hint?: string }>('GET', '/api/v1/integrations/podcastindex'),
   savePodcastIndex: (key: string, secret: string) =>
     request<{ connected: boolean; hint?: string }>('PUT', '/api/v1/integrations/podcastindex', { key, secret }),

@@ -861,6 +861,31 @@ var migrations = []string{
 		measured_at BIGINT NOT NULL
 	)`,
 	"ALTER TABLE track_choices ADD COLUMN boost TEXT NOT NULL DEFAULT ''",
+	// 151–152: each person's Trakt sign-in, and what Matinee last knew was
+	// on their Trakt account, so sync can tell which side changed (see
+	// trakt.go).
+	`CREATE TABLE trakt_accounts (
+		user_id        BIGINT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+		username       TEXT NOT NULL DEFAULT '',
+		access_token   TEXT NOT NULL,
+		refresh_token  TEXT NOT NULL,
+		expires_at     BIGINT NOT NULL,
+		import_history INTEGER NOT NULL DEFAULT 1, -- bring watched history and ratings from Trakt
+		sync_watchlist INTEGER NOT NULL DEFAULT 1, -- keep the watch list the same on both
+		activities     TEXT NOT NULL DEFAULT '', -- Trakt's last activities when last read, as JSON
+		synced_at      BIGINT NOT NULL DEFAULT 0,
+		error          TEXT NOT NULL DEFAULT '', -- why the last sync failed; signed-out when it needs connecting again
+		lease_until    BIGINT NOT NULL DEFAULT 0, -- a server syncing this account holds it until then
+		connected_at   BIGINT NOT NULL
+	)`,
+	`CREATE TABLE trakt_state (
+		user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+		what    TEXT NOT NULL, -- watched, rating or watchlist
+		title   TEXT NOT NULL, -- m:<tmdb> for a movie; s:<tmdb>[:<season>[:<episode>]] for a show, season or episode
+		value   INTEGER NOT NULL, -- the rating; 1 for watched and watchlist
+		at      BIGINT NOT NULL, -- when it was last watched, rated or listed
+		PRIMARY KEY (user_id, what, title)
+	)`,
 }
 
 func now() int64 { return time.Now().Unix() }

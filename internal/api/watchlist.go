@@ -34,6 +34,7 @@ func (s *Server) addToWatchList(w http.ResponseWriter, r *http.Request) {
 		s.serverError(w, err)
 		return
 	}
+	s.traktChanged(r)
 	w.WriteHeader(http.StatusNoContent)
 }
 
@@ -47,6 +48,7 @@ func (s *Server) removeFromWatchList(w http.ResponseWriter, r *http.Request) {
 		s.serverError(w, err)
 		return
 	}
+	s.traktChanged(r)
 	w.WriteHeader(http.StatusNoContent)
 }
 

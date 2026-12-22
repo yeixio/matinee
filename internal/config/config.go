@@ -43,6 +43,9 @@ type Config struct {
 	ConnectURL    string        // the service the apps find this server through when its address changes (internal/connect); empty for none
 	BillingURL    string        // where that service's subscription is bought; empty for a service that needs none
 	Plugins       bool          // run plugins (internal/plugin)
+	// TraktClientID and TraktClientSecret are the Trakt app people connect
+	// their Trakt accounts through; an app saved in Settings wins.
+	TraktClientID, TraktClientSecret string
 	// PodcastsHomeNetwork lets podcast feeds and episodes come from the home
 	// network too, not only the internet.
 	PodcastsHomeNetwork bool
@@ -132,6 +135,8 @@ func Load(args []string) (Config, error) {
 	fs.StringVar(&c.DatabaseURL, "database-url", env("MATINEE_DATABASE_URL", ""), "PostgreSQL URL (postgres://...); default is SQLite in the data directory")
 	fs.StringVar(&c.TMDBKey, "tmdb-key", env("MATINEE_TMDB_KEY", DefaultTMDBKey), "themoviedb.org API key for posters and descriptions")
 	fs.StringVar(&c.OMDbKey, "omdb-key", env("MATINEE_OMDB_KEY", ""), "omdbapi.com API key for IMDb, Rotten Tomatoes and Metacritic scores")
+	fs.StringVar(&c.TraktClientID, "trakt-client-id", env("MATINEE_TRAKT_CLIENT_ID", ""), "client ID of the Trakt app people connect their Trakt accounts through")
+	fs.StringVar(&c.TraktClientSecret, "trakt-client-secret", env("MATINEE_TRAKT_CLIENT_SECRET", ""), "client secret of that Trakt app")
 	fs.StringVar(&c.RatingCountry, "rating-country", env("MATINEE_RATING_COUNTRY", "US"), "country whose age ratings kids profiles go by, such as US, GB or DE")
 	fs.StringVar(&c.MediaRoot, "media-root", env("MATINEE_MEDIA_ROOT", "/"), "folder the library picker starts in")
 	fs.BoolVar(&c.Wikidata, "wikidata", env("MATINEE_WIKIDATA", "true") != "false", "look up awards on wikidata.org")
