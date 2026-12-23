@@ -43,6 +43,14 @@ You can't remove yourself, and a server always keeps at least one admin.
 On your home network, phones, TVs and browsers can [watch without signing in](/docs/server/home-network/#watching-without-signing-in), sharing one Home account. That's often enough for guests. For a family sharing one account, [profiles](/docs/household/profiles/) are lighter than separate accounts.
 
 <!-- since: v0.1.10 -->
+<!-- since: v0.2.18 -->
+## Messages to everyone
+
+To tell everyone about downtime or news, an admin writes a message under **Settings → People and profiles → Messages**. Choose **Who sees it** (everyone, the household or [friends](/docs/household/friends/)), an optional end time, and whether kids profiles see it too, then **Post message**. It shows as a banner at the top of Home, which each person can dismiss (once, for every device), and under the bell, so it reaches the apps' [notifications](/docs/apps/notifications/) too. **Take down** removes it early. Up to 20 messages can be up at once, of up to 500 characters each.
+
+Turn on **Tell everyone during updates and restarts** for a message that goes up by itself while the server installs an update or restarts, and comes down after 15 minutes.
+<!-- /since -->
+
 ## People outside your household
 
 For friends and family who live elsewhere, send an [invite link](/docs/household/friends/) instead of making their account yourself. They pick their own username and password, and see only the libraries you share with them.
