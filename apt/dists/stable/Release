@@ -1,0 +1,40 @@
+Origin: Matinee
+Label: Matinee
+Suite: stable
+Codename: stable
+Architectures: amd64 arm64 armhf
+Components: main
+Description: Matinee media server
+Date: Wed, 23 Dec 2026 18:25:47 +0000
+MD5Sum:
+ 2f9ac885874556e7239fcc077ebf3bec              184 Release
+ 585bfcf0c829ae378c4f81bd92248219              673 main/binary-amd64/Packages
+ ea892b28e5cdf784b7cb2357a4b37053              482 main/binary-amd64/Packages.gz
+ b65ffb209f7c7a73d3ace1ab37e64f81              673 main/binary-arm64/Packages
+ 6a1b42f9ab3d52384ecd06c9785710c1              479 main/binary-arm64/Packages.gz
+ 36b90e0ab1db76ce425a8ab6083c29f5              672 main/binary-armhf/Packages
+ 3e8a56df0ef3f1a307df0f6ee1901c54              479 main/binary-armhf/Packages.gz
+SHA1:
+ 98566da019db7e2054fc3c82985867a175810dc5              184 Release
+ f556ae47b7119197df40f292011d10588b64f788              673 main/binary-amd64/Packages
+ c22e6e2579bd98cc5fc2f3801e394f86c6b0159e              482 main/binary-amd64/Packages.gz
+ 80efb7f142675b8e288f74d64bc22127a9f5a638              673 main/binary-arm64/Packages
+ f33eaf98d2cd3b49ba938e817635d3beef0b0213              479 main/binary-arm64/Packages.gz
+ 1f54a7e3112b79ef6c6921f5fc56b85499c5f827              672 main/binary-armhf/Packages
+ 40c80566e15343dbbdad38ec4a799e4635ab4d00              479 main/binary-armhf/Packages.gz
+SHA256:
+ ff343f5568785f096bdc99cc9902fbc8604b5c60f1b52bd58d154ca3e8f5bdcf              184 Release
+ e2c0fbf9acdb8d015554e590de5e6ca32bf4df04f26b71263aea883c59be1c21              673 main/binary-amd64/Packages
+ 3a9b33b8c470c6e19676a37dc476dcc6c4d5c9f3eae8a12562d20664476c1a98              482 main/binary-amd64/Packages.gz
+ 647db7f77c4ac2cf1a61d9f76421421c6f34ca9c3284162864fee396e1f7fa24              673 main/binary-arm64/Packages
+ 3a339754693b14e892e721059b0d8e82b46bd769c6659c30805d3f0d1c42b2cb              479 main/binary-arm64/Packages.gz
+ e63bc1475d756663b247f315eb7af567c64a59f6e2409f67ff1d2b76d65c5267              672 main/binary-armhf/Packages
+ 40f4eb9c06dd706645b0e863ae583b85583224b1143b1e65b9d52030a5867d16              479 main/binary-armhf/Packages.gz
+SHA512:
+ e0ea117805fd8883ea64c4049b309c9e149a2ac2d9865f3832d0c862f6fcea53b35f05e3c5fa2da93a2152136524bad75864fb9208db27b01048ca26bd31f44b              184 Release
+ 3a48a5876ad7fee37717456b5fbfc221405d24d2577f0d669b47469bde0a7333646f26a582f526cf8789febbb900a7a7dfdebb3a7d6259b95bab73b8288bbaa6              673 main/binary-amd64/Packages
+ 4743e6973c5e0a3658c865656c2b9a32354189775cb793fb8df1570b890468575c97c56ca4cb7b65a0e52dac426374089babd9aed7caad38078a33075be265b9              482 main/binary-amd64/Packages.gz
+ 35e10c163cbea4f2b5b4f058e45cd9ba1041d37af97f76f5eeeafa1aee782592c0ba08a68d48f2ff4efe26d7a4c3cf31a397bade235768468d420f9464500b58              673 main/binary-arm64/Packages
+ fc6af2c95a61b801af9fa0100f9064523ad3598044bd6c8851ea0d301abdbe935e053b6d7e02fbfea98b0d728b99dba6652199e9902868c33e804aa070ce76a3              479 main/binary-arm64/Packages.gz
+ 7062cff15cca39a9634558d82ac911ce47b1666e90322608245555088ada556e0402b2d7f95aaeb4dedc5be61a10fad35b11eab92a0075c79516956f2c4644e0              672 main/binary-armhf/Packages
+ e1c0afc30a6f4231edfc9fc8dc72da74ff8ffcaa354c01aa42e9aecdacc2f173010d3d347f4a9e71300531bcdc166122393163570aac68ce049f1cf73641d9a4              479 main/binary-armhf/Packages.gz
