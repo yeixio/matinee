@@ -119,7 +119,7 @@ Auto knows how loud each video is because [media analysis](/docs/server/media-an
 
 **What you pick while watching is kept** for that title, for your profile, on every device, and in a show it carries on to the next episodes, so a quiet series stays boosted. Everything else starts with your default, under **Settings → Playback → Volume boost**, which is Off until you change it.
 
-A browser, phone or TV can't play louder than its own full volume, so a boosted title plays through the server, which raises the sound and leaves the picture as it is when your device plays it. When Auto finds a title loud enough, nothing is added and it plays as it is. The phone and TV apps have Volume boost from version 1.0.58, in the audio delay menu.
+A browser, phone or TV can't play louder than its own full volume, so a boosted title plays through the server, which raises the sound and leaves the picture as it is when your device plays it. When Auto finds a title loud enough, nothing is added and it plays as it is. The phone and TV apps have Volume boost from version 1.1.0, in the audio delay menu.
 <!-- /since -->
 
 <!-- since: v0.2.1 -->

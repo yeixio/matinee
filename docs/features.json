@@ -57,6 +57,36 @@
               }
             },
             {
+              "name": "Hide watched in Recently added",
+              "doc": "/docs/watching/home/#leaving-out-what-youve-watched",
+              "since": "v0.2.18",
+              "apps": {
+                "web": true,
+                "ios": true,
+                "android": true,
+                "appletv": true,
+                "androidtv": true,
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
+              }
+            },
+            {
+              "name": "Play something",
+              "doc": "/docs/watching/home/#play-something",
+              "since": "v0.2.18",
+              "apps": {
+                "web": true,
+                "ios": "matinee-apps#300",
+                "android": "matinee-apps#300",
+                "appletv": "matinee-apps#300",
+                "androidtv": "matinee-apps#300",
+                "tvweb": "matinee-apps#300",
+                "windows": "matinee-apps#300",
+                "xbox": "matinee-apps#300"
+              }
+            },
+            {
               "name": "Search",
               "doc": "/docs/watching/browsing/",
               "apps": {
@@ -648,6 +678,21 @@
                 "tvweb": true,
                 "windows": true,
                 "xbox": true
+              }
+            },
+            {
+              "name": "Shuffle a show or season",
+              "doc": "/docs/watching/title-pages/#shuffle",
+              "since": "v0.2.18",
+              "apps": {
+                "web": true,
+                "ios": "matinee-apps#300",
+                "android": "matinee-apps#300",
+                "appletv": "matinee-apps#300",
+                "androidtv": "matinee-apps#300",
+                "tvweb": "matinee-apps#300",
+                "windows": "matinee-apps#300",
+                "xbox": "matinee-apps#300"
               }
             },
             {
@@ -1415,6 +1460,21 @@
                 "tvweb": true,
                 "windows": true,
                 "xbox": true
+              }
+            },
+            {
+              "name": "Messages from the admin to everyone",
+              "doc": "/docs/household/people/#messages-to-everyone",
+              "since": "v0.2.18",
+              "apps": {
+                "web": true,
+                "ios": "matinee-apps#300",
+                "android": "matinee-apps#300",
+                "appletv": "matinee-apps#300",
+                "androidtv": "matinee-apps#300",
+                "tvweb": "matinee-apps#300",
+                "windows": "matinee-apps#300",
+                "xbox": "matinee-apps#300"
               }
             },
             {

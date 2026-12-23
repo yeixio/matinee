@@ -105,6 +105,12 @@ A season lists its episodes with a still, the length, a short description, and a
 
 ![A season: episodes with stills and descriptions](../images/season.webp)
 
+<!-- since: v0.2.18 -->
+### Shuffle
+
+**Shuffle** on a show's or season's page plays its episodes in random order, one after another, for as long as you like. A whole show's shuffle leaves out specials, and an episode it played lately waits until the rest have had a turn. Shuffling doesn't save your place, so Continue watching and Up next stay as they were.
+<!-- /since -->
+
 ## File details
 
 **File details** shows what's in the file: where it is on the server, its size and format, and each video, audio and subtitle track, with codecs, resolution, HDR, channels and languages.

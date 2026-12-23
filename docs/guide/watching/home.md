@@ -41,6 +41,16 @@ Scroll down for rows of posters. Each row scrolls sideways, and a row with a **�
 The genre and holiday rows are movies only, so a TV show never turns up among the films. For a row that mixes the two, make a [smart collection](/docs/watching/collections/#make-a-smart-collection) with **Include TV shows** ticked and pin it to Home.
 <!-- /since -->
 
+<!-- since: v0.2.18 -->
+### Leaving out what you've watched
+
+To keep Recently added to things you haven't seen, turn on **Hide watched in Recently added** under **Settings → You → Home**. Movies you've watched drop out, and so does a show once you've seen all of its newly added episodes (everything that came in within two weeks of its newest one), until another episode you haven't seen arrives. Music, audiobooks and podcasts stay as they are. The choice is yours alone, for your profile, on every device.
+
+## Play something
+
+Can't decide? **Play something**, on Home, on movie and TV libraries and on collections, picks a movie or show you haven't started, leaning toward the genres you finish and rate well and toward well-rated titles. Pick a **Length** (under 2 hours, 90 or 45 minutes) to fit the evening, **Not this one** for another idea, or open its page. Nothing plays until you say so.
+<!-- /since -->
+
 <!-- since: v0.1.1 -->
 ## See more
 
