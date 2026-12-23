@@ -28,6 +28,14 @@
         {
           "id": "tvweb",
           "name": "Samsung and LG TVs"
+        },
+        {
+          "id": "windows",
+          "name": "Windows PCs"
+        },
+        {
+          "id": "xbox",
+          "name": "Xbox"
         }
       ],
       "groups": [
@@ -43,7 +51,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -55,7 +65,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -67,7 +79,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -80,7 +94,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -93,7 +109,9 @@
                 "android": true,
                 "appletv": {"na": "TVs have a layout of their own."},
                 "androidtv": {"na": "TVs have a layout of their own."},
-                "tvweb": {"na": "TVs have a layout of their own."}
+                "tvweb": {"na": "TVs have a layout of their own."},
+                "windows": true,
+                "xbox": {"na": "TVs have a layout of their own."}
               }
             },
             {
@@ -105,7 +123,9 @@
                 "android": "matinee-apps#171",
                 "appletv": "matinee-apps#171",
                 "androidtv": "matinee-apps#171",
-                "tvweb": "matinee-apps#171"
+                "tvweb": "matinee-apps#171",
+                "windows": "matinee-apps#171",
+                "xbox": "matinee-apps#171"
               }
             },
             {
@@ -117,7 +137,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -129,7 +151,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -141,7 +165,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -154,7 +180,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -167,7 +195,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -180,7 +210,9 @@
                 "android": "matinee-apps#172",
                 "appletv": "matinee-apps#172",
                 "androidtv": "matinee-apps#172",
-                "tvweb": "matinee-apps#172"
+                "tvweb": "matinee-apps#172",
+                "windows": "matinee-apps#172",
+                "xbox": "matinee-apps#172"
               }
             },
             {
@@ -192,7 +224,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -205,7 +239,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -218,7 +254,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -231,7 +269,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -244,7 +284,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -257,7 +299,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -270,7 +314,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -283,7 +329,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -296,7 +344,9 @@
                 "android": {"na": "Details are edited by an admin in the web app."},
                 "appletv": {"na": "Details are edited by an admin in the web app."},
                 "androidtv": {"na": "Details are edited by an admin in the web app."},
-                "tvweb": {"na": "Details are edited by an admin in the web app."}
+                "tvweb": {"na": "Details are edited by an admin in the web app."},
+                "windows": {"na": "Details are edited by an admin in the web app."},
+                "xbox": {"na": "Details are edited by an admin in the web app."}
               }
             },
             {
@@ -309,7 +359,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -321,7 +373,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -334,7 +388,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -347,7 +403,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -360,7 +418,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -373,7 +433,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -386,7 +448,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -398,7 +462,9 @@
                 "android": "matinee-apps#13",
                 "appletv": "matinee-apps#13",
                 "androidtv": "matinee-apps#13",
-                "tvweb": "matinee-apps#13"
+                "tvweb": "matinee-apps#13",
+                "windows": "matinee-apps#13",
+                "xbox": "matinee-apps#13"
               }
             },
             {
@@ -411,7 +477,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             }
           ]
@@ -428,7 +496,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -441,7 +511,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -454,7 +526,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -466,7 +540,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -479,7 +555,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -492,7 +570,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -505,7 +585,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -518,7 +600,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -531,7 +615,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -544,7 +630,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -557,7 +645,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -570,7 +660,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -583,7 +675,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -596,7 +690,9 @@
                 "android": "matinee-apps#184",
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": "matinee-apps#184",
+                "xbox": true
               }
             },
             {
@@ -609,7 +705,9 @@
                 "android": {"na": "Drag along the bar instead"},
                 "appletv": true,
                 "androidtv": {"na": "Its remotes have no touch surface"},
-                "tvweb": {"na": "Their remotes have no touch surface"}
+                "tvweb": {"na": "Their remotes have no touch surface"},
+                "windows": {"na": "Drag along the bar instead"},
+                "xbox": {"na": "Their remotes have no touch surface"}
               }
             },
             {
@@ -622,7 +720,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -635,7 +735,9 @@
                 "android": true,
                 "appletv": {"na": "TVs aren't phones and aren't on mobile data."},
                 "androidtv": {"na": "TVs aren't phones and aren't on mobile data."},
-                "tvweb": {"na": "TVs aren't phones and aren't on mobile data."}
+                "tvweb": {"na": "TVs aren't phones and aren't on mobile data."},
+                "windows": {"na": "A PC isn't a phone on mobile data."},
+                "xbox": {"na": "TVs aren't phones and aren't on mobile data."}
               }
             },
             {
@@ -648,7 +750,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -661,7 +765,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -674,7 +780,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -687,7 +795,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -699,7 +809,9 @@
                 "android": "matinee-apps#129",
                 "appletv": "matinee-apps#129",
                 "androidtv": "matinee-apps#129",
-                "tvweb": "matinee-apps#129"
+                "tvweb": "matinee-apps#129",
+                "windows": "matinee-apps#129",
+                "xbox": "matinee-apps#129"
               }
             },
             {
@@ -717,7 +829,9 @@
                 },
                 "tvweb": {
                   "na": "A TV shows one thing at a time."
-                }
+                },
+                "windows": true,
+                "xbox": {"na": "A TV shows one thing at a time."}
               }
             },
             {
@@ -735,7 +849,9 @@
                 },
                 "tvweb": {
                   "na": "The TV is already the screen."
-                }
+                },
+                "windows": {"na": "The PC is the screen. Cast from the phone app."},
+                "xbox": {"na": "The TV is already the screen."}
               }
             },
             {
@@ -755,7 +871,9 @@
                 },
                 "tvweb": {
                   "na": "TVs stream from the server instead."
-                }
+                },
+                "windows": {"na": "A PC streams from the server instead."},
+                "xbox": {"na": "TVs stream from the server instead."}
               }
             },
             {
@@ -768,7 +886,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -781,7 +901,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -794,7 +916,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -807,7 +931,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -820,7 +946,9 @@
                 "android": {"na": "Emulators are added by an admin in the web app."},
                 "appletv": {"na": "Emulators are added by an admin in the web app."},
                 "androidtv": {"na": "Emulators are added by an admin in the web app."},
-                "tvweb": {"na": "Emulators are added by an admin in the web app."}
+                "tvweb": {"na": "Emulators are added by an admin in the web app."},
+                "windows": {"na": "Emulators are added by an admin in the web app."},
+                "xbox": {"na": "Emulators are added by an admin in the web app."}
               }
             },
             {
@@ -833,7 +961,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -846,7 +976,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -859,7 +991,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -872,7 +1006,9 @@
                 "android": {"na": "Library problems are shown to admins in the web app."},
                 "appletv": {"na": "Library problems are shown to admins in the web app."},
                 "androidtv": {"na": "Library problems are shown to admins in the web app."},
-                "tvweb": {"na": "Library problems are shown to admins in the web app."}
+                "tvweb": {"na": "Library problems are shown to admins in the web app."},
+                "windows": {"na": "Library problems are shown to admins in the web app."},
+                "xbox": {"na": "Library problems are shown to admins in the web app."}
               }
             },
             {
@@ -885,7 +1021,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -898,7 +1036,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -911,7 +1051,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -924,7 +1066,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -937,7 +1081,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             }
           ]
@@ -954,7 +1100,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -966,7 +1114,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -979,7 +1129,9 @@
                 "android": "matinee-apps#290",
                 "appletv": {"na": "A TV is the player music is handed to."},
                 "androidtv": {"na": "A TV is the player music is handed to."},
-                "tvweb": {"na": "A TV is the player music is handed to."}
+                "tvweb": {"na": "A TV is the player music is handed to."},
+                "windows": "matinee-apps#290",
+                "xbox": {"na": "A TV is the player music is handed to."}
               }
             },
             {
@@ -992,7 +1144,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -1005,7 +1159,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -1017,7 +1173,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -1030,7 +1188,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -1043,7 +1203,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -1056,7 +1218,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -1069,7 +1233,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -1084,7 +1250,9 @@
                 "android": true,
                 "appletv": "matinee#169",
                 "androidtv": "matinee#169",
-                "tvweb": "matinee#169"
+                "tvweb": "matinee#169",
+                "windows": {"na": "Windows and Xbox don't let apps answer by voice."},
+                "xbox": {"na": "Windows and Xbox don't let apps answer by voice."}
               }
             }
           ]
@@ -1101,7 +1269,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -1113,7 +1283,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -1125,7 +1297,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -1143,7 +1317,9 @@
                 },
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": {"na": "You approve the code here."},
+                "xbox": true
               }
             },
             {
@@ -1159,7 +1335,9 @@
                 "androidtv": true,
                 "tvweb": {
                   "na": "TV browsers can't be found on the home network, so these TVs sign in with a code."
-                }
+                },
+                "windows": {"na": "Set up from the phone app."},
+                "xbox": {"na": "The Xbox signs in with a code."}
               }
             },
             {
@@ -1174,7 +1352,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -1187,7 +1367,9 @@
                 "android": {"na": "Admins move the database in the web app or with the matinee command."},
                 "appletv": {"na": "Admins move the database in the web app or with the matinee command."},
                 "androidtv": {"na": "Admins move the database in the web app or with the matinee command."},
-                "tvweb": {"na": "Admins move the database in the web app or with the matinee command."}
+                "tvweb": {"na": "Admins move the database in the web app or with the matinee command."},
+                "windows": {"na": "Admins move the database in the web app or with the matinee command."},
+                "xbox": {"na": "Admins move the database in the web app or with the matinee command."}
               }
             },
             {
@@ -1200,7 +1382,9 @@
                 "android": {"na": "Admins set up libraries in the web app."},
                 "appletv": {"na": "Admins set up libraries in the web app."},
                 "androidtv": {"na": "Admins set up libraries in the web app."},
-                "tvweb": {"na": "Admins set up libraries in the web app."}
+                "tvweb": {"na": "Admins set up libraries in the web app."},
+                "windows": {"na": "Admins set up libraries in the web app."},
+                "xbox": {"na": "Admins set up libraries in the web app."}
               }
             },
             {
@@ -1213,7 +1397,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -1226,7 +1412,9 @@
                 "android": true,
                 "appletv": true,
                 "androidtv": true,
-                "tvweb": true
+                "tvweb": true,
+                "windows": true,
+                "xbox": true
               }
             },
             {
@@ -1239,7 +1427,9 @@
                 "android": "matinee-apps#286",
                 "appletv": true,
                 "androidtv": "matinee-apps#286",
-                "tvweb": {"na": "It's up to the TV's built-in browser, which Matinee can't change."}
+                "tvweb": {"na": "It's up to the TV's built-in browser, which Matinee can't change."},
+                "windows": true,
+                "xbox": true
               }
             }
           ]

@@ -24,6 +24,10 @@ The Matinee apps bring your library to phones, tablets and TVs, with the device'
 On any other TV with AirPlay or Chromecast, [cast from your phone](/docs/apps/casting/).
 <!-- /since -->
 
+<!-- since: v0.2.17 -->
+On a Windows PC or an Xbox, get the app from the Microsoft Store: see [Windows and Xbox](/docs/apps/windows-and-xbox/).
+<!-- /since -->
+
 The apps are a one-time purchase in the App Store and Google Play. The server stays free and open source; buying an app is how the project is funded.
 
 ## Connecting to your server

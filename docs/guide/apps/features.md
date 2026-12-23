@@ -1,6 +1,6 @@
 ---
 title: Features on each app
-description: Which Matinee features each app has, from the web player to phones, TVs, cars and watches, and which ones are on the way.
+description: Which Matinee features each app has, from the web player to phones, TVs, Windows, Xbox, cars and watches, and which ones are on the way.
 since: v0.2.3
 sidebar:
   order: 9
